@@ -1,6 +1,6 @@
 # MAKEathon — Challenge 5: AI Adoption Advisor for SMEs
 
-Team of 4, hackathon project. Brief: `.claude/docs/challenge.md` — read it before
+Team Pythia (5 people), hackathon project. Brief: `.claude/docs/challenge.md` — read it before
 any design or product decision. **Stack: not decided yet** — update this file the
 moment it is.
 
@@ -49,8 +49,24 @@ no abstraction nothing branches on.
 
 ## Issue workflow
 
-GitHub Issues is the only tracker. An issue is `ready-for-agent` only when it
+GitHub Issues is the only tracker for code. An issue is `ready-for-agent` only when it
 follows `.github/ISSUE_TEMPLATE/agent-task.md` completely.
+
+## Planning & log (team sheet)
+
+Team, roles, dates and links: `.claude/docs/team.md`. Planning and the work log
+live in the team's Google Sheet (ID `1qAXli7WYAo0oeMKXh0W0G7WC2py9XbMVPvP2IVibEXc`).
+
+- Every issue names its sheet task in **Context** (`Sheet task: M14`). If none
+  fits, ask the human; don't invent an ID.
+- PRs follow `.github/pull_request_template.md`; "Decision & rejected
+  alternative" is never empty.
+- When the human says `Log MAKEathon` (or a PR is merged): with sheet access,
+  append exactly one row to `Arbeitslog!A:J` and update only status (H), link (J)
+  and date (K) of that task in `Aufgaben`. Without sheet access, print the row
+  tab-separated in a code block. Never edit or delete existing log rows.
+- Replies to the human in German (Swiss spelling, "ss" not "ß"); code and repo
+  docs in English. No keys or personal data in the sheet.
 
 ## Stack notes
 
