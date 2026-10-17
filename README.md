@@ -59,6 +59,7 @@ Rules that keep four people + agents from colliding:
 | `.claude/docs/ai4smes/` | AI4SMEs method material (added at the hackathon) |
 | `.claude/mrs/` | one folder per bigger change: spec, plan, diagrams |
 | [`.claude/reference/`](.claude/reference/) | code standard + agent skill config |
+| [`.claude/skills/`](.claude/skills/) | project skills shared via git (`eval-harness`, `security-review` from ECC) |
 | [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/) | the agent-ready issue format |
 
 ## 4. Before the hackathon starts
