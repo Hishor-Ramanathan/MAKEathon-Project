@@ -43,6 +43,7 @@ no abstraction nothing branches on.
 | `docs/` | challenge brief, AI4SMEs material (`docs/ai4smes/`), context primers |
 | `mrs/<issue>/` | spec / plan / diagrams for one change |
 | `reference/` | code standard; `reference/agents/` = mattpocock-skills config |
+| `skills/` | project skills (vendored from ECC: `eval-harness`, `security-review`; see `skills/README.md`) |
 
 `CONTEXT.md` (domain glossary) and `docs/adr/` (decision records) are created by
 `/grill-with-docs` as terms and decisions resolve — not scaffolded up front.
