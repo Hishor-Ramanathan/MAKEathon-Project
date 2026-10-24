@@ -9,6 +9,7 @@ labels: needs-triage
 
 ## Context
 <!-- Why this matters; which part of the challenge it serves. Link CONTEXT.md terms / ADRs. -->
+Sheet task: M<!-- task ID from the tab «Aufgaben» in the planning sheet, see .claude/docs/team.md -->
 
 ## Scope
 <!-- Files / modules this touches. Data shapes it consumes or produces. -->

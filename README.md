@@ -1,8 +1,23 @@
 # MAKEathon-Project
 
 Hackathon project for **Challenge 5 — AI Adoption Advisor for SMEs**
-([brief](.claude/docs/challenge.md)). Team of 4. Humans decide *what* and *why*;
+([brief](.claude/docs/challenge.md)). Team Pythia, 5 people. Humans decide *what* and *why*;
 Claude Code writes most of the code from GitHub issues.
+
+> Challenges are assigned at the event (Sat 24 Oct 2026, ~12:00). Challenge 5 is
+> our first choice; Plan B is Challenge 3 (Eniwa regulatory monitoring).
+
+## 0. Team, planning and links
+
+| | |
+|---|---|
+| Team, roles, dates | [`.claude/docs/team.md`](.claude/docs/team.md) |
+| Planning sheet (tasks `M00`…, work log, meetings, prompts) | [MAKEathon HS26 · Team Pythia · Projektplanung & Log](https://docs.google.com/spreadsheets/d/1qAXli7WYAo0oeMKXh0W0G7WC2py9XbMVPvP2IVibEXc/edit) |
+| Drive (docs, slides, poster, videos) | [Projektarbeit, folders 01–13](https://drive.google.com/drive/folders/1RQdct6yGTj0DGN9it8d4esz96z7cIVkz) |
+
+Code tasks are GitHub issues **and** carry their sheet task ID (`Sheet task: M14`).
+Orga, pitch and poster tasks live only in the sheet. After a merged PR, log one
+line in the sheet (tell Claude `Log MAKEathon`; prompts in the tab «Anleitung»).
 
 ## 1. Set up your machine (once)
 
@@ -40,7 +55,7 @@ grill → glossary + decisions → spec → GitHub issues → agent implements �
 | **Build** | Claude, one issue per branch | "implement #12" | branch `12-<slug>` + PR `Closes #12` |
 | **Review** | a human who didn't write the issue | GitHub PR | merge to `main` |
 
-Rules that keep four people + agents from colliding:
+Rules that keep five people + agents from colliding:
 
 - **Data shapes first.** The first issue defines the shared formats every part
   uses. Once merged, everyone builds in parallel against them.
@@ -63,7 +78,8 @@ Rules that keep four people + agents from colliding:
 
 ## 4. Before the hackathon starts
 
-- [ ] All 4: section 1 done, `/plugin` shows four plugins
+- [ ] All 5: section 1 done, `/plugin` shows four plugins (sheet task M21)
 - [ ] Run `/setup-matt-pocock-skills` once (answers in [`.claude/reference/agents/README.md`](.claude/reference/agents/README.md))
-- [ ] Decide the stack → fill "Stack notes" in `.claude/CLAUDE.md`
-- [ ] LLM API key: who pays, where it's stored (`.env`, never committed)
+- [ ] Decide the stack → fill "Stack notes" in `.claude/CLAUDE.md` (M22; proposal in the sheet: AWS Bedrock AgentCore + Streamlit)
+- [ ] LLM API key: who pays, where it's stored (`.env`, never committed) (M23)
+- [ ] Everyone saved the `Log MAKEathon` prompt from the sheet tab «Anleitung» in Claude
