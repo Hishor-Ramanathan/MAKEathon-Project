@@ -73,8 +73,8 @@ live in the team's Google Sheet (ID `1qAXli7WYAo0oeMKXh0W0G7WC2py9XbMVPvP2IVibEX
 ## Stack notes
 
 - **Run:** (from the repo root; AWS credentials in the shell except the offline agent run)
-  - agent: `cd agents && python test_local.py` (offline), `--live` for a Bedrock run
-  - tools: `python tools/deploy.py && python tools/smoke_gateway.py`
+  - agent: `(cd agents && python test_local.py)` offline; `--live` runs on Bedrock (needs `agents/requirements.txt`)
+  - tools: `python tools/deploy.py && python tools/smoke_gateway.py` (first time also `python tools/create_gateway.py`, see `tools/README.md`)
   - eval: `python eval/run_eval.py` (needs `PYTHIA_RUNTIME_ARN`)
 - **Test:** `python -m pytest tools eval -q` (install: `pip install -r requirements-dev.txt`)
 - **Lint:** `ruff check tools eval` (config: `ruff.toml`)
