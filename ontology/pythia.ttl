@@ -1,0 +1,819 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix p: <https://pythia.team/ontology#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schritt: <https://pythia.team/schritt/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+p: a owl:Ontology ;
+    rdfs:comment "Pythia: KI-4-KMU-Methode der FHNW als Ontologie (Methodenkatalog, Entwurf 08.05.2026)"@de .
+
+p:AIVision a owl:Class ;
+    rdfs:comment "BMM4AI: KI-Vision (1.1.3)"@de .
+
+p:BigBet a p:Quadrant ;
+    rdfs:label "BigBet" .
+
+p:CashCow a p:BCGQuadrant ;
+    rdfs:label "CashCow" .
+
+p:Daten a p:Reifegraddimension ;
+    rdfs:label "Daten" .
+
+p:Finanzen a p:BSCPerspektive ;
+    rdfs:label "Finanzen" .
+
+p:Governance a p:Reifegraddimension ;
+    rdfs:label "Governance" .
+
+p:Kriterium1 a p:Kriterium ;
+    rdfs:label "Nutzt eine heute verbesserungsfähige Fähigkeit"@de .
+
+p:Kriterium2 a p:Kriterium ;
+    rdfs:label "Trägt zum Marktpotenzial bei"@de .
+
+p:Kriterium3 a p:Kriterium ;
+    rdfs:label "Erfordert hohe Kompetenz oder langjährige Erfahrung"@de .
+
+p:Kriterium4 a p:Kriterium ;
+    rdfs:label "Nutzt, verarbeitet oder erzeugt Daten"@de .
+
+p:Kriterium5 a p:Kriterium ;
+    rdfs:label "Viele Systembrüche oder Datenquellen"@de .
+
+p:Kriterium6 a p:Kriterium ;
+    rdfs:label "Langwierig, zeitkritisch, fehleranfällig oder teuer"@de .
+
+p:Kriterium7 a p:Kriterium ;
+    rdfs:label "Mehrere Beteiligte"@de .
+
+p:Kriterium8 a p:Kriterium ;
+    rdfs:label "Häufig ausgeführt"@de .
+
+p:Kunden a p:BSCPerspektive ;
+    rdfs:label "Kunden" .
+
+p:LernenEntwicklung a p:BSCPerspektive ;
+    rdfs:label "LernenEntwicklung" .
+
+p:MVP a p:Umsetzungstyp ;
+    rdfs:label "MVP" .
+
+p:Maybe a p:Quadrant ;
+    rdfs:label "Maybe" .
+
+p:Pilot a p:Umsetzungstyp ;
+    rdfs:label "Pilot" .
+
+p:PoC a p:Umsetzungstyp ;
+    rdfs:label "PoC" .
+
+p:PoorDog a p:BCGQuadrant ;
+    rdfs:label "PoorDog" .
+
+p:Prototyp a p:Umsetzungstyp ;
+    rdfs:label "Prototyp" .
+
+p:Prozesse a p:BSCPerspektive ;
+    rdfs:label "Prozesse" .
+
+p:ProzesseDim a p:Reifegraddimension ;
+    rdfs:label "ProzesseDim" .
+
+p:QuestionMark a p:BCGQuadrant ;
+    rdfs:label "QuestionMark" .
+
+p:QuickWin a p:Quadrant ;
+    rdfs:label "QuickWin" .
+
+p:Skills a p:Reifegraddimension ;
+    rdfs:label "Skills" .
+
+p:Star a p:BCGQuadrant ;
+    rdfs:label "Star" .
+
+p:Strategie a p:Reifegraddimension ;
+    rdfs:label "Strategie" .
+
+p:Technologie a p:Reifegraddimension ;
+    rdfs:label "Technologie" .
+
+p:TimeSink a p:Quadrant ;
+    rdfs:label "TimeSink" .
+
+p:affectsAchievementOf a owl:ObjectProperty ;
+    rdfs:label "BMM4AI: beeinflusst Erreichung von"@de ;
+    rdfs:domain p:Assessment ;
+    rdfs:range p:Goal .
+
+p:aufEbene a owl:ObjectProperty ;
+    rdfs:label "liegt auf Ebene"@de ;
+    rdfs:domain p:Schritt ;
+    rdfs:range p:Ebene .
+
+p:beeinflusst a owl:ObjectProperty ;
+    rdfs:label "Ursache-Wirkung"@de ;
+    rdfs:domain p:Ziel ;
+    rdfs:range p:Ziel .
+
+p:benoetigt a owl:ObjectProperty ;
+    rdfs:label "benötigt Fähigkeit"@de ;
+    rdfs:domain p:Produkt ;
+    rdfs:range p:Capability .
+
+p:betrifft a owl:ObjectProperty ;
+    rdfs:label "betrifft Aufgabe"@de ;
+    rdfs:domain p:Anwendungsoption ;
+    rdfs:range p:Wissensaufgabe .
+
+p:channelsEffortsTowards a owl:ObjectProperty ;
+    rdfs:label "BMM4AI: lenkt Anstrengungen auf"@de ;
+    rdfs:domain p:Strategy ;
+    rdfs:range p:Goal .
+
+p:designThinking a owl:DatatypeProperty .
+
+p:erfuellt a owl:ObjectProperty ;
+    rdfs:label "erfüllt Kriterium"@de ;
+    rdfs:domain p:Anwendungsoption ;
+    rdfs:range p:Kriterium .
+
+p:fuehrtZu a owl:ObjectProperty ;
+    rdfs:label "führt zu"@de ;
+    rdfs:domain p:Potenzial ;
+    rdfs:range p:Ziel .
+
+p:gemessenDurch a owl:ObjectProperty ;
+    rdfs:label "gemessen durch"@de ;
+    rdfs:domain p:Ziel ;
+    rdfs:range p:KPI .
+
+p:gemindertDurch a owl:ObjectProperty ;
+    rdfs:label "gemindert durch"@de ;
+    rdfs:domain p:Risiko ;
+    rdfs:range p:Mitigation .
+
+p:hatProdukt a owl:ObjectProperty ;
+    rdfs:label "bietet an"@de ;
+    rdfs:domain p:Unternehmen ;
+    rdfs:range p:Produkt .
+
+p:hatRisiko a owl:ObjectProperty ;
+    rdfs:label "hat Risiko"@de ;
+    rdfs:domain p:Anwendungsoption ;
+    rdfs:range p:Risiko .
+
+p:inPhase a owl:ObjectProperty ;
+    rdfs:label "gehört zur Phase"@de ;
+    rdfs:domain p:Schritt ;
+    rdfs:range p:Phase .
+
+p:inQuadrant a owl:ObjectProperty ;
+    rdfs:label "liegt im BCG-Quadranten"@de ;
+    rdfs:domain p:Produkt ;
+    rdfs:range p:BCGQuadrant .
+
+p:inWertAufwand a owl:ObjectProperty ;
+    rdfs:label "liegt im Quadranten"@de ;
+    rdfs:domain p:Anwendungsoption ;
+    rdfs:range p:Quadrant .
+
+p:judges a owl:ObjectProperty ;
+    rdfs:label "BMM4AI: beurteilt"@de ;
+    rdfs:domain p:Assessment ;
+    rdfs:range p:Influencer .
+
+p:kurz a owl:DatatypeProperty .
+
+p:leitfrage a owl:DatatypeProperty .
+
+p:nachfolger a owl:ObjectProperty ;
+    rdfs:label "hat Nachfolger"@de ;
+    rdfs:domain p:Schritt ;
+    rdfs:range p:Schritt .
+
+p:perspektive a owl:ObjectProperty ;
+    rdfs:label "BSC-Perspektive"@de ;
+    rdfs:domain p:Ziel ;
+    rdfs:range p:BSCPerspektive .
+
+p:quantifies a owl:ObjectProperty ;
+    rdfs:label "BMM4AI: quantifiziert"@de ;
+    rdfs:domain p:Objective ;
+    rdfs:range p:Goal .
+
+p:quelle a owl:DatatypeProperty .
+
+p:rolleVereinfacht a owl:ObjectProperty ;
+    rdfs:label "Rolle in der vereinfachten Variante"@de ;
+    rdfs:domain p:Schritt ;
+    rdfs:range p:Rolle .
+
+p:schrittId a owl:DatatypeProperty .
+
+p:teilVon a owl:ObjectProperty ;
+    rdfs:label "ist Teil von"@de ;
+    rdfs:domain p:Wissensaufgabe ;
+    rdfs:range p:Prozess .
+
+p:titel a owl:DatatypeProperty .
+
+p:umsetzungAls a owl:ObjectProperty ;
+    rdfs:label "umgesetzt als"@de ;
+    rdfs:domain p:Anwendungsoption ;
+    rdfs:range p:Umsetzungstyp .
+
+p:unterstuetzt a owl:ObjectProperty ;
+    rdfs:label "stärkt Fähigkeit"@de ;
+    rdfs:domain p:Anwendungsoption ;
+    rdfs:range p:Capability .
+
+p:verankertIn a owl:ObjectProperty ;
+    rdfs:label "verankert im Methodenschritt"@de ;
+    rdfs:domain p:Anwendungsoption ;
+    rdfs:range p:Schritt .
+
+p:vereinfacht a owl:DatatypeProperty .
+
+p:vorbedingung a owl:DatatypeProperty .
+
+p:vorgaenger a owl:ObjectProperty ;
+    rdfs:label "hat Vorgänger"@de ;
+    rdfs:domain p:Schritt ;
+    rdfs:range p:Schritt .
+
+p:Influencer a owl:Class ;
+    rdfs:comment "BMM4AI: interner oder externer Einflussfaktor (1.1.3)"@de .
+
+p:KPI a owl:Class ;
+    rdfs:comment "Kennzahl mit Zielwert (1.2.3)"@de .
+
+p:Mitigation a owl:Class ;
+    rdfs:comment "Massnahme gegen ein Risiko (3.1)"@de .
+
+p:Objective a owl:Class ;
+    rdfs:comment "BMM4AI: messbares Teilziel (1.1.3)"@de .
+
+p:Potenzial a owl:Class ;
+    rdfs:comment "KI-Markt- oder Prozessoptimierungspotenzial (1.2.2)"@de .
+
+p:Prozess a owl:Class ;
+    rdfs:comment "Geschäftsprozess (1.2.1)"@de .
+
+p:Rolle a owl:Class ;
+    rdfs:comment "Rolle im Workshop, z. B. Moderator:in, KI-Expert:in (Katalog S. 4)"@de .
+
+p:Run a p:Phase ;
+    rdfs:label "Run" .
+
+p:Strategy a owl:Class ;
+    rdfs:comment "BMM4AI: Strategie (1.1.3)"@de .
+
+p:Unternehmen a owl:Class ;
+    rdfs:comment "Das beratene KMU"@de .
+
+schritt:s1_1_1 a p:Schritt ;
+    p:aufEbene p:Unternehmensebene ;
+    p:inPhase p:Design ;
+    p:kurz "Das Unternehmen, die Ausgangslage und die Erwartungen verstehen."@de ;
+    p:leitfrage "Welche Erwartungen bestehen an zukünftige KI-Lösungen?"@de,
+        "Welche strategischen Ziele verfolgt das Unternehmen?"@de,
+        "Wo wird KI heute bereits eingesetzt?"@de ;
+    p:nachfolger schritt:s1_1_2 ;
+    p:quelle "Methodenkatalog S. 7" ;
+    p:schrittId "1.1.1" ;
+    p:titel "Situation und Erwartung"@de ;
+    p:vereinfacht true .
+
+schritt:s3_1 a p:Schritt ;
+    p:inPhase p:Run ;
+    p:kurz "KI sicher, kontrolliert und nachhaltig im Unternehmen verankern."@de ;
+    p:leitfrage "Welche Daten dürfen verarbeitet werden?"@de,
+        "Wer ist für die KI-Lösung verantwortlich?"@de,
+        "Wie werden Kosten, Risiken und Änderungen kontrolliert?"@de ;
+    p:quelle "Methodenkatalog S. 44" ;
+    p:schrittId "3.1" ;
+    p:titel "Rahmenwerk für operative Steuerung"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "KI-Lösung ist bereit für den produktiven Einsatz"@de ;
+    p:vorgaenger schritt:s2_3 .
+
+p:Assessment a owl:Class ;
+    rdfs:comment "BMM4AI: Bewertung eines Influencers, z. B. SWOT (1.1.3)"@de .
+
+p:Capability a owl:Class ;
+    rdfs:comment "Fähigkeit in der Capability Map, Stufe gut / sehr gut / verbesserungsfähig (1.1.4)"@de .
+
+p:Risiko a owl:Class ;
+    rdfs:comment "Risiko im Betrieb (3.1)"@de .
+
+p:Wissensaufgabe a owl:Class ;
+    rdfs:comment "Wissens- oder datenintensive Aufgabe (1.2.1)"@de .
+
+schritt:s1_1_2 a p:Schritt ;
+    p:aufEbene p:Unternehmensebene ;
+    p:inPhase p:Design ;
+    p:kurz "Die richtigen Produkte und KI-Potenziale priorisieren."@de ;
+    p:leitfrage "Ist eine Investition in einen Star sinnvoll, um in einem wachsenden Markt den Marktanteil mindestens zu halten?"@de,
+        "Kann KI dazu beitragen, dass aus einem Question Mark ein Star wird?"@de,
+        "Wie bedroht sind unsere Cash Cows?"@de ;
+    p:nachfolger schritt:s1_1_3 ;
+    p:quelle "Methodenkatalog S. 8" ;
+    p:schrittId "1.1.2" ;
+    p:titel "Portfolio-Matrix"@de ;
+    p:vereinfacht true ;
+    p:vorgaenger schritt:s1_1_1 .
+
+schritt:s1_1_3 a p:Schritt ;
+    p:aufEbene p:Unternehmensebene ;
+    p:inPhase p:Design ;
+    p:kurz "Strategische KI-Ziele und Handlungsoptionen herleiten."@de ;
+    p:leitfrage "Mit welchen unterschiedlichen Strategien könnten diese Ziele erreicht werden?"@de,
+        "Welche AI Vision und strategischen KI-Ziele ergeben sich daraus?"@de,
+        "Welche Influencer stellen Chancen, Bedrohungen, Stärken oder Schwächen dar?"@de ;
+    p:nachfolger schritt:s1_1_4 ;
+    p:quelle "Methodenkatalog S. 9" ;
+    p:schrittId "1.1.3" ;
+    p:titel "Business Motivation Model for AI (BMM4AI)"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "Strategisch relevantes Produkt oder Service wurde ausgewählt"@de ;
+    p:vorgaenger schritt:s1_1_2 .
+
+schritt:s1_1_4 a p:Schritt ;
+    p:aufEbene p:Unternehmensebene ;
+    p:inPhase p:Design ;
+    p:kurz "Die Fähigkeiten identifizieren, die durch KI unterstützt werden können."@de ;
+    p:leitfrage "Welche Fähigkeiten könnten durch KI unterstützt werden?"@de,
+        "Welche Fähigkeiten sind für das Produkt besonders wichtig?"@de,
+        "Wo bestehen aktuell Engpässe, Ineffizienzen oder suboptimale Ergebnisse?"@de ;
+    p:nachfolger schritt:s1_1_5 ;
+    p:quelle "Methodenkatalog S. 10" ;
+    p:schrittId "1.1.4" ;
+    p:titel "Capability Map"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "Interne Influencer aus dem BMM4AI und strategisch relevantes Produkt sind bekannt"@de ;
+    p:vorgaenger schritt:s1_1_3 .
+
+schritt:s1_1_5 a p:Schritt ;
+    p:aufEbene p:Unternehmensebene ;
+    p:inPhase p:Design ;
+    p:kurz "Mögliche KI-Potenziale systematisch sichtbar machen."@de ;
+    p:leitfrage "Welche Fähigkeiten könnten durch KI unterstützt werden?"@de,
+        "Welche Prozesse basieren stark auf Wissen oder Daten?"@de ;
+    p:nachfolger schritt:s1_1_6 ;
+    p:quelle "Methodenkatalog S. 11" ;
+    p:schrittId "1.1.5" ;
+    p:titel "Priorisierung strategischer KI-Ziele"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "Relevante Capabilities wurden definiert"@de ;
+    p:vorgaenger schritt:s1_1_4 .
+
+schritt:s1_1_6 a p:Schritt ;
+    p:aufEbene p:Unternehmensebene ;
+    p:inPhase p:Design ;
+    p:kurz "Die sinnvollsten KI- Anwendungsfälle gezielt bewerten."@de ;
+    p:leitfrage "Welche KI-Anwendungsfälle schaffen den grössten Mehrwert?"@de,
+        "Welche Prozesse eignen sich besonders für Skalierung oder Automatisierung?"@de,
+        "Wo sind genügend Daten und Wissen vorhanden?"@de ;
+    p:nachfolger schritt:s1_2_1 ;
+    p:quelle "Methodenkatalog S. 12" ;
+    p:schrittId "1.1.6" ;
+    p:titel "Bewertung strategischer KI-Ziele"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "KI-Anwendungsoptionen wurden identifiziert"@de ;
+    p:vorgaenger schritt:s1_1_5 .
+
+schritt:s1_2_1 a p:Schritt ;
+    p:aufEbene p:Prozessebene ;
+    p:inPhase p:Design ;
+    p:kurz "Die Aufgaben identifizieren, bei denen KI echten Mehrwert schaffen kann."@de ;
+    p:leitfrage "Welche Aufgaben benötigen viel Erfahrung oder Fachwissen?"@de,
+        "Welche Prozessschritte könnten durch KI unterstützt werden?"@de,
+        "Wo entstehen repetitive oder zeitaufwändige Tätigkeiten?"@de,
+        "Wo werden grosse Mengen an Informationen verarbeitet?"@de ;
+    p:nachfolger schritt:s1_2_2 ;
+    p:quelle "Methodenkatalog S. 14" ;
+    p:schrittId "1.2.1" ;
+    p:titel "Identifizierung von Wissensaufgaben"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "KI-Use-Case wurde ausgewählt"@de ;
+    p:vorgaenger schritt:s1_1_6 .
+
+schritt:s1_2_2 a p:Schritt ;
+    p:aufEbene p:Prozessebene ;
+    p:inPhase p:Design ;
+    p:kurz "KI-Potenziale sichtbar machen, strategisch einordnen und Ziele festlegen."@de ;
+    p:leitfrage "Welche Optimierungen sollten durch KI erreicht werden?"@de,
+        "Welche Verbesserung bei Qualität, Kosten und Effizienz können durch KI erreicht werden?"@de,
+        "Wo könnten Kunden langfristig von KI profitieren?"@de ;
+    p:nachfolger schritt:s1_2_3 ;
+    p:quelle "Methodenkatalog S. 15" ;
+    p:schrittId "1.2.2" ;
+    p:titel "Balanced Scorecard – KI Potenziale"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "Wissensaufgaben und Prozesse wurden identifiziert"@de ;
+    p:vorgaenger schritt:s1_2_1 .
+
+schritt:s1_2_3 a p:Schritt ;
+    p:aufEbene p:Prozessebene ;
+    p:inPhase p:Design ;
+    p:kurz "KI-Erfolg messbar und steuerbar machen."@de ;
+    p:leitfrage "Welche Kennzahlen sollen verbessert werden?"@de,
+        "Welche Ziele beeinflussen sich gegenseitig?"@de,
+        "Woran erkennen wir den Erfolg der KI-Lösung?"@de ;
+    p:nachfolger schritt:s1_2_4 ;
+    p:quelle "Methodenkatalog S. 16" ;
+    p:schrittId "1.2.3" ;
+    p:titel "Balanced Scorecard – Ziele & KPIs"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "KI-Potenziale wurden identifiziert"@de ;
+    p:vorgaenger schritt:s1_2_2 .
+
+schritt:s1_2_4 a p:Schritt ;
+    p:aufEbene p:Prozessebene ;
+    p:inPhase p:Design ;
+    p:kurz "Alle Erkenntnisse auf einer Seite verständlich zusammenführen."@de ;
+    p:leitfrage "Welche Kennzahlen definieren den Erfolg?"@de,
+        "Welche Massnahmen ergeben sich daraus?"@de,
+        "Welche Ziele verfolgen wir mit KI?"@de ;
+    p:nachfolger schritt:s1_3_1_1 ;
+    p:quelle "Methodenkatalog S. 17" ;
+    p:schrittId "1.2.4" ;
+    p:titel "Kommunikationsblatt für KI-Strategie"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "KI-Ziele und KPIs wurden definiert"@de ;
+    p:vorgaenger schritt:s1_2_3 .
+
+schritt:s1_3_1_1 a p:Schritt ;
+    p:aufEbene p:Aufgabenebene ;
+    p:designThinking "Empathize"@de ;
+    p:inPhase p:Design ;
+    p:kurz "Die technische Ausgangslage sichtbar machen."@de ;
+    p:leitfrage "Gibt es fehlende Schnittstellen oder Datensilos?"@de,
+        "Welche Systeme werden heute genutzt?"@de,
+        "Wo liegen die relevanten Daten?"@de ;
+    p:nachfolger schritt:s1_3_1_2 ;
+    p:quelle "Methodenkatalog S. 21" ;
+    p:schrittId "1.3.1.1" ;
+    p:titel "IT-Landschaft"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "Grundverständnis über Prozess und KI-Einsatz"@de ;
+    p:vorgaenger schritt:s1_2_4 .
+
+schritt:s1_3_1_2 a p:Schritt ;
+    p:aufEbene p:Aufgabenebene ;
+    p:designThinking "Empathize"@de ;
+    p:inPhase p:Design ;
+    p:kurz "Prozesse gemeinsam sichtbar und greifbar machen."@de ;
+    p:leitfrage "Welche Personen und Systeme sind beteiligt?"@de,
+        "Welche Schritte passieren im Alltag tatsächlich?"@de,
+        "Wo entstehen Probleme oder Wartezeiten?"@de ;
+    p:nachfolger schritt:s1_3_1_3 ;
+    p:quelle "Methodenkatalog S. 22" ;
+    p:schrittId "1.3.1.2" ;
+    p:titel "Storyboarding"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "Projektumfang und Zielprozess wurden definiert"@de ;
+    p:vorgaenger schritt:s1_3_1_1 .
+
+schritt:s1_3_1_3 a p:Schritt ;
+    p:aufEbene p:Aufgabenebene ;
+    p:designThinking "Empathize"@de ;
+    p:inPhase p:Design ;
+    p:kurz "Den Menschen hinter dem Prozess verstehen."@de ;
+    p:leitfrage "Was würde die Arbeit der Person spürbar verbessern?"@de,
+        "Welche Aufgaben kosten besonders viel Zeit?"@de,
+        "Welche Probleme hat die Person im Arbeitsalltag?"@de ;
+    p:nachfolger schritt:s1_3_1_4 ;
+    p:quelle "Methodenkatalog S. 23" ;
+    p:schrittId "1.3.1.3" ;
+    p:titel "Persona"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "Erste Erkenntnisse über Prozesse und Aufgaben liegen vor"@de ;
+    p:vorgaenger schritt:s1_3_1_2 .
+
+schritt:s1_3_1_4 a p:Schritt ;
+    p:aufEbene p:Aufgabenebene ;
+    p:designThinking "Empathize"@de ;
+    p:inPhase p:Design ;
+    p:kurz "Arbeit verstehen. Mensch-KI- Zusammenarbeit wirksam gestalten"@de ;
+    p:leitfrage "Können Sie uns erläutern, wie Sie ihre Aufgabe konkret erledigen?"@de,
+        "Welches Wissen benötigen Sie, um die Aufgabe erledigen zu können?"@de,
+        "Wie haben Sie sich dieses Wissen angeeignet?"@de ;
+    p:nachfolger schritt:s1_3_2_1 ;
+    p:quelle "Methodenkatalog S. 24" ;
+    p:schrittId "1.3.1.4" ;
+    p:titel "Analyse wissensintensive Aufgabe"@de ;
+    p:vereinfacht false ;
+    p:vorgaenger schritt:s1_3_1_3 .
+
+schritt:s1_3_2_1 a p:Schritt ;
+    p:aufEbene p:Aufgabenebene ;
+    p:designThinking "Define"@de ;
+    p:inPhase p:Design ;
+    p:kurz "Den realen Prozess sichtbar machen."@de ;
+    p:leitfrage "Welche Aufgaben sind stark datengetrieben?"@de,
+        "Welche Schritte passieren heute tatsächlich?"@de,
+        "Wo wird besonders viel Wissen benötigt?"@de ;
+    p:nachfolger schritt:s1_3_2_2 ;
+    p:quelle "Methodenkatalog S. 25" ;
+    p:schrittId "1.3.2.1" ;
+    p:titel "Prozessmodellierung"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "Prozess und Nutzerperspektive grob verstanden"@de ;
+    p:vorgaenger schritt:s1_3_1_4 .
+
+schritt:s1_3_2_2 a p:Schritt ;
+    p:aufEbene p:Aufgabenebene ;
+    p:designThinking "Define"@de ;
+    p:inPhase p:Design ;
+    p:kurz "Das eigentliche Problem klar auf den Punkt bringen."@de ;
+    p:leitfrage "Warum ist das heute schwierig oder problematisch?"@de,
+        "Was benötigt die Person?"@de,
+        "Wer hat das Problem?"@de ;
+    p:nachfolger schritt:s1_3_2_3 ;
+    p:quelle "Methodenkatalog S. 26" ;
+    p:schrittId "1.3.2.2" ;
+    p:titel "Problemstellung"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "Persona und aktueller Prozess sind bekannt"@de ;
+    p:vorgaenger schritt:s1_3_2_1 .
+
+schritt:s1_3_2_3 a p:Schritt ;
+    p:aufEbene p:Aufgabenebene ;
+    p:designThinking "Define"@de ;
+    p:inPhase p:Design ;
+    p:kurz "Bestehende Lösungen verstehen, bevor neu entwickelt wird."@de ;
+    p:leitfrage "Unterstützt die Lösung den Menschen sinnvoll im Arbeitsalltag?"@de,
+        "Welche bestehenden Lösungen gibt es bereits?"@de,
+        "Wie gut lösen sie das Problem?"@de ;
+    p:nachfolger schritt:s1_3_3_1 ;
+    p:quelle "Methodenkatalog S. 27" ;
+    p:schrittId "1.3.2.3" ;
+    p:titel "Bestehende Lösungen"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "Problemstellung und Mensch-KI-Interaktion sind definiert"@de ;
+    p:vorgaenger schritt:s1_3_2_2 .
+
+schritt:s1_3_3_1 a p:Schritt ;
+    p:aufEbene p:Aufgabenebene ;
+    p:designThinking "Ideate"@de ;
+    p:inPhase p:Design ;
+    p:kurz "Das Problem in eine kreative Fragestellung verwandeln."@de ;
+    p:leitfrage "Wie können wir Mitarbeitende bei komplexen Entscheidungen unterstützen?"@de,
+        "Wie können wir den Zugang zu relevantem Wissen erleichtern?"@de,
+        "Wie können wir sich wiederholende manuelle Arbeit reduzieren?"@de ;
+    p:nachfolger schritt:s1_3_3_2 ;
+    p:quelle "Methodenkatalog S. 28" ;
+    p:schrittId "1.3.3.1" ;
+    p:titel "«Wie könnten wir»-Fragen"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "Entscheidung für eine eigene oder angepasste KI-Lösung wurde getroffen"@de ;
+    p:vorgaenger schritt:s1_3_2_3 .
+
+schritt:s1_3_3_2 a p:Schritt ;
+    p:aufEbene p:Aufgabenebene ;
+    p:designThinking "Ideate"@de ;
+    p:inPhase p:Design ;
+    p:kurz "Schnell viele Ideen sichtbar machen."@de ;
+    p:leitfrage "Was wäre eine einfache Minimalversion der Lösung?"@de,
+        "Welche Fähigkeiten könnte die KI übernehmen oder unterstützen?"@de,
+        "Wie könnte der Prozess stark vereinfacht werden?"@de ;
+    p:nachfolger schritt:s1_3_3_3 ;
+    p:quelle "Methodenkatalog S. 29" ;
+    p:schrittId "1.3.3.2" ;
+    p:titel "Crazy 8 für KI"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "Die HMW-Frage ist für alle verständlich"@de ;
+    p:vorgaenger schritt:s1_3_3_1 .
+
+schritt:s1_3_3_3 a p:Schritt ;
+    p:aufEbene p:Aufgabenebene ;
+    p:designThinking "Ideate"@de ;
+    p:inPhase p:Design ;
+    p:kurz "Erste Rollenverteilung entwickeln und die Rolle des Menschen psychologisch bewerten."@de ;
+    p:leitfrage "Welche Entscheidungen werden vom Menschen getroffen?"@de,
+        "Welchen Beitrag leistet der Mensch in dieser Idee?"@de,
+        "Welchen Beitrag leistet die KI in dieser Idee, um den Menschen zu unterstützen?"@de ;
+    p:nachfolger schritt:s1_3_3_4 ;
+    p:quelle "Methodenkatalog S. 30" ;
+    p:schrittId "1.3.3.3" ;
+    p:titel "Mensch-KI-Rollenwerkstatt"@de ;
+    p:vereinfacht true ;
+    p:vorgaenger schritt:s1_3_3_2 .
+
+schritt:s1_3_3_4 a p:Schritt ;
+    p:aufEbene p:Aufgabenebene ;
+    p:designThinking "Ideate"@de ;
+    p:inPhase p:Design ;
+    p:kurz "Die besten Ideen gezielt priorisieren."@de ;
+    p:leitfrage "Welche Idee bringt schnell hohen Nutzen?"@de,
+        "Welche Idee hätte wenig Mehrwert für das Unternehmen?"@de,
+        "Welche Lösung wäre technisch sehr aufwendig?"@de ;
+    p:nachfolger schritt:s1_3_3_5 ;
+    p:quelle "Methodenkatalog S. 31" ;
+    p:schrittId "1.3.3.4" ;
+    p:titel "Wert–Aufwand-Matrix"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "Die KI-Ideen wurden arbeitspsychologisch geprüft und gefiltert (1.3.3.3)"@de ;
+    p:vorgaenger schritt:s1_3_3_3 .
+
+schritt:s1_3_3_5 a p:Schritt ;
+    p:aufEbene p:Aufgabenebene ;
+    p:designThinking "Ideate"@de ;
+    p:inPhase p:Design ;
+    p:kurz "Gemeinsam die stärkste Idee auswählen."@de ;
+    p:leitfrage "Welche Idee hat den grössten Mehrwert?"@de,
+        "Welche Idee sollte zuerst getestet werden?"@de,
+        "Welche Lösung wirkt am realistischsten?"@de ;
+    p:nachfolger schritt:s1_3_3_6 ;
+    p:quelle "Methodenkatalog S. 32" ;
+    p:schrittId "1.3.3.5" ;
+    p:titel "Punktabstimmungstechnik"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "Die 2x2 Matrix wurde fertiggestellt und abgestimmt"@de ;
+    p:vorgaenger schritt:s1_3_3_4 .
+
+schritt:s1_3_3_6 a p:Schritt ;
+    p:aufEbene p:Aufgabenebene ;
+    p:designThinking "Ideate"@de ;
+    p:inPhase p:Design ;
+    p:kurz "Die Idee verständlich und greifbar kommunizieren."@de ;
+    p:leitfrage "Welche Daten und welches Wissen benötigt die Lösung?"@de,
+        "Welche Risiken bestehen und wie werden sie mitigiert?"@de,
+        "Welches Problem löst die KI-Idee?"@de ;
+    p:nachfolger schritt:s1_3_4_1 ;
+    p:quelle "Methodenkatalog S. 33" ;
+    p:schrittId "1.3.3.6" ;
+    p:titel "Kommunikationsblatt für KI-Ideen"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "1–2 KI-Zielideen wurden ausgewählt"@de ;
+    p:vorgaenger schritt:s1_3_3_5 .
+
+schritt:s1_3_4_1 a p:Schritt ;
+    p:aufEbene p:Aufgabenebene ;
+    p:designThinking "Prototype"@de ;
+    p:inPhase p:Design ;
+    p:kurz "Die zukünftige Mensch-KI- Zusammenarbeit sichtbar machen."@de ;
+    p:leitfrage "Welche Aufgaben übernimmt die KI?"@de,
+        "Wie arbeitet die Person später mit der KI?"@de,
+        "Wie verändert sich der zukünftige Prozess?"@de ;
+    p:nachfolger schritt:s1_3_4_2 ;
+    p:quelle "Methodenkatalog S. 34" ;
+    p:schrittId "1.3.4.1" ;
+    p:titel "KI-Storyboarding"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "Das Idea Communication Sheet wurde abgestimmt"@de ;
+    p:vorgaenger schritt:s1_3_3_6 .
+
+schritt:s1_3_4_2 a p:Schritt ;
+    p:aufEbene p:Aufgabenebene ;
+    p:designThinking "Prototype"@de ;
+    p:inPhase p:Design ;
+    p:kurz "Die Lösung im Unternehmenskontext sichtbar machen."@de ;
+    p:leitfrage "Mit welchen Systemen muss die Lösung verbunden werden?"@de,
+        "Welche Datenquellen werden benötigt?"@de,
+        "Welche Nutzer oder Systeme interagieren mit der Lösung?"@de ;
+    p:nachfolger schritt:s1_3_4_3 ;
+    p:quelle "Methodenkatalog S. 35" ;
+    p:schrittId "1.3.4.2" ;
+    p:titel "Systemkontext"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "Prototyp oder Mock-up liegt vor"@de ;
+    p:vorgaenger schritt:s1_3_4_1 .
+
+schritt:s1_3_4_3 a p:Schritt ;
+    p:aufEbene p:Aufgabenebene ;
+    p:inPhase p:Design ;
+    p:kurz "Aktive und sinnvolle Rolle gestalten."@de ;
+    p:leitfrage "Welche Aufgaben/Beitrag leisten die Nutzenden innerhalb dieses Szenarios?"@de,
+        "Welchen Beitrag könnte die KI leisten, um den Nutzenden innerhalb dieser Aufgabe zu unterstützen?"@de ;
+    p:nachfolger schritt:s1_3_4_4 ;
+    p:quelle "Methodenkatalog S. 36" ;
+    p:schrittId "1.3.4.3" ;
+    p:titel "Rollen – User Storymap"@de ;
+    p:vereinfacht true ;
+    p:vorgaenger schritt:s1_3_4_2 .
+
+schritt:s1_3_4_4 a p:Schritt ;
+    p:aufEbene p:Aufgabenebene ;
+    p:inPhase p:Design ;
+    p:kurz "Kollaboration zwischen Nutzenden und KI gestalten."@de ;
+    p:leitfrage "Was möchte die Persona in diesem Schritt konkret tun, um das Ziel der Teilaufgabe zu erreichen?"@de ;
+    p:nachfolger schritt:s1_3_5_1 ;
+    p:quelle "Methodenkatalog S. 37" ;
+    p:schrittId "1.3.4.4" ;
+    p:titel "Kollaboration – Mockup"@de ;
+    p:vereinfacht false ;
+    p:vorgaenger schritt:s1_3_4_3 .
+
+schritt:s1_3_5_1 a p:Schritt ;
+    p:aufEbene p:Aufgabenebene ;
+    p:designThinking "Test"@de ;
+    p:inPhase p:Design ;
+    p:kurz "Früh testen, bevor teuer entwickelt wird."@de ;
+    p:leitfrage "Unterstützt die Lösung den Arbeitsalltag sinnvoll?"@de,
+        "Versteht die Person die Lösung ohne Erklärung?"@de,
+        "Wo entstehen Unsicherheiten oder Probleme?"@de ;
+    p:nachfolger schritt:s2_1 ;
+    p:quelle "Methodenkatalog S. 38" ;
+    p:schrittId "1.3.5.1" ;
+    p:titel "Testblatt"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "Prototyp und Testfälle wurden vorbereitet"@de ;
+    p:vorgaenger schritt:s1_3_4_4 .
+
+schritt:s2_1 a p:Schritt ;
+    p:inPhase p:Build ;
+    p:kurz "Die zukünftige Zusammenarbeit zwischen Mensch und KI sichtbar machen."@de ;
+    p:leitfrage "Welche Aufgaben übernimmt künftig die KI?"@de,
+        "Welche Entscheidungen bleiben beim Menschen?"@de,
+        "Wie verändert sich der zukünftige Arbeitsablauf?"@de ;
+    p:nachfolger schritt:s2_2 ;
+    p:quelle "Methodenkatalog S. 40" ;
+    p:schrittId "2.1" ;
+    p:titel "Zielprozessmodellierung"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "Prototype wurde erfolgreich getestet"@de ;
+    p:vorgaenger schritt:s1_3_5_1 .
+
+schritt:s2_2 a p:Schritt ;
+    p:inPhase p:Build ;
+    p:kurz "Die technische Architektur der KI-Lösung verständlich darstellen."@de ;
+    p:leitfrage "Welche KI-Komponenten werden benötigt?"@de,
+        "Welche Systeme müssen miteinander verbunden werden?"@de,
+        "Wo werden Daten gespeichert und verarbeitet?"@de ;
+    p:nachfolger schritt:s2_3 ;
+    p:quelle "Methodenkatalog S. 41" ;
+    p:schrittId "2.2" ;
+    p:titel "Softwarekomponenten"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "Zielprozess wurde definiert"@de ;
+    p:vorgaenger schritt:s2_1 .
+
+schritt:s2_3 a p:Schritt ;
+    p:inPhase p:Build ;
+    p:kurz "Die KI-Lösung strukturiert entwickeln, evaluieren und einführen."@de ;
+    p:leitfrage "Welche Daten oder welches Wissen werden benötigt?"@de,
+        "Welcher Lösungsweg eignet sich für die Aufgabe?"@de,
+        "Wie können die Daten bzw. das Wissen aufbereitet werden?"@de ;
+    p:nachfolger schritt:s3_1 ;
+    p:quelle "Methodenkatalog S. 42" ;
+    p:schrittId "2.3" ;
+    p:titel "Vorgehensmodell"@de ;
+    p:vereinfacht true ;
+    p:vorgaenger schritt:s2_2 .
+
+p:Build a p:Phase ;
+    rdfs:label "Build" .
+
+p:Goal a owl:Class ;
+    rdfs:comment "BMM4AI: Ziel (1.1.3)"@de .
+
+p:Produkt a owl:Class ;
+    rdfs:comment "Produkt oder Dienstleistung, eingeordnet in der Portfolio-Matrix (1.1.2)"@de .
+
+p:Ebene a owl:Class ;
+    rdfs:comment "Unternehmens-, Prozess- oder Aufgabenebene der Design-Phase"@de .
+
+p:Phase a owl:Class ;
+    rdfs:comment "Design, Build oder Run"@de .
+
+p:Prozessebene a p:Ebene ;
+    rdfs:label "Prozessebene" .
+
+p:BCGQuadrant a owl:Class ;
+    rdfs:comment "Star, Question Mark, Cash Cow oder Poor Dog"@de .
+
+p:BSCPerspektive a owl:Class ;
+    rdfs:comment "Finanzen, Kunden, Prozesse, Lernen und Entwicklung"@de .
+
+p:Quadrant a owl:Class ;
+    rdfs:comment "Wert-Aufwand-Matrix: Quick Win, Big Bet, Maybe, Time Sink (1.3.3.4)"@de .
+
+p:Umsetzungstyp a owl:Class ;
+    rdfs:comment "PoC, Prototyp, Pilot, MVP"@de .
+
+p:Ziel a owl:Class ;
+    rdfs:comment "Ziel nach Balanced Scorecard (1.2.3)"@de .
+
+p:Reifegraddimension a owl:Class ;
+    rdfs:comment "Pythia-Erweiterung: Strategie, Daten, Prozesse, Technologie, Skills, Governance"@de .
+
+p:Unternehmensebene a p:Ebene ;
+    rdfs:label "Unternehmensebene" .
+
+p:Anwendungsoption a owl:Class ;
+    rdfs:comment "KI-Anwendungsoption bzw. Use Case (1.1.5, 1.1.6)"@de .
+
+p:Kriterium a owl:Class ;
+    rdfs:comment "Bewertungskriterium für Anwendungsoptionen (1.1.6)"@de .
+
+p:Aufgabenebene a p:Ebene ;
+    rdfs:label "Aufgabenebene" .
+
+p:Design a p:Phase ;
+    rdfs:label "Design" .
+
+p:Schritt a owl:Class ;
+    rdfs:comment "Methodenschritt des KI-4-KMU-Methodenkatalogs (Onepager mit Schritt-ID)"@de .
+

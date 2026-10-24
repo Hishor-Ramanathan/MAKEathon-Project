@@ -4,8 +4,22 @@ Replaced by the AgentCore Gateway tools once PYTHIA_GATEWAY_URL is set.
 The language model never calculates itself.
 """
 import json
+from functools import lru_cache
+from pathlib import Path
 
 from strands import tool
+
+ONTOLOGIE = Path(__file__).parent / "data" / "pythia.json"
+
+
+@lru_cache(maxsize=1)
+def _ontologie() -> dict:
+    """Schritte aus ontology/build.py (agents/data/pythia.json); leer, falls nicht gebaut."""
+    try:
+        daten = json.loads(ONTOLOGIE.read_text(encoding="utf-8"))
+        return {k["schritt_id"]: k for k in daten["knoten"]}
+    except (OSError, ValueError, KeyError):
+        return {}
 
 DIMENSIONEN = ["Strategie", "Daten", "Prozesse", "Technologie", "Skills", "Governance"]
 
@@ -130,7 +144,18 @@ def kg_query(schritt_id: str) -> str:
     Args:
         schritt_id: Schritt-ID aus dem Methodenkatalog, z. B. '1.1.6'.
     """
+    knoten = _ontologie()
+    if schritt_id in knoten:
+        k = knoten[schritt_id]
+        return json.dumps({
+            "schritt": f"{schritt_id} {k['titel']}",
+            "phase": k.get("phase"), "ebene": k.get("ebene"),
+            "leitfragen": k.get("leitfragen", []),
+            "vorgaenger": k.get("vorgaenger"), "nachfolger": k.get("nachfolger"),
+            "quelle": k["quelle"],
+        }, ensure_ascii=False)
     if schritt_id not in SCHRITTE:
-        return json.dumps({"fehler": f"Schritt {schritt_id} unbekannt", "bekannt": list(SCHRITTE)})
+        bekannt = sorted(set(knoten) | set(SCHRITTE))
+        return json.dumps({"fehler": f"Schritt {schritt_id} unbekannt", "bekannt": bekannt})
     titel, quelle = SCHRITTE[schritt_id]
     return json.dumps({"schritt": f"{schritt_id} {titel}", "quelle": quelle}, ensure_ascii=False)
