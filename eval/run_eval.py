@@ -25,6 +25,8 @@ REGION = os.environ.get("AWS_REGION", "us-east-1")
 EVAL_DIR = Path(__file__).resolve().parent
 RESULT_COLUMNS = ["id", "lauf", "system", "bewertung", "begruendung", "tokens", "latenz_s"]
 VERDICTS = ["passt", "teilweise", "falsch"]
+CASE_COLUMNS = ["id", "steckbrief", "erwartete_stufen", "erwartete_massnahme", "erwarteter_quadrant"]
+QUICKCHECK_COLUMN = "quickcheck_annahme"  # optional: the answers erwartete_stufen was computed from
 
 BASELINE_SYSTEM_PROMPT = (
     "Du bist KI-Berater für Schweizer KMU. Beurteile für das beschriebene Unternehmen den KI-Reifegrad "
@@ -54,6 +56,7 @@ class TestCase:
     erwartete_stufen: str
     erwartete_massnahme: str
     erwarteter_quadrant: str
+    quickcheck: dict | None = None  # dimension -> answers (1/3/5), sent to both systems
 
 
 @dataclass(frozen=True)
@@ -104,7 +107,7 @@ class Evaluation:
         response = self._runtime.invoke_agent_runtime(
             agentRuntimeArn=self._runtime_arn,
             runtimeSessionId=f"eval-{case.id}-{uuid.uuid4().hex}",  # the runtime wants at least 33 characters
-            payload=json.dumps({"prompt": case.steckbrief}).encode(),
+            payload=json.dumps(pythia_payload(case)).encode(),
         )
         output = json.loads(response["response"].read())
         if "error" in output:
@@ -118,9 +121,13 @@ class Evaluation:
         response = self._bedrock.converse(
             modelId=self._baseline_model,
             system=[{"text": BASELINE_SYSTEM_PROMPT}],
-            messages=[{"role": "user", "content": [{"text": case.steckbrief}]}],
+            messages=[{"role": "user", "content": [{"text": baseline_prompt(case)}]}],
         )
-        return Answer(text=response["output"]["message"]["content"][0]["text"],
+        # The answer may start with a non-text block (e.g. reasoning), so take every text block.
+        texts = [block["text"] for block in response["output"]["message"]["content"] if "text" in block]
+        if not texts:
+            raise ValueError(f"baseline answered without text (stopReason {response.get('stopReason')!r})")
+        return Answer(text="\n".join(texts),
                       tokens=response["usage"]["totalTokens"],
                       latency_s=round(response["metrics"]["latencyMs"] / 1000, 1))
 
@@ -142,6 +149,22 @@ def error_verdict(stage: str, error: Exception) -> Verdict:
     return Verdict("fehler", f"{stage} failed: {type(error).__name__}: {error}")
 
 
+def pythia_payload(case: TestCase) -> dict:
+    """The request agents/pythia.py::invoke accepts; quickcheck only when the case has one."""
+    payload = {"prompt": case.steckbrief}
+    if case.quickcheck:
+        payload["quickcheck"] = case.quickcheck
+    return payload
+
+
+def baseline_prompt(case: TestCase) -> str:
+    """The Steckbrief plus the quick-check answers, worded like agents/pythia.py::Pipeline.run."""
+    if not case.quickcheck:
+        return case.steckbrief
+    answers = json.dumps(case.quickcheck, ensure_ascii=False)
+    return f"{case.steckbrief}\n\nQuick-Check-Antworten (Werte 1/3/5):\n{answers}"
+
+
 def judge_prompt(case: TestCase, answer_text: str) -> str:
     return (
         "Du prüfst die Antwort einer KI-Beratung für ein Schweizer KMU gegen eine Erwartung.\n\n"
@@ -159,9 +182,11 @@ def judge_prompt(case: TestCase, answer_text: str) -> str:
 def load_cases(path: Path) -> list[TestCase]:
     """Accepts comma or semicolon (Swiss Excel exports), multi-line quoted cells and UTF-8 or cp1252.
 
-    Raises ValueError naming the problem: empty file, missing columns, or the line with an empty field.
+    The quickcheck_annahme column is optional, and so is its cell.
+    Raises ValueError naming the problem: empty file, missing columns, the line with an empty field
+    or with a quick-check that is not a JSON object.
     """
-    columns = list(TestCase.__dataclass_fields__)
+    columns = CASE_COLUMNS
     text = read_spreadsheet_text(path)
     if not text.strip():
         raise ValueError(f"{path}: file is empty, expected a header with {', '.join(columns)}")
@@ -183,10 +208,24 @@ def load_cases(path: Path) -> list[TestCase]:
         empty = [column for column, value in values.items() if not value]
         if empty:
             raise ValueError(f"{path}, line {reader.line_num}: empty field(s) {', '.join(empty)}")
-        cases.append(TestCase(**values))
+        quickcheck = parse_quickcheck((row.get(QUICKCHECK_COLUMN) or "").strip(), f"{path}, line {reader.line_num}")
+        cases.append(TestCase(**values, quickcheck=quickcheck))
     if not cases:
         raise ValueError(f"{path}: no cases below the header")
     return cases
+
+
+def parse_quickcheck(cell: str, where: str) -> dict | None:
+    """An empty cell means the case has no quick-check answers."""
+    if not cell:
+        return None
+    try:
+        quickcheck = json.loads(cell)
+    except json.JSONDecodeError as error:
+        raise ValueError(f"{where}: {QUICKCHECK_COLUMN} is not valid JSON ({error})") from None
+    if not isinstance(quickcheck, dict):
+        raise ValueError(f"{where}: {QUICKCHECK_COLUMN} must be a JSON object, got {type(quickcheck).__name__}")
+    return quickcheck
 
 
 def read_spreadsheet_text(path: Path) -> str:
