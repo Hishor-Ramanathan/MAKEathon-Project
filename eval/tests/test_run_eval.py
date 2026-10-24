@@ -105,7 +105,7 @@ def test_numeric_ids_sort_numerically(tmp_path):
         assert [r["id"] for r in csv.DictReader(file)] == ["9", "10", "x"]
 
 
-QUICKCHECK = {"Strategie": [3, 3], "Daten": [3, 1]}
+QUICKCHECK = {"Strategie": [3, 3], "Daten": [3, 1], "Qualität": [5]}  # non-ASCII key guards ensure_ascii=False
 
 
 def test_quickcheck_is_read_from_its_column(tmp_path):
@@ -161,7 +161,7 @@ def test_both_systems_get_the_quickcheck(monkeypatch):
     evaluation.ask_baseline(case)
     assert runtime.payload == {"prompt": CASE.steckbrief, "quickcheck": QUICKCHECK}
     assert bedrock.messages[0]["content"][0]["text"] == (
-        f"{CASE.steckbrief}\n\nQuick-Check-Antworten (Werte 1/3/5):\n{json.dumps(QUICKCHECK)}")
+        f"{CASE.steckbrief}\n\nQuick-Check-Antworten (Werte 1/3/5):\n{json.dumps(QUICKCHECK, ensure_ascii=False)}")
 
 
 def test_case_without_quickcheck_sends_only_the_steckbrief(monkeypatch):
