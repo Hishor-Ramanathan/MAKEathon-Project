@@ -1,0 +1,10 @@
+{
+  "quelle": "Testfixture im Format von Tims Ontologie-Export",
+  "kriterien_1_1_6": ["Nutzt, verarbeitet oder erzeugt Daten"],
+  "knoten": [
+    {"schritt_id": "1.1.5", "titel": "Anwendungsoptionen", "phase": "Design", "ebene": "Prozessebene",
+     "leitfragen": ["Wo hilft KI?"], "quelle": "Methodenkatalog S. 11", "vorgaenger": "1.1.4", "nachfolger": "1.1.6"},
+    {"schritt_id": "1.1.6", "titel": "Auswirkung und Machbarkeit", "phase": "Design", "ebene": "Prozessebene",
+     "leitfragen": null, "quelle": "Methodenkatalog S. 12", "vorgaenger": "1.1.5", "nachfolger": "1.2.1"}
+  ]
+}

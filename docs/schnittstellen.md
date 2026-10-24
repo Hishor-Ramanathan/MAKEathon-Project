@@ -18,6 +18,7 @@ scores, quadrants and ROI always come from a tool.
 All four:
 - accept the payload directly (gateway) or as a JSON string in `body` (console test event);
 - answer `{"error": "<what to fix>"}` on bad input, never a stack trace;
+- answer `{"error": "interner Fehler: <ExceptionType>"}` on any other failure (traceback goes to the log);
 - have their gateway tool schema in `tools/schemas/<name>.json`.
 
 ### `maturity_score`: Reifegrad (Pythia extension, output of 1.1.1)
@@ -78,14 +79,17 @@ All four:
 {"treffer": [{"schritt": "...", "leitfragen": [], "vorgaenger": "...", "nachfolger": "...", "quelle": "..."}]}
 ```
 
-Reads `ontology/pythia.json` (Tim, step T7), a JSON **list** of nodes:
+Reads `ontology/pythia.json` (Tim, step T7), a JSON **object** whose `knoten` are the method steps:
 
 ```json
-[{"schritt_id": "1.1.6", "titel": "...", "leitfragen": ["..."], "quelle": "Methodenkatalog S. 12",
-  "vorgaenger": "1.1.5", "nachfolger": "1.2.1"}]
+{"quelle": "KI-4-KMU-Methodenkatalog ...", "kriterien_1_1_6": ["..."],
+ "knoten": [{"schritt_id": "1.1.6", "titel": "...", "phase": "Design", "ebene": "...",
+             "leitfragen": ["..."], "quelle": "Methodenkatalog S. 12",
+             "vorgaenger": "1.1.5", "nachfolger": "1.2.1"}]}
 ```
 
-Until that file exists, every call answers `{"error": "Ontologie fehlt ..."}`.
+Until that file exists, every call answers `{"error": "Ontologie fehlt ..."}`; a file without `knoten`
+or a step without `schritt_id` answers `{"error": "Ontologie ungültig: ..."}`.
 
 ## Knowledge Base (Jessey)
 

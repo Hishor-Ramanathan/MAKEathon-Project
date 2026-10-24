@@ -4,6 +4,8 @@ Tool functions stay pure and raise ToolInputError; only the boundary turns that 
 the {"error": ...} answer the agent reads, so a bad call never surfaces a stack trace.
 """
 import json
+import logging
+import math
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Any, Callable
 
@@ -22,10 +24,19 @@ def require_number(name: str, value: Any, minimum: float, maximum: float | None 
     is_number = isinstance(value, (int, float)) and not isinstance(value, bool)
     if not is_number:
         raise ToolInputError(f"{name} muss eine Zahl sein, erhalten: {value!r}")
+    if not _is_finite(value):
+        raise ToolInputError(f"{name} muss eine endliche Zahl sein, erhalten: {value!r}")
     if value < minimum or (maximum is not None and value > maximum):
         allowed = f"{minimum} bis {maximum}" if maximum is not None else f"mindestens {minimum}"
         raise ToolInputError(f"{name} muss {allowed} sein, erhalten: {value}")
-    return float(value)
+    return value  # as given: an int stays an int in the tool's answer
+
+
+def _is_finite(value: int | float) -> bool:
+    try:
+        return math.isfinite(value)
+    except OverflowError:  # an int too large for a float
+        return False
 
 
 def lambda_handler_for(compute: Callable[[dict], dict]) -> Callable[[Any, Any], dict]:
@@ -36,6 +47,9 @@ def lambda_handler_for(compute: Callable[[dict], dict]) -> Callable[[Any, Any], 
             return compute(_payload_of(event))
         except ToolInputError as error:
             return {"error": str(error)}
+        except Exception as error:
+            logging.exception("Tool fehlgeschlagen")
+            return {"error": f"interner Fehler: {type(error).__name__}"}
 
     return handler
 

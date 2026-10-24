@@ -44,3 +44,11 @@ def test_criterion_outside_1_to_8_is_rejected():
 
 def test_empty_options_are_rejected():
     assert "optionen" in handler({"optionen": []}, None)["error"]
+
+
+def test_bool_criterion_is_rejected():
+    assert "1–8" in handler({"optionen": [option("x", 3, (3, 3, 3, 3), (True,))]}, None)["error"]
+
+
+def test_integer_impact_stays_integer():
+    assert type(prioritize([option("x", 4, (3, 3, 3, 3))])["optionen"][0]["auswirkung"]) is int

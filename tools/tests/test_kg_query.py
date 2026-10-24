@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 import pytest
@@ -34,3 +35,17 @@ def test_unknown_step_lists_known_ones():
 def test_missing_ontology_file_says_so(tmp_path: Path):
     with pytest.raises(ToolInputError, match="Ontologie fehlt"):
         MethodGraph.from_file(tmp_path / "pythia.json")
+
+
+def test_loads_tims_export_format():
+    graph = MethodGraph.from_file(Path(__file__).parent / "fixtures" / "pythia.json")
+    assert graph.step("1.1.6")["leitfragen"] == []
+    assert graph.step("1.1.5")["quelle"] == "Methodenkatalog S. 11"
+
+
+@pytest.mark.parametrize("content", ["{nicht json", json.dumps(NODES), json.dumps({"knoten": [{"titel": "ohne id"}]})])
+def test_invalid_ontology_is_rejected(tmp_path: Path, content: str):
+    path = tmp_path / "pythia.json"
+    path.write_text(content, encoding="utf-8")
+    with pytest.raises(ToolInputError, match="Ontologie ungültig"):
+        MethodGraph.from_file(path)

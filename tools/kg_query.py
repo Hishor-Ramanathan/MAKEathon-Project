@@ -10,7 +10,7 @@ ONTOLOGY_PATH = Path(__file__).resolve().parents[1] / "ontology" / "pythia.json"
 
 
 class MethodGraph:
-    """The method steps from ontology/pythia.json: a list of {schritt_id, titel, leitfragen, quelle, vorgaenger, nachfolger}."""
+    """The method steps ("knoten") of ontology/pythia.json, each {schritt_id, titel, leitfragen, quelle, vorgaenger, nachfolger, ...}."""
 
     def __init__(self, nodes: list[dict]):
         self._steps = {node["schritt_id"]: node for node in nodes}
@@ -19,7 +19,13 @@ class MethodGraph:
     def from_file(cls, path: Path) -> "MethodGraph":
         if not path.exists():
             raise ToolInputError("Ontologie fehlt (ontology/pythia.json, Export von Tim, Schritt T7)")
-        return cls(json.loads(path.read_text(encoding="utf-8")))
+        try:
+            nodes = json.loads(path.read_text(encoding="utf-8"))["knoten"]
+        except (json.JSONDecodeError, TypeError, KeyError) as error:
+            raise ToolInputError(f"Ontologie ungültig: kein JSON-Objekt mit 'knoten' ({error!r})") from error
+        if not isinstance(nodes, list) or not all(isinstance(node, dict) and node.get("schritt_id") for node in nodes):
+            raise ToolInputError("Ontologie ungültig: 'knoten' muss eine Liste von Schritten mit schritt_id sein")
+        return cls(nodes)
 
     def step(self, schritt_id: str) -> dict:
         node = self._steps.get(schritt_id)
@@ -35,13 +41,13 @@ class MethodGraph:
 
 
 def _searchable_text(node: dict) -> str:
-    return " ".join([node.get("titel", ""), *node.get("leitfragen", [])]).casefold()
+    return " ".join([node.get("titel", ""), *(node.get("leitfragen") or [])]).casefold()
 
 
 def _answer(node: dict) -> dict:
     return {
         "schritt": f"{node['schritt_id']} {node.get('titel', '')}".strip(),
-        "leitfragen": node.get("leitfragen", []),
+        "leitfragen": node.get("leitfragen") or [],
         "vorgaenger": node.get("vorgaenger"),
         "nachfolger": node.get("nachfolger"),
         "quelle": node.get("quelle"),

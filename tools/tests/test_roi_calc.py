@@ -35,3 +35,8 @@ def test_time_saving_above_one_is_rejected():
 
 def test_missing_field_is_rejected():
     assert "stundensatz" in handler({**REFERENCE_CASE, "stundensatz": None}, None)["error"]
+
+
+def test_non_finite_number_is_rejected():
+    assert "endliche Zahl" in handler({**REFERENCE_CASE, "stundensatz": float("nan")}, None)["error"]
+    assert "endliche Zahl" in handler({**REFERENCE_CASE, "stundensatz": 10**400}, None)["error"]

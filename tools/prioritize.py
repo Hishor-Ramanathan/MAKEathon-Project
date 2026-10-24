@@ -66,7 +66,7 @@ def _feasibility(name: str, factors: object) -> float:
 
 
 def _criteria(name: str, criteria: object) -> set:
-    if not isinstance(criteria, list) or any(c not in CRITERIA_NUMBERS for c in criteria):
+    if not isinstance(criteria, list) or any(isinstance(c, bool) or c not in CRITERIA_NUMBERS for c in criteria):
         raise ToolInputError(f"{name}: kriterien muss eine Liste der Nummern 1–8 aus Schritt 1.1.6 sein")
     return set(criteria)
 

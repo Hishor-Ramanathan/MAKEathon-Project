@@ -22,8 +22,8 @@ def roi_calc(
     payback_months = round_half_up(einmalkosten / (net_per_year / 12), 1) if net_per_year > 0 else None
     roi = round_half_up((ROI_YEARS * net_per_year - einmalkosten) / einmalkosten, 3) if einmalkosten else None
     return {
-        "ersparnis_jahr": round(savings_per_year),
-        "netto_jahr": round(net_per_year),
+        "ersparnis_jahr": int(round_half_up(savings_per_year, 0)),
+        "netto_jahr": int(round_half_up(net_per_year, 0)),
         "amortisation_monate": payback_months,
         "roi_3j": roi,
     }
