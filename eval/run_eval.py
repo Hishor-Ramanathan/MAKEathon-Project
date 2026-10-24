@@ -76,9 +76,9 @@ class Evaluation:
         self._runtime_arn = runtime_arn
         self._baseline_model = baseline_model
         self._judge_model = judge_model
-        # One Pythia consultation takes about two minutes (Tim, #6).
+        # One Pythia consultation takes about two minutes (Tim, #6); a retry would double that and its tokens.
         self._runtime = boto3.client("bedrock-agentcore", region_name=REGION,
-                                     config=Config(read_timeout=600, retries={"max_attempts": 1}))
+                                     config=Config(read_timeout=600, retries={"total_max_attempts": 1}))
         # Adaptive retries absorb the throttling that --parallel 5 provokes.
         self._bedrock = boto3.client("bedrock-runtime", region_name=REGION, config=Config(
             read_timeout=300, retries={"max_attempts": 5, "mode": "adaptive"}))
@@ -132,7 +132,10 @@ class Evaluation:
             toolConfig={"tools": [JUDGE_TOOL], "toolChoice": {"tool": {"name": "bewertung"}}},
         )
         tool_use = next(block["toolUse"] for block in response["output"]["message"]["content"] if "toolUse" in block)
-        return Verdict(**tool_use["input"])
+        verdict = tool_use["input"]
+        if verdict.get("bewertung") not in VERDICTS:
+            raise ValueError(f"judge answered {verdict!r}, expected one of {VERDICTS}")
+        return Verdict(bewertung=verdict["bewertung"], begruendung=verdict.get("begruendung", ""))
 
 
 def error_verdict(stage: str, error: Exception) -> Verdict:
@@ -162,21 +165,27 @@ def load_cases(path: Path) -> list[TestCase]:
     text = read_spreadsheet_text(path)
     if not text.strip():
         raise ValueError(f"{path}: file is empty, expected a header with {', '.join(columns)}")
-    try:
-        dialect = csv.Sniffer().sniff(text.splitlines()[0], delimiters=",;")
-    except csv.Error:  # a one-column header has no delimiter to sniff; the column check below explains
-        dialect = csv.excel
-    reader = csv.DictReader(io.StringIO(text), dialect=dialect)
-    missing = [column for column in columns if column not in (reader.fieldnames or [])]
+    text = text.lstrip("\r\n")
+    header = text.splitlines()[0]
+    # Count instead of csv.Sniffer: the sniffer guesses doublequote=False on a quote-free header,
+    # which splits Excel's escaped "" quotes into the wrong columns.
+    delimiter = ";" if header.count(";") > header.count(",") else ","
+    reader = csv.DictReader(io.StringIO(text), delimiter=delimiter)
+    reader.fieldnames = [name.strip() for name in reader.fieldnames]
+    missing = [column for column in columns if column not in reader.fieldnames]
     if missing:
         raise ValueError(f"{path}: missing column(s) {', '.join(missing)}")
     cases = []
     for row in reader:
         values = {column: (row[column] or "").strip() for column in columns}
+        if not any(values.values()):  # Excel writes ";;;;" for touched but empty rows
+            continue
         empty = [column for column, value in values.items() if not value]
         if empty:
             raise ValueError(f"{path}, line {reader.line_num}: empty field(s) {', '.join(empty)}")
         cases.append(TestCase(**values))
+    if not cases:
+        raise ValueError(f"{path}: no cases below the header")
     return cases
 
 
@@ -198,7 +207,7 @@ def write_results(path: Path, rows: list[dict]) -> None:
 
 def case_order(case_id: str) -> tuple:
     """Numeric ids in numeric order (9 before 10), any other ids after them as text."""
-    return (0, int(case_id), "") if case_id.isdigit() else (1, 0, case_id)
+    return (0, int(case_id), "") if case_id.isdecimal() else (1, 0, case_id)
 
 
 def main() -> None:

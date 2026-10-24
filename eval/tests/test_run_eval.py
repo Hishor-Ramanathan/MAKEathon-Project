@@ -24,6 +24,19 @@ def test_quoted_steckbrief_may_span_lines(tmp_path):
     assert load_cases(path)[0].steckbrief == "Präzision AG,\nCNC-Fertigung"
 
 
+def test_excel_escaped_quotes_stay_in_their_cell(tmp_path):
+    path = tmp_path / "testcases.csv"
+    path.write_text(HEADER.replace(",", ";") + '\n3;"Er sagt ""KI"" ist gut; sehr";2;PoC;Quick Win\n', encoding="utf-8")
+    assert load_cases(path)[0] == TestCase(id="3", steckbrief='Er sagt "KI" ist gut; sehr', erwartete_stufen="2",
+                                           erwartete_massnahme="PoC", erwarteter_quadrant="Quick Win")
+
+
+def test_empty_excel_rows_are_skipped(tmp_path):
+    path = tmp_path / "testcases.csv"
+    path.write_text(f"{HEADER}\n3,Präzision AG,2,PoC,Quick Win\n,,,,\n", encoding="utf-8")
+    assert len(load_cases(path)) == 1
+
+
 def test_cp1252_file_from_swiss_excel(tmp_path):
     path = tmp_path / "testcases.csv"
     path.write_text(f"{HEADER}\n3,Präzision AG,2,PoC,Quick Win\n".replace(",", ";"), encoding="cp1252")
