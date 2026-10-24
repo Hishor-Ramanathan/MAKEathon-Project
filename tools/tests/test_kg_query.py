@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from tools.common import ToolInputError
-from tools.kg_query import MethodGraph
+from tools.kg_query import MethodGraph, _compute
 
 # Test fixture only; the real content comes from Tim's ontology export.
 NODES = [
@@ -49,3 +49,8 @@ def test_invalid_ontology_is_rejected(tmp_path: Path, content: str):
     path.write_text(content, encoding="utf-8")
     with pytest.raises(ToolInputError, match="Ontologie ungültig"):
         MethodGraph.from_file(path)
+
+
+def test_blank_search_term_is_rejected():
+    with pytest.raises(ToolInputError):
+        _compute({"begriff": "  "})

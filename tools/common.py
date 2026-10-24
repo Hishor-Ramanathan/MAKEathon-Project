@@ -6,7 +6,7 @@ the {"error": ...} answer the agent reads, so a bad call never surfaces a stack 
 import json
 import logging
 import math
-from decimal import ROUND_HALF_UP, Decimal
+from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 from typing import Any, Callable
 
 
@@ -17,7 +17,10 @@ class ToolInputError(ValueError):
 def round_half_up(value: float, digits: int) -> float:
     """Round like the sheet's ROI calculator does (2.25 -> 2.3), not Python's banker's rounding."""
     quantum = Decimal(1).scaleb(-digits)
-    return float(Decimal(str(value)).quantize(quantum, rounding=ROUND_HALF_UP))
+    try:
+        return float(Decimal(str(value)).quantize(quantum, rounding=ROUND_HALF_UP))
+    except InvalidOperation as error:  # result has more digits than Decimal's precision
+        raise ToolInputError(f"Wert zu gross zum Runden: {value}") from error
 
 
 def require_number(name: str, value: Any, minimum: float, maximum: float | None = None) -> float:

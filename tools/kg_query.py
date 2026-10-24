@@ -61,10 +61,12 @@ def _graph() -> MethodGraph:
 
 
 def _compute(payload: dict) -> dict:
-    if payload.get("schritt_id"):
-        return _graph().step(str(payload["schritt_id"]))
-    if payload.get("begriff"):
-        return _graph().search(str(payload["begriff"]))
+    schritt_id = str(payload.get("schritt_id") or "").strip()
+    begriff = str(payload.get("begriff") or "").strip()
+    if schritt_id:
+        return _graph().step(schritt_id)
+    if begriff:
+        return _graph().search(begriff)
     raise ToolInputError("Gib schritt_id (z. B. '1.1.6') oder begriff (z. B. 'Priorisierung') an")
 
 
