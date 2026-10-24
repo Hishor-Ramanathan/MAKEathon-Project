@@ -1,0 +1,134 @@
+[
+  {
+    "id": "S1",
+    "dimension": "Strategie",
+    "frage": "Was erwarten Sie heute von KI für Ihr Unternehmen?",
+    "schritt_id": "1.1.1",
+    "antworten": [
+      {"text": "Darüber haben wir noch nicht gesprochen, wir wissen nicht, wo KI uns helfen könnte.", "wert": 1},
+      {"text": "Wir haben 1–2 konkrete Ideen, wo KI ein Produkt oder einen Ablauf verbessern soll.", "wert": 3},
+      {"text": "Wir haben schriftliche Ziele für KI, die zu unserer Firmenstrategie passen.", "wert": 5}
+    ]
+  },
+  {
+    "id": "S2",
+    "dimension": "Strategie",
+    "frage": "Gibt es für KI ein Budget und eine Person in der Geschäftsleitung, die das Thema vorantreibt?",
+    "schritt_id": "1.1.3",
+    "antworten": [
+      {"text": "Nein, weder Budget noch eine zuständige Person.", "wert": 1},
+      {"text": "Jemand kümmert sich nebenbei darum, Geld gibt es fallweise für einzelne Versuche.", "wert": 3},
+      {"text": "Ja, ein festes Budget und klare Kennzahlen, an denen wir den Erfolg messen.", "wert": 5}
+    ]
+  },
+  {
+    "id": "D1",
+    "dimension": "Daten",
+    "frage": "Wo liegen die Informationen, die Sie für Ihre wichtigsten Abläufe brauchen (Aufträge, Kunden, Produkte)?",
+    "schritt_id": "1.3.1.1",
+    "antworten": [
+      {"text": "Verteilt in Excel-Listen, Papier, Mails und in den Köpfen der Mitarbeitenden.", "wert": 1},
+      {"text": "Das Wichtigste ist in einer Software (z. B. ERP, CRM, Branchensoftware), der Rest in Listen.", "wert": 3},
+      {"text": "Fast alles ist zentral und sauber erfasst, und wir kommen automatisch an die Daten heran.", "wert": 5}
+    ]
+  },
+  {
+    "id": "D2",
+    "dimension": "Daten",
+    "frage": "Wenn Sie heute eine Auswertung brauchen (z. B. Marge pro Auftrag oder häufigste Kundenanfragen): Wie kommen Sie dazu?",
+    "schritt_id": "1.1.6",
+    "antworten": [
+      {"text": "Kaum möglich, jemand müsste die Zahlen von Hand zusammensuchen.", "wert": 1},
+      {"text": "Mit etwas Aufwand: Export aus der Software und Nacharbeit in Excel.", "wert": 3},
+      {"text": "Auf Knopfdruck, wir haben Berichte oder ein Dashboard, dem alle vertrauen.", "wert": 5}
+    ]
+  },
+  {
+    "id": "P1",
+    "dimension": "Prozesse",
+    "frage": "Sind Ihre wichtigsten Abläufe (z. B. Offerte, Auftrag, Kundenanfrage) beschrieben?",
+    "schritt_id": "1.3.2.1",
+    "antworten": [
+      {"text": "Nein, jede Person macht es etwas anders, vieles ist Erfahrung.", "wert": 1},
+      {"text": "Die wichtigsten Abläufe sind beschrieben, wir wissen, wo es hakt.", "wert": 3},
+      {"text": "Die Abläufe sind beschrieben und wir messen sie mit Kennzahlen (z. B. Durchlaufzeit, Fehlerquote).", "wert": 5}
+    ]
+  },
+  {
+    "id": "P2",
+    "dimension": "Prozesse",
+    "frage": "Wissen Sie, welche Aufgaben bei Ihnen besonders viel Zeit, Erfahrung oder Nacharbeit kosten?",
+    "schritt_id": "1.2.1",
+    "antworten": [
+      {"text": "Nur ein Gefühl, konkret benennen können wir es nicht.", "wert": 1},
+      {"text": "Ja, wir können 2–3 solche Aufgaben benennen und ungefähr sagen, wie viele Stunden sie kosten.", "wert": 3},
+      {"text": "Ja, und bei einigen davon unterstützt uns schon heute eine automatische oder KI-Lösung.", "wert": 5}
+    ]
+  },
+  {
+    "id": "T1",
+    "dimension": "Technologie",
+    "frage": "Wie arbeiten Ihre Programme zusammen?",
+    "schritt_id": "1.3.1.1",
+    "antworten": [
+      {"text": "Jedes Programm für sich, wir übertragen Daten von Hand (abtippen, kopieren).", "wert": 1},
+      {"text": "Wir haben eine zentrale Software, einzelne Programme sind angebunden, wir nutzen Cloud-Dienste.", "wert": 3},
+      {"text": "Unsere Systeme sind verbunden (Schnittstellen), neue Dienste lassen sich einfach anhängen.", "wert": 5}
+    ]
+  },
+  {
+    "id": "T2",
+    "dimension": "Technologie",
+    "frage": "Wer betreut Ihre IT, und wie schnell lässt sich ein neues Werkzeug einführen?",
+    "schritt_id": "2.2",
+    "antworten": [
+      {"text": "Niemand richtig, neue Werkzeuge einzuführen ist mühsam und dauert lange.", "wert": 1},
+      {"text": "Ein IT-Partner oder eine interne Person, neue Werkzeuge gehen in einigen Wochen.", "wert": 3},
+      {"text": "Eigene IT oder fester Partner, wir haben schon KI-Dienste in unsere Systeme eingebunden.", "wert": 5}
+    ]
+  },
+  {
+    "id": "K1",
+    "dimension": "Skills",
+    "frage": "Wie gut kennen sich Ihre Mitarbeitenden mit digitalen Werkzeugen und KI aus?",
+    "schritt_id": "1.1.4",
+    "antworten": [
+      {"text": "Kaum, viele sind unsicher mit neuen Programmen, KI nutzt fast niemand.", "wert": 1},
+      {"text": "Einzelne nutzen KI-Werkzeuge wie ChatGPT oder Copilot regelmässig und helfen den anderen.", "wert": 3},
+      {"text": "Viele nutzen KI täglich, und es gibt klare Ansprechpersonen für KI im Team.", "wert": 5}
+    ]
+  },
+  {
+    "id": "K2",
+    "dimension": "Skills",
+    "frage": "Lernen Ihre Mitarbeitenden gezielt dazu, was Daten und KI angeht?",
+    "schritt_id": "1.2.2",
+    "antworten": [
+      {"text": "Nein, dafür gibt es weder Zeit noch Angebote.", "wert": 1},
+      {"text": "Es gab erste Schulungen oder Info-Anlässe zu KI.", "wert": 3},
+      {"text": "Ja, laufend: Weiterbildung ist eingeplant, und wir haben KI-Rollen klar verteilt.", "wert": 5}
+    ]
+  },
+  {
+    "id": "G1",
+    "dimension": "Governance",
+    "frage": "Gibt es Regeln, welche Daten in KI-Werkzeuge eingegeben werden dürfen?",
+    "schritt_id": "3.1",
+    "antworten": [
+      {"text": "Nein, wer will, nutzt privat ChatGPT, auch mit Kundendaten.", "wert": 1},
+      {"text": "Ja, eine kurze KI-Richtlinie, und der Datenschutz (DSG) wurde geprüft.", "wert": 3},
+      {"text": "Ja, und wir prüfen regelmässig, ob die Regeln eingehalten werden.", "wert": 5}
+    ]
+  },
+  {
+    "id": "G2",
+    "dimension": "Governance",
+    "frage": "Wer ist verantwortlich, wenn eine KI-Lösung Fehler macht, Kosten verursacht oder sich ändert?",
+    "schritt_id": "3.1",
+    "antworten": [
+      {"text": "Das ist nicht geregelt.", "wert": 1},
+      {"text": "Eine Person ist zuständig, Kosten und Risiken schauen wir bei Bedarf an.", "wert": 3},
+      {"text": "Klar geregelt: Verantwortung, Kostenkontrolle, Risikoprüfung und Überwachung im Betrieb.", "wert": 5}
+    ]
+  }
+]
