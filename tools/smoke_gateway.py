@@ -22,6 +22,7 @@ def main() -> None:
     tools = mcp(settings["PYTHIA_GATEWAY_URL"], token, "tools/list", {})["tools"]
     names = sorted(tool["name"] for tool in tools)
     print("tools:", names)
+    assert len(names) == 4, f"expected 4 tools, got {names}"
 
     roi_tool = next(name for name in names if name.endswith("___roi_calc"))
     answer = mcp(settings["PYTHIA_GATEWAY_URL"], token, "tools/call", {"name": roi_tool, "arguments": REFERENCE_ROI})

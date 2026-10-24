@@ -81,9 +81,10 @@ def deploy_function(lambda_client, name: str, handler: str, package: bytes, role
     except lambda_client.exceptions.ResourceNotFoundException:
         return _create_function(lambda_client, name, handler, package, role_arn)
     updated = lambda_client.get_waiter("function_updated_v2")
+    # Lambda rejects an update while another one is in progress, hence a wait before each.
+    updated.wait(FunctionName=name)
     lambda_client.update_function_code(FunctionName=name, ZipFile=package)
     updated.wait(FunctionName=name)
-    # Lambda rejects a second update while the first is in progress, hence the wait in between.
     function = lambda_client.update_function_configuration(FunctionName=name, Handler=handler, **FUNCTION_SETTINGS)
     updated.wait(FunctionName=name)
     return function["FunctionArn"]

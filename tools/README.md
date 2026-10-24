@@ -15,7 +15,7 @@ The gateway prefixes every tool with its target name and `___`.
 ## Commands (from the repo root)
 
 ```bash
-pip install -r requirements-dev.txt bedrock-agentcore-starter-toolkit   # once
+pip install -r requirements-dev.txt bedrock-agentcore-starter-toolkit==0.3.14   # once
 python -m pytest tools          # tests, no AWS needed
 python tools/deploy.py          # create or update the 4 Lambdas, after every code change
 python tools/create_gateway.py  # gateway + targets; re-run after a schema change, rewrites .env.gateway
