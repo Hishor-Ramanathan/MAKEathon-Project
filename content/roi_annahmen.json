@@ -1,0 +1,68 @@
+{
+  "hinweis": "Alle Zahlen sind Annahmen für ein typisches Schweizer KMU (10-200 Mitarbeitende), keine Messwerte. Der Business-Case-Agent übernimmt den passenden Typ als Startwert, skaliert die Stunden an Firmengrösse und Steckbrief und nennt jede Zahl als Annahme. Gerechnet wird nur mit dem Tool roi_calc. Der ROI ist eine Pythia-Erweiterung und verfeinert die Wert–Aufwand-Matrix (Methodenkatalog 1.3.3.4, S. 31: Einsparung vs. Implementierungskosten).",
+  "stand": "2026-10-24",
+  "autor": "Mikail",
+  "use_case_typen": [
+    {
+      "typ": "kundenservice",
+      "name": "Kundenservice-Assistent (FAQ, Standardanfragen, Chatbot)",
+      "beispiele": ["GA Weissenstein: Kundenservice-Chatbot", "Online-Shop: Support-Assistent"],
+      "roi_calc_input": {"stunden_pro_woche": 20, "zeitersparnis": 0.4, "stundensatz": 80, "wochen": 46, "einmalkosten": 15000, "laufende_kosten": 3000},
+      "roi_calc_output_kontrolle": {"ersparnis_jahr": 29440, "netto_jahr": 26440, "amortisation_monate": 6.8, "roi_3j": 4.288},
+      "begruendung": {
+        "stunden_pro_woche": "Annahme: 20 h/Woche für wiederkehrende Standardanfragen (Telefon, Mail, FAQ) bei 2-4 Personen im Kundenservice. Gleich wie ROI-Rechner im Build-Plan und Pflicht-Test von roi_calc.",
+        "zeitersparnis": "Annahme: 40 %, weil ein Assistent einfache Anfragen löst, komplexe aber beim Menschen bleiben (Human-in-the-Loop, 1.3.3.3).",
+        "stundensatz": "Annahme: CHF 80 interner Vollkostensatz Sachbearbeitung.",
+        "einmalkosten": "Annahme: CHF 15'000 für Einrichtung einer fertigen Chatbot-Lösung mit eigener Wissensbasis (Buy statt Make, 1.3.2.3) inkl. Aufbereitung FAQ.",
+        "laufende_kosten": "Annahme: CHF 3'000/Jahr für Lizenz, KI-Betrieb (Tokens) und Pflege der Inhalte."
+      },
+      "typische_kpis": ["Anteil automatisch gelöster Anfragen (Ziel 30-40 %)", "Antwortzeit Mail (Ziel < 4 h)", "Kundenzufriedenheit (Ziel stabil oder besser)"]
+    },
+    {
+      "typ": "dokumentenverarbeitung",
+      "name": "Dokumentenverarbeitung (Aufträge, Belege, Lieferscheine aus Mail/PDF erfassen)",
+      "beispiele": ["Präzision AG: Auftragseingang", "Treuhandbüro: Belegerfassung"],
+      "roi_calc_input": {"stunden_pro_woche": 15, "zeitersparnis": 0.5, "stundensatz": 75, "wochen": 46, "einmalkosten": 20000, "laufende_kosten": 4000},
+      "roi_calc_output_kontrolle": {"ersparnis_jahr": 25875, "netto_jahr": 21875, "amortisation_monate": 11.0, "roi_3j": 2.281},
+      "begruendung": {
+        "stunden_pro_woche": "Annahme: 15 h/Woche für Abtippen und Prüfen eingehender Dokumente.",
+        "zeitersparnis": "Annahme: 50 %, weil strukturierte Dokumente gut automatisch auslesbar sind, die Kontrolle aber bleibt.",
+        "stundensatz": "Annahme: CHF 75 interner Satz Administration.",
+        "einmalkosten": "Annahme: CHF 20'000 für Einrichtung und Anbindung ans ERP bzw. die Buchhaltungssoftware (Schnittstelle ist der Haupttreiber).",
+        "laufende_kosten": "Annahme: CHF 4'000/Jahr für Lizenz bzw. Seitenpreise und KI-Betrieb."
+      },
+      "typische_kpis": ["Erfassungszeit pro Dokument (Ziel -50 %)", "Fehlerquote bei der Erfassung (Ziel < 2 %)", "Durchlaufzeit Auftrag bis Bestätigung"]
+    },
+    {
+      "typ": "wissensmanagement",
+      "name": "Wissensmanagement (internes Wissen durchsuchbar, Assistent für Mitarbeitende)",
+      "beispiele": ["ebi-pharm: internes Wissensmanagement", "Maschinenbau: Assistent für Servicetechniker"],
+      "roi_calc_input": {"stunden_pro_woche": 25, "zeitersparnis": 0.3, "stundensatz": 85, "wochen": 46, "einmalkosten": 20000, "laufende_kosten": 4000},
+      "roi_calc_output_kontrolle": {"ersparnis_jahr": 29325, "netto_jahr": 25325, "amortisation_monate": 9.5, "roi_3j": 2.799},
+      "begruendung": {
+        "stunden_pro_woche": "Annahme: 25 h/Woche, die im ganzen Team für Suchen und Nachfragen anfallen (verteilt auf viele Personen, je 1-2 h).",
+        "zeitersparnis": "Annahme: 30 %, vorsichtig, weil die Ersparnis von der Qualität der Dokumente abhängt.",
+        "stundensatz": "Annahme: CHF 85 Mischsatz Fachpersonen.",
+        "einmalkosten": "Annahme: CHF 20'000 für Aufbereitung der Dokumente (grösster Aufwand) und Einrichtung einer Such-/Chat-Lösung.",
+        "laufende_kosten": "Annahme: CHF 4'000/Jahr für Lizenz, KI-Betrieb und Pflege der Inhalte."
+      },
+      "typische_kpis": ["Suchzeit pro Anfrage (Ziel -30 %)", "Rückfragen an Expertinnen und Experten (Ziel -25 %)", "Einarbeitungszeit neuer Mitarbeitender"]
+    },
+    {
+      "typ": "qualitaetspruefung",
+      "name": "Visuelle Qualitätsprüfung (Bilderkennung in Produktion oder Wareneingang)",
+      "beispiele": ["Präzision AG: Pilot Bildprüfung in der QS"],
+      "roi_calc_input": {"stunden_pro_woche": 15, "zeitersparnis": 0.4, "stundensatz": 85, "wochen": 46, "einmalkosten": 35000, "laufende_kosten": 5000},
+      "roi_calc_output_kontrolle": {"ersparnis_jahr": 23460, "netto_jahr": 18460, "amortisation_monate": 22.8, "roi_3j": 0.582},
+      "begruendung": {
+        "stunden_pro_woche": "Annahme: 15 h/Woche für Sichtkontrolle an einem Arbeitsplatz.",
+        "zeitersparnis": "Annahme: 40 %, weil die KI vorsortiert und der Mensch nur Auffälliges prüft.",
+        "stundensatz": "Annahme: CHF 85 Fachkraft Produktion/QS.",
+        "einmalkosten": "Annahme: CHF 35'000 für Kamera, Beleuchtung, Trainingsbilder sammeln und Modell anlernen. Deshalb typischerweise Big Bet.",
+        "laufende_kosten": "Annahme: CHF 5'000/Jahr für Wartung, Nachtrainieren und Betrieb."
+      },
+      "typische_kpis": ["Fehlerdurchschlupf zum Kunden (Ziel -50 %)", "Prüfzeit pro Teil", "Ausschussquote"]
+    }
+  ],
+  "lesehilfe": "Die Kontrollwerte wurden mit tools/roi_calc.py gerechnet. Amortisation über 12 Monate = längerer Weg (eher Big Bet oder Iterate), unter 12 Monaten = Kandidat für Quick Win."
+}
