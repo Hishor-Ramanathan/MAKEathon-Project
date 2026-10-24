@@ -14,8 +14,8 @@ import os
 import time
 
 import boto3
-from botocore.exceptions import ClientError
 from bedrock_agentcore_starter_toolkit.operations.gateway.client import GatewayClient
+from botocore.exceptions import ClientError
 
 from deploy import FUNCTIONS, REGION, REPO_ROOT
 

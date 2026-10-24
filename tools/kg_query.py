@@ -10,7 +10,10 @@ ONTOLOGY_PATH = Path(__file__).resolve().parents[1] / "ontology" / "pythia.json"
 
 
 class MethodGraph:
-    """The method steps ("knoten") of ontology/pythia.json, each {schritt_id, titel, leitfragen, quelle, vorgaenger, nachfolger, ...}."""
+    """The method steps ("knoten") of ontology/pythia.json.
+
+    Each step is {schritt_id, titel, leitfragen, quelle, vorgaenger, nachfolger, ...}.
+    """
 
     def __init__(self, nodes: list[dict]):
         self._steps = {node["schritt_id"]: node for node in nodes}
