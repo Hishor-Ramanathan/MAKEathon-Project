@@ -85,15 +85,15 @@ Rules that keep five people + agents from colliding:
 
 ## 4. Run Pythia
 
-Python 3.12, AWS credentials from Workshop Studio exported in the shell (they expire).
+Python 3.12 locally (Lambdas 3.12, AgentCore runtime 3.11), AWS credentials from Workshop Studio exported in the shell (they expire).
 Env vars: copy [`.env.example`](.env.example) (root: gateway, runtime, eval) and
-[`agents/.env.example`](agents/.env.example) (models, Knowledge Base, Guardrail) to `.env`,
-never commit them. All commands: «Stack notes» in [`.claude/CLAUDE.md`](.claude/CLAUDE.md).
+[`agents/.env.example`](agents/.env.example) (models, Knowledge Base, Guardrail) to `.env` and export the values in your shell
+(nothing loads `.env` automatically); never commit them. All commands: «Stack notes» in [`.claude/CLAUDE.md`](.claude/CLAUDE.md).
 
 | Part | Setup and commands | Quick start (repo root) |
 |---|---|---|
 | Agents | [`agents/README.md`](agents/README.md) | `pip install -r agents/requirements.txt`, then `(cd agents && python test_local.py)` |
-| Tools + gateway | [`tools/README.md`](tools/README.md) | `python tools/deploy.py && python tools/smoke_gateway.py` |
+| Tools + gateway | [`tools/README.md`](tools/README.md) | `pip install -r requirements-dev.txt`, then `python tools/deploy.py && python tools/smoke_gateway.py` (needs `.env.gateway` from `python tools/create_gateway.py` or handed over) |
 | Ontology | [`ontology/README.md`](ontology/README.md) | `pip install rdflib`, then `(cd ontology && python build.py)` |
 | Eval | [`eval/run_eval.py`](eval/run_eval.py) (docstring) | `python eval/run_eval.py`, needs `PYTHIA_RUNTIME_ARN` |
 | Tests, lint | [`requirements-dev.txt`](requirements-dev.txt), [`ruff.toml`](ruff.toml) | `python -m pytest tools eval -q`, `ruff check tools eval` |

@@ -60,7 +60,7 @@ flowchart LR
 
 The gateway and its four Lambdas are deployed and pass `tools/smoke_gateway.py`, but the agent
 does not call them yet: `agents/pythia.py` imports the four tools from `agents/tools_stub.py`,
-which computes the same contracts in-process.
+which computes the same calculations in-process (`kg_query`: `schritt_id` lookup only, no `begriff` search).
 
 ## Components
 
@@ -94,16 +94,16 @@ tools it needs. Tool names below are the contract names; through the gateway the
 4. **Business case** (Haiku 4.5): the best AI option to `business_case` with Go / No-Go / Iterate.
    Tools: `roi_calc`, Knowledge Base once configured.
 5. **Summary** (Haiku 4.5): everything above to `ergebnis`, `begruendung`, `confidence`,
-   `naechste_schritte`. No tools.
+   `naechste_schritte`, `offene_fragen`. No tools.
 
 The runtime assembles the **Pythia-Standard-Output** (`agents/schema.py`) and adds `kosten`
 (tokens, latency). Every field: [`schnittstellen.md`](schnittstellen.md).
 
 ## Why this shape
 
-- **Deterministic tools outside the LLM:** scores, quadrants and ROI come from tested Python,
+- **Deterministic tools outside the LLM:** scores, quadrants and ROI come from deterministic Python (Lambdas unit-tested),
   so the numbers are reproducible and the model only explains them.
 - **Method grounding:** every roadmap entry carries a step ID from the ontology, and the
-  Knowledge Base adds page-level sources, so recommendations trace back to the AI4SMEs method.
+  Knowledge Base (once configured) adds page-level sources, so recommendations trace back to the AI4SMEs method.
 - **Measurable:** `eval/run_eval.py` runs the same test SMEs through Pythia and a plain
   Sonnet 5 baseline; Opus 5 grades both.
