@@ -32,6 +32,7 @@ LAMBDA_TRUST_POLICY = {
     "Statement": [{"Effect": "Allow", "Principal": {"Service": "lambda.amazonaws.com"}, "Action": "sts:AssumeRole"}],
 }
 BASIC_EXECUTION_POLICY = "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+FUNCTION_SETTINGS = {"Runtime": "python3.12", "Timeout": 10, "MemorySize": 256}
 
 
 def main() -> None:
@@ -45,16 +46,16 @@ def main() -> None:
 
 def ensure_execution_role(iam) -> str:
     try:
-        return iam.get_role(RoleName=ROLE_NAME)["Role"]["Arn"]
+        role_arn = iam.get_role(RoleName=ROLE_NAME)["Role"]["Arn"]
     except iam.exceptions.NoSuchEntityException:
-        pass
-    role = iam.create_role(
-        RoleName=ROLE_NAME,
-        AssumeRolePolicyDocument=json.dumps(LAMBDA_TRUST_POLICY),
-        Tags=[{"Key": k, "Value": v} for k, v in TAGS.items()],
-    )
+        role_arn = iam.create_role(
+            RoleName=ROLE_NAME,
+            AssumeRolePolicyDocument=json.dumps(LAMBDA_TRUST_POLICY),
+            Tags=[{"Key": k, "Value": v} for k, v in TAGS.items()],
+        )["Role"]["Arn"]
+    # Idempotent, so always run: heals a role whose first run died between create and attach.
     iam.attach_role_policy(RoleName=ROLE_NAME, PolicyArn=BASIC_EXECUTION_POLICY)
-    return role["Role"]["Arn"]
+    return role_arn
 
 
 def build_package() -> bytes:
@@ -79,9 +80,13 @@ def deploy_function(lambda_client, name: str, handler: str, package: bytes, role
         lambda_client.get_function(FunctionName=name)
     except lambda_client.exceptions.ResourceNotFoundException:
         return _create_function(lambda_client, name, handler, package, role_arn)
+    updated = lambda_client.get_waiter("function_updated_v2")
     lambda_client.update_function_code(FunctionName=name, ZipFile=package)
-    lambda_client.get_waiter("function_updated_v2").wait(FunctionName=name)
-    return lambda_client.get_function(FunctionName=name)["Configuration"]["FunctionArn"]
+    updated.wait(FunctionName=name)
+    # Lambda rejects a second update while the first is in progress, hence the wait in between.
+    function = lambda_client.update_function_configuration(FunctionName=name, Handler=handler, **FUNCTION_SETTINGS)
+    updated.wait(FunctionName=name)
+    return function["FunctionArn"]
 
 
 def _create_function(lambda_client, name: str, handler: str, package: bytes, role_arn: str) -> str:
@@ -90,13 +95,11 @@ def _create_function(lambda_client, name: str, handler: str, package: bytes, rol
         try:
             function = lambda_client.create_function(
                 FunctionName=name,
-                Runtime="python3.12",
                 Role=role_arn,
                 Handler=handler,
                 Code={"ZipFile": package},
-                Timeout=10,
-                MemorySize=256,
                 Tags=TAGS,
+                **FUNCTION_SETTINGS,
             )
             break
         except ClientError as error:

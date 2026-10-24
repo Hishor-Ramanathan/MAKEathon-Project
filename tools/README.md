@@ -18,7 +18,7 @@ The gateway prefixes every tool with its target name and `___`.
 pip install -r requirements-dev.txt bedrock-agentcore-starter-toolkit   # once
 python -m pytest tools          # tests, no AWS needed
 python tools/deploy.py          # create or update the 4 Lambdas, after every code change
-python tools/create_gateway.py  # gateway + targets; safe to re-run, rewrites .env.gateway
+python tools/create_gateway.py  # gateway + targets; re-run after a schema change, rewrites .env.gateway
 python tools/smoke_gateway.py   # token -> tools/list -> roi_calc through the gateway
 ```
 

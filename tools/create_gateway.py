@@ -3,7 +3,8 @@
     python tools/deploy.py           # Lambdas first
     python tools/create_gateway.py
 
-Safe to re-run: an existing gateway is reused and only missing targets are added.
+Safe to re-run: an existing gateway is reused, and every target is brought in line with
+`tools/schemas/` and the current Lambda (created, updated, or recreated if FAILED).
 Writes the gateway URL and the Cognito client credentials to `.env.gateway` (git-ignored).
 Hand that file to Tim in person; it never goes into the repo or the sheet.
 """
@@ -28,15 +29,16 @@ def main() -> None:
     control = boto3.client("bedrock-agentcore-control", region_name=REGION)
     gateway = find_gateway(control) or create_gateway()
     allow_gateway_to_invoke_tools(gateway["roleArn"])
-    add_missing_targets(control, gateway["gatewayId"])
+    sync_targets(control, gateway["gatewayId"])
     write_credentials(gateway)
     print(f"\n{GATEWAY_NAME} ready: {gateway['gatewayUrl']}\ncredentials: {CREDENTIALS_FILE}")
 
 
 def find_gateway(control) -> dict | None:
-    for summary in control.list_gateways()["items"]:
-        if summary["name"] == GATEWAY_NAME:
-            return control.get_gateway(gatewayIdentifier=summary["gatewayId"])
+    for page in control.get_paginator("list_gateways").paginate():
+        for summary in page["items"]:
+            if summary["name"] == GATEWAY_NAME:
+                return control.get_gateway(gatewayIdentifier=summary["gatewayId"])
     return None
 
 
@@ -60,23 +62,33 @@ def allow_gateway_to_invoke_tools(role_arn: str) -> None:
         PolicyDocument=json.dumps({"Version": "2012-10-17", "Statement": [{
             "Effect": "Allow",
             "Action": "lambda:InvokeFunction",
-            "Resource": f"arn:aws:lambda:{REGION}:{account}:function:pythia-*",
+            "Resource": [f"arn:aws:lambda:{REGION}:{account}:function:{name}" for name in FUNCTIONS],
         }]}),
     )
 
 
-def add_missing_targets(control, gateway_id: str) -> None:
-    existing = {t["name"] for t in control.list_gateway_targets(gatewayIdentifier=gateway_id)["items"]}
+def sync_targets(control, gateway_id: str) -> None:
+    """Make every tool's target match its schema file and Lambda, so a schema change reaches the gateway."""
+    pages = control.get_paginator("list_gateway_targets").paginate(gatewayIdentifier=gateway_id)
+    existing = {target["name"]: target for page in pages for target in page["items"]}
     lambda_client = boto3.client("lambda", region_name=REGION)
     for function_name, tool_name in FUNCTIONS.items():
         name = target_name_of(function_name)
-        if name in existing:
-            continue
         lambda_arn = lambda_client.get_function(FunctionName=function_name)["Configuration"]["FunctionArn"]
         tool_schema = json.loads((SCHEMA_DIR / f"{tool_name}.json").read_text(encoding="utf-8"))
-        target_id = _create_target(control, gateway_id, name, lambda_arn, tool_schema)
+        target = existing.get(name)
+        if target and target["status"] == "FAILED":
+            # A FAILED target cannot be updated back to health; start it over.
+            _delete_target(control, gateway_id, target["targetId"])
+            target = None
+        if target:
+            control.update_gateway_target(gatewayIdentifier=gateway_id, targetId=target["targetId"], name=name,
+                                          **_target_definition(lambda_arn, tool_schema))
+            target_id = target["targetId"]
+        else:
+            target_id = _create_target(control, gateway_id, name, lambda_arn, tool_schema)
         _wait_until_ready(control, gateway_id, target_id)
-        print(f"target {name}: ready")
+        print(f"target {name}: {'updated' if target else 'created'}, ready")
 
 
 def target_name_of(function_name: str) -> str:
@@ -88,13 +100,8 @@ def _create_target(control, gateway_id: str, name: str, lambda_arn: str, tool_sc
     # A freshly created gateway role needs a while before the gateway service may assume it.
     for attempt in range(20):
         try:
-            return control.create_gateway_target(
-                gatewayIdentifier=gateway_id,
-                name=name,
-                targetConfiguration={"mcp": {"lambda": {"lambdaArn": lambda_arn,
-                                                        "toolSchema": {"inlinePayload": [tool_schema]}}}},
-                credentialProviderConfigurations=[{"credentialProviderType": "GATEWAY_IAM_ROLE"}],
-            )["targetId"]
+            return control.create_gateway_target(gatewayIdentifier=gateway_id, name=name,
+                                                 **_target_definition(lambda_arn, tool_schema))["targetId"]
         except ClientError as error:
             # Both messages mean a fresh role or policy has not propagated through IAM yet.
             is_role_not_ready = any(m in str(error) for m in ("not authorized to perform AssumeRole",
@@ -105,12 +112,33 @@ def _create_target(control, gateway_id: str, name: str, lambda_arn: str, tool_sc
             time.sleep(10)
 
 
+def _target_definition(lambda_arn: str, tool_schema: dict) -> dict:
+    """The part of a target that create and update both take in full."""
+    return {
+        "targetConfiguration": {"mcp": {"lambda": {"lambdaArn": lambda_arn,
+                                                   "toolSchema": {"inlinePayload": [tool_schema]}}}},
+        "credentialProviderConfigurations": [{"credentialProviderType": "GATEWAY_IAM_ROLE"}],
+    }
+
+
+def _delete_target(control, gateway_id: str, target_id: str) -> None:
+    """Delete and wait until it is gone, so its name is free for the new target."""
+    control.delete_gateway_target(gatewayIdentifier=gateway_id, targetId=target_id)
+    for _ in range(60):
+        try:
+            control.get_gateway_target(gatewayIdentifier=gateway_id, targetId=target_id)
+        except control.exceptions.ResourceNotFoundException:
+            return
+        time.sleep(3)
+    raise TimeoutError(f"target {target_id} not deleted after 3 minutes")
+
+
 def _wait_until_ready(control, gateway_id: str, target_id: str) -> None:
     for _ in range(60):
         target = control.get_gateway_target(gatewayIdentifier=gateway_id, targetId=target_id)
         if target["status"] == "READY":
             return
-        if target["status"] == "FAILED":
+        if target["status"] in ("FAILED", "UPDATE_UNSUCCESSFUL"):
             raise RuntimeError(f"target {target['name']} failed: {target.get('statusReasons')}")
         time.sleep(3)
     raise TimeoutError(f"target {target_id} not ready after 3 minutes")
