@@ -25,8 +25,11 @@ def render_results(result: PythiaResult | None, steckbrief: str) -> None:
         st.info("Hier erscheinen Reifegrad, Roadmap und Business Case, sobald Pythia geantwortet hat.")
         return
     antwort = result.antwort
-    if result.is_demo:
-        st.caption(f"Demo-Modus · Beispielantwort GA Weissenstein ({result.demo_reason})")
+    if result.error:
+        st.error(f"**Live-Runtime nicht erreichbar:** {result.error}. "
+                 "Angezeigt wird die Beispielantwort GA Weissenstein.")
+    elif result.is_demo:
+        st.caption("Demo-Modus · Beispielantwort GA Weissenstein")
 
     st.subheader("Ergebnis")
     st.markdown(antwort.get("ergebnis", ""))

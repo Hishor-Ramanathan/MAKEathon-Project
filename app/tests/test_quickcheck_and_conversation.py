@@ -2,7 +2,14 @@ import json
 
 import pytest
 
-from conversation import assistant_reply, conversation_payload, conversation_prompt, steckbrief
+from conversation import (
+    assistant_reply,
+    conversation_payload,
+    conversation_prompt,
+    progress_text,
+    progress_value,
+    steckbrief,
+)
 from quickcheck import dimensions_in_order, load_questions, quickcheck_payload
 
 
@@ -54,3 +61,18 @@ def test_payload_contains_quickcheck_only_when_complete():
 def test_assistant_reply_lists_open_questions():
     reply = assistant_reply({"ergebnis": "Kern", "offene_fragen": ["Budget?"]})
     assert reply.startswith("Kern") and "- Budget?" in reply
+
+
+@pytest.mark.parametrize(("elapsed_s", "text"), [
+    (0, "Schritt 1 von 4 · Intake · 0 s"),
+    (31, "Schritt 2 von 4 · Reifegrad · 31 s"),
+    (60, "Schritt 3 von 4 · Empfehlung · 60 s"),
+    (100, "Schritt 4 von 4 · Business Case · 100 s"),
+])
+def test_progress_walks_the_four_pipeline_steps(elapsed_s, text):
+    assert progress_text(elapsed_s) == text
+
+
+def test_progress_bar_never_looks_done_before_the_answer():
+    assert progress_value(55) == 0.5
+    assert progress_value(300) == 0.95

@@ -14,12 +14,17 @@ from session import CONVERSATION, QUICKCHECK, go_to, init_session
 load_dotenv(Path(__file__).resolve().parent / ".env")
 logging.basicConfig(level=logging.INFO)
 
+DEMO_NOTICE = ("**Demo-Modus (Mock):** Pythia ruft die Runtime nicht auf und zeigt die Beispielantwort "
+               "GA Weissenstein. Für eine echte Analyse «Live-Runtime» einschalten.")
+SWITCH_HELP = ("Ein: echte Analyse über die Runtime pythia_agent, rund 2 Minuten. "
+               "Aus: Demo-Modus mit der Beispielantwort GA Weissenstein, ohne AWS.")
+
 
 def main() -> None:
     st.set_page_config(page_title="Pythia – KI-Adoptions-Copilot für KMU", layout="wide")
     style.inject_css()
-    style.header()
     init_session()
+    render_app_header()
 
     try:
         questions = load_questions()
@@ -34,6 +39,16 @@ def main() -> None:
         render_conversation_page(questions)
     else:
         render_start_page()
+
+
+def render_app_header() -> None:
+    """Title and the mode switch; demo mode is announced on every page, so nobody takes the mock for a run."""
+    title_column, switch_column = st.columns([3, 1], vertical_alignment="center")
+    with title_column:
+        style.header()
+    switch_column.toggle("Live-Runtime", key="live_runtime", help=SWITCH_HELP)
+    if not st.session_state.live_runtime:
+        st.info(DEMO_NOTICE)
 
 
 def render_start_page() -> None:

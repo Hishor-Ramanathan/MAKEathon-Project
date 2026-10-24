@@ -9,36 +9,40 @@ communication sheets (KI-Strategie, KI-Ideen) as PDF. Design: FHNW design system
 ```bash
 cd app
 pip install -r requirements.txt          # Python 3.11+
-cp .env.example .env                     # PYTHIA_USE_MOCK=1 = demo mode without AWS
+cp .env.example .env                     # PYTHIA_USE_MOCK=1: the app starts in demo mode, no AWS
 streamlit run app.py
 ```
 
 Run it from `app/`: Streamlit reads the theme from `.streamlit/config.toml` in the working directory.
 
-For the real runtime set `PYTHIA_USE_MOCK=0` and `PYTHIA_RUNTIME_ARN` in `.env`, and export the AWS
-credentials from the workshop dashboard in the same shell. One consultation takes 1–2 minutes.
+For the real runtime set `PYTHIA_RUNTIME_ARN` in `.env`, export the AWS credentials from the workshop
+dashboard in the same shell (`aws sts get-caller-identity` must show the workshop account) and switch on
+«Live-Runtime» in the header. One consultation takes about 110 s with the guardrail.
 
 ## Configuration (`.env`)
 
 | Variable | Meaning |
 |---|---|
 | `PYTHIA_RUNTIME_ARN` | ARN of the AgentCore Runtime `pythia_agent` (Tim) |
-| `PYTHIA_USE_MOCK` | `1` answers with `mock_output.json`, no AWS call |
-| `PYTHIA_TIMEOUT_S` | read timeout of the runtime call, default 180 |
+| `PYTHIA_USE_MOCK` | start value of the header switch: `1` demo mode (`mock_output.json`, no AWS call), `0` live runtime |
+| `PYTHIA_TIMEOUT_S` | read timeout of the runtime call, default 300 |
 | `AWS_REGION` | default `us-east-1` |
 
-**Demo mode:** with `PYTHIA_USE_MOCK=1`, without ARN, or whenever the runtime call fails (timeout,
-`{"error": ...}`, incomplete answer), the app shows `mock_output.json` (demo case GA Weissenstein,
-Praxisleitfaden S. 356–358) and the notice «Demo-Modus». The real error goes to the log.
+**Demo mode and failures:** the header switch «Live-Runtime» decides per session. It starts on demo mode
+with `PYTHIA_USE_MOCK=1` or without ARN; then the app answers with `mock_output.json` (demo case
+GA Weissenstein, Praxisleitfaden S. 356–358) and shows an info alert on every page, so a pitch never
+passes the mock off as a run. When a live call fails (timeout, `{"error": ...}`, incomplete answer,
+missing ARN or credentials), the app shows a danger alert with the cause and the demo answer below it;
+the traceback goes to the log.
 
 ## Files
 
 | File | Holds |
 |---|---|
-| `app.py` | entry point, start page, page routing |
+| `app.py` | entry point, header with the switch «Live-Runtime», start page, page routing |
 | `quickcheck.py` | questions from `content/quickcheck.json`, one page per dimension |
 | `conversation.py` | chat, payload for the runtime, progress display |
-| `backend.py` | `call_pythia(payload)`: the only place that talks to AWS, with the demo fallback |
+| `backend.py` | `call_pythia(payload, use_mock)`: the only place that talks to AWS, with the demo fallback |
 | `results.py` | radar, matrix, roadmap and business case cards |
 | `pdf_export.py` | communication sheets (Methodenkatalog 1.2.4 and 1.3.3.6) |
 | `style.py` | FHNW tokens, CSS, Plotly theme, WCAG contrast helper |

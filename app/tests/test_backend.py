@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 import pytest
+from botocore.exceptions import NoCredentialsError, ReadTimeoutError
 
 import backend
 
@@ -57,38 +58,63 @@ def test_mock_output_has_the_demo_figures():
 
 
 def test_use_mock_skips_aws(monkeypatch):
-    monkeypatch.setenv("PYTHIA_USE_MOCK", "1")
     monkeypatch.setattr(backend.boto3, "client", lambda *a, **k: pytest.fail("AWS must not be called"))
-    result = backend.call_pythia({"prompt": "x", "session_id": backend.new_session_id()})
+    result = backend.call_pythia({"prompt": "x", "session_id": backend.new_session_id()}, use_mock=True)
     assert result.is_demo
+    assert not result.error
     assert result.antwort["business_case"]["ersparnis_jahr"] == 29440
 
 
 def test_runtime_answer_is_returned_with_payload_and_session(runtime):
     fake = runtime(FakeRuntime(answer=mock_answer()))
     payload = {"prompt": "Steckbrief", "session_id": backend.new_session_id()}
-    result = backend.call_pythia(payload)
+    result = backend.call_pythia(payload, use_mock=False)
     assert not result.is_demo
+    assert not result.error
     assert fake.calls[0]["runtimeSessionId"] == payload["session_id"]
     assert json.loads(fake.calls[0]["payload"]) == payload
 
 
-@pytest.mark.parametrize("fake", [
-    FakeRuntime(error=TimeoutError("read timeout")),
-    FakeRuntime(answer={"error": "Feld 'prompt' fehlt oder ist leer."}),
-    FakeRuntime(answer={"ergebnis": "only half an answer"}),
+@pytest.mark.parametrize(("fake", "error"), [
+    (FakeRuntime(error=ReadTimeoutError(endpoint_url="https://runtime")), "Keine Antwort nach 300 s"),
+    (FakeRuntime(error=NoCredentialsError()), "Keine AWS-Credentials in dieser Shell"),
+    (FakeRuntime(answer={"error": "Feld 'prompt' fehlt oder ist leer."}),
+     "Die Runtime meldet: Feld 'prompt' fehlt oder ist leer."),
+    (FakeRuntime(answer={"ergebnis": "only half an answer"}),
+     "Die Antwort ist unvollständig, es fehlt reifegrad, roadmap, business_case"),
+    (FakeRuntime(error=TimeoutError("read timeout")), "TimeoutError: read timeout"),
 ])
-def test_failures_fall_back_to_the_demo_answer(runtime, fake):
+def test_failures_fall_back_to_the_demo_answer_and_name_the_cause(runtime, monkeypatch, fake, error):
+    monkeypatch.delenv("PYTHIA_TIMEOUT_S", raising=False)
     runtime(fake)
-    result = backend.call_pythia({"prompt": "x", "session_id": backend.new_session_id()})
+    result = backend.call_pythia({"prompt": "x", "session_id": backend.new_session_id()}, use_mock=False)
     assert result.is_demo
-    assert result.demo_reason.startswith("Runtime nicht erreichbar")
+    assert result.error == error
 
 
 def test_missing_runtime_arn_falls_back_to_the_demo_answer(monkeypatch):
-    monkeypatch.delenv("PYTHIA_USE_MOCK", raising=False)
     monkeypatch.delenv("PYTHIA_RUNTIME_ARN", raising=False)
-    assert backend.call_pythia({"prompt": "x", "session_id": backend.new_session_id()}).is_demo
+    result = backend.call_pythia({"prompt": "x", "session_id": backend.new_session_id()}, use_mock=False)
+    assert result.is_demo
+    assert result.error == "PYTHIA_RUNTIME_ARN ist nicht gesetzt"
+
+
+def test_timeout_is_300_s_unless_set(monkeypatch):
+    monkeypatch.delenv("PYTHIA_TIMEOUT_S", raising=False)
+    assert backend.timeout_s() == 300
+    monkeypatch.setenv("PYTHIA_TIMEOUT_S", "5")
+    assert backend.timeout_s() == 5
+
+
+@pytest.mark.parametrize(("use_mock", "arn", "expected"), [
+    ("1", "arn:aws:bedrock-agentcore:us-east-1:000000000000:runtime/test", True),
+    ("0", "arn:aws:bedrock-agentcore:us-east-1:000000000000:runtime/test", False),
+    ("0", "", True),  # without an ARN live mode cannot work, so the switch starts on demo
+])
+def test_switch_starts_on_demo_with_use_mock_or_without_arn(monkeypatch, use_mock, arn, expected):
+    monkeypatch.setenv("PYTHIA_USE_MOCK", use_mock)
+    monkeypatch.setenv("PYTHIA_RUNTIME_ARN", arn)
+    assert backend.mock_by_default() is expected
 
 
 def test_session_id_is_long_enough_for_agentcore():

@@ -11,18 +11,22 @@ from results import render_results
 GREETING = ("Beschreiben Sie Ihr Unternehmen: Branche, Grösse, Kundschaft, wichtige Abläufe, "
             "welche Daten Sie haben und wo heute der Schuh drückt.")
 SPEAKERS = {"user": "KMU", "assistant": "Pythia"}
-# The runtime reports no progress; these offsets (seconds) only mirror its typical 2-minute run.
-PROGRESS_STEPS = (("Intake", 0), ("Reifegrad", 20), ("Empfehlung", 45), ("Business Case", 90))
+# The runtime reports no progress; these offsets (seconds) only mirror its typical run of about
+# 110 s with the guardrail (review 24.10.). The bar stops short of full until the answer is there.
+PROGRESS_STEPS = (("Intake", 0), ("Reifegrad", 20), ("Empfehlung", 50), ("Business Case", 85))
+EXPECTED_RUN_S = 110
+MAX_PROGRESS_BEFORE_ANSWER = 0.95
 POLL_INTERVAL_S = 0.5
 
 
 def render_conversation_page(questions: list[Question]) -> None:
     st.title("Ihre KI-Beratung")
     chat_column, result_column = st.columns([2, 3], gap="large")
-    with chat_column:
-        _render_chat(questions)
+    # Results first: while the chat waits up to two minutes, the right column already shows something.
     with result_column:
         render_results(st.session_state.result, steckbrief(st.session_state.messages))
+    with chat_column:
+        _render_chat(questions)
 
 
 def conversation_prompt(messages: list[dict]) -> str:
@@ -48,6 +52,11 @@ def assistant_reply(antwort: dict) -> str:
     return reply
 
 
+def failure_reply(error: str) -> str:
+    return (f"Die Live-Runtime hat nicht geantwortet ({error}). "
+            "Angezeigt wird deshalb die Beispielantwort GA Weissenstein.")
+
+
 def steckbrief(messages: list[dict]) -> str:
     """The first user message describes the company."""
     return next((message["content"] for message in messages if message["role"] == "user"), "")
@@ -70,28 +79,47 @@ def _render_chat(questions: list[Question]) -> None:
     messages.append({"role": "user", "content": new_message})
     history.chat_message("user").markdown(new_message)
     quickcheck = quickcheck_payload(questions, st.session_state.answers)
-    result = _call_with_progress(conversation_payload(messages, st.session_state.session_id, quickcheck))
+    payload = conversation_payload(messages, st.session_state.session_id, quickcheck)
+    result = _call_with_progress(payload, use_mock=not st.session_state.live_runtime)
     st.session_state.result = result
-    messages.append({"role": "assistant", "content": assistant_reply(result.antwort)})
+    reply = failure_reply(result.error) if result.error else assistant_reply(result.antwort)
+    messages.append({"role": "assistant", "content": reply})
     st.rerun()
 
 
-def _call_with_progress(payload: dict) -> PythiaResult:
+def _call_with_progress(payload: dict, use_mock: bool) -> PythiaResult:
     """Runs the call in a worker thread so the status box can tick; only this thread touches Streamlit."""
     with ThreadPoolExecutor(max_workers=1) as pool:
-        future = pool.submit(call_pythia, payload)
-        with st.status("Pythia analysiert Ihr Unternehmen … (1–2 Minuten)", expanded=True) as status:
+        future = pool.submit(call_pythia, payload, use_mock)
+        with st.status("Pythia analysiert Ihr Unternehmen … (rund 2 Minuten)", expanded=True) as status:
+            bar = st.progress(0.0)
             steps = st.empty()
             start = time.monotonic()
             while not future.done():
-                steps.markdown(_progress_markdown(time.monotonic() - start))
+                elapsed_s = time.monotonic() - start
+                bar.progress(progress_value(elapsed_s), text=progress_text(elapsed_s))
+                steps.markdown(_progress_markdown(elapsed_s))
                 time.sleep(POLL_INTERVAL_S)
             status.update(label="Analyse abgeschlossen", state="complete", expanded=False)
         return future.result()
 
 
+def current_step(elapsed_s: float) -> int:
+    return max(i for i, (_, offset) in enumerate(PROGRESS_STEPS) if elapsed_s >= offset)
+
+
+def progress_value(elapsed_s: float) -> float:
+    return min(elapsed_s / EXPECTED_RUN_S, MAX_PROGRESS_BEFORE_ANSWER)
+
+
+def progress_text(elapsed_s: float) -> str:
+    """31 s -> "Schritt 2 von 4 · Reifegrad · 31 s"."""
+    step = current_step(elapsed_s)
+    return f"Schritt {step + 1} von {len(PROGRESS_STEPS)} · {PROGRESS_STEPS[step][0]} · {elapsed_s:.0f} s"
+
+
 def _progress_markdown(elapsed_s: float) -> str:
-    current = max(i for i, (_, offset) in enumerate(PROGRESS_STEPS) if elapsed_s >= offset)
+    current = current_step(elapsed_s)
     lines = []
     for i, (name, _) in enumerate(PROGRESS_STEPS):
         icon = ":material/check_circle:" if i < current else (

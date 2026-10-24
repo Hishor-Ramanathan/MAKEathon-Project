@@ -1,7 +1,7 @@
 """Session state of one user: page shown, Quick-Check answers, chat and the latest Pythia answer."""
 import streamlit as st
 
-from backend import new_session_id
+from backend import mock_by_default, new_session_id
 
 START, QUICKCHECK, CONVERSATION = "start", "quickcheck", "conversation"
 
@@ -10,6 +10,7 @@ def init_session() -> None:
     defaults = {
         "page": START,
         "session_id": new_session_id(),
+        "live_runtime": not mock_by_default(),  # the header switch; False = demo mode (mock)
         "quickcheck_step": 0,
         "answers": {},  # question id -> 1, 3 or 5
         "messages": [],  # [{"role": "user" | "assistant", "content": str}]
