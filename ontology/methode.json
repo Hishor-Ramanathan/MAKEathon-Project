@@ -1,0 +1,607 @@
+[
+ {
+  "schritt_id": "1.1.1",
+  "titel": "Situation und Erwartung",
+  "phase": "Design",
+  "ebene": "Unternehmensebene",
+  "design_thinking": "",
+  "kurz": "Das Unternehmen, die Ausgangslage und die Erwartungen verstehen.",
+  "vorbedingung": "",
+  "leitfragen": [
+   "Welche strategischen Ziele verfolgt das Unternehmen?",
+   "Wo wird KI heute bereits eingesetzt?",
+   "Welche Erwartungen bestehen an zukünftige KI-Lösungen?"
+  ],
+  "quelle": "Methodenkatalog S. 7",
+  "vereinfacht": true,
+  "vorgaenger": null,
+  "nachfolger": "1.1.2",
+  "titel_fahrplan": "Situation und Erwartung"
+ },
+ {
+  "schritt_id": "1.1.2",
+  "titel": "Portfolio-Matrix",
+  "phase": "Design",
+  "ebene": "Unternehmensebene",
+  "design_thinking": "",
+  "kurz": "Die richtigen Produkte und KI-Potenziale priorisieren.",
+  "vorbedingung": "",
+  "leitfragen": [
+   "Kann KI dazu beitragen, dass aus einem Question Mark ein Star wird?",
+   "Ist eine Investition in einen Star sinnvoll, um in einem wachsenden Markt den Marktanteil mindestens zu halten?",
+   "Wie bedroht sind unsere Cash Cows?"
+  ],
+  "quelle": "Methodenkatalog S. 8",
+  "vereinfacht": true,
+  "vorgaenger": "1.1.1",
+  "nachfolger": "1.1.3",
+  "titel_fahrplan": "Portfolio-Matrix"
+ },
+ {
+  "schritt_id": "1.1.3",
+  "titel": "Business Motivation Model for AI (BMM4AI)",
+  "phase": "Design",
+  "ebene": "Unternehmensebene",
+  "design_thinking": "",
+  "kurz": "Strategische KI-Ziele und Handlungsoptionen herleiten.",
+  "vorbedingung": "Strategisch relevantes Produkt oder Service wurde ausgewählt",
+  "leitfragen": [
+   "Welche Influencer stellen Chancen, Bedrohungen, Stärken oder Schwächen dar?",
+   "Welche AI Vision und strategischen KI-Ziele ergeben sich daraus?",
+   "Mit welchen unterschiedlichen Strategien könnten diese Ziele erreicht werden?"
+  ],
+  "quelle": "Methodenkatalog S. 9",
+  "vereinfacht": true,
+  "vorgaenger": "1.1.2",
+  "nachfolger": "1.1.4",
+  "titel_fahrplan": "Business Motivation Model for AI (BMM4AI)"
+ },
+ {
+  "schritt_id": "1.1.4",
+  "titel": "Capability Map",
+  "phase": "Design",
+  "ebene": "Unternehmensebene",
+  "design_thinking": "",
+  "kurz": "Die Fähigkeiten identifizieren, die durch KI unterstützt werden können.",
+  "vorbedingung": "Interne Influencer aus dem BMM4AI und strategisch relevantes Produkt sind bekannt",
+  "leitfragen": [
+   "Welche Fähigkeiten sind für das Produkt besonders wichtig?",
+   "Wo bestehen aktuell Engpässe, Ineffizienzen oder suboptimale Ergebnisse?",
+   "Welche Fähigkeiten könnten durch KI unterstützt werden?"
+  ],
+  "quelle": "Methodenkatalog S. 10",
+  "vereinfacht": true,
+  "vorgaenger": "1.1.3",
+  "nachfolger": "1.1.5",
+  "titel_fahrplan": "Capability Map"
+ },
+ {
+  "schritt_id": "1.1.5",
+  "titel": "Priorisierung strategischer KI-Ziele",
+  "phase": "Design",
+  "ebene": "Unternehmensebene",
+  "design_thinking": "",
+  "kurz": "Mögliche KI-Potenziale systematisch sichtbar machen.",
+  "vorbedingung": "Relevante Capabilities wurden definiert",
+  "leitfragen": [
+   "Welche Fähigkeiten könnten durch KI unterstützt werden?",
+   "Welche Prozesse basieren stark auf Wissen oder Daten?"
+  ],
+  "quelle": "Methodenkatalog S. 11",
+  "vereinfacht": true,
+  "vorgaenger": "1.1.4",
+  "nachfolger": "1.1.6",
+  "titel_fahrplan": "Identifizierung von KI-Anwendungsoptionen"
+ },
+ {
+  "schritt_id": "1.1.6",
+  "titel": "Bewertung strategischer KI-Ziele",
+  "phase": "Design",
+  "ebene": "Unternehmensebene",
+  "design_thinking": "",
+  "kurz": "Die sinnvollsten KI- Anwendungsfälle gezielt bewerten.",
+  "vorbedingung": "KI-Anwendungsoptionen wurden identifiziert",
+  "leitfragen": [
+   "Welche KI-Anwendungsfälle schaffen den grössten Mehrwert?",
+   "Wo sind genügend Daten und Wissen vorhanden?",
+   "Welche Prozesse eignen sich besonders für Skalierung oder Automatisierung?"
+  ],
+  "quelle": "Methodenkatalog S. 12",
+  "vereinfacht": true,
+  "vorgaenger": "1.1.5",
+  "nachfolger": "1.2.1",
+  "titel_fahrplan": "Evaluation von KI-Anwendungsoptionen"
+ },
+ {
+  "schritt_id": "1.2.1",
+  "titel": "Identifizierung von Wissensaufgaben",
+  "phase": "Design",
+  "ebene": "Prozessebene",
+  "design_thinking": "",
+  "kurz": "Die Aufgaben identifizieren, bei denen KI echten Mehrwert schaffen kann.",
+  "vorbedingung": "KI-Use-Case wurde ausgewählt",
+  "leitfragen": [
+   "Welche Aufgaben benötigen viel Erfahrung oder Fachwissen?",
+   "Wo werden grosse Mengen an Informationen verarbeitet?",
+   "Welche Prozessschritte könnten durch KI unterstützt werden?",
+   "Wo entstehen repetitive oder zeitaufwändige Tätigkeiten?"
+  ],
+  "quelle": "Methodenkatalog S. 14",
+  "vereinfacht": true,
+  "vorgaenger": "1.1.6",
+  "nachfolger": "1.2.2",
+  "titel_fahrplan": "Identifizierung von Wissensaufgaben"
+ },
+ {
+  "schritt_id": "1.2.2",
+  "titel": "Balanced Scorecard – KI Potenziale",
+  "phase": "Design",
+  "ebene": "Prozessebene",
+  "design_thinking": "",
+  "kurz": "KI-Potenziale sichtbar machen, strategisch einordnen und Ziele festlegen.",
+  "vorbedingung": "Wissensaufgaben und Prozesse wurden identifiziert",
+  "leitfragen": [
+   "Wo könnten Kunden langfristig von KI profitieren?",
+   "Welche Optimierungen sollten durch KI erreicht werden?",
+   "Welche Verbesserung bei Qualität, Kosten und Effizienz können durch KI erreicht werden?"
+  ],
+  "quelle": "Methodenkatalog S. 15",
+  "vereinfacht": true,
+  "vorgaenger": "1.2.1",
+  "nachfolger": "1.2.3",
+  "titel_fahrplan": "Balanced Scorecard – KI Potenziale"
+ },
+ {
+  "schritt_id": "1.2.3",
+  "titel": "Balanced Scorecard – Ziele & KPIs",
+  "phase": "Design",
+  "ebene": "Prozessebene",
+  "design_thinking": "",
+  "kurz": "KI-Erfolg messbar und steuerbar machen.",
+  "vorbedingung": "KI-Potenziale wurden identifiziert",
+  "leitfragen": [
+   "Woran erkennen wir den Erfolg der KI-Lösung?",
+   "Welche Kennzahlen sollen verbessert werden?",
+   "Welche Ziele beeinflussen sich gegenseitig?"
+  ],
+  "quelle": "Methodenkatalog S. 16",
+  "vereinfacht": true,
+  "vorgaenger": "1.2.2",
+  "nachfolger": "1.2.4",
+  "titel_fahrplan": "Balanced Scorecard – Ziele & KPIs"
+ },
+ {
+  "schritt_id": "1.2.4",
+  "titel": "Kommunikationsblatt für KI-Strategie",
+  "phase": "Design",
+  "ebene": "Prozessebene",
+  "design_thinking": "",
+  "kurz": "Alle Erkenntnisse auf einer Seite verständlich zusammenführen.",
+  "vorbedingung": "KI-Ziele und KPIs wurden definiert",
+  "leitfragen": [
+   "Welche Ziele verfolgen wir mit KI?",
+   "Welche Kennzahlen definieren den Erfolg?",
+   "Welche Massnahmen ergeben sich daraus?"
+  ],
+  "quelle": "Methodenkatalog S. 17",
+  "vereinfacht": true,
+  "vorgaenger": "1.2.3",
+  "nachfolger": "1.3.1.1",
+  "titel_fahrplan": "Kommunikationsblatt für KI-Strategie"
+ },
+ {
+  "schritt_id": "1.3.1.1",
+  "titel": "IT-Landschaft",
+  "phase": "Design",
+  "ebene": "Aufgabenebene",
+  "design_thinking": "Empathize",
+  "kurz": "Die technische Ausgangslage sichtbar machen.",
+  "vorbedingung": "Grundverständnis über Prozess und KI-Einsatz",
+  "leitfragen": [
+   "Welche Systeme werden heute genutzt?",
+   "Wo liegen die relevanten Daten?",
+   "Gibt es fehlende Schnittstellen oder Datensilos?"
+  ],
+  "quelle": "Methodenkatalog S. 21",
+  "vereinfacht": true,
+  "vorgaenger": "1.2.4",
+  "nachfolger": "1.3.1.2",
+  "titel_fahrplan": "IT-Landschaft"
+ },
+ {
+  "schritt_id": "1.3.1.2",
+  "titel": "Storyboarding",
+  "phase": "Design",
+  "ebene": "Aufgabenebene",
+  "design_thinking": "Empathize",
+  "kurz": "Prozesse gemeinsam sichtbar und greifbar machen.",
+  "vorbedingung": "Projektumfang und Zielprozess wurden definiert",
+  "leitfragen": [
+   "Welche Schritte passieren im Alltag tatsächlich?",
+   "Welche Personen und Systeme sind beteiligt?",
+   "Wo entstehen Probleme oder Wartezeiten?"
+  ],
+  "quelle": "Methodenkatalog S. 22",
+  "vereinfacht": true,
+  "vorgaenger": "1.3.1.1",
+  "nachfolger": "1.3.1.3",
+  "titel_fahrplan": "Storyboarding"
+ },
+ {
+  "schritt_id": "1.3.1.3",
+  "titel": "Persona",
+  "phase": "Design",
+  "ebene": "Aufgabenebene",
+  "design_thinking": "Empathize",
+  "kurz": "Den Menschen hinter dem Prozess verstehen.",
+  "vorbedingung": "Erste Erkenntnisse über Prozesse und Aufgaben liegen vor",
+  "leitfragen": [
+   "Welche Probleme hat die Person im Arbeitsalltag?",
+   "Welche Aufgaben kosten besonders viel Zeit?",
+   "Was würde die Arbeit der Person spürbar verbessern?"
+  ],
+  "quelle": "Methodenkatalog S. 23",
+  "vereinfacht": true,
+  "vorgaenger": "1.3.1.2",
+  "nachfolger": "1.3.1.4",
+  "titel_fahrplan": "Persona"
+ },
+ {
+  "schritt_id": "1.3.1.4",
+  "titel": "Analyse wissensintensive Aufgabe",
+  "phase": "Design",
+  "ebene": "Aufgabenebene",
+  "design_thinking": "Empathize",
+  "kurz": "Arbeit verstehen. Mensch-KI- Zusammenarbeit wirksam gestalten",
+  "vorbedingung": "",
+  "leitfragen": [
+   "Können Sie uns erläutern, wie Sie ihre Aufgabe konkret erledigen?",
+   "Welches Wissen benötigen Sie, um die Aufgabe erledigen zu können?",
+   "Wie haben Sie sich dieses Wissen angeeignet?"
+  ],
+  "quelle": "Methodenkatalog S. 24",
+  "vereinfacht": false,
+  "vorgaenger": "1.3.1.3",
+  "nachfolger": "1.3.2.1",
+  "titel_fahrplan": "Analyse wissensintensive Aufgabe"
+ },
+ {
+  "schritt_id": "1.3.2.1",
+  "titel": "Prozessmodellierung",
+  "phase": "Design",
+  "ebene": "Aufgabenebene",
+  "design_thinking": "Define",
+  "kurz": "Den realen Prozess sichtbar machen.",
+  "vorbedingung": "Prozess und Nutzerperspektive grob verstanden",
+  "leitfragen": [
+   "Welche Schritte passieren heute tatsächlich?",
+   "Wo wird besonders viel Wissen benötigt?",
+   "Welche Aufgaben sind stark datengetrieben?"
+  ],
+  "quelle": "Methodenkatalog S. 25",
+  "vereinfacht": true,
+  "vorgaenger": "1.3.1.4",
+  "nachfolger": "1.3.2.2",
+  "titel_fahrplan": "Prozessmodellierung"
+ },
+ {
+  "schritt_id": "1.3.2.2",
+  "titel": "Problemstellung",
+  "phase": "Design",
+  "ebene": "Aufgabenebene",
+  "design_thinking": "Define",
+  "kurz": "Das eigentliche Problem klar auf den Punkt bringen.",
+  "vorbedingung": "Persona und aktueller Prozess sind bekannt",
+  "leitfragen": [
+   "Wer hat das Problem?",
+   "Was benötigt die Person?",
+   "Warum ist das heute schwierig oder problematisch?"
+  ],
+  "quelle": "Methodenkatalog S. 26",
+  "vereinfacht": true,
+  "vorgaenger": "1.3.2.1",
+  "nachfolger": "1.3.2.3",
+  "titel_fahrplan": "Problemstellung"
+ },
+ {
+  "schritt_id": "1.3.2.3",
+  "titel": "Bestehende Lösungen",
+  "phase": "Design",
+  "ebene": "Aufgabenebene",
+  "design_thinking": "Define",
+  "kurz": "Bestehende Lösungen verstehen, bevor neu entwickelt wird.",
+  "vorbedingung": "Problemstellung und Mensch-KI-Interaktion sind definiert",
+  "leitfragen": [
+   "Welche bestehenden Lösungen gibt es bereits?",
+   "Wie gut lösen sie das Problem?",
+   "Unterstützt die Lösung den Menschen sinnvoll im Arbeitsalltag?"
+  ],
+  "quelle": "Methodenkatalog S. 27",
+  "vereinfacht": true,
+  "vorgaenger": "1.3.2.2",
+  "nachfolger": "1.3.3.1",
+  "titel_fahrplan": "Bestehende Lösungen"
+ },
+ {
+  "schritt_id": "1.3.3.1",
+  "titel": "«Wie könnten wir»-Fragen",
+  "phase": "Design",
+  "ebene": "Aufgabenebene",
+  "design_thinking": "Ideate",
+  "kurz": "Das Problem in eine kreative Fragestellung verwandeln.",
+  "vorbedingung": "Entscheidung für eine eigene oder angepasste KI-Lösung wurde getroffen",
+  "leitfragen": [
+   "Wie können wir sich wiederholende manuelle Arbeit reduzieren?",
+   "Wie können wir Mitarbeitende bei komplexen Entscheidungen unterstützen?",
+   "Wie können wir den Zugang zu relevantem Wissen erleichtern?"
+  ],
+  "quelle": "Methodenkatalog S. 28",
+  "vereinfacht": true,
+  "vorgaenger": "1.3.2.3",
+  "nachfolger": "1.3.3.2",
+  "titel_fahrplan": "«Wie könnten wir»-Fragen"
+ },
+ {
+  "schritt_id": "1.3.3.2",
+  "titel": "Crazy 8 für KI",
+  "phase": "Design",
+  "ebene": "Aufgabenebene",
+  "design_thinking": "Ideate",
+  "kurz": "Schnell viele Ideen sichtbar machen.",
+  "vorbedingung": "Die HMW-Frage ist für alle verständlich",
+  "leitfragen": [
+   "Wie könnte der Prozess stark vereinfacht werden?",
+   "Welche Fähigkeiten könnte die KI übernehmen oder unterstützen?",
+   "Was wäre eine einfache Minimalversion der Lösung?"
+  ],
+  "quelle": "Methodenkatalog S. 29",
+  "vereinfacht": true,
+  "vorgaenger": "1.3.3.1",
+  "nachfolger": "1.3.3.3",
+  "titel_fahrplan": "Crazy 8 für KI"
+ },
+ {
+  "schritt_id": "1.3.3.3",
+  "titel": "Mensch-KI-Rollenwerkstatt",
+  "phase": "Design",
+  "ebene": "Aufgabenebene",
+  "design_thinking": "Ideate",
+  "kurz": "Erste Rollenverteilung entwickeln und die Rolle des Menschen psychologisch bewerten.",
+  "vorbedingung": "",
+  "leitfragen": [
+   "Welchen Beitrag leistet der Mensch in dieser Idee?",
+   "Welche Entscheidungen werden vom Menschen getroffen?",
+   "Welchen Beitrag leistet die KI in dieser Idee, um den Menschen zu unterstützen?"
+  ],
+  "quelle": "Methodenkatalog S. 30",
+  "vereinfacht": true,
+  "vorgaenger": "1.3.3.2",
+  "nachfolger": "1.3.3.4",
+  "titel_fahrplan": "Mensch-KI-Rollenwerkstatt"
+ },
+ {
+  "schritt_id": "1.3.3.4",
+  "titel": "Wert–Aufwand-Matrix",
+  "phase": "Design",
+  "ebene": "Aufgabenebene",
+  "design_thinking": "Ideate",
+  "kurz": "Die besten Ideen gezielt priorisieren.",
+  "vorbedingung": "Die KI-Ideen wurden arbeitspsychologisch geprüft und gefiltert (1.3.3.3)",
+  "leitfragen": [
+   "Welche Idee bringt schnell hohen Nutzen?",
+   "Welche Lösung wäre technisch sehr aufwendig?",
+   "Welche Idee hätte wenig Mehrwert für das Unternehmen?"
+  ],
+  "quelle": "Methodenkatalog S. 31",
+  "vereinfacht": true,
+  "vorgaenger": "1.3.3.3",
+  "nachfolger": "1.3.3.5",
+  "titel_fahrplan": "Wert–Aufwand-Matrix"
+ },
+ {
+  "schritt_id": "1.3.3.5",
+  "titel": "Punktabstimmungstechnik",
+  "phase": "Design",
+  "ebene": "Aufgabenebene",
+  "design_thinking": "Ideate",
+  "kurz": "Gemeinsam die stärkste Idee auswählen.",
+  "vorbedingung": "Die 2x2 Matrix wurde fertiggestellt und abgestimmt",
+  "leitfragen": [
+   "Welche Idee hat den grössten Mehrwert?",
+   "Welche Lösung wirkt am realistischsten?",
+   "Welche Idee sollte zuerst getestet werden?"
+  ],
+  "quelle": "Methodenkatalog S. 32",
+  "vereinfacht": true,
+  "vorgaenger": "1.3.3.4",
+  "nachfolger": "1.3.3.6",
+  "titel_fahrplan": "Punktabstimmungstechnik"
+ },
+ {
+  "schritt_id": "1.3.3.6",
+  "titel": "Kommunikationsblatt für KI-Ideen",
+  "phase": "Design",
+  "ebene": "Aufgabenebene",
+  "design_thinking": "Ideate",
+  "kurz": "Die Idee verständlich und greifbar kommunizieren.",
+  "vorbedingung": "1–2 KI-Zielideen wurden ausgewählt",
+  "leitfragen": [
+   "Welches Problem löst die KI-Idee?",
+   "Welche Daten und welches Wissen benötigt die Lösung?",
+   "Welche Risiken bestehen und wie werden sie mitigiert?"
+  ],
+  "quelle": "Methodenkatalog S. 33",
+  "vereinfacht": true,
+  "vorgaenger": "1.3.3.5",
+  "nachfolger": "1.3.4.1",
+  "titel_fahrplan": "Kommunikationsblatt für KI-Ideen"
+ },
+ {
+  "schritt_id": "1.3.4.1",
+  "titel": "KI-Storyboarding",
+  "phase": "Design",
+  "ebene": "Aufgabenebene",
+  "design_thinking": "Prototype",
+  "kurz": "Die zukünftige Mensch-KI- Zusammenarbeit sichtbar machen.",
+  "vorbedingung": "Das Idea Communication Sheet wurde abgestimmt",
+  "leitfragen": [
+   "Wie arbeitet die Person später mit der KI?",
+   "Welche Aufgaben übernimmt die KI?",
+   "Wie verändert sich der zukünftige Prozess?"
+  ],
+  "quelle": "Methodenkatalog S. 34",
+  "vereinfacht": true,
+  "vorgaenger": "1.3.3.6",
+  "nachfolger": "1.3.4.2",
+  "titel_fahrplan": "KI-Storyboarding"
+ },
+ {
+  "schritt_id": "1.3.4.2",
+  "titel": "Systemkontext",
+  "phase": "Design",
+  "ebene": "Aufgabenebene",
+  "design_thinking": "Prototype",
+  "kurz": "Die Lösung im Unternehmenskontext sichtbar machen.",
+  "vorbedingung": "Prototyp oder Mock-up liegt vor",
+  "leitfragen": [
+   "Mit welchen Systemen muss die Lösung verbunden werden?",
+   "Welche Datenquellen werden benötigt?",
+   "Welche Nutzer oder Systeme interagieren mit der Lösung?"
+  ],
+  "quelle": "Methodenkatalog S. 35",
+  "vereinfacht": true,
+  "vorgaenger": "1.3.4.1",
+  "nachfolger": "1.3.4.3",
+  "titel_fahrplan": "Systemkontext"
+ },
+ {
+  "schritt_id": "1.3.4.3",
+  "titel": "Rollen – User Storymap",
+  "phase": "Design",
+  "ebene": "Aufgabenebene",
+  "design_thinking": "",
+  "kurz": "Aktive und sinnvolle Rolle gestalten.",
+  "vorbedingung": "",
+  "leitfragen": [
+   "Welche Aufgaben/Beitrag leisten die Nutzenden innerhalb dieses Szenarios?",
+   "Welchen Beitrag könnte die KI leisten, um den Nutzenden innerhalb dieser Aufgabe zu unterstützen?"
+  ],
+  "quelle": "Methodenkatalog S. 36",
+  "vereinfacht": true,
+  "vorgaenger": "1.3.4.2",
+  "nachfolger": "1.3.4.4",
+  "titel_fahrplan": "Rollen – User Storymap"
+ },
+ {
+  "schritt_id": "1.3.4.4",
+  "titel": "Kollaboration – Mockup",
+  "phase": "Design",
+  "ebene": "Aufgabenebene",
+  "design_thinking": "",
+  "kurz": "Kollaboration zwischen Nutzenden und KI gestalten.",
+  "vorbedingung": "",
+  "leitfragen": [
+   "Was möchte die Persona in diesem Schritt konkret tun, um das Ziel der Teilaufgabe zu erreichen?"
+  ],
+  "quelle": "Methodenkatalog S. 37",
+  "vereinfacht": false,
+  "vorgaenger": "1.3.4.3",
+  "nachfolger": "1.3.5.1",
+  "titel_fahrplan": "Kollaboration – Mockup"
+ },
+ {
+  "schritt_id": "1.3.5.1",
+  "titel": "Testblatt",
+  "phase": "Design",
+  "ebene": "Aufgabenebene",
+  "design_thinking": "Test",
+  "kurz": "Früh testen, bevor teuer entwickelt wird.",
+  "vorbedingung": "Prototyp und Testfälle wurden vorbereitet",
+  "leitfragen": [
+   "Versteht die Person die Lösung ohne Erklärung?",
+   "Unterstützt die Lösung den Arbeitsalltag sinnvoll?",
+   "Wo entstehen Unsicherheiten oder Probleme?"
+  ],
+  "quelle": "Methodenkatalog S. 38",
+  "vereinfacht": true,
+  "vorgaenger": "1.3.4.4",
+  "nachfolger": "2.1",
+  "titel_fahrplan": "Testblatt"
+ },
+ {
+  "schritt_id": "2.1",
+  "titel": "Zielprozessmodellierung",
+  "phase": "Build",
+  "ebene": "",
+  "design_thinking": "",
+  "kurz": "Die zukünftige Zusammenarbeit zwischen Mensch und KI sichtbar machen.",
+  "vorbedingung": "Prototype wurde erfolgreich getestet",
+  "leitfragen": [
+   "Welche Aufgaben übernimmt künftig die KI?",
+   "Welche Entscheidungen bleiben beim Menschen?",
+   "Wie verändert sich der zukünftige Arbeitsablauf?"
+  ],
+  "quelle": "Methodenkatalog S. 40",
+  "vereinfacht": true,
+  "vorgaenger": "1.3.5.1",
+  "nachfolger": "2.2",
+  "titel_fahrplan": "Zielprozessmodellierung"
+ },
+ {
+  "schritt_id": "2.2",
+  "titel": "Softwarekomponenten",
+  "phase": "Build",
+  "ebene": "",
+  "design_thinking": "",
+  "kurz": "Die technische Architektur der KI-Lösung verständlich darstellen.",
+  "vorbedingung": "Zielprozess wurde definiert",
+  "leitfragen": [
+   "Welche Systeme müssen miteinander verbunden werden?",
+   "Wo werden Daten gespeichert und verarbeitet?",
+   "Welche KI-Komponenten werden benötigt?"
+  ],
+  "quelle": "Methodenkatalog S. 41",
+  "vereinfacht": true,
+  "vorgaenger": "2.1",
+  "nachfolger": "2.3",
+  "titel_fahrplan": "Softwarekomponenten"
+ },
+ {
+  "schritt_id": "2.3",
+  "titel": "Vorgehensmodell",
+  "phase": "Build",
+  "ebene": "",
+  "design_thinking": "",
+  "kurz": "Die KI-Lösung strukturiert entwickeln, evaluieren und einführen.",
+  "vorbedingung": "",
+  "leitfragen": [
+   "Welcher Lösungsweg eignet sich für die Aufgabe?",
+   "Welche Daten oder welches Wissen werden benötigt?",
+   "Wie können die Daten bzw. das Wissen aufbereitet werden?"
+  ],
+  "quelle": "Methodenkatalog S. 42",
+  "vereinfacht": true,
+  "vorgaenger": "2.2",
+  "nachfolger": "3.1",
+  "titel_fahrplan": "Vorgehensmodell"
+ },
+ {
+  "schritt_id": "3.1",
+  "titel": "Rahmenwerk für operative Steuerung",
+  "phase": "Run",
+  "ebene": "",
+  "design_thinking": "",
+  "kurz": "KI sicher, kontrolliert und nachhaltig im Unternehmen verankern.",
+  "vorbedingung": "KI-Lösung ist bereit für den produktiven Einsatz",
+  "leitfragen": [
+   "Wer ist für die KI-Lösung verantwortlich?",
+   "Welche Daten dürfen verarbeitet werden?",
+   "Wie werden Kosten, Risiken und Änderungen kontrolliert?"
+  ],
+  "quelle": "Methodenkatalog S. 44",
+  "vereinfacht": true,
+  "vorgaenger": "2.3",
+  "nachfolger": null,
+  "titel_fahrplan": "Rahmenwerk für operative Steuerung"
+ }
+]
