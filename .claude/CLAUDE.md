@@ -72,5 +72,5 @@ live in the team's Google Sheet (ID `1qAXli7WYAo0oeMKXh0W0G7WC2py9XbMVPvP2IVibEX
 ## Stack notes
 
 - **Run:** `<TBD>`
-- **Test:** `<TBD>`
+- **Test:** `python -m pytest tools` (tools; install with `pip install -r requirements-dev.txt`)
 - **Lint:** `<TBD>`

@@ -1,0 +1,68 @@
+{
+  "name": "maturity_score",
+  "description": "Berechnet den KI-Reifegrad (Pythia-Erweiterung, Output von Schritt 1.1.1) aus den Quick-Check-Antworten: Score und Stufe pro Dimension, Gesamtwert und die schwächste Dimension (blocker). Immer dieses Tool nutzen, nie selbst rechnen.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "antworten": {
+        "type": "object",
+        "description": "Pro Dimension die Quick-Check-Werte (je 1, 3 oder 5).",
+        "properties": {
+          "Strategie": {
+            "type": "array",
+            "description": "Antwortwerte für Strategie: 1, 3 oder 5",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "Daten": {
+            "type": "array",
+            "description": "Antwortwerte für Daten: 1, 3 oder 5",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "Prozesse": {
+            "type": "array",
+            "description": "Antwortwerte für Prozesse: 1, 3 oder 5",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "Technologie": {
+            "type": "array",
+            "description": "Antwortwerte für Technologie: 1, 3 oder 5",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "Skills": {
+            "type": "array",
+            "description": "Antwortwerte für Skills: 1, 3 oder 5",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "Governance": {
+            "type": "array",
+            "description": "Antwortwerte für Governance: 1, 3 oder 5",
+            "items": {
+              "type": "integer"
+            }
+          }
+        },
+        "required": [
+          "Strategie",
+          "Daten",
+          "Prozesse",
+          "Technologie",
+          "Skills",
+          "Governance"
+        ]
+      }
+    },
+    "required": [
+      "antworten"
+    ]
+  }
+}
