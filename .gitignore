@@ -4,4 +4,4 @@
 
 # Python / AgentCore build artefacts
 __pycache__/
-agent/.bedrock_agentcore/
+agents/.bedrock_agentcore/

@@ -4,12 +4,12 @@ agents:
     name: pythia_agent
     language: python
     node_version: '20'
-    entrypoint: /Users/timspro/Projects/MAKEathon-Project/agent/app.py
+    entrypoint: /Users/timspro/Projects/MAKEathon-Project/agents/pythia.py
     deployment_type: direct_code_deploy
     runtime_type: PYTHON_3_11
     platform: linux/arm64
     container_runtime: null
-    source_path: /Users/timspro/Projects/MAKEathon-Project/agent
+    source_path: /Users/timspro/Projects/MAKEathon-Project/agents
     aws:
       execution_role: arn:aws:iam::990143329845:role/AmazonBedrockAgentCoreSDKRuntime-us-east-1-a927a77bc2
       execution_role_auto_create: false
@@ -32,7 +32,7 @@ agents:
     bedrock_agentcore:
       agent_id: pythia_agent-blT0rpFohX
       agent_arn: arn:aws:bedrock-agentcore:us-east-1:990143329845:runtime/pythia_agent-blT0rpFohX
-      agent_session_id: c43c0c85-5e8d-469e-8406-028313e3d3ab
+      agent_session_id: null
     codebuild:
       project_name: null
       execution_role: null
