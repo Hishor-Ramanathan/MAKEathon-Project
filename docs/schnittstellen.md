@@ -71,7 +71,7 @@ All four:
 
 ```json
 // in: exactly one of the two
-{"schritt_id": "1.1.6"}            {"begriff": "Machbarkeit"}
+{"schritt_id": "1.1.6"}            {"begriff": "Priorisierung"}
 // out for schritt_id
 {"schritt": "1.1.6 <titel>", "leitfragen": ["..."], "vorgaenger": "1.1.5",
  "nachfolger": "1.2.1", "quelle": "Methodenkatalog S. 12"}

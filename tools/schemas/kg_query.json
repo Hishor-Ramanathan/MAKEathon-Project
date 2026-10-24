@@ -10,7 +10,7 @@
       },
       "begriff": {
         "type": "string",
-        "description": "Suchbegriff, z. B. Machbarkeit"
+        "description": "Suchbegriff, z. B. Priorisierung"
       }
     }
   }

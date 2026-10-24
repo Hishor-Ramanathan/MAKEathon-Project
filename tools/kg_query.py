@@ -65,7 +65,7 @@ def _compute(payload: dict) -> dict:
         return _graph().step(str(payload["schritt_id"]))
     if payload.get("begriff"):
         return _graph().search(str(payload["begriff"]))
-    raise ToolInputError("Gib schritt_id (z. B. '1.1.6') oder begriff (z. B. 'Machbarkeit') an")
+    raise ToolInputError("Gib schritt_id (z. B. '1.1.6') oder begriff (z. B. 'Priorisierung') an")
 
 
 handler = lambda_handler_for(_compute)
