@@ -1,18 +1,43 @@
-# FHNW design system (https://web.fhnw.ch/designsystem-webdienste/), tokens mirrored in app/style.py.
+# FHNW Designsystem Webdienste v1.71.0. Streamlit reads these colours before any CSS runs, so they
+# repeat app/theme/tokens.py; app/tests/test_theme.py keeps both equal. Everything else: app/theme/fhnw.css.
 [theme]
 base = "light"
-primaryColor = "#991915"
+primaryColor = "#FDE52E"
 backgroundColor = "#FFFFFF"
 secondaryBackgroundColor = "#F2F2F2"
 textColor = "#141414"
 borderColor = "#E1E1E1"
-linkColor = "#217CE6"
-# Loading Inter here as well gives native widgets (inputs, radios, tabs) the same font as the CSS in style.py.
-font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap, sans-serif"
-# Web sizes of the design system (H1 ≈ 100 px, body 22 px) scaled to the app: H1 40 px, body 16 px.
-headingFontSizes = ["40px", "28px", "22px", "18px", "16px", "14px"]
+linkColor = "#141414"
+linkUnderline = true
+# Alerts: 100-level background, dark text (signal-coloured text would miss AA), accent via fhnw.css.
+blueColor = "#217CE6"
+blueBackgroundColor = "#E0F0FC"
+blueTextColor = "#141414"
+greenColor = "#3D8720"
+greenBackgroundColor = "#EBF9E8"
+greenTextColor = "#141414"
+orangeColor = "#F7942A"
+orangeBackgroundColor = "#FCF2E3"
+orangeTextColor = "#141414"
+redColor = "#E62C20"
+redBackgroundColor = "#FFE5E6"
+redTextColor = "#141414"
+font = "Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
+# Website sizes of the design system (H1 101 px, body 22 px) scaled to a dense app; H1 is clamped in fhnw.css.
+headingFontSizes = ["2.75rem", "2rem", "1.5rem", "1.25rem", "1.125rem", "1rem"]
 headingFontWeights = [900, 700, 700, 700, 700, 700]
-baseRadius = "small"
+baseRadius = "none"
+buttonRadius = "none"
+
+# Inter self-hosted: no dependency on the event Wi-Fi (prompt 2.8).
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/Inter-Variable.woff2"
+weight = "100 900"
+style = "normal"
+
+[server]
+enableStaticServing = true
 
 [client]
 toolbarMode = "minimal"

@@ -9,3 +9,6 @@
 __pycache__/
 .pytest_cache/
 agents/.bedrock_agentcore/
+
+# Screenshots for PR comments, never committed
+app/tests/screenshots/
