@@ -4,8 +4,8 @@ Hackathon project for **Challenge 5 — AI Adoption Advisor for SMEs**
 ([brief](.claude/docs/challenge.md)). Team Pythia, 5 people. Humans decide *what* and *why*;
 Claude Code writes most of the code from GitHub issues.
 
-> Challenges are assigned at the event (Sat 24 Oct 2026, ~12:00). Challenge 5 is
-> our first choice; Plan B is Challenge 3 (Eniwa regulatory monitoring).
+> Pythia is an AI adoption advisor on AWS Bedrock AgentCore, built at the MAKEathon
+> (Sat 24 – Sun 25 Oct 2026). How the parts fit: [`docs/architecture.md`](docs/architecture.md).
 
 ## 0. Team, planning and links
 
@@ -76,11 +76,34 @@ Rules that keep five people + agents from colliding:
 | [`.claude/reference/`](.claude/reference/) | code standard + agent skill config |
 | [`.claude/skills/`](.claude/skills/) | project skills shared via git (`eval-harness`, `security-review` from ECC) |
 | [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/) | the agent-ready issue format |
+| [`agents/`](agents/README.md) | Pythia runtime `pythia_agent`: pipeline of five agents, prompts, output schema (Tim) |
+| [`tools/`](tools/README.md) | the four tool Lambdas and the gateway `pythia-gateway` (Hishor) |
+| [`ontology/`](ontology/README.md) | AI4SMEs method as an ontology, source of `kg_query` (Tim) |
+| [`content/`](content/) | quick-check questions, maturity grid, ROI assumptions (Mikail) |
+| [`eval/`](eval/run_eval.py) | Pythia vs. Sonnet 5 baseline on the test SMEs, Opus 5 as judge |
+| [`docs/`](docs/) | [architecture](docs/architecture.md) and [data contracts](docs/schnittstellen.md) |
 
-## 4. Before the hackathon starts
+## 4. Run Pythia
+
+Python 3.12, AWS credentials from Workshop Studio exported in the shell (they expire).
+Env vars: copy [`.env.example`](.env.example) (root: gateway, runtime, eval) and
+[`agents/.env.example`](agents/.env.example) (models, Knowledge Base, Guardrail) to `.env`,
+never commit them. All commands: «Stack notes» in [`.claude/CLAUDE.md`](.claude/CLAUDE.md).
+
+| Part | Setup and commands | Quick start (repo root) |
+|---|---|---|
+| Agents | [`agents/README.md`](agents/README.md) | `pip install -r agents/requirements.txt`, then `(cd agents && python test_local.py)` |
+| Tools + gateway | [`tools/README.md`](tools/README.md) | `python tools/deploy.py && python tools/smoke_gateway.py` |
+| Ontology | [`ontology/README.md`](ontology/README.md) | `pip install rdflib`, then `(cd ontology && python build.py)` |
+| Eval | [`eval/run_eval.py`](eval/run_eval.py) (docstring) | `python eval/run_eval.py`, needs `PYTHIA_RUNTIME_ARN` |
+| Tests, lint | [`requirements-dev.txt`](requirements-dev.txt), [`ruff.toml`](ruff.toml) | `python -m pytest tools eval -q`, `ruff check tools eval` |
+
+Gateway credentials land in `.env.gateway` (git-ignored) and are handed over in person.
+
+## 5. Before the hackathon starts
 
 - [ ] All 5: section 1 done, `/plugin` shows four plugins (sheet task M21)
 - [ ] Run `/setup-matt-pocock-skills` once (answers in [`.claude/reference/agents/README.md`](.claude/reference/agents/README.md))
-- [ ] Decide the stack → fill "Stack notes" in `.claude/CLAUDE.md` (M22; proposal in the sheet: AWS Bedrock AgentCore + Streamlit)
+- [x] Decide the stack → fill "Stack notes" in `.claude/CLAUDE.md` (M22; proposal in the sheet: AWS Bedrock AgentCore + Streamlit)
 - [ ] LLM API key: who pays, where it's stored (`.env`, never committed) (M23)
 - [ ] Everyone saved the `Log MAKEathon` prompt from the sheet tab «Anleitung» in Claude
