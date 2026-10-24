@@ -1,8 +1,9 @@
 # MAKEathon — Challenge 5: AI Adoption Advisor for SMEs
 
 Team Pythia (5 people), hackathon project. Brief: `.claude/docs/challenge.md` — read it before
-any design or product decision. **Stack: not decided yet** — update this file the
-moment it is.
+any design or product decision. **Stack:** Python 3.12 on AWS Bedrock AgentCore — Runtime
+for the Strands Agents pipeline (`agents/`), Gateway + Lambda for the tools (`tools/`), Claude
+models on Bedrock; Streamlit frontend planned. Commands: «Stack notes».
 
 ## Claude's role — spec-driven pair programmer
 
@@ -71,6 +72,9 @@ live in the team's Google Sheet (ID `1qAXli7WYAo0oeMKXh0W0G7WC2py9XbMVPvP2IVibEX
 
 ## Stack notes
 
-- **Run:** `<TBD>`
-- **Test:** `python -m pytest tools` (tools; install with `pip install -r requirements-dev.txt`)
-- **Lint:** `<TBD>`
+- **Run:** (from the repo root; AWS credentials in the shell except the offline agent run)
+  - agent: `cd agents && python test_local.py` (offline), `--live` for a Bedrock run
+  - tools: `python tools/deploy.py && python tools/smoke_gateway.py`
+  - eval: `python eval/run_eval.py` (needs `PYTHIA_RUNTIME_ARN`)
+- **Test:** `python -m pytest tools eval -q` (install: `pip install -r requirements-dev.txt`)
+- **Lint:** `ruff check tools eval` (config: `ruff.toml`)

@@ -1,0 +1,7 @@
+line-length = 120
+target-version = "py312"
+# Scripts import their siblings directly (`from deploy import ...`), so these folders count as first-party.
+src = [".", "tools", "agents"]
+
+[lint]
+select = ["E", "F", "I"]

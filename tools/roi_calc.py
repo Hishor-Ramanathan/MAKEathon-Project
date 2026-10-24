@@ -2,7 +2,7 @@
 
 Must match the ROI calculator in the sheet tab «Build-Plan 24.10.» exactly.
 """
-from tools.common import ToolInputError, lambda_handler_for, require_number, round_half_up
+from tools.common import lambda_handler_for, require_number, round_half_up
 
 DEFAULT_WORK_WEEKS = 46
 ROI_YEARS = 3
