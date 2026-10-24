@@ -1,0 +1,40 @@
+{
+  "name": "roi_calc",
+  "description": "Berechnet Ersparnis pro Jahr, Netto-Nutzen, Amortisation in Monaten und ROI nach 3 Jahren für eine KI-Option (Pythia-Erweiterung, verfeinert 1.3.3.4). Alle Werte sind Annahmen des KMU. Immer dieses Tool nutzen, nie selbst rechnen.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "stunden_pro_woche": {
+        "type": "number",
+        "description": "Stunden pro Woche für den Prozess heute"
+      },
+      "zeitersparnis": {
+        "type": "number",
+        "description": "Erwartete Zeitersparnis als Anteil 0–1, z. B. 0.4"
+      },
+      "stundensatz": {
+        "type": "number",
+        "description": "Interner Stundensatz in CHF"
+      },
+      "wochen": {
+        "type": "number",
+        "description": "Arbeitswochen pro Jahr, Standard 46"
+      },
+      "einmalkosten": {
+        "type": "number",
+        "description": "Einmalige Einführungskosten in CHF"
+      },
+      "laufende_kosten": {
+        "type": "number",
+        "description": "Laufende Kosten pro Jahr inkl. KI-Betrieb in CHF"
+      }
+    },
+    "required": [
+      "stunden_pro_woche",
+      "zeitersparnis",
+      "stundensatz",
+      "einmalkosten",
+      "laufende_kosten"
+    ]
+  }
+}

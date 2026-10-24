@@ -1,0 +1,17 @@
+{
+  "name": "kg_query",
+  "description": "Liefert zu einem Schritt der KI-4-KMU-Methode Titel, Leitfragen, Vorgänger, Nachfolger und Quelle; oder sucht Schritte zu einem Begriff. Genau eines der beiden Felder angeben.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "schritt_id": {
+        "type": "string",
+        "description": "Schritt-ID aus dem Methodenkatalog, z. B. 1.1.6"
+      },
+      "begriff": {
+        "type": "string",
+        "description": "Suchbegriff, z. B. Machbarkeit"
+      }
+    }
+  }
+}
