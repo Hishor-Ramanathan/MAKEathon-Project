@@ -9,12 +9,13 @@ that difference is exactly what the evaluation measures.
 """
 import argparse
 import csv
+import io
 import json
 import os
 import time
 import uuid
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from pathlib import Path
 
 import boto3
@@ -58,7 +59,7 @@ class TestCase:
 @dataclass(frozen=True)
 class Answer:
     text: str
-    tokens: int
+    tokens: int | None  # None when Pythia reports no token count; written as an empty cell
     latency_s: float
 
 
@@ -78,19 +79,25 @@ class Evaluation:
         # One Pythia consultation takes about two minutes (Tim, #6).
         self._runtime = boto3.client("bedrock-agentcore", region_name=REGION,
                                      config=Config(read_timeout=600, retries={"max_attempts": 1}))
-        self._bedrock = boto3.client("bedrock-runtime", region_name=REGION, config=Config(read_timeout=300))
+        # Adaptive retries absorb the throttling that --parallel 5 provokes.
+        self._bedrock = boto3.client("bedrock-runtime", region_name=REGION, config=Config(
+            read_timeout=300, retries={"max_attempts": 5, "mode": "adaptive"}))
 
     def result_row(self, case: TestCase, run: int, system: str) -> dict:
-        """A failing call becomes an error row, so one broken case never stops the whole run."""
+        """A failing call becomes an error row, so one broken case never stops the whole run.
+
+        If only the judge fails, the answer's tokens and latency are still recorded.
+        """
         row = {"id": case.id, "lauf": run, "system": system}
         try:
             answer = self.ask_pythia(case) if system == "pythia" else self.ask_baseline(case)
+        except Exception as error:  # noqa: BLE001 - recorded in the CSV, not swallowed
+            return {**row, **asdict(error_verdict("answer", error)), "tokens": "", "latenz_s": ""}
+        try:
             verdict = self.judge(case, answer)
         except Exception as error:  # noqa: BLE001 - recorded in the CSV, not swallowed
-            return {**row, "bewertung": "fehler", "begruendung": f"{type(error).__name__}: {error}",
-                    "tokens": "", "latenz_s": ""}
-        return {**row, "bewertung": verdict.bewertung, "begruendung": verdict.begruendung,
-                "tokens": answer.tokens, "latenz_s": answer.latency_s}
+            verdict = error_verdict("judge", error)
+        return {**row, **asdict(verdict), "tokens": answer.tokens, "latenz_s": answer.latency_s}
 
     def ask_pythia(self, case: TestCase) -> Answer:
         start = time.perf_counter()
@@ -104,7 +111,7 @@ class Evaluation:
             raise RuntimeError(output["error"])
         kosten = output.pop("kosten", {})
         return Answer(text=json.dumps(output, ensure_ascii=False),
-                      tokens=kosten.get("tokens", 0),
+                      tokens=kosten.get("tokens"),
                       latency_s=kosten.get("latenz_s") or round(time.perf_counter() - start, 1))
 
     def ask_baseline(self, case: TestCase) -> Answer:
@@ -128,6 +135,10 @@ class Evaluation:
         return Verdict(**tool_use["input"])
 
 
+def error_verdict(stage: str, error: Exception) -> Verdict:
+    return Verdict("fehler", f"{stage} failed: {type(error).__name__}: {error}")
+
+
 def judge_prompt(case: TestCase, answer_text: str) -> str:
     return (
         "Du prüfst die Antwort einer KI-Beratung für ein Schweizer KMU gegen eine Erwartung.\n\n"
@@ -143,18 +154,51 @@ def judge_prompt(case: TestCase, answer_text: str) -> str:
 
 
 def load_cases(path: Path) -> list[TestCase]:
-    """Accepts comma or semicolon (Swiss Excel exports) and an optional BOM."""
-    text = path.read_text(encoding="utf-8-sig")
-    dialect = csv.Sniffer().sniff(text.splitlines()[0], delimiters=",;")
-    return [TestCase(**{field: row[field].strip() for field in TestCase.__dataclass_fields__})
-            for row in csv.DictReader(text.splitlines(), dialect=dialect)]
+    """Accepts comma or semicolon (Swiss Excel exports), multi-line quoted cells and UTF-8 or cp1252.
+
+    Raises ValueError naming the problem: empty file, missing columns, or the line with an empty field.
+    """
+    columns = list(TestCase.__dataclass_fields__)
+    text = read_spreadsheet_text(path)
+    if not text.strip():
+        raise ValueError(f"{path}: file is empty, expected a header with {', '.join(columns)}")
+    try:
+        dialect = csv.Sniffer().sniff(text.splitlines()[0], delimiters=",;")
+    except csv.Error:  # a one-column header has no delimiter to sniff; the column check below explains
+        dialect = csv.excel
+    reader = csv.DictReader(io.StringIO(text), dialect=dialect)
+    missing = [column for column in columns if column not in (reader.fieldnames or [])]
+    if missing:
+        raise ValueError(f"{path}: missing column(s) {', '.join(missing)}")
+    cases = []
+    for row in reader:
+        values = {column: (row[column] or "").strip() for column in columns}
+        empty = [column for column, value in values.items() if not value]
+        if empty:
+            raise ValueError(f"{path}, line {reader.line_num}: empty field(s) {', '.join(empty)}")
+        cases.append(TestCase(**values))
+    return cases
+
+
+def read_spreadsheet_text(path: Path) -> str:
+    """UTF-8 (BOM ok) first; Swiss Excel's plain "CSV" save is cp1252."""
+    raw = path.read_bytes()
+    try:
+        return raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        return raw.decode("cp1252")
 
 
 def write_results(path: Path, rows: list[dict]) -> None:
     with path.open("w", encoding="utf-8", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=RESULT_COLUMNS)
         writer.writeheader()
-        writer.writerows(sorted(rows, key=lambda r: (r["id"], r["lauf"], r["system"])))
+        writer.writerows(sorted(rows, key=lambda r: (case_order(r["id"]), r["lauf"], r["system"])))
+
+
+def case_order(case_id: str) -> tuple:
+    """Numeric ids in numeric order (9 before 10), any other ids after them as text."""
+    return (0, int(case_id), "") if case_id.isdigit() else (1, 0, case_id)
 
 
 def main() -> None:
