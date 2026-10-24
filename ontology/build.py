@@ -2,13 +2,11 @@
 
 Outputs:
 - pythia.ttl            OWL/RDF ontology (classes, relations, all method steps as individuals)
-- pythia.json           node list for the kg_query tool (Hishor), contract from the AWS-Bauplan
-- ../agents/data/pythia.json  same file, packaged with the AgentCore Runtime
+- ../agents/data/pythia.json  node list for the kg_query tool, packaged with the AgentCore Runtime
 
 python build.py && python kompetenzfragen.py
 """
 import json
-import shutil
 from pathlib import Path
 
 from rdflib import RDF, RDFS, OWL, XSD, Graph, Literal, Namespace, URIRef
@@ -74,7 +72,7 @@ OBJ_PROPS = {  # name: (domain, range, label)
     "gemindertDurch": ("Risiko", "Mitigation", "gemindert durch"),
     "verankertIn": ("Anwendungsoption", "Schritt", "verankert im Methodenschritt"),
 }
-DATA_PROPS = ["schrittId", "titel", "leitfrage", "vorbedingung", "kurz", "quelle", "designThinking", "vereinfacht"]
+DATA_PROPS = ["schrittId", "titel", "titelFahrplan", "leitfrage", "vorbedingung", "kurz", "quelle", "designThinking", "vereinfacht"]
 INDIVIDUALS = {
     "Phase": ["Design", "Build", "Run"],
     "Ebene": ["Unternehmensebene", "Prozessebene", "Aufgabenebene"],
@@ -125,6 +123,7 @@ def build():
         g.add((u, RDF.type, P.Schritt))
         g.add((u, P.schrittId, Literal(s["schritt_id"])))
         g.add((u, P.titel, Literal(s["titel"], lang="de")))
+        g.add((u, P.titelFahrplan, Literal(s["titel_fahrplan"], lang="de")))
         g.add((u, P.quelle, Literal(s["quelle"])))
         g.add((u, P.vereinfacht, Literal(s["vereinfacht"], datatype=XSD.boolean)))
         g.add((u, P.inPhase, P[s["phase"]]))
@@ -146,10 +145,10 @@ def build():
               "vorgaenger": s["vorgaenger"], "nachfolger": s["nachfolger"]} for s in steps]
     data = {"quelle": "KI-4-KMU-Methodenkatalog, Entwurf 08.05.2026 (FHNW); Seiten = PDF-Seiten",
             "kriterien_1_1_6": KRITERIEN, "knoten": nodes}
-    (HERE / "pythia.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     target = HERE.parent / "agents" / "data"
     target.mkdir(exist_ok=True)
-    shutil.copy(HERE / "pythia.json", target / "pythia.json")
+    (target / "pythia.json").write_text(json.dumps(data, ensure_ascii=False, indent=1),
+                                        encoding="utf-8", newline="\n")
     print(f"{len(g)} Tripel, {len(nodes)} Schritte")
 
 
