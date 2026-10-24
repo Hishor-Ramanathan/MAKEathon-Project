@@ -1,3 +1,5 @@
 pytest
 ruff==0.17.2
 boto3  # eval/run_eval.py imports it at module level
+-r app/requirements.txt  # app/tests click through the Streamlit app
+pydantic  # app/tests validate the mock against agents/schema.py

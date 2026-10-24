@@ -1,0 +1,99 @@
+"""Quick-Check: one page per dimension, each answer worth 1, 3 or 5 (questions in content/quickcheck.json)."""
+import json
+from dataclasses import dataclass
+from pathlib import Path
+
+import streamlit as st
+
+from session import CONVERSATION, START, go_to
+
+QUICKCHECK_PATH = Path(__file__).resolve().parent.parent / "content" / "quickcheck.json"
+
+
+@dataclass(frozen=True)
+class AnswerOption:
+    text: str
+    wert: int
+
+
+@dataclass(frozen=True)
+class Question:
+    id: str
+    dimension: str
+    frage: str
+    schritt_id: str
+    antworten: tuple[AnswerOption, ...]
+
+
+def load_questions(path: Path = QUICKCHECK_PATH) -> list[Question]:
+    """Raises ValueError naming the broken question, so a slip in the content file is quick to find."""
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(raw, list) or not raw:
+        raise ValueError(f"{path}: expected a non-empty list of questions")
+    return [_question(path, position, item) for position, item in enumerate(raw, 1)]
+
+
+def dimensions_in_order(questions: list[Question]) -> list[str]:
+    return list(dict.fromkeys(question.dimension for question in questions))
+
+
+def quickcheck_payload(questions: list[Question], answers: dict[str, int]) -> dict[str, list[int]] | None:
+    """{Dimension: [values]} as maturity_score expects it; None until every question is answered."""
+    if any(question.id not in answers for question in questions):
+        return None
+    payload: dict[str, list[int]] = {}
+    for question in questions:
+        payload.setdefault(question.dimension, []).append(answers[question.id])
+    return payload
+
+
+def render_quickcheck_page(questions: list[Question]) -> None:
+    dimensions = dimensions_in_order(questions)
+    step = st.session_state.quickcheck_step
+    dimension = dimensions[step]
+    dimension_questions = [question for question in questions if question.dimension == dimension]
+
+    st.title("Quick-Check")
+    st.progress((step + 1) / len(dimensions), text=f"Dimension {step + 1} von {len(dimensions)}")
+    st.subheader(dimension)
+    for question in dimension_questions:
+        _render_question(question)
+
+    is_answered = all(question.id in st.session_state.answers for question in dimension_questions)
+    is_last = step == len(dimensions) - 1
+    back_column, next_column = st.columns(2)
+    back_column.button("Zurück", on_click=_step_back, width="stretch")
+    next_column.button("Auswertung starten" if is_last else "Weiter", type="primary", disabled=not is_answered,
+                       on_click=_finish if is_last else _step_forward, width="stretch")
+
+
+def _render_question(question: Question) -> None:
+    answers = st.session_state.answers
+    texts = [option.text for option in question.antworten]
+    stored = next((i for i, option in enumerate(question.antworten) if option.wert == answers.get(question.id)), None)
+    choice = st.radio(question.frage, texts, index=stored, key=f"quickcheck_{question.id}")
+    if choice is not None:
+        answers[question.id] = question.antworten[texts.index(choice)].wert
+
+
+def _step_back() -> None:
+    if st.session_state.quickcheck_step == 0:
+        go_to(START)
+    else:
+        st.session_state.quickcheck_step -= 1
+
+
+def _step_forward() -> None:
+    st.session_state.quickcheck_step += 1
+
+
+def _finish() -> None:
+    go_to(CONVERSATION)
+
+
+def _question(path: Path, position: int, item: dict) -> Question:
+    try:
+        options = tuple(AnswerOption(option["text"], int(option["wert"])) for option in item["antworten"])
+        return Question(item["id"], item["dimension"], item["frage"], item.get("schritt_id", ""), options)
+    except (KeyError, TypeError, ValueError) as error:
+        raise ValueError(f"{path}, question {position}: {error!r}") from error

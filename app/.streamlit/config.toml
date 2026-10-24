@@ -1,0 +1,18 @@
+# FHNW design system (https://web.fhnw.ch/designsystem-webdienste/), tokens mirrored in app/style.py.
+[theme]
+base = "light"
+primaryColor = "#991915"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F2F2F2"
+textColor = "#141414"
+borderColor = "#E1E1E1"
+linkColor = "#217CE6"
+# Loading Inter here as well gives native widgets (inputs, radios, tabs) the same font as the CSS in style.py.
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap, sans-serif"
+# Web sizes of the design system (H1 ≈ 100 px, body 22 px) scaled to the app: H1 40 px, body 16 px.
+headingFontSizes = ["40px", "28px", "22px", "18px", "16px", "14px"]
+headingFontWeights = [900, 700, 700, 700, 700, 700]
+baseRadius = "small"
+
+[client]
+toolbarMode = "minimal"
