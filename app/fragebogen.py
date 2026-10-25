@@ -246,7 +246,7 @@ def _render_map(steps: list[MethodStep], questions: list[InputQuestion], index: 
     st.markdown(style.eyebrow("Fahrplan") + f'<p class="fhnw-lead">{escape(INTRO)}</p>', unsafe_allow_html=True)
     demo_column, summary_column, reset_column, _ = st.columns([1.3, 1.4, 1.1, 0.6])
     demo_column.button(DEMO_LABEL, on_click=_fill_demo, args=(questions,), width="stretch")
-    summary_column.button("Übersicht und an Pythia übergeben", type="primary", on_click=_show, args=(SUMMARY,),
+    summary_column.button("Übersicht an Pythia übergeben", type="primary", on_click=_show, args=(SUMMARY,),
                           width="stretch")
     reset_column.button(RESET_LABEL, on_click=_confirm_reset, width="stretch")
     missing = missing_required(questions, answers)

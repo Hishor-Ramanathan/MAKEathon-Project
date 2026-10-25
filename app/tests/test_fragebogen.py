@@ -149,7 +149,7 @@ def test_in_depth_variant_opens_on_the_map(survey):
     assert not survey.exception
     assert survey.title[0].value == "Vertiefte Variante"
     assert not survey.text_area
-    assert {fragebogen.DEMO_LABEL, "Übersicht und an Pythia übergeben"} <= {button.label for button in survey.button}
+    assert {fragebogen.DEMO_LABEL, "Übersicht an Pythia übergeben"} <= {button.label for button in survey.button}
 
 
 def test_the_map_leads_back_to_the_start_page(survey):
@@ -212,7 +212,7 @@ def test_summary_waits_for_the_required_answers_then_hands_over(survey):
     survey.text_area[0].input("Bergbahn mit Hotel")
     survey = click(survey, "Weiter")
     survey = click(survey, "Zur Karte")
-    survey = click(survey, "Übersicht und an Pythia übergeben")
+    survey = click(survey, "Übersicht an Pythia übergeben")
     assert survey.session_state.fragebogen_view == SUMMARY
     assert any(item.value.startswith("1 von") for item in survey.markdown)
     assert next(button for button in survey.button if button.label == "An Pythia übergeben").disabled
@@ -220,7 +220,7 @@ def test_summary_waits_for_the_required_answers_then_hands_over(survey):
 
     survey = click(survey, "Zur Karte")
     survey = click(survey, fragebogen.DEMO_LABEL)
-    survey = click(survey, "Übersicht und an Pythia übergeben")
+    survey = click(survey, "Übersicht an Pythia übergeben")
     survey = click(survey, "An Pythia übergeben")
     assert not survey.exception
     assert "Unternehmensinformationen: GA Weissenstein GmbH" in survey.session_state.messages[0]["content"]
