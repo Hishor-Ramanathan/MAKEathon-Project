@@ -110,7 +110,7 @@ class Pipeline:
 
     def run(self, eingabe: str, quickcheck: dict | None = None) -> PythiaOutput:
         start = time.perf_counter()
-        profil = self._agent("intake", knowledge_tools(), eingabe, fast=True)
+        profil = self._agent("intake", [], eingabe, fast=True)
         reifegrad, gesamt = self._assessment(profil, quickcheck)
         reife = json.dumps({"dimensionen": reifegrad.model_dump(), **gesamt}, ensure_ascii=False)
         rec: RecommendationOut = self._agent("recommendation", [prioritize, kg_query, *knowledge_tools()],
@@ -121,7 +121,7 @@ class Pipeline:
         rec.roadmap = ki_optionen + massnahmen
         beste = rec.roadmap[0]
         bc: BusinessCaseOut = self._agent(
-            "business_case", [roi_calc, *knowledge_tools()],
+            "business_case", [roi_calc],
             f"Firmenprofil:\n{profil}\n\nBeste KI-Option:\n{beste.model_dump_json()}\n\nZiele und KPIs:\n{rec.ziele_kpis}",
             BusinessCaseOut, fast=True)
         summary: SummaryOut = self._agent(
