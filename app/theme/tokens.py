@@ -73,6 +73,28 @@ UNKNOWN_STYLE = Swatch(GRAY[200], GRAY[800], "question-mark")
 
 
 @dataclass(frozen=True)
+class RoleStyle:
+    """Avatar of a role: initials on a square in one FHNW palette colour; yellow stays Pythia's."""
+    kuerzel: str
+    fill: str
+    text: str
+
+
+# The 7 roles of the KI-4-KMU catalogue (p. 4); every text colour meets WCAG AA 4.5:1 (app/tests/test_theme.py).
+ROLE_STYLES = {
+    "Moderator:in": RoleStyle("MO", GRAY[800], GRAY[0]),
+    "KI-Expert:in": RoleStyle("KI", BLUE[500], GRAY[0]),
+    "HCD-Expert:in": RoleStyle("HCD", GREEN[300], GRAY[800]),
+    "Fachexpert:in": RoleStyle("FE", ORANGE[300], GRAY[800]),
+    "IT-Leiter:in": RoleStyle("IT", GRAY[600], GRAY[0]),
+    "Manager:in": RoleStyle("MA", RED[500], GRAY[0]),
+    "Softwareentwickler:in": RoleStyle("SE", BLUE[200], GRAY[800]),
+}
+PYTHIA_STYLE = RoleStyle("P", YELLOW[500], GRAY[800])
+UNKNOWN_ROLE_STYLE = RoleStyle("?", GRAY[200], GRAY[800])
+
+
+@dataclass(frozen=True)
 class Icon:
     font: str  # "essentials" or "additional", the two FHNW icon fonts
     codepoint: str

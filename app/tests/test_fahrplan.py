@@ -1,0 +1,153 @@
+"""Tab «Fahrplan & Rollen» (M53) against a 3-step excerpt of ontology/pythia.json from #42 (fixtures/)."""
+import json
+from pathlib import Path
+
+import pytest
+from streamlit.testing.v1 import AppTest
+
+import fahrplan
+from backend import MOCK_PATH
+from fahrplan import (
+    COVERED,
+    IN_DEPTH,
+    IN_DEPTH_ONLY,
+    RECOMMENDED,
+    SIMPLIFIED,
+    MethodDataMissing,
+    Step,
+    in_fahrplan_order,
+    load_roles,
+    load_steps,
+    recommended_ids,
+    step_status,
+    team_contribution,
+    workshop_roles,
+)
+
+FIXTURES = Path(__file__).resolve().parent / "fixtures"
+STEPS_FIXTURE = FIXTURES / "pythia_roles.json"
+ROLES_FIXTURE = FIXTURES / "rollen.json"
+APP = "../app.py"
+TIMEOUT_S = 30
+
+
+@pytest.fixture
+def steps() -> dict[str, Step]:
+    return {step.schritt_id: step for step in load_steps(STEPS_FIXTURE)}
+
+
+@pytest.fixture
+def antwort() -> dict:
+    return json.loads(MOCK_PATH.read_text(encoding="utf-8"))
+
+
+def chain_step(step_id: str, before: str, after: str) -> Step:
+    return Step(step_id, step_id, "", "Design", "", "", "", (), "", (), (), "", before, after)
+
+
+def test_steps_follow_the_fahrplan_and_keep_unchained_steps_in_file_order():
+    assert [step.schritt_id for step in load_steps(STEPS_FIXTURE)] == ["1.1.2", "1.3.1.1", "1.3.1.4"]
+    shuffled = [chain_step("B", "A", "C"), chain_step("C", "B", ""), chain_step("A", "", "B")]
+    assert [step.schritt_id for step in in_fahrplan_order(shuffled)] == ["A", "B", "C"]
+
+
+def test_data_without_role_fields_is_reported(tmp_path):
+    old = tmp_path / "pythia.json"
+    old.write_text(json.dumps({"knoten": [{"schritt_id": "1.1.1", "titel": "Situation und Erwartung"}]}))
+    with pytest.raises(MethodDataMissing, match="pythia_rolle"):
+        load_steps(old)
+
+
+def test_status_says_why_a_step_is_grey(steps):
+    assert step_status(steps["1.3.1.1"], set(), SIMPLIFIED) == [COVERED]
+    assert step_status(steps["1.3.1.4"], set(), SIMPLIFIED) == [IN_DEPTH_ONLY]
+    assert step_status(steps["1.3.1.4"], {"1.3.1.4"}, IN_DEPTH) == [RECOMMENDED]
+
+
+def test_recommended_steps_come_from_roadmap_and_sources(antwort):
+    assert recommended_ids(antwort) == {"1.1.6", "3.1", "1.3.1.4"}
+
+
+def test_roles_depend_on_the_variant(steps):
+    assert steps["1.3.1.1"].roles(SIMPLIFIED) == ("Moderator:in", "KI-Expert:in", "Manager:in")
+    assert steps["1.3.1.1"].roles(IN_DEPTH) == ("Moderator:in", "KI-Expert:in", "Fachexpert:in", "IT-Leiter:in")
+    assert not steps["1.3.1.4"].in_variant(SIMPLIFIED)
+
+
+def test_workshop_roles_join_the_steps_of_a_phase_in_catalogue_order(steps):
+    assert workshop_roles(list(steps.values())) == {
+        "Empathize": ["Moderator:in", "KI-Expert:in", "HCD-Expert:in", "Fachexpert:in", "IT-Leiter:in"]}
+
+
+def test_a_role_agent_contributes_only_with_the_team_field():
+    assert team_contribution({}, "IT-Leiter:in") == ""
+    antwort = {"team": [{"rolle": "IT-Leiter:in", "ergebnis": "ERP mit Schnittstelle zum Ticketing"}]}
+    assert team_contribution(antwort, "IT-Leiter:in") == "ERP mit Schnittstelle zum Ticketing"
+    assert team_contribution(antwort, "Manager:in") == ""
+
+
+def test_every_catalogue_role_has_an_avatar_style():
+    from theme import tokens
+
+    roles = load_roles(ROLES_FIXTURE)
+    assert set(roles) == set(tokens.ROLE_STYLES)
+    assert all(tokens.ROLE_STYLES[name].kuerzel == role.kuerzel for name, role in roles.items())
+
+
+# --- Click through the tab in demo mode ------------------------------------------------------------------------
+
+
+@pytest.fixture
+def result_app(monkeypatch) -> AppTest:
+    monkeypatch.setenv("PYTHIA_USE_MOCK", "1")
+    monkeypatch.setattr(fahrplan, "STEPS_PATH", STEPS_FIXTURE)
+    monkeypatch.setattr(fahrplan, "ROLES_PATH", ROLES_FIXTURE)
+    app = AppTest.from_file(APP, default_timeout=TIMEOUT_S).run()
+    next(button for button in app.button if button.label == "Beispiel GA Weissenstein laden").click()
+    return app.run()
+
+
+def page_text(app: AppTest) -> str:
+    return "\n".join(markdown.value for markdown in app.markdown)
+
+
+def test_tab_is_there_and_starts_simplified(result_app):
+    assert not result_app.exception
+    assert "Fahrplan & Rollen" in [tab.label for tab in result_app.tabs]
+    assert result_app.radio(key="fahrplan_variant").value == SIMPLIFIED
+    text = page_text(result_app)
+    assert "schnell, pragmatisch und hypothesengetrieben" in text
+    assert "Rollen laut KI-4-KMU-Methodenkatalog (Entwurf 08.05.2026)" in text
+    assert "Wen braucht Ihr KMU in den Workshops?" not in text
+
+
+def test_switch_changes_the_roles_of_1_3_1_1(result_app):
+    result_app.selectbox(key="fahrplan_step").set_value("1.3.1.1").run()
+    text = page_text(result_app)
+    assert "Rollen in der vereinfachten Variante (3)" in text
+    assert "zuständig im Pythia-Team: <strong>IT-Leiter:in</strong>" in text
+
+    result_app.radio(key="fahrplan_variant").set_value(IN_DEPTH).run()
+    text = page_text(result_app)
+    assert "Rollen in der vertieften Variante (4)" in text
+    assert all(f'<p class="fhnw-role__name">{name}</p>' in text
+               for name in ("Moderator:in", "KI-Expert:in", "Fachexpert:in", "IT-Leiter:in"))
+    assert "Wen braucht Ihr KMU in den Workshops?" in text
+
+
+def test_1_3_1_4_is_marked_in_depth_only_in_the_simplified_variant(result_app):
+    text = page_text(result_app)
+    card = text.split('<span class="fhnw-fahrplan__id">1.3.1.4</span>')[1].split("</li>")[0]
+    assert "nur vertieft" in card and "Empfehlung" in card
+
+
+def test_tab_explains_missing_role_data(monkeypatch, tmp_path):
+    old = tmp_path / "pythia.json"
+    old.write_text(json.dumps({"knoten": [{"schritt_id": "1.1.1"}]}))
+    monkeypatch.setenv("PYTHIA_USE_MOCK", "1")
+    monkeypatch.setattr(fahrplan, "STEPS_PATH", old)
+    app = AppTest.from_file(APP, default_timeout=TIMEOUT_S).run()
+    next(button for button in app.button if button.label == "Beispiel GA Weissenstein laden").click()
+    app.run()
+    assert not app.exception
+    assert any(info.value == fahrplan.MISSING_DATA_NOTE for info in app.info)

@@ -7,6 +7,7 @@ import streamlit as st
 
 import style
 from backend import PythiaResult
+from fahrplan import render_fahrplan
 from formatting import chf, company_name, months, roi_percent, source
 from pdf_export import communication_sheets_pdf
 from theme import tokens
@@ -19,7 +20,7 @@ QUADRANT_RULES = {
     "Maybe": "Auswirkung unter 3, Machbarkeit ab 3",
     "Time Sink": "Auswirkung und Machbarkeit unter 3",
 }
-TABS = ("Reifegrad", "Roadmap", "Business Case", "Entscheid")
+TABS = ("Reifegrad", "Roadmap", "Business Case", "Entscheid", "Fahrplan & Rollen")
 RADAR_FILL_OPACITY = 0.45
 # Corner of the matrix (x = Machbarkeit, y = Auswirkung) where each quadrant's label sits.
 QUADRANT_LABEL_POSITIONS = {
@@ -50,7 +51,7 @@ def render_results(result: PythiaResult | None, steckbrief: str) -> None:
                    "Angaben)")
     st.markdown(key_figures(antwort), unsafe_allow_html=True)
 
-    maturity_tab, roadmap_tab, business_tab, decision_tab = st.tabs(list(TABS))
+    maturity_tab, roadmap_tab, business_tab, decision_tab, fahrplan_tab = st.tabs(list(TABS))
     with maturity_tab:
         st.plotly_chart(maturity_radar(antwort["reifegrad"]), config={"displayModeBar": False})
         st.markdown(maturity_table(antwort["reifegrad"]), unsafe_allow_html=True)
@@ -60,6 +61,8 @@ def render_results(result: PythiaResult | None, steckbrief: str) -> None:
         st.markdown(business_case_section(antwort.get("business_case", {})), unsafe_allow_html=True)
     with decision_tab:
         _render_decision(antwort)
+    with fahrplan_tab:
+        render_fahrplan(antwort)
 
     with st.expander("Quellen dieser Analyse"):
         quellen = antwort.get("quellen", [])
