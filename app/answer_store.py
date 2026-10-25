@@ -32,7 +32,9 @@ def is_fall_id(value: str | None) -> bool:
 
 
 class DynamoAnswerStore:
-    """Item {fall_id, updated_at, progress}; progress is a JSON string, so DynamoDB needs no type mapping."""
+    """Item {fall_id, updated_at, progress, email?, company?}; progress is a JSON string, so DynamoDB needs no type
+    mapping. email and company name the account that owns the Fall (app/auth.py), so the table shows whose
+    answers a row holds."""
 
     def __init__(self, table_name: str, client=None) -> None:
         self.table_name = table_name
@@ -42,11 +44,12 @@ class DynamoAnswerStore:
         item = self.client.get_item(TableName=self.table_name, Key={"fall_id": {"S": fall_id}}).get("Item")
         return json.loads(item["progress"]["S"]) if item else None
 
-    def save(self, fall_id: str, progress: dict) -> None:
+    def save(self, fall_id: str, progress: dict, owner: dict[str, str]) -> None:
         self.client.put_item(TableName=self.table_name, Item={
             "fall_id": {"S": fall_id},
             "updated_at": {"S": datetime.now(UTC).isoformat(timespec="seconds")},
             "progress": {"S": json.dumps(progress, ensure_ascii=False)},
+            **{name: {"S": value} for name, value in owner.items() if value},
         })
 
 
@@ -60,7 +63,8 @@ class FileAnswerStore:
         path = self._path(fall_id)
         return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
-    def save(self, fall_id: str, progress: dict) -> None:
+    def save(self, fall_id: str, progress: dict, owner: dict[str, str]) -> None:
+        """`owner` is not written: local runs have no login."""
         self.directory.mkdir(parents=True, exist_ok=True)
         self._path(fall_id).write_text(json.dumps(progress, ensure_ascii=False), encoding="utf-8")
 
@@ -84,12 +88,13 @@ def load_progress(fall_id: str) -> dict | None:
         return None
 
 
-def save_progress(fall_id: str, progress: dict) -> bool:
-    """False when the store fails; the caller tells the user that only the session holds the answers."""
+def save_progress(fall_id: str, progress: dict, owner: dict[str, str] | None = None) -> bool:
+    """False when the store fails; the caller tells the user that only the session holds the answers.
+    `owner` = {"email", "company"} of the signed-in account, empty without login."""
     if not is_fall_id(fall_id):
         return False
     try:
-        answer_store().save(fall_id, progress)
+        answer_store().save(fall_id, progress, owner or {})
         return True
     except Exception:  # noqa: BLE001 - any store error must not stop the survey
         log.exception("Fragebogen progress of %s could not be saved", fall_id)

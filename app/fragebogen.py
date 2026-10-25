@@ -219,6 +219,19 @@ def _open_fall(fall_id: str | None, progress: dict | None) -> None:
     st.session_state.fragebogen_missing = None
 
 
+def save_shown_answer() -> None:
+    """Stores the answer typed into the shown question without «Weiter»; «Abmelden» in the left column calls it
+    before the session is cleared."""
+    state = st.session_state
+    if state.page != FRAGEBOGEN or state.fragebogen_view != QUESTION or state.account is None:
+        return
+    steps = load_method_steps()
+    questions = questions_for(steps, required_keys(steps), question_sentences(steps))
+    shown = questions[min(state.fragebogen_index, len(questions) - 1)]
+    _save(shown, state.get(_widget_key(shown), ""))
+    _persist()
+
+
 def progress_label(index: int, questions: list[InputQuestion], answers: dict[str, str]) -> str:
     """"Frage 3 von 114 · 2 beantwortet"."""
     answered = sum(1 for question in questions if answers.get(question.key))
@@ -351,10 +364,12 @@ def _show(view: str) -> None:
 
 
 def _persist() -> None:
-    """Writes answers, position and view of this Fall to the answer store."""
+    """Writes answers, position and view of this Fall to the answer store, with the signed-in company as owner."""
     progress = {"answers": st.session_state.fragebogen_answers, "index": st.session_state.fragebogen_index,
                 "view": st.session_state.fragebogen_view}
-    st.session_state.fragebogen_saved = save_progress(st.session_state.fragebogen_fall_id, progress)
+    account = st.session_state.account
+    st.session_state.fragebogen_saved = save_progress(st.session_state.fragebogen_fall_id, progress,
+                                                      account.owner if account else None)
 
 
 def _save(question: InputQuestion, text: str) -> None:

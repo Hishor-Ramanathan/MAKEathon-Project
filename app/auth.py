@@ -46,6 +46,11 @@ class Account:
     company: str
     fall_id: str
 
+    @property
+    def owner(self) -> dict[str, str]:
+        """The attributes answer_store writes next to every item of this account."""
+        return {"email": self.email, "company": self.company}
+
 
 class CognitoAuth:
     """Sign-up and sign-in against the app client of the Cognito user pool."""

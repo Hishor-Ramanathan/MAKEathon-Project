@@ -263,9 +263,17 @@ class FakeDynamo:
 def test_dynamo_store_round_trips_the_progress_as_json():
     store = answer_store.DynamoAnswerStore("pythia-fragebogen", client=FakeDynamo())
     progress = {"answers": {"unternehmensinformationen": "Bergbahn, «Hotel»"}, "index": 3, "view": QUESTION}
-    store.save("a" * 32, progress)
+    store.save("a" * 32, progress, {})
     assert store.load("a" * 32) == progress
     assert store.load("b" * 32) is None
+
+
+def test_dynamo_item_names_the_company_that_owns_the_fall():
+    dynamo = FakeDynamo()
+    answer_store.DynamoAnswerStore("pythia-fragebogen", client=dynamo).save(
+        "a" * 32, {"answers": {}}, {"email": "info@hslu.ch", "company": "HSLU"})
+    item = dynamo.items["a" * 32]
+    assert (item["email"], item["company"]) == ({"S": "info@hslu.ch"}, {"S": "HSLU"})
 
 
 def test_a_failing_store_keeps_the_survey_going(survey, monkeypatch):

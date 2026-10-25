@@ -13,6 +13,7 @@ import streamlit as st
 from answer_store import load_progress, new_fall_id, save_progress
 from auth import Account, cognito_auth
 from backend import PythiaResult
+from fragebogen import save_shown_answer
 from session import CONVERSATION, LOGIN, go_to, sign_out
 
 LOCAL_TIME = ZoneInfo("Europe/Zurich")
@@ -78,8 +79,9 @@ def save_result(account: Account, messages: list[dict], result: PythiaResult) ->
         runs[old.id] = run_entry(old.id, old.art, result.antwort, result.is_demo, old.zeitpunkt)
     run = runs[state.current_run_id]
     saved_run = save_progress(run.id, {"art": run.art, "messages": messages, "answers": state.answers,
-                                       "antwort": result.antwort, "demo": result.is_demo})
-    saved_index = save_progress(index_key(account), {"durchgaenge": [asdict(item) for item in runs.values()]})
+                                       "antwort": result.antwort, "demo": result.is_demo}, account.owner)
+    saved_index = save_progress(index_key(account), {"durchgaenge": [asdict(item) for item in runs.values()]},
+                                account.owner)
     return saved_run and saved_index
 
 
@@ -95,7 +97,7 @@ def render_sidebar() -> None:
             st.button("Anmelden", type="primary", on_click=_sign_in, width="stretch")
             return
         st.caption(f"Angemeldet: {account.company} · {account.email}")
-        st.button("Abmelden", on_click=sign_out, width="stretch")
+        st.button("Abmelden", on_click=_sign_out, width="stretch")
         if not st.session_state.run_saved:
             st.warning(UNSAVED_NOTE)
         runs = list_runs(account)
@@ -125,6 +127,11 @@ def _open(run_id: str) -> None:
     st.session_state.run_art = item.get("art", "")
     st.session_state.pending_prompt = None
     go_to(CONVERSATION)
+
+
+def _sign_out() -> None:
+    save_shown_answer()
+    sign_out()
 
 
 def _sign_in() -> None:
