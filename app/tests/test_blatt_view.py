@@ -8,6 +8,7 @@ from streamlit.testing.v1 import AppTest
 
 import blatt_view
 import style
+from tests.demo_flow import load_gaw_demo
 from theme import tokens
 
 REPO = Path(__file__).resolve().parents[2]
@@ -170,8 +171,7 @@ def test_render_blatt_draws_every_typ_workshop_and_missing(antwort):
 def test_results_view_has_the_tab_bericht(monkeypatch):
     monkeypatch.setenv("PYTHIA_USE_MOCK", "1")
     app = AppTest.from_file("../app.py", default_timeout=TIMEOUT_S).run()
-    next(button for button in app.button if button.label == "Beispiel GA Weissenstein laden").click()
-    app.run()
+    load_gaw_demo(app)
     assert not app.exception
     assert "Bericht" in [tab.label for tab in app.tabs]
     assert any(expander.label == "1.1.6 Bewertung strategischer KI-Ziele" for expander in app.expander)

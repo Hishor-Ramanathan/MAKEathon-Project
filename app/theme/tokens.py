@@ -106,6 +106,20 @@ ROLE_STYLES = {
     "Manager:in": RoleStyle("MA", RED[500], GRAY[0]),
     "Softwareentwickler:in": RoleStyle("SE", BLUE[200], GRAY[800]),
 }
+# Lines of the Fahrplan metro map (Methoden-Fragebogen), one per level or design-thinking phase as in the
+# catalogue's overview, in FHNW colours; yellow stays the current station, so no line is yellow.
+METRO_LINES = {
+    "Unternehmensebene": BLUE[500],
+    "Prozessebene": ORANGE[500],
+    "Empathize": GREEN[500],
+    "Define": GREEN[400],
+    "Ideate": GREEN[300],
+    "Prototype": BLUE[300],
+    "Test": BLUE[400],
+    "Build": ORANGE[400],
+    "Run": RED[400],
+}
+METRO_CURRENT = YELLOW[500]
 PYTHIA_STYLE = RoleStyle("P", YELLOW[500], GRAY[800])
 UNKNOWN_ROLE_STYLE = RoleStyle("?", GRAY[200], GRAY[800])
 

@@ -64,3 +64,44 @@ summary), `fragebogen_answers` (key -> text), `fragebogen_variant`.
    boot script, so the deploy still reboots the instance instead of replacing it.
    Rejected: the table `pythia-sessions` of #36 (not created yet, owned by the runtime, keyed by
    session_id which changes on every reload).
+
+## Redesign after Jessey's review (25.10., 13:00)
+
+- **Start page: two entries.** «Quick-Check starten» (12 maturity questions) and «Vertiefte Variante
+  starten» (this Fragebogen, all 32 steps). The variant switch and the GAW start button are gone.
+- **Metro map as overview** (`app/metro_map.py`), shaped like the catalogue's Fahrplan overview: snake rows,
+  a hub per level and design-thinking phase, a station per step. Lines in FHNW colours
+  (`tokens.METRO_LINES`), yellow only for the station last worked on; answered stations are filled.
+  A click on a station or hub opens its first own question (`fragebogen.py::first_question_of`).
+  The click comes back through `st.components.v2` (Streamlit 1.66), so no page reload and no lost state.
+  Rejected: SVG links with `?schritt=` (full reload, live switch resets) and the pills of follow-up 1
+  (did not show the Fahrplan).
+- **Demo button in both modes.** Quick-Check: the R1 answers of GAW, then the last dimension, so
+  «Auswertung starten» still yields the Sollwert 2,2. Vertiefte Variante: `content/fragebogen_demo_gaw.json`,
+  only facts from the GAW Steckbrief (`demo_case.py`, `eval/testcases.csv` R1); every other input stays
+  empty. Rejected: invented answers for all 114 inputs.
+- The simplified-variant branch on the right of the catalogue's overview is left out: the Quick-Check is
+  the short path now.
+
+## Pflichtfragen and reset (25.10., Jessey's review of PR #74)
+
+- **Pflicht only for what every company has** (`content/fragebogen_pflicht.json`, one reason per input):
+  Unternehmensinformationen, Informationen zum aktuellen KI-Einsatz («bisher keiner» counts),
+  Bestehende Herausforderungen und Ziele, Übersicht bestehender Produkte und Services, Übersicht
+  bestehender Prozesse, Bestehende Systemlandschaft. Rejected as Pflicht: strategy/vision (many SMEs have
+  none written down), market data, budget, and every input that is the output of an earlier method step.
+- A Pflicht question shows «(Pflicht)», «Überspringen» is disabled, «Weiter» with an empty field keeps the
+  question and shows a hint. «Zurück» and «Zur Karte» stay open, so the map remains free to navigate; the
+  summary lists the missing Pflicht answers and «An Pythia übergeben» waits for them. Rejected: a disabled
+  «Weiter» (a text area only commits on blur, so the button would stay grey while the user types).
+- **«Von vorne beginnen»** on the map opens an `st.dialog` («Alle Angaben löschen?») with «Abbrechen» and
+  «Ja, alles löschen»; only the confirmation empties the answers, in the session and in the store.
+  The FHNW button rules in `fhnw.css` also name `[role="dialog"]`, because the dialog renders outside `.stApp`.
+
+## Question sentences (#78)
+
+- Every input reads as a short question with «Sie», at most 80 characters (`content/fragebogen_fragen.json`,
+  key = catalogue input name). The label shows the question, the help names the catalogue input; summary and
+  step lists show «Frage → Antwort». Loading fails when an input has no sentence or a sentence no input.
+- The Steckbrief for Pythia keeps the catalogue names: the agents and the ontology speak the catalogue's
+  terms. Rejected: renaming the inputs in `methodenkatalog_inputs.json` (that file mirrors the catalogue).

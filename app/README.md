@@ -46,6 +46,16 @@ instance role call `AdminConfirmSignUp` on that pool and passes `PYTHIA_USER_POO
 `?fall=` link works as before. To try the login locally, put both IDs from the Cognito console into `.env`
 (the workshop credentials cover the admin call).
 
+### Durchgänge (earlier runs)
+
+Signed in, every check is kept: `durchgaenge.py` saves Pythia's answer as a Durchgang (Quick-Check or Vertiefte
+Variante) when it arrives; a follow-up question updates the same Durchgang, «Auswertung starten» or «An Pythia
+übergeben» starts a new one. The left column (`st.sidebar`) on Quick-Check, Vertiefte Variante and conversation
+lists them newest first (date, Reifegrad Ø, Entscheid) and «Öffnen» shows an old result with its chat. Storage
+uses the same table as the Fragebogen: one index item per account and one item per Durchgang (chat and full
+result), so the instance role needs nothing new. A failed live call (demo answer as fallback) is not saved; not
+signed in, nothing is saved, and with login configured the column offers «Anmelden» (it returns to the check).
+
 ## Deploy to AWS
 
 On `main`, with Docker running, the workshop credentials and `PYTHIA_RUNTIME_ARN` exported:
@@ -93,7 +103,8 @@ the traceback goes to the log.
 | `conversation.py` | chat, payload for the runtime, progress display |
 | `backend.py` | `call_pythia(payload, use_mock)`: calls the Pythia runtime, with the demo fallback |
 | `voice.py` | `transcribe(wav)`: dictation with Amazon Transcribe |
-| `auth.py` | company accounts with Amazon Cognito: sign-up, sign-in, login page of the Fragebogen |
+| `auth.py` | company accounts with Amazon Cognito: sign-up, sign-in, login page |
+| `durchgaenge.py` | earlier runs of a signed-in company: save, list and reopen them in the left column |
 | `results.py` | key figures, tabs Reifegrad · Roadmap · Business Case · Entscheid, sources |
 | `blatt_view.py` | Methodenblätter (tab «Bericht»): matrix, raster, tabelle, graph, abfolge drawn from `content/vorlagen.json`; how agents fill them: `agents/README.md` «Methodenblätter» |
 | `pdf_export.py` | summary page, communication sheets (Methodenkatalog 1.2.4 and 1.3.3.6) |

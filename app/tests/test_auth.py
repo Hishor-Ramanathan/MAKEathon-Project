@@ -7,6 +7,7 @@ from streamlit.testing.v1 import AppTest
 import answer_store
 import auth
 from auth import Account, AuthError, CognitoAuth
+from fragebogen import MAP, QUESTION
 
 APP = "../app.py"
 TIMEOUT_S = 30
@@ -92,7 +93,7 @@ def start_survey(**query) -> AppTest:
     app = AppTest.from_file(APP, default_timeout=TIMEOUT_S)
     app.query_params.update(query)
     app.run()
-    next(button for button in app.button if button.label == "Methoden-Fragebogen starten").click()
+    next(button for button in app.button if button.label == "Vertiefte Variante starten").click()
     return app.run()
 
 
@@ -108,14 +109,21 @@ def test_the_survey_asks_for_a_login_first_and_saves_under_the_account(login_on)
     assert not app.exception
     assert not app.text_area  # no question before the login
     app = sign_in(app)
-    assert app.text_area[0].label == "Unternehmensinformationen"
+    assert app.session_state.fragebogen_view == MAP
+    app.session_state.fragebogen_view = QUESTION  # what a click on station 1.1.1 does
+    app.run()
     app.text_area[0].input("Bergbahn mit Hotel")
     next(button for button in app.button if button.label == "Weiter").click()
     app.run()
     assert answer_store.load_progress(SUB.replace("-", ""))["answers"]
 
-    again = sign_in(start_survey())  # next session, same company
-    assert again.text_area[0].label == "Unternehmensstrategie, Vision und Mission"
+    again = sign_in(start_survey())  # next session, same company: back on the question it left
+    assert again.text_area[0].label == "Wohin will Ihr Unternehmen in den nächsten Jahren?"
+
+    next(button for button in again.button if button.label == "Abmelden").click()
+    again.run()
+    assert again.session_state.fragebogen_view == MAP
+    assert again.session_state.fragebogen_answers == {}
 
 
 def test_with_login_on_a_fall_link_opens_nothing(login_on):
