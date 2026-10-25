@@ -101,6 +101,7 @@ class AgentTask:
     stufe: int
     rolle: str = ""
     liefert: tuple[str, ...] = ()
+    schritte: tuple[str, ...] = ()  # Methodenschritte this call works on; empty for helper calls
 
 
 @dataclass(frozen=True)
@@ -139,7 +140,8 @@ def load_roles(path: Path | None = None) -> dict[str, Role]:
 def load_data_flow(path: Path | None = None) -> DataFlow:
     raw = json.loads((path or STEPS_PATH).read_text(encoding="utf-8"))
     tasks = {item["name"]: AgentTask(item["name"], tuple(item.get("braucht") or ()), int(item.get("stufe") or 0),
-                                     item.get("rolle", ""), tuple(item.get("liefert") or ()))
+                                     item.get("rolle", ""), tuple(item.get("liefert") or ()),
+                                     tuple(item.get("schritte") or ()))
              for item in raw.get("aufgaben") or [] if item.get("name")}
     artefacts = {item["name"]: Artefact(item["name"], item.get("schritt", ""), item.get("beschreibung", ""))
                  for item in raw.get("artefakte") or [] if item.get("name")}
