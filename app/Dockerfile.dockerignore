@@ -1,0 +1,9 @@
+# BuildKit reads this file for app/Dockerfile; the context is the repo root, so allow-list.
+**
+!app
+!content
+app/.env*
+!app/.env.example
+app/.streamlit/secrets.toml
+app/tests
+**/__pycache__

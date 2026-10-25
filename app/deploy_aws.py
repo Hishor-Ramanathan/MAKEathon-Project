@@ -1,0 +1,204 @@
+"""Deploy the Streamlit frontend to AWS: one EC2 instance serving the app on port 80. Safe to re-run.
+
+    python app/deploy_aws.py
+
+Run from a checkout of main. Needs Docker, the workshop AWS credentials in the shell and PYTHIA_RUNTIME_ARN.
+A re-run pushes a new image and reboots the instance, which pulls the image on every boot, so the URL stays.
+The instance is replaced only when its settings (runtime ARN, start mode) change.
+"""
+import base64
+import json
+import os
+import subprocess
+import time
+import urllib.request
+from pathlib import Path
+
+import boto3
+from botocore.exceptions import ClientError
+
+REGION = os.environ.get("AWS_REGION", "us-east-1")
+REPO_ROOT = Path(__file__).resolve().parents[1]
+NAME = "pythia-frontend"  # ECR repository, IAM role and instance profile, security group, instance tag
+TAGS = [{"Key": "team", "Value": "pythia"}]
+AMI_PARAMETER = "/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64"
+INSTANCE_TYPE = "t3.small"
+LIVE_STATES = ["pending", "running"]
+
+EC2_TRUST_POLICY = {
+    "Version": "2012-10-17",
+    "Statement": [{"Effect": "Allow", "Principal": {"Service": "ec2.amazonaws.com"}, "Action": "sts:AssumeRole"}],
+}
+
+
+def main() -> None:
+    runtime_arn = os.environ.get("PYTHIA_RUNTIME_ARN")
+    if not runtime_arn:
+        raise SystemExit("PYTHIA_RUNTIME_ARN is missing: export it (value in app/.env)")
+    image, repository_arn = push_image(boto3.client("ecr", region_name=REGION))
+    ensure_instance_profile(boto3.client("iam"), instance_policy(repository_arn, runtime_arn))
+    ec2 = boto3.client("ec2", region_name=REGION)
+    url = deploy_instance(ec2, ensure_security_group(ec2), user_data(image, runtime_arn))
+    print(f"{NAME}: {url}")
+
+
+def push_image(ecr) -> tuple[str, str]:
+    """Build app/Dockerfile from the repo root and push it as :latest; returns image URI and repository ARN."""
+    try:
+        repository = ecr.create_repository(repositoryName=NAME, tags=TAGS)["repository"]
+    except ecr.exceptions.RepositoryAlreadyExistsException:
+        repository = ecr.describe_repositories(repositoryNames=[NAME])["repositories"][0]
+    image = f"{repository['repositoryUri']}:latest"
+    token = ecr.get_authorization_token()["authorizationData"][0]["authorizationToken"]
+    user, password = base64.b64decode(token).decode().split(":", 1)
+    _docker("login", "-u", user, "--password-stdin", image.split("/")[0], stdin=password)
+    _docker("build", "--platform", "linux/amd64", "-f", "app/Dockerfile", "-t", image, ".")
+    _docker("push", image)
+    return image, repository["repositoryArn"]
+
+
+def _docker(*args: str, stdin: str | None = None) -> None:
+    subprocess.run(["docker", *args], cwd=REPO_ROOT, input=stdin, text=True, check=True)
+
+
+def instance_policy(repository_arn: str, runtime_arn: str) -> dict:
+    """The instance may pull its image and call the Pythia runtime, nothing else."""
+    return {
+        "Version": "2012-10-17",
+        "Statement": [
+            {"Effect": "Allow", "Action": "ecr:GetAuthorizationToken", "Resource": "*"},
+            {"Effect": "Allow", "Action": ["ecr:BatchGetImage", "ecr:GetDownloadUrlForLayer"],
+             "Resource": repository_arn},
+            {"Effect": "Allow", "Action": "bedrock-agentcore:InvokeAgentRuntime",
+             "Resource": [runtime_arn, f"{runtime_arn}/*"]},
+        ],
+    }
+
+
+def ensure_instance_profile(iam, policy: dict) -> None:
+    try:
+        iam.create_role(RoleName=NAME, AssumeRolePolicyDocument=json.dumps(EC2_TRUST_POLICY), Tags=TAGS)
+    except iam.exceptions.EntityAlreadyExistsException:
+        pass
+    # Idempotent, so always run: picks up a changed runtime ARN.
+    iam.put_role_policy(RoleName=NAME, PolicyName=NAME, PolicyDocument=json.dumps(policy))
+    try:
+        iam.create_instance_profile(InstanceProfileName=NAME, Tags=TAGS)
+    except iam.exceptions.EntityAlreadyExistsException:
+        pass
+    if not iam.get_instance_profile(InstanceProfileName=NAME)["InstanceProfile"]["Roles"]:
+        iam.add_role_to_instance_profile(InstanceProfileName=NAME, RoleName=NAME)
+
+
+def ensure_security_group(ec2) -> str:
+    """HTTP from anywhere: the app is a public demo, AWS access stays behind the instance role."""
+    groups = ec2.describe_security_groups(Filters=[{"Name": "group-name", "Values": [NAME]}])["SecurityGroups"]
+    if groups:
+        return groups[0]["GroupId"]
+    vpc = ec2.describe_vpcs(Filters=[{"Name": "is-default", "Values": ["true"]}])["Vpcs"][0]["VpcId"]
+    group = ec2.create_security_group(GroupName=NAME, Description="Pythia frontend HTTP", VpcId=vpc)["GroupId"]
+    ec2.authorize_security_group_ingress(GroupId=group, IpPermissions=[
+        {"IpProtocol": "tcp", "FromPort": 80, "ToPort": 80, "IpRanges": [{"CidrIp": "0.0.0.0/0"}]}])
+    return group
+
+
+def user_data(image: str, runtime_arn: str) -> str:
+    """Boot script: a systemd unit that logs in to ECR and pulls the latest image on every start."""
+    registry = image.split("/")[0]
+    use_mock = os.environ.get("PYTHIA_USE_MOCK", "1")  # start value of the header switch, 1 = demo mode
+    return f"""#!/bin/bash
+dnf install -y docker
+cat > /etc/systemd/system/{NAME}.service <<'UNIT'
+[Unit]
+Description=Pythia frontend, pulls the latest image on every start
+After=docker.service network-online.target
+Requires=docker.service
+Wants=network-online.target
+
+[Service]
+ExecStartPre=/bin/sh -c 'aws ecr get-login-password --region {REGION} | docker login -u AWS --password-stdin {registry}'
+ExecStartPre=/usr/bin/docker pull {image}
+ExecStartPre=-/usr/bin/docker rm -f {NAME}
+ExecStart=/usr/bin/docker run --name {NAME} -p 80:8501 -e AWS_REGION={REGION} -e PYTHIA_RUNTIME_ARN={runtime_arn} \\
+  -e PYTHIA_USE_MOCK={use_mock} {image}
+Restart=always
+RestartSec=5
+TimeoutStartSec=300
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+systemctl daemon-reload
+systemctl enable --now docker {NAME}
+"""
+
+
+def deploy_instance(ec2, security_group: str, script: str) -> str:
+    """Reboot the instance whose boot script matches, else launch a new one; stale ones are terminated."""
+    instances = [instance for reservation in ec2.describe_instances(Filters=[
+        {"Name": "tag:Name", "Values": [NAME]}, {"Name": "instance-state-name", "Values": LIVE_STATES},
+    ])["Reservations"] for instance in reservation["Instances"]]
+    current = next((i["InstanceId"] for i in instances if _boot_script(ec2, i["InstanceId"]) == script), None)
+    if current:
+        url = _url(ec2, current)
+        ec2.reboot_instances(InstanceIds=[current])
+        if not _wait_for_health(url, healthy=False, timeout_s=120):  # else the old container passes the check below
+            raise SystemExit(f"{current} did not go down after the reboot, nothing deployed")
+    else:
+        current = _launch(ec2, security_group, script)
+        url = _url(ec2, current)
+    if not _wait_for_health(url, healthy=True, timeout_s=600):
+        raise SystemExit(f"{url} not healthy after 10 min, check the instance's console output")
+    # Only now: a failed replacement leaves the old instance serving.
+    stale = [i["InstanceId"] for i in instances if i["InstanceId"] != current]
+    if stale:
+        ec2.terminate_instances(InstanceIds=stale)
+    return url
+
+
+def _boot_script(ec2, instance_id: str) -> str:
+    value = ec2.describe_instance_attribute(InstanceId=instance_id, Attribute="userData")["UserData"].get("Value")
+    return base64.b64decode(value).decode() if value else ""
+
+
+def _launch(ec2, security_group: str, script: str) -> str:
+    ami = boto3.client("ssm", region_name=REGION).get_parameter(Name=AMI_PARAMETER)["Parameter"]["Value"]
+    # A freshly created instance profile takes a few seconds before EC2 accepts it.
+    for attempt in range(10):
+        try:
+            instance = ec2.run_instances(
+                ImageId=ami, InstanceType=INSTANCE_TYPE, MinCount=1, MaxCount=1,
+                SecurityGroupIds=[security_group], IamInstanceProfile={"Name": NAME}, UserData=script,
+                MetadataOptions={"HttpTokens": "required", "HttpPutResponseHopLimit": 2},  # 2 hops: from the container
+                TagSpecifications=[{"ResourceType": "instance", "Tags": [{"Key": "Name", "Value": NAME}, *TAGS]}],
+            )["Instances"][0]["InstanceId"]
+            break
+        except ClientError as error:
+            if "iamInstanceProfile" not in str(error) or attempt == 9:
+                raise
+            time.sleep(3)
+    ec2.get_waiter("instance_running").wait(InstanceIds=[instance])
+    return instance
+
+
+def _url(ec2, instance_id: str) -> str:
+    instance = ec2.describe_instances(InstanceIds=[instance_id])["Reservations"][0]["Instances"][0]
+    return f"http://{instance['PublicDnsName']}"
+
+
+def _wait_for_health(url: str, healthy: bool, timeout_s: int) -> bool:
+    deadline = time.monotonic() + timeout_s
+    while time.monotonic() < deadline:
+        try:
+            with urllib.request.urlopen(f"{url}/_stcore/health", timeout=5) as response:
+                is_healthy = response.status == 200
+        except OSError:
+            is_healthy = False
+        if is_healthy == healthy:
+            return True
+        time.sleep(5)
+    return False
+
+
+if __name__ == "__main__":
+    main()
