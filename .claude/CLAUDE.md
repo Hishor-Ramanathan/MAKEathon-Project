@@ -77,5 +77,6 @@ live in the team's Google Sheet (ID `1qAXli7WYAo0oeMKXh0W0G7WC2py9XbMVPvP2IVibEX
   - tools: `python tools/deploy.py && python tools/smoke_gateway.py` (first time also `python tools/create_gateway.py`, see `tools/README.md`)
   - eval: `python eval/run_eval.py` (needs `PYTHIA_RUNTIME_ARN`)
   - frontend: `(cd app && streamlit run app.py)`; demo mode without AWS via `PYTHIA_USE_MOCK=1` (see `app/README.md`)
+  - frontend on AWS: `python app/deploy_aws.py` (Docker + `PYTHIA_RUNTIME_ARN`; prints the URL)
 - **Test:** `python -m pytest tools eval app -q` (install: `pip install -r requirements-dev.txt`)
 - **Lint:** `ruff check tools eval app` (config: `ruff.toml`)
