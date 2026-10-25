@@ -11,7 +11,7 @@ import streamlit as st
 import style
 from answer_store import load_progress, new_fall_id, save_progress
 from metro_map import map_nodes, render_metro_map
-from session import CONVERSATION, FRAGEBOGEN, go_to
+from session import CONVERSATION, FRAGEBOGEN, START, go_to
 
 CONTENT_DIR = Path(__file__).resolve().parent.parent / "content"
 INPUTS_PATH = CONTENT_DIR / "methodenkatalog_inputs.json"
@@ -192,6 +192,7 @@ def progress_label(index: int, questions: list[InputQuestion], answers: dict[str
 
 def _render_map(steps: list[MethodStep], questions: list[InputQuestion], index: int) -> None:
     answers = st.session_state.fragebogen_answers
+    st.button("Zur Startseite", on_click=go_to, args=(START,))
     st.markdown(style.eyebrow("Fahrplan") + f'<p class="fhnw-lead">{escape(INTRO)}</p>', unsafe_allow_html=True)
     demo_column, summary_column, reset_column, _ = st.columns([1.3, 1.4, 1.1, 0.6])
     demo_column.button(DEMO_LABEL, on_click=_fill_demo, args=(questions,), width="stretch")

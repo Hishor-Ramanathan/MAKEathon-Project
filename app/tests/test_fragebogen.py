@@ -130,6 +130,11 @@ def test_in_depth_variant_opens_on_the_map(survey):
     assert {fragebogen.DEMO_LABEL, "Übersicht und an Pythia übergeben"} <= {button.label for button in survey.button}
 
 
+def test_the_map_leads_back_to_the_start_page(survey):
+    survey = click(survey, "Zur Startseite")
+    assert survey.title[0].value == "Ihr Navi für die KI-Einführung"
+
+
 def test_an_optional_question_may_stay_empty(survey):
     survey = open_question(survey, OPTIONAL)
     assert survey.text_area[0].label == "Desk Research über das Unternehmen"
