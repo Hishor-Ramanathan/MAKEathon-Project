@@ -73,3 +73,16 @@ def test_user_pool_and_client_are_created_once_and_reused():
         stubber.add_response("describe_user_pool", {"UserPool": {"Arn": POOL_ARN}})
         assert deploy_aws.ensure_user_pool(cognito) == ("us-east-1_pool", POOL_ARN, "abc123client")
         stubber.assert_no_pending_responses()
+
+
+def test_demo_account_survives_a_re_run_and_gets_a_permanent_password():
+    cognito = boto3.client("cognito-idp", region_name="us-east-1", aws_access_key_id="x", aws_secret_access_key="x")
+    pool = {"UserPoolId": "us-east-1_pool"}
+    user = {**pool, "Username": deploy_aws.DEMO_EMAIL}
+    with Stubber(cognito) as stubber:
+        stubber.add_client_error("admin_create_user", "UsernameExistsException")
+        stubber.add_response("admin_set_user_password", {}, {**user, "Password": "secret-123", "Permanent": True})
+        stubber.add_client_error("create_group", "GroupExistsException")
+        stubber.add_response("admin_add_user_to_group", {}, {**user, "GroupName": "admin"})
+        deploy_aws.ensure_demo_account(cognito, "us-east-1_pool", "secret-123")
+        stubber.assert_no_pending_responses()

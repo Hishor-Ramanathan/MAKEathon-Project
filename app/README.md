@@ -46,6 +46,11 @@ instance role call `AdminConfirmSignUp` on that pool and passes `PYTHIA_USER_POO
 `?fall=` link works as before. To try the login locally, put both IDs from the Cognito console into `.env`
 (the workshop credentials cover the admin call).
 
+**Demo login:** a fixed company account for pitches, in the Cognito group `admin` (the app does not branch on
+the group yet). Create it, or reset its password, without a redeploy:
+`PYTHIA_DEMO_PASSWORD=... python app/deploy_aws.py --demo-login`. A full deploy with `PYTHIA_DEMO_PASSWORD` set
+does the same. The password lives only in the shell, never in the repo.
+
 ### Durchgänge (earlier runs)
 
 Signed in, every check is kept: `durchgaenge.py` saves Pythia's answer as a Durchgang (Quick-Check or Vertiefte
@@ -85,6 +90,7 @@ terminate the instance after the event.
 | `PYTHIA_USE_MOCK` | start value of the header switch: `1` demo mode (`mock_output.json`, no AWS call), `0` live runtime |
 | `PYTHIA_TIMEOUT_S` | read timeout of the runtime call, default 300 |
 | `PYTHIA_USER_POOL_ID`, `PYTHIA_USER_POOL_CLIENT_ID` | Cognito user pool and app client of the company login; empty = Fragebogen without login |
+| `PYTHIA_DEMO_EMAIL`, `PYTHIA_DEMO_COMPANY`, `PYTHIA_DEMO_PASSWORD` | demo login for `deploy_aws.py` (defaults `demo@pythia.ch`, `Demo AG`; no password = no demo login) |
 | `AWS_REGION` | default `us-east-1` |
 
 **Demo mode and failures:** the header switch «Live-Runtime» decides per session. It starts on demo mode
