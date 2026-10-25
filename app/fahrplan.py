@@ -61,6 +61,7 @@ class Step:
     nachfolger: str
     pythia_aufgabe: str = ""  # agent task of the data flow (#57); empty = workshop only or older pythia.json
     liefert: tuple[str, ...] = ()
+    vorbedingung: str = ""
 
     def roles(self, variant: str) -> tuple[str, ...]:
         return self.rollen_vereinfacht if variant == SIMPLIFIED else self.rollen_vertieft
@@ -111,6 +112,13 @@ class DataFlow:
     @property
     def stufen(self) -> int:
         return max((task.stufe for task in self.tasks.values()), default=0)
+
+    def supplier_of(self, artefact: str) -> AgentTask | None:
+        """The task that delivers the artefact; None for inputs such as the Steckbrief."""
+        return next((task for task in self.tasks.values() if artefact in task.liefert), None)
+
+    def consumers_of(self, artefact: str) -> list[AgentTask]:
+        return [task for task in self.tasks.values() if artefact in task.braucht]
 
 
 def load_steps(path: Path | None = None) -> list[Step]:
@@ -323,4 +331,5 @@ def _step(item: dict) -> Step:
         rollen_vereinfacht=tuple(item.get("rollen_vereinfacht") or ()),
         rollen_vertieft=tuple(item.get("rollen_vertieft") or ()), pythia_rolle=item.get("pythia_rolle") or "",
         vorgaenger=single(item.get("vorgaenger")), nachfolger=single(item.get("nachfolger")),
-        pythia_aufgabe=item.get("pythia_aufgabe") or "", liefert=tuple(item.get("liefert") or ()))
+        pythia_aufgabe=item.get("pythia_aufgabe") or "", liefert=tuple(item.get("liefert") or ()),
+        vorbedingung=item.get("vorbedingung") or "")
