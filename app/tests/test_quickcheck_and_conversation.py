@@ -1,4 +1,6 @@
+import csv
 import json
+from pathlib import Path
 
 import pytest
 
@@ -10,7 +12,8 @@ from conversation import (
     steckbrief,
     waiting_markup,
 )
-from quickcheck import dimensions_in_order, load_questions, quickcheck_payload
+from demo_case import QUICKCHECK_ANSWERS
+from quickcheck import answers_from_payload, dimensions_in_order, load_questions, quickcheck_payload
 
 
 def test_content_file_has_two_questions_for_each_of_six_dimensions():
@@ -79,3 +82,23 @@ def test_waiting_view_shows_spinner_and_marks_the_current_step():
     assert markup.count("fhnw-steps__item is-done") == 2
     current = markup.split('aria-current="step"')[1]
     assert current.split("</li>")[0].endswith('<span class="fhnw-steps__label">Empfehlung</span>')
+
+
+def test_answers_from_payload_is_the_inverse_of_the_payload():
+    questions = load_questions()
+    answers = answers_from_payload(questions, QUICKCHECK_ANSWERS)
+    assert len(answers) == len(questions)
+    assert quickcheck_payload(questions, answers) == QUICKCHECK_ANSWERS
+
+
+def test_answers_from_payload_names_a_dimension_with_the_wrong_count():
+    with pytest.raises(ValueError, match="Governance: 1 values for 2 questions"):
+        answers_from_payload(load_questions(), {**QUICKCHECK_ANSWERS, "Governance": [1]})
+
+
+def test_demo_answers_are_those_of_eval_case_r1():
+    """Same answers as the eval, so the demo can be compared with the Sollwert of R1."""
+    path = Path(__file__).resolve().parents[2] / "eval" / "testcases.csv"
+    rows = csv.DictReader(path.read_text(encoding="utf-8-sig").splitlines())
+    r1 = next(row for row in rows if row["id"] == "R1")
+    assert json.loads(r1["quickcheck_annahme"]) == QUICKCHECK_ANSWERS
