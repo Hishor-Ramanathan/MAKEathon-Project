@@ -12,6 +12,7 @@ Local:  python pythia.py "Steckbrief ..."
 Deploy: agentcore deploy (config in .bedrock_agentcore.yaml)
 """
 import json
+import logging
 import sys
 import time
 
@@ -19,7 +20,7 @@ from bedrock_agentcore.runtime import BedrockAgentCoreApp
 from pydantic import BaseModel, Field
 from strands import Agent
 
-from models import knowledge_tools, model, prompt
+from models import check_input, knowledge_tools, model, prompt
 from schema import BusinessCase, Dimension, Kosten, PythiaOutput, Quelle, Reifegrad, RoadmapEintrag
 from tools_stub import DIMENSIONEN, kg_query, maturity_score_logic, prioritize, roi_calc
 
@@ -150,7 +151,14 @@ def invoke(payload: dict) -> dict:
     eingabe = (payload.get("prompt") or "").strip()
     if not eingabe:
         return {"error": "Feld 'prompt' fehlt oder ist leer."}
-    return beraten(eingabe, payload.get("quickcheck")).model_dump()
+    try:
+        sperre = check_input(eingabe)
+        if sperre:
+            return {"error": f"Guardrail: {sperre}"}
+        return beraten(eingabe, payload.get("quickcheck")).model_dump()
+    except Exception as e:  # noqa: BLE001 - the app shows the message instead of a bare HTTP 500
+        logging.exception("Pythia-Lauf fehlgeschlagen")
+        return {"error": f"Pythia konnte die Anfrage nicht abschliessen ({type(e).__name__}: {e})"}
 
 
 if __name__ == "__main__":
