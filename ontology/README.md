@@ -7,9 +7,9 @@ Quelle: KI-4-KMU-Methodenkatalog, Entwurf 08.05.2026, 32 Onepager (1.1.1 bis 3.1
 | Datei | Inhalt |
 |---|---|
 | `methode.json` | aus dem Katalog extrahiert: pro Schritt Titel, Phase, Ebene, Design-Thinking-Phase, Kurzbeschreibung, Vorbedingung, Leitfragen, Seite, vereinfacht/vertieft |
-| `build.py` | baut `pythia.ttl` (OWL, 717 Tripel) und `agents/data/pythia.json` (Knotenliste für `kg_query`) |
+| `build.py` | baut `pythia.ttl` (OWL, 717 Tripel) und `pythia.json` (Knotenliste für `kg_query`; Kopie in `agents/data/`, weil AgentCore nur `agents/` paketiert) |
 | `kompetenzfragen.py` | 5 SPARQL-Kompetenzfragen, alle müssen ein Ergebnis liefern |
-| `pythia.ttl`, `agents/data/pythia.json` | erzeugt, nicht von Hand ändern |
+| `pythia.ttl`, `pythia.json`, `agents/data/pythia.json` | erzeugt, nicht von Hand ändern |
 
 Klassen: Methodenstruktur (Schritt, Phase, Ebene, Rolle), BMM4AI (Influencer, Assessment, AIVision, Goal, Objective, Strategy mit judges, affectsAchievementOf, quantifies, channelsEffortsTowards), Design-Artefakte (Produkt mit BCG-Quadrant, Capability, Anwendungsoption, Kriterium, Prozess, Wissensaufgabe, Potenzial, Ziel mit BSC-Perspektive, KPI, Quadrant der Wert-Aufwand-Matrix, Umsetzungstyp, Risiko, Mitigation) und die Pythia-Erweiterung Reifegraddimension.
 

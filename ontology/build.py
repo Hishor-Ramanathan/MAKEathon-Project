@@ -2,7 +2,8 @@
 
 Outputs:
 - pythia.ttl            OWL/RDF ontology (classes, relations, all method steps as individuals)
-- ../agents/data/pythia.json  node list for the kg_query tool, packaged with the AgentCore Runtime
+- pythia.json           node list for kg_query: the Lambda (tools/kg_query.py) reads this one
+- ../agents/data/pythia.json  same file for the agent's local kg_query; AgentCore only packages agents/
 
 python build.py && python kompetenzfragen.py
 """
@@ -145,10 +146,9 @@ def build():
               "vorgaenger": s["vorgaenger"], "nachfolger": s["nachfolger"]} for s in steps]
     data = {"quelle": "KI-4-KMU-Methodenkatalog, Entwurf 08.05.2026 (FHNW); Seiten = PDF-Seiten",
             "kriterien_1_1_6": KRITERIEN, "knoten": nodes}
-    target = HERE.parent / "agents" / "data"
-    target.mkdir(exist_ok=True)
-    (target / "pythia.json").write_text(json.dumps(data, ensure_ascii=False, indent=1),
-                                        encoding="utf-8", newline="\n")
+    (HERE.parent / "agents" / "data").mkdir(exist_ok=True)
+    for path in (HERE / "pythia.json", HERE.parent / "agents" / "data" / "pythia.json"):
+        path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
     print(f"{len(g)} Tripel, {len(nodes)} Schritte")
 
 
