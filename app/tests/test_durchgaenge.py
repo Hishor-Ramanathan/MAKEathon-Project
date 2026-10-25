@@ -95,7 +95,7 @@ def test_the_vertiefte_variante_is_its_own_kind_of_durchgang(login_on):
     app.run()
     next(button for button in app.button if button.label == "Demo: GA Weissenstein ausfüllen").click()
     app.run()
-    next(button for button in app.button if button.label == "Übersicht und an Pythia übergeben").click()
+    next(button for button in app.button if button.label == "Übersicht an Pythia übergeben").click()
     app.run()
     next(button for button in app.button if button.label == "An Pythia übergeben").click()
     app.run()
