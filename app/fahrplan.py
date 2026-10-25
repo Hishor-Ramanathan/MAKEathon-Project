@@ -1,5 +1,6 @@
 """Tab «Fahrplan & Rollen»: the Fahrplan of the KI-4-KMU method, the steps Pythia covered for this case and the
-roles the catalogue asks for per step (data from #42: ontology/pythia.json and ontology/rollen.json)."""
+roles the catalogue asks for per step (data from #42: ontology/pythia.json and ontology/rollen.json) and, per step,
+the agent task of the Pythia-Team with the artefacts it gets and delivers (data flow from #57)."""
 import json
 import re
 from dataclasses import dataclass
@@ -26,6 +27,7 @@ VARIANT_SENTENCES = {
 }
 DESIGN_THINKING_PHASES = ("Empathize", "Define", "Ideate", "Prototype", "Test")
 ROLE_ORDER = tuple(tokens.ROLE_STYLES)  # catalogue order, p. 4
+WORKSHOP_ONLY = "Kein Pythia-Agent zuständig, nur im Workshop: diesen Schritt bearbeitet das KMU selbst."
 ROLES_NOTE = ("Rollen laut KI-4-KMU-Methodenkatalog (Entwurf 08.05.2026). Pythia übernimmt in der vereinfachten "
               "Variante die Moderation, die Rollen zeigen, welche Perspektiven ein Schritt verlangt.")
 MISSING_DATA_NOTE = ("Der Fahrplan braucht die Rollen pro Methodenschritt aus M52 (PR #43). Sie sind in diesem "
@@ -57,6 +59,8 @@ class Step:
     pythia_rolle: str  # role of the Pythia-Team that handles the step; empty = workshop only
     vorgaenger: str
     nachfolger: str
+    pythia_aufgabe: str = ""  # agent task of the data flow (#57); empty = workshop only or older pythia.json
+    liefert: tuple[str, ...] = ()
 
     def roles(self, variant: str) -> tuple[str, ...]:
         return self.rollen_vereinfacht if variant == SIMPLIFIED else self.rollen_vertieft
@@ -81,6 +85,32 @@ class Role:
     quelle: str
 
 
+@dataclass(frozen=True)
+class Artefact:
+    name: str
+    schritt: str  # step that produces it; empty = input (Steckbrief, QuickCheck)
+    beschreibung: str
+
+
+@dataclass(frozen=True)
+class AgentTask:
+    """One agent call of a Pythia role: it gets only the artefacts in braucht."""
+    name: str
+    braucht: tuple[str, ...]
+    stufe: int
+
+
+@dataclass(frozen=True)
+class DataFlow:
+    """Tasks and artefacts of ontology/pythia.json; both empty for a file older than #57."""
+    tasks: dict[str, AgentTask]
+    artefacts: dict[str, Artefact]
+
+    @property
+    def stufen(self) -> int:
+        return max((task.stufe for task in self.tasks.values()), default=0)
+
+
 def load_steps(path: Path | None = None) -> list[Step]:
     """Steps in Fahrplan order; MethodDataMissing while the file lacks the role fields."""
     raw = json.loads((path or STEPS_PATH).read_text(encoding="utf-8"))["knoten"]
@@ -94,6 +124,15 @@ def load_roles(path: Path | None = None) -> dict[str, Role]:
     raw = json.loads((path or ROLES_PATH).read_text(encoding="utf-8"))
     return {item["name"]: Role(item["name"], item["kuerzel"], item["kurz"], tuple(item["verantwortlichkeiten"]),
                                tuple(item["aufgaben"]), item.get("quelle", "")) for item in raw}
+
+
+def load_data_flow(path: Path | None = None) -> DataFlow:
+    raw = json.loads((path or STEPS_PATH).read_text(encoding="utf-8"))
+    tasks = {item["name"]: AgentTask(item["name"], tuple(item.get("braucht") or ()), int(item.get("stufe") or 0))
+             for item in raw.get("aufgaben") or []}
+    artefacts = {item["name"]: Artefact(item["name"], item.get("schritt", ""), item.get("beschreibung", ""))
+                 for item in raw.get("artefakte") or []}
+    return DataFlow(tasks, artefacts)
 
 
 def in_fahrplan_order(steps: list[Step]) -> list[Step]:
@@ -147,7 +186,7 @@ def team_contribution(antwort: dict, role: str) -> str:
 
 def render_fahrplan(antwort: dict) -> None:
     try:
-        steps, roles = load_steps(), load_roles()
+        steps, roles, flow = load_steps(), load_roles(), load_data_flow()
     except (OSError, KeyError, ValueError, MethodDataMissing):
         st.info(MISSING_DATA_NOTE)
         return
@@ -165,7 +204,7 @@ def render_fahrplan(antwort: dict) -> None:
     chosen = st.selectbox("Schritt auswählen", list(by_id), index=default, key="fahrplan_step",
                           format_func=lambda step_id: f"{step_id} · {by_id[step_id].titel}")
     step = by_id[chosen]
-    st.markdown(step_markup(step, recommended, variant, antwort), unsafe_allow_html=True)
+    st.markdown(step_markup(step, recommended, variant, antwort, flow), unsafe_allow_html=True)
     st.markdown(roles_markup(step, roles, variant), unsafe_allow_html=True)
     if variant == IN_DEPTH:
         st.markdown(style.eyebrow("Wen braucht Ihr KMU in den Workshops?")
@@ -186,7 +225,7 @@ def fahrplan_markup(steps: list[Step], recommended: set[str], variant: str) -> s
     return f'<div class="fhnw-fahrplan">{sections}</div>'
 
 
-def step_markup(step: Step, recommended: set[str], variant: str, antwort: dict) -> str:
+def step_markup(step: Step, recommended: set[str], variant: str, antwort: dict, flow: DataFlow) -> str:
     fahrplan_title = (f'<p class="fhnw-small">Im Fahrplan: «{escape(step.titel_fahrplan)}»</p>'
                       if step.titel_fahrplan and step.titel_fahrplan != step.titel else "")
     questions = "".join(f"<li>{escape(question)}</li>" for question in step.leitfragen)
@@ -196,7 +235,7 @@ def step_markup(step: Step, recommended: set[str], variant: str, antwort: dict) 
         owner = (f'{style.role_avatar(step.pythia_rolle)}<span>zuständig im Pythia-Team: '
                  f'<strong>{escape(step.pythia_rolle)}</strong></span>')
     else:
-        owner = "<span>Kein Pythia-Agent zuständig: diesen Schritt macht das KMU im Workshop.</span>"
+        owner = f"<span>{escape(WORKSHOP_ONLY)}</span>"
     contribution = team_contribution(antwort, step.pythia_rolle) if step.pythia_rolle else ""
     contribution_html = (f'<p class="fhnw-fahrplan__contribution"><strong>Beitrag im Pythia-Team:</strong> '
                          f'{escape(contribution)}</p>' if contribution else "")
@@ -205,7 +244,24 @@ def step_markup(step: Step, recommended: set[str], variant: str, antwort: dict) 
             f'{fahrplan_title}<p class="fhnw-card__text">{escape(step.kurz)}</p>'
             f'{_status_markup(step_status(step, recommended, variant))}{questions_html}'
             f'<p class="fhnw-small">{style.icon("textbook")}Quelle: {escape(step.quelle)}</p>'
-            f'<div class="fhnw-fahrplan__owner">{owner}</div>{contribution_html}</article>')
+            f'<div class="fhnw-fahrplan__owner">{owner}</div>{data_flow_markup(step, flow)}{contribution_html}'
+            '</article>')
+
+
+def data_flow_markup(step: Step, flow: DataFlow) -> str:
+    """Agent task, Stufe, «bekommt» and «liefert» of the step; empty for workshop steps and older data."""
+    task = flow.tasks.get(step.pythia_aufgabe)
+    if not task:
+        return ""
+
+    def artefact_list(names: tuple[str, ...]) -> str:
+        items = "".join(_artefact_item(name, flow.artefacts.get(name), step.schritt_id) for name in names)
+        return f'<ul class="fhnw-list fhnw-fahrplan__artefacts">{items}</ul>'
+
+    return (f'<div class="fhnw-fahrplan__flow"><p class="fhnw-list-title">{style.icon("route")}Agent-Aufgabe</p>'
+            f'<p class="fhnw-card__text"><strong>{escape(task.name)}</strong> · Stufe {task.stufe} von '
+            f'{flow.stufen}</p><p class="fhnw-fahrplan__flow-label">bekommt</p>{artefact_list(task.braucht)}'
+            f'<p class="fhnw-fahrplan__flow-label">liefert</p>{artefact_list(step.liefert)}</div>')
 
 
 def roles_markup(step: Step, roles: dict[str, Role], variant: str) -> str:
@@ -233,6 +289,13 @@ def _status_markup(status: list[str]) -> str:
                    for label in status)
 
 
+def _artefact_item(name: str, artefact: Artefact | None, current_step: str) -> str:
+    source = artefact.schritt if artefact else ""
+    source_html = f" aus Schritt {escape(source)}" if source and source != current_step else ""
+    description = f": {escape(artefact.beschreibung)}" if artefact and artefact.beschreibung else ""
+    return f"<li><strong>{escape(name)}</strong>{source_html}{description}</li>"
+
+
 def _role_figure(name: str, role: Role | None) -> str:
     duties = "".join(f"<li>{escape(duty)}</li>" for duty in role.verantwortlichkeiten) if role else ""
     details = (f'<details class="fhnw-role__details"><summary>Verantwortlichkeiten</summary><ul class="fhnw-list">'
@@ -254,4 +317,5 @@ def _step(item: dict) -> Step:
         kurz=item.get("kurz", ""), leitfragen=tuple(item.get("leitfragen") or ()), quelle=item.get("quelle", ""),
         rollen_vereinfacht=tuple(item.get("rollen_vereinfacht") or ()),
         rollen_vertieft=tuple(item.get("rollen_vertieft") or ()), pythia_rolle=item.get("pythia_rolle") or "",
-        vorgaenger=single(item.get("vorgaenger")), nachfolger=single(item.get("nachfolger")))
+        vorgaenger=single(item.get("vorgaenger")), nachfolger=single(item.get("nachfolger")),
+        pythia_aufgabe=item.get("pythia_aufgabe") or "", liefert=tuple(item.get("liefert") or ()))
