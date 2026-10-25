@@ -182,8 +182,7 @@ def test_data_without_the_data_flow_hides_the_section():
 def test_selecting_1_1_5_shows_its_task_inputs_and_output(monkeypatch):
     monkeypatch.setenv("PYTHIA_USE_MOCK", "1")
     app = AppTest.from_file(APP, default_timeout=TIMEOUT_S).run()
-    next(button for button in app.button if button.label == "Beispiel GA Weissenstein laden").click()
-    app.run()
+    load_gaw_demo(app)
     app.selectbox(key="fahrplan_step").set_value("1.1.5").run()
     assert not app.exception
     text = page_text(app)
