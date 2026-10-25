@@ -26,7 +26,7 @@ def test_pcm_from_a_16_khz_mono_recording():
     (_wav(channels=2), "Mono"),
     (b"not a wav", "nicht gelesen"),
     (_wav(seconds=voice.MAX_SECONDS + 1), "länger als"),
-])
+], ids=["stereo", "not-a-wav", "too-long"])  # bytes as IDs overflow PYTEST_CURRENT_TEST on Windows
 def test_unusable_recordings_are_refused_with_a_readable_message(wav, message):
     with pytest.raises(voice.VoiceError, match=message):
         voice.pcm_from_wav(wav)
