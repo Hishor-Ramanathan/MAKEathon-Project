@@ -314,7 +314,13 @@
 .stApp .fhnw-explorer__chip[aria-pressed="true"] { border-color: var(--fhnw-text); box-shadow: inset 0 -4px 0 var(--fhnw-accent); }
 .stApp .fhnw-explorer__count { font-variant-numeric: tabular-nums; color: var(--fhnw-text-secondary); }
 .stApp .fhnw-explorer__agent { display: inline-flex; flex: none; align-items: center; justify-content: center; min-width: 2.25rem; height: 1.5rem; padding: 0 0.25rem; font-size: 0.75rem; font-weight: 900; }
-.stApp .fhnw-explorer__agent.is-workshop { color: var(--fhnw-text-secondary); border: 1px dashed var(--fhnw-gray-400); }
+.stApp .fhnw-explorer__agent.is-workshop { min-width: 28px; height: 28px; color: var(--fhnw-text-secondary); border: 1px dashed var(--fhnw-gray-400); }
+.stApp .fhnw-explorer__agent.is-icon { min-width: 0; height: auto; padding: 0; }
+/* Jump links at the top of «So funktioniert Pythia»; the anchor keeps the title below Streamlit's fixed header. */
+.stApp .fhnw-section-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0 1rem; }
+.stApp .fhnw-section-nav a { padding: 0.25rem 0.75rem; border: 1px solid var(--fhnw-gray-400); color: var(--fhnw-text); text-decoration: none; font-size: 0.875rem; }
+.stApp .fhnw-section-nav a:hover, .stApp .fhnw-section-nav a:focus-visible { border-color: var(--fhnw-text); }
+.stApp .fhnw-section-anchor { display: block; scroll-margin-top: 5rem; }
 /* Step cards and task cards are buttons: reset the browser look, keep the Fahrplan card. */
 .stApp .fhnw-explorer__card { font: inherit; text-align: left; color: var(--fhnw-text); cursor: pointer; transition: opacity var(--fhnw-motion); }
 .stApp .fhnw-explorer__card:hover { border-color: var(--fhnw-text); }
