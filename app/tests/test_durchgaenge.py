@@ -77,13 +77,16 @@ def test_an_earlier_durchgang_opens_with_its_chat(login_on):
     app = load_gaw_demo(signed_in_app())
     app.chat_input[0].set_value("Was kostet der Pilot?").run()
     first = list_runs(ACCOUNT)[0]
+    first_answers = dict(app.session_state.answers)
     app = load_gaw_demo(back_to_start(app))
     assert len(app.session_state.messages) == 2
+    app.session_state.answers = {}  # another check in between
 
     next(button for button in app.sidebar.button if button.label == "Öffnen").click()
     app.run()
     assert app.session_state.current_run_id == first.id
     assert [message["role"] for message in app.session_state.messages] == ["user", "assistant", "user", "assistant"]
+    assert app.session_state.answers == first_answers  # a follow-up sends that run's Quick-Check
 
 
 def test_the_vertiefte_variante_is_its_own_kind_of_durchgang(login_on):
@@ -137,7 +140,11 @@ def test_a_failed_live_call_is_no_durchgang(login_on, monkeypatch):
 
 def test_signing_out_clears_the_open_result(login_on):
     app = load_gaw_demo(signed_in_app())
+    agent_session = app.session_state.session_id
     next(button for button in app.sidebar.button if button.label == "Abmelden").click()
     app.run()
     assert app.session_state.account is None
+    assert app.session_state.page == "start"
     assert app.session_state.messages == [] and app.session_state.result is None
+    assert app.session_state.answers == {} and app.session_state.fragebogen_answers == {}
+    assert app.session_state.session_id != agent_session  # the next company gets its own agent session

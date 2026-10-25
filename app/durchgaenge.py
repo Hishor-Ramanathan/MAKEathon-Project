@@ -13,8 +13,7 @@ import streamlit as st
 from answer_store import load_progress, new_fall_id, save_progress
 from auth import Account, cognito_auth
 from backend import PythiaResult
-from fragebogen import sign_out
-from session import CONVERSATION, LOGIN, go_to
+from session import CONVERSATION, LOGIN, go_to, sign_out
 
 LOCAL_TIME = ZoneInfo("Europe/Zurich")
 EMPTY_NOTE = "Noch keine Durchgänge. Ihr erster Check erscheint hier, sobald Pythia geantwortet hat."
@@ -78,8 +77,8 @@ def save_result(account: Account, messages: list[dict], result: PythiaResult) ->
         old = runs[state.current_run_id]
         runs[old.id] = run_entry(old.id, old.art, result.antwort, result.is_demo, old.zeitpunkt)
     run = runs[state.current_run_id]
-    saved_run = save_progress(run.id, {"art": run.art, "messages": messages, "antwort": result.antwort,
-                                       "demo": result.is_demo})
+    saved_run = save_progress(run.id, {"art": run.art, "messages": messages, "answers": state.answers,
+                                       "antwort": result.antwort, "demo": result.is_demo})
     saved_index = save_progress(index_key(account), {"durchgaenge": [asdict(item) for item in runs.values()]})
     return saved_run and saved_index
 
@@ -113,12 +112,14 @@ def render_sidebar() -> None:
 
 
 def _open(run_id: str) -> None:
-    """Shows an earlier run in the conversation; a follow-up question then updates that run."""
+    """Shows an earlier run in the conversation with its Quick-Check answers, so a follow-up question goes to
+    Pythia as in that run and updates it."""
     item = load_progress(run_id)
     if item is None:
         st.session_state.run_saved = False
         return
     st.session_state.messages = list(item.get("messages", []))
+    st.session_state.answers = {str(key): int(value) for key, value in item.get("answers", {}).items()}
     st.session_state.result = PythiaResult(item.get("antwort", {}), is_demo=bool(item.get("demo")))
     st.session_state.current_run_id = run_id
     st.session_state.run_art = item.get("art", "")

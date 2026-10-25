@@ -200,18 +200,6 @@ def _open_fall(fall_id: str | None, progress: dict | None) -> None:
     st.session_state.fragebogen_missing = None
 
 
-def sign_out() -> None:
-    """Drops the account, its answers and the open result from the session, so the next company on this device
-    sees none of it; the left column (durchgaenge.py) offers it next to the account."""
-    st.session_state.account = None
-    _open_fall(None, None)
-    st.session_state.answers = {}
-    st.session_state.messages = []
-    st.session_state.result = None
-    st.session_state.current_run_id = None
-    go_to(START)
-
-
 def progress_label(index: int, questions: list[InputQuestion], answers: dict[str, str]) -> str:
     """"Frage 3 von 114 · 2 beantwortet"."""
     answered = sum(1 for question in questions if answers.get(question.key))
