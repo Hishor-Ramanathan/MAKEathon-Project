@@ -20,16 +20,25 @@ from pydantic import BaseModel, Field
 from strands import Agent
 
 from models import knowledge_tools, model, prompt
-from schema import BusinessCase, Kosten, PythiaOutput, Quelle, Reifegrad, RoadmapEintrag
-from tools_stub import kg_query, maturity_score, prioritize, roi_calc
+from schema import BusinessCase, Dimension, Kosten, PythiaOutput, Quelle, Reifegrad, RoadmapEintrag
+from tools_stub import DIMENSIONEN, kg_query, maturity_score_logic, prioritize, roi_calc
 
 app = BedrockAgentCoreApp()
 
 
+class DimAntwort(BaseModel):
+    werte: list[int] = Field(description="One or more answers per dimension, each 1, 3 or 5")
+    begruendung: str = Field(description="One sentence why")
+
+
 class AssessmentOut(BaseModel):
-    reifegrad: Reifegrad
-    gesamt: float
-    blocker: str
+    """The LLM only rates; scores, stages and blocker are computed in code (maturity_score_logic)."""
+    Strategie: DimAntwort
+    Daten: DimAntwort
+    Prozesse: DimAntwort
+    Technologie: DimAntwort
+    Skills: DimAntwort
+    Governance: DimAntwort
 
 
 class RecommendationOut(BaseModel):
@@ -51,29 +60,66 @@ class SummaryOut(BaseModel):
     offene_fragen: list[str]
 
 
+def _stufe_gesamt(score: float) -> str:
+    return maturity_score_logic({d: [score] for d in DIMENSIONEN})["dimensionen"]["Strategie"]["stufe"]
+
+
 class Pipeline:
     def __init__(self):
         self.tokens = 0
 
     def _agent(self, name: str, tools: list, task: str, out: type[BaseModel] | None = None, fast: bool = False):
-        agent = Agent(model=model(fast), system_prompt=prompt(name), tools=tools, callback_handler=None)
-        result = agent(task, structured_output_model=out) if out else agent(task)
-        self.tokens += int(agent.event_loop_metrics.accumulated_usage.get("totalTokens", 0))
-        return result.structured_output if out else str(result)
+        """Runs one specialised agent. One retry with a larger token budget if the model stops
+        early or returns no structured output (issue #23: None from assessment, MaxTokens in summary)."""
+        fehler = None
+        for versuch, max_tokens in enumerate((None, 16000)):
+            agent = Agent(model=model(fast, max_tokens), system_prompt=prompt(name), tools=tools,
+                          callback_handler=None)
+            try:
+                result = agent(task, structured_output_model=out) if out else agent(task)
+            except Exception as e:  # noqa: BLE001 - retried once, then re-raised
+                fehler = e
+                continue
+            finally:
+                self.tokens += int(agent.event_loop_metrics.accumulated_usage.get("totalTokens", 0))
+            if not out:
+                return str(result)
+            if result.structured_output is not None:
+                return result.structured_output
+            fehler = RuntimeError(f"Agent {name} lieferte kein strukturiertes Ergebnis")
+        raise fehler
+
+    def _assessment(self, profil: str, quickcheck: dict | None) -> tuple[Reifegrad, dict]:
+        """Quick-check answers go straight into maturity_score (code). The LLM rates only missing
+        dimensions and writes the reasons, so stages are deterministic (issue #23)."""
+        qc = {d: v for d, v in (quickcheck or {}).items() if d in DIMENSIONEN and v}
+        task = f"Firmenprofil:\n{profil}"
+        if qc:
+            task += ("\n\nQuick-Check-Antworten (verbindlich, nicht ändern, nur begründen):\n"
+                     + json.dumps(qc, ensure_ascii=False))
+        out: AssessmentOut = self._agent("assessment", [], task, AssessmentOut, fast=True)
+        antworten = {d: qc.get(d) or [w for w in getattr(out, d).werte if w in (1, 3, 5)] or [1]
+                     for d in DIMENSIONEN}
+        score = maturity_score_logic(antworten)
+        reifegrad = Reifegrad(**{d: Dimension(score=score["dimensionen"][d]["score"],
+                                              stufe=score["dimensionen"][d]["stufe"],
+                                              begruendung=getattr(out, d).begruendung)
+                                 for d in DIMENSIONEN})
+        return reifegrad, {"gesamt": score["gesamt"], "stufe": _stufe_gesamt(score["gesamt"]),
+                           "blocker": score["blocker"]}
 
     def run(self, eingabe: str, quickcheck: dict | None = None) -> PythiaOutput:
         start = time.perf_counter()
-        if quickcheck:
-            eingabe += "\n\nQuick-Check-Antworten (Werte 1/3/5):\n" + json.dumps(quickcheck, ensure_ascii=False)
-
         profil = self._agent("intake", knowledge_tools(), eingabe, fast=True)
-        assess: AssessmentOut = self._agent("assessment", [maturity_score],
-                                            f"Firmenprofil:\n{profil}", AssessmentOut, fast=True)
-        reife = assess.model_dump_json()
+        reifegrad, gesamt = self._assessment(profil, quickcheck)
+        reife = json.dumps({"dimensionen": reifegrad.model_dump(), **gesamt}, ensure_ascii=False)
         rec: RecommendationOut = self._agent("recommendation", [prioritize, kg_query, *knowledge_tools()],
                                              f"Firmenprofil:\n{profil}\n\nReifegrad:\n{reife}", RecommendationOut)
-        ki_optionen = [o for o in rec.roadmap if o.umsetzungstyp.lower() != "massnahme"] or rec.roadmap
-        beste = ki_optionen[0]
+        # Preparatory measures (KI-Richtlinie, Datenablage) run alongside, never on rank 1 (issue #23).
+        ki_optionen = [o for o in rec.roadmap if o.umsetzungstyp.strip().lower() != "massnahme"]
+        massnahmen = [o for o in rec.roadmap if o.umsetzungstyp.strip().lower() == "massnahme"]
+        rec.roadmap = ki_optionen + massnahmen
+        beste = rec.roadmap[0]
         bc: BusinessCaseOut = self._agent(
             "business_case", [roi_calc, *knowledge_tools()],
             f"Firmenprofil:\n{profil}\n\nBeste KI-Option:\n{beste.model_dump_json()}\n\nZiele und KPIs:\n{rec.ziele_kpis}",
@@ -83,12 +129,14 @@ class Pipeline:
             f"Firmenprofil:\n{profil}\n\nReifegrad:\n{reife}\n\nRoadmap:\n{rec.model_dump_json()}\n\n"
             f"Business Case:\n{bc.model_dump_json()}", SummaryOut, fast=True)
 
-        return PythiaOutput(
+        out = PythiaOutput(
             ergebnis=summary.ergebnis, begruendung=summary.begruendung, quellen=rec.quellen,
-            confidence=summary.confidence, reifegrad=assess.reifegrad, roadmap=rec.roadmap,
+            confidence=summary.confidence, reifegrad=reifegrad, roadmap=rec.roadmap,
             business_case=bc.business_case, naechste_schritte=summary.naechste_schritte,
             offene_fragen=summary.offene_fragen,
             kosten=Kosten(tokens=self.tokens, latenz_s=round(time.perf_counter() - start, 1)))
+        # Swiss spelling in every field (models sometimes write ß).
+        return PythiaOutput.model_validate_json(out.model_dump_json().replace("ß", "ss"))
 
 
 def beraten(eingabe: str, quickcheck: dict | None = None) -> PythiaOutput:
