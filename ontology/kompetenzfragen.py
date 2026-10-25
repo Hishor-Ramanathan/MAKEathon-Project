@@ -20,6 +20,9 @@ FRAGEN = {
         "SELECT ?l WHERE { ?s p:schrittId '1.3.3.2' ; p:rolleVertieft ?r . ?r rdfs:label ?l }",
     "Welche Schritte bearbeitet die IT-Leiter:in im Pythia-Team?":
         "SELECT ?id WHERE { ?s p:bearbeitetVon ?r ; p:schrittId ?id . ?r rdfs:label 'IT-Leiter:in'@de } ORDER BY ?id",
+    "Welche Artefakte braucht die Aufgabe, die Schritt 1.1.5 bearbeitet, und aus welchem Schritt stammen sie?":
+        "SELECT ?l ?id WHERE { ?a p:bearbeitet ?s ; p:braucht ?x . ?s p:schrittId '1.1.5' . ?x rdfs:label ?l . "
+        "OPTIONAL { ?x p:ausSchritt ?q . ?q p:schrittId ?id } } ORDER BY ?id",
 }
 fails = 0
 for frage, q in FRAGEN.items():
