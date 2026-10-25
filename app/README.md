@@ -26,15 +26,17 @@ dashboard in the same shell (`aws sts get-caller-identity` must show the worksho
 On `main`, with Docker running, the workshop credentials and `PYTHIA_RUNTIME_ARN` exported:
 
 ```bash
-python app/deploy_aws.py      # prints http://ec2-….compute-1.amazonaws.com
+python app/deploy_aws.py      # prints https://….cloudfront.net (origin http://ec2-….compute-1.amazonaws.com)
 ```
 
 `app/deploy_aws.py` builds `app/Dockerfile` (context: repo root, allow-list in `app/Dockerfile.dockerignore`),
 pushes it to ECR `pythia-frontend` and runs it on one EC2 instance `pythia-frontend` (t3.small, port 80, plain
-HTTP, open to everyone). The instance role may only pull the image and call the runtime, so no workshop keys
-live on the server and the app keeps working after they expire. A re-run pushes the new image and reboots the
+HTTP, open to everyone). A CloudFront distribution (comment `pythia-frontend`, no caching, WebSockets pass through)
+adds HTTPS, because Chrome upgrades to HTTPS and does not show the HTTP-only URL; share the https URL.
+The instance role may only pull the image and call the runtime, so no workshop keys live on the server and the app keeps working after they expire. A re-run pushes the new image and reboots the
 instance (its systemd unit pulls `:latest` on every boot); the URL stays. A changed `PYTHIA_RUNTIME_ARN` or
-`PYTHIA_USE_MOCK` replaces the instance, and with it the URL. App Runner is blocked in the workshop account.
+`PYTHIA_USE_MOCK` replaces the instance and its http URL; the script then points CloudFront at it, so the https URL
+stays (a few minutes until CloudFront has rolled out). App Runner is blocked in the workshop account.
 
 The site opens in demo mode (`PYTHIA_USE_MOCK` defaults to `1`; `export PYTHIA_USE_MOCK=0` before deploying starts it
 live). Anyone with the URL can switch on «Live-Runtime» and start paid Bedrock runs: accepted for the demo,
