@@ -3,3 +3,4 @@ plotly==7.1.0
 boto3
 fpdf2==2.8.9
 python-dotenv
+amazon-transcribe==0.6.4

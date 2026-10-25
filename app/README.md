@@ -21,6 +21,15 @@ For the real runtime set `PYTHIA_RUNTIME_ARN` in `.env`, export the AWS credenti
 dashboard in the same shell (`aws sts get-caller-identity` must show the workshop account) and switch on
 «Live-Runtime» in the header. One consultation takes about 110 s with the guardrail.
 
+## Dictation (issue #50)
+
+With «Live-Runtime» on, the chat input has a microphone (`st.chat_input(accept_audio=True)`, 16 kHz WAV).
+`voice.py` sends the recording to Amazon Transcribe Streaming (`de-CH`) and shows the text above the input for a
+check; «An Pythia senden» sends it like a typed message, «Verwerfen» drops it. No audio is stored. Demo mode and
+`PYTHIA_DICTATION=0` hide the microphone. Needs `transcribe:StartStreamTranscription` (workshop role locally,
+instance role on AWS via `deploy_aws.py`). The browser only allows the microphone on `localhost` or HTTPS, so the
+deployed site needs HTTPS (#48) for dictation. `de-CH` is standard German with Swiss accent; dialect is untested.
+
 ## Deploy to AWS
 
 On `main`, with Docker running, the workshop credentials and `PYTHIA_RUNTIME_ARN` exported:
@@ -63,7 +72,8 @@ the traceback goes to the log.
 | `app.py` | entry point, header with the switch «Live-Runtime», start page, page routing |
 | `quickcheck.py` | questions from `content/quickcheck.json`, one page per dimension |
 | `conversation.py` | chat, payload for the runtime, progress display |
-| `backend.py` | `call_pythia(payload, use_mock)`: the only place that talks to AWS, with the demo fallback |
+| `backend.py` | `call_pythia(payload, use_mock)`: calls the Pythia runtime, with the demo fallback |
+| `voice.py` | `transcribe(wav)`: dictation with Amazon Transcribe, the only other AWS call |
 | `results.py` | key figures, tabs Reifegrad · Roadmap · Business Case · Entscheid, sources |
 | `pdf_export.py` | summary page, communication sheets (Methodenkatalog 1.2.4 and 1.3.3.6) |
 | `style.py` | tools header and footer, icons, badges, progress segments, spinner, tiles, Plotly theme, WCAG helper |

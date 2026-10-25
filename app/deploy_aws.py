@@ -62,7 +62,7 @@ def _docker(*args: str, stdin: str | None = None) -> None:
 
 
 def instance_policy(repository_arn: str, runtime_arn: str) -> dict:
-    """The instance may pull its image and call the Pythia runtime, nothing else."""
+    """The instance may pull its image, call the Pythia runtime and transcribe dictation, nothing else."""
     return {
         "Version": "2012-10-17",
         "Statement": [
@@ -71,6 +71,8 @@ def instance_policy(repository_arn: str, runtime_arn: str) -> dict:
              "Resource": repository_arn},
             {"Effect": "Allow", "Action": "bedrock-agentcore:InvokeAgentRuntime",
              "Resource": [runtime_arn, f"{runtime_arn}/*"]},
+            # Dictation in the chat (issue #50); Transcribe streaming has no resource-level permissions.
+            {"Effect": "Allow", "Action": "transcribe:StartStreamTranscription", "Resource": "*"},
         ],
     }
 

@@ -10,6 +10,7 @@ import style
 from backend import PythiaResult, call_pythia
 from quickcheck import Question, quickcheck_payload
 from results import render_results
+from voice import VoiceError, dictation_enabled, transcribe
 
 GREETING = ("Beschreiben Sie Ihr Unternehmen: Branche, Grösse, Kundschaft, wichtige Abläufe, "
             "welche Daten Sie haben und wo heute der Schuh drückt.")
@@ -20,6 +21,9 @@ AVATARS = {"user": str(AVATAR_DIR / "avatar-kmu.svg"), "assistant": str(AVATAR_D
 # 110 s with the guardrail (review 24.10.).
 PROGRESS_STEPS = (("Intake", 0), ("Reifegrad", 20), ("Empfehlung", 50), ("Business Case", 85))
 WAITING_LABEL = "Pythia analysiert Ihr Unternehmen … rund 2 Minuten"
+TRANSCRIBING_LABEL = "Ihr Diktat wird in Text umgewandelt …"
+DICTATION_HINT = "Diktiert, bitte kurz prüfen und bei Bedarf korrigieren:"
+DICTATION_PRIVACY = "Die Aufnahme geht nur zur Umwandlung in Text an AWS und wird von Pythia nicht gespeichert."
 POLL_INTERVAL_S = 0.5
 
 
@@ -74,7 +78,13 @@ def _render_chat(questions: list[Question]) -> None:
         for message in messages:
             _chat_message(message["role"], message["content"])
 
-    typed = st.chat_input("Ihre Nachricht an Pythia")
+    draft_slot = st.container()
+    dictation = dictation_enabled(st.session_state.live_runtime)
+    entered = st.chat_input("Ihre Nachricht an Pythia: tippen oder diktieren" if dictation
+                            else "Ihre Nachricht an Pythia", accept_audio=dictation)
+    typed = _take_input(entered)
+    with draft_slot:
+        _render_dictation_draft()
     new_message = st.session_state.pending_prompt or typed
     st.session_state.pending_prompt = None
     if not new_message:
@@ -90,6 +100,49 @@ def _render_chat(questions: list[Question]) -> None:
     reply = failure_reply(result.error) if result.error else assistant_reply(result.antwort)
     messages.append({"role": "assistant", "content": reply})
     st.rerun()
+
+
+def _take_input(entered) -> str | None:
+    """Typed text goes straight to Pythia; a recording becomes a draft the user checks first (issue #50)."""
+    if entered is None or isinstance(entered, str):
+        return entered
+    if entered.audio is None:
+        return entered.text or None
+    waiting = st.empty()
+    waiting.markdown(style.spinner(TRANSCRIBING_LABEL), unsafe_allow_html=True)
+    try:
+        dictated = transcribe(entered.audio.getvalue())
+    except VoiceError as error:
+        st.session_state.dictation_draft = None
+        st.warning(str(error))
+        return entered.text or None
+    finally:
+        waiting.empty()
+    draft = f"{entered.text.strip()} {dictated}".strip() if entered.text else dictated
+    st.session_state.dictation_draft = draft
+    st.session_state.dictation_text = draft
+    return None
+
+
+def _render_dictation_draft() -> None:
+    if not st.session_state.dictation_draft:
+        return
+    st.caption(DICTATION_HINT)
+    st.text_area("Diktierter Text", key="dictation_text", label_visibility="collapsed", height=120)
+    send_column, discard_column = st.columns(2)
+    send_column.button("An Pythia senden", type="primary", on_click=_send_dictation, width="stretch")
+    discard_column.button("Verwerfen", on_click=_discard_dictation, width="stretch")
+    st.caption(DICTATION_PRIVACY)
+
+
+def _send_dictation() -> None:
+    text = (st.session_state.get("dictation_text") or "").strip()
+    st.session_state.dictation_draft = None
+    st.session_state.pending_prompt = text or None
+
+
+def _discard_dictation() -> None:
+    st.session_state.dictation_draft = None
 
 
 def _chat_message(role: str, text: str) -> None:
