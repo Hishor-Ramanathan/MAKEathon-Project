@@ -20,8 +20,9 @@ REGION = os.environ.get("AWS_REGION", "us-east-1")
 POOL_ID_ENV, CLIENT_ID_ENV = "PYTHIA_USER_POOL_ID", "PYTHIA_USER_POOL_CLIENT_ID"
 COMPANY_ATTRIBUTE = "custom:company"
 SIGN_IN, SIGN_UP = "Anmelden", "Konto erstellen"
-LOGIN_INTRO = ("Melden Sie Ihre Firma an, damit Pythia Ihre Angaben speichert. Beim nächsten Login machen Sie "
-               "dort weiter, wo Sie aufgehört haben. Der Quick-Check bleibt ohne Login.")
+LOGIN_INTRO = ("Melden Sie Ihre Firma an, damit Pythia Ihre Angaben und Durchgänge speichert. Beim nächsten Login "
+               "machen Sie dort weiter, wo Sie aufgehört haben, und sehen Ihre früheren Ergebnisse. "
+               "Der Quick-Check geht auch ohne Login.")
 GENERIC_ERROR = "Die Anmeldung ist gerade nicht möglich. Bitte versuchen Sie es in ein paar Minuten nochmals."
 ERROR_MESSAGES = {
     "UsernameExistsException": "Für diese E-Mail gibt es schon ein Konto. Bitte melden Sie sich an.",
@@ -98,7 +99,7 @@ def cognito_auth() -> CognitoAuth | None:
 
 def render_login_page(auth: CognitoAuth) -> None:
     """Sign-in or sign-up; either sets st.session_state.account."""
-    st.title("Methoden-Fragebogen", anchor=False)
+    st.title("Firma anmelden", anchor=False)
     st.caption(LOGIN_INTRO)
     mode = st.radio("Konto", (SIGN_IN, SIGN_UP), horizontal=True, label_visibility="collapsed")
     if st.session_state.get("login_error"):
