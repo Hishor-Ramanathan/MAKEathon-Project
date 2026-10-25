@@ -118,10 +118,10 @@ def test_the_survey_asks_for_a_login_first_and_saves_under_the_account(login_on)
     assert answer_store.load_progress(SUB.replace("-", ""))["answers"]
 
     again = sign_in(start_survey())  # next session, same company: back on the question it left
-    assert again.text_area[0].label == "Unternehmensstrategie, Vision und Mission"
+    assert again.text_area[0].label == "Wohin will Ihr Unternehmen in den nächsten Jahren?"
 
     again.text_area[0].input("Wachstum im Winter")  # typed, then signed out without «Weiter»
-    next(button for button in again.button if button.label == "Abmelden").click()
+    next(button for button in again.sidebar.button if button.label == "Abmelden").click()
     again.run()
     assert again.session_state.fragebogen_view == MAP
     assert again.session_state.fragebogen_answers == {}
