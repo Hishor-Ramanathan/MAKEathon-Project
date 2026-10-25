@@ -24,7 +24,10 @@ from theme import tokens
 
 @pytest.fixture
 def antwort() -> dict:
-    return json.loads(MOCK_PATH.read_text(encoding="utf-8"))
+    """The demo answer without its Methodenblätter; their PDF pages are tested in test_blatt_demo.py."""
+    answer = json.loads(MOCK_PATH.read_text(encoding="utf-8"))
+    answer.pop("methodenblaetter")
+    return answer
 
 
 @pytest.fixture
