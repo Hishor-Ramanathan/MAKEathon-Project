@@ -1,155 +1,119 @@
-"""FHNW design tokens and the app's CSS (https://web.fhnw.ch/designsystem-webdienste/).
+"""Markup in the FHNW design system: CSS injection, tools header and footer, small HTML building blocks.
 
-Every colour and font size of the app lives here; the other modules import the tokens.
-The design system's sizes are for websites (body 22 px, H1 about 100 px) and are scaled
-down for the app. The theme part (colours, font, heading sizes) is mirrored in
-.streamlit/config.toml, which Streamlit reads before any CSS runs.
+Holds no colour values: they come from theme/tokens.py, the rules from theme/fhnw.css.
 """
+from dataclasses import dataclass
 from html import escape
+from pathlib import Path
 
 import plotly.graph_objects as go
 import streamlit as st
 
-COLORS = {
-    "primary": "#991915",  # FHNW red: buttons, primary actions
-    "accent": "#FDE52E",  # FHNW yellow: highlights, H1 rule
-    "text": "#141414",
-    "text_secondary": "#343434",
-    "background": "#FFFFFF",
-    "surface": "#F2F2F2",
-    "line": "#E1E1E1",
-    "disabled": "#999999",
-    "success": "#3D8720",
-    "info": "#217CE6",
-    "warning": "#F7942A",
-    "error": "#E62C20",
-}
-QUADRANT_COLORS = {
-    "Quick Win": COLORS["success"],
-    "Big Bet": COLORS["info"],
-    "Maybe": COLORS["disabled"],
-    "Time Sink": COLORS["error"],
-}
-DECISION_COLORS = {"Go": COLORS["success"], "Iterate": COLORS["warning"], "No-Go": COLORS["error"]}
-# WCAG 2.1 AA: white only on red, blue or green; yellow, orange and grey take dark text.
-WHITE_TEXT_BACKGROUNDS = {COLORS["primary"], COLORS["success"], COLORS["info"], COLORS["error"]}
+from theme import tokens
 
-FONT_STACK = "Inter, 'Helvetica Neue', Arial, sans-serif"
-FONT_IMPORT_URL = "https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap"
-FONT_SIZE_PX = {"h1": 40, "h2": 28, "h3": 22, "body": 16, "small": 14, "pill": 20}
-H1_RULE_PX = {"width": 80, "height": 4}
+CSS_PATH = Path(__file__).resolve().parent / "theme" / "fhnw.css"
+LOGO_URL = f"{tokens.STATIC_URL}/img/fhnw-logo.svg"
 
-CSS = f"""
-<style>
-@import url('{FONT_IMPORT_URL}');
 
-[data-testid="stMainBlockContainer"] {{ padding-top: 2rem; }}
-
-.stApp, .stApp p, .stApp li, .stApp label, .stApp input, .stApp textarea, .stApp button {{
-    font-family: {FONT_STACK};
-}}
-.stApp h1, .stApp h2, .stApp h3, .stApp h4 {{
-    font-family: {FONT_STACK};
-    color: {COLORS["text"]};
-}}
-.stApp h1 {{ font-size: {FONT_SIZE_PX["h1"]}px; font-weight: 900; letter-spacing: -0.01em; }}
-.stApp h2, .stApp h3, .stApp h4 {{ font-weight: 700; }}
-.stApp h1::after {{
-    content: "";
-    display: block;
-    width: {H1_RULE_PX["width"]}px;
-    height: {H1_RULE_PX["height"]}px;
-    margin-top: 0.75rem;
-    background: {COLORS["accent"]};
-}}
-
-.pythia-header {{
-    display: flex;
-    align-items: baseline;
-    gap: 0.75rem;
-    padding-bottom: 0.75rem;
-    margin-bottom: 1rem;
-    border-bottom: 1px solid {COLORS["line"]};
-}}
-.pythia-header__name {{ font-size: {FONT_SIZE_PX["h3"]}px; font-weight: 900; color: {COLORS["text"]}; }}
-.pythia-header__subtitle {{ font-size: {FONT_SIZE_PX["small"]}px; color: {COLORS["text_secondary"]}; }}
-
-.pythia-card {{
-    background: {COLORS["surface"]};
-    border: 1px solid {COLORS["line"]};
-    border-radius: 4px;
-    padding: 1rem 1.25rem;
-    margin-bottom: 0.75rem;
-    color: {COLORS["text"]};
-}}
-.pythia-card__meta {{ font-size: {FONT_SIZE_PX["small"]}px; color: {COLORS["text_secondary"]}; }}
-.pythia-card__title {{ font-weight: 700; margin: 0.25rem 0 0.5rem; }}
-.pythia-card h4 {{ font-size: {FONT_SIZE_PX["body"]}px; margin: 0.75rem 0 0.25rem; padding: 0; }}
-.pythia-card ul {{ margin: 0; padding-left: 1.25rem; }}
-
-.pythia-figures {{ display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 0.5rem 0; }}
-.pythia-figure__label {{ font-size: {FONT_SIZE_PX["small"]}px; color: {COLORS["text_secondary"]}; }}
-.pythia-figure__value {{ font-size: {FONT_SIZE_PX["h3"]}px; font-weight: 700; }}
-
-/* Small badges carry colour as a dot only: white or dark text on blue and green misses 4.5:1. */
-.pythia-badge {{
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.1rem 0.6rem;
-    border: 1px solid {COLORS["line"]};
-    border-radius: 999px;
-    background: {COLORS["background"]};
-    font-size: {FONT_SIZE_PX["small"]}px;
-    font-weight: 700;
-    color: {COLORS["text"]};
-}}
-.pythia-badge__dot {{ width: 0.6rem; height: 0.6rem; border-radius: 50%; }}
-
-/* Filled pills use bold 20 px, which WCAG counts as large text (3:1 is enough). */
-.pythia-pill {{
-    display: inline-block;
-    padding: 0.2rem 0.9rem;
-    border-radius: 4px;
-    font-size: {FONT_SIZE_PX["pill"]}px;
-    font-weight: 700;
-}}
-</style>
-"""
+@dataclass(frozen=True)
+class Tile:
+    """One key figure; is_key puts the number on yellow (never yellow text, prompt 2.8)."""
+    label: str
+    value: str
+    icon: str
+    note: str = ""
+    is_key: bool = False
 
 
 def inject_css() -> None:
-    st.markdown(CSS, unsafe_allow_html=True)
+    css = "\n".join([tokens.css_custom_properties(), tokens.icon_rules(), CSS_PATH.read_text(encoding="utf-8")])
+    st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
 
 
 def header() -> None:
-    """App header without logo: only «Pythia» and the subtitle."""
+    """Tools header (story navigation-tools-header--mit-projekttitel); the mode switch is placed by app.py."""
     st.markdown(
-        '<div class="pythia-header"><span class="pythia-header__name">Pythia</span>'
-        '<span class="pythia-header__subtitle">KI-Adoptions-Copilot für KMU</span></div>',
+        '<header class="fhnw-tools-header">'
+        '<a class="fhnw-tools-header__brand" href="https://www.fhnw.ch" target="_blank" rel="noopener">'
+        f'<img src="{LOGO_URL}" alt="FHNW – Fachhochschule Nordwestschweiz" width="173" height="40"></a>'
+        '<span class="fhnw-tools-header__title">Pythia</span>'
+        '<span class="fhnw-tools-header__subtitle">KI-Adoptions-Copilot für KMU</span></header>',
         unsafe_allow_html=True,
     )
 
 
-def text_color_on(background: str) -> str:
-    return COLORS["background"] if background in WHITE_TEXT_BACKGROUNDS else COLORS["text"]
+def footer() -> None:
+    """Tools footer (story components-footer--tools-footer)."""
+    separator = '<span class="fhnw-tools-footer__sep" aria-hidden="true">|</span>'
+    st.markdown(
+        '<footer class="fhnw-tools-footer">'
+        '<a href="https://www.fhnw.ch" target="_blank" rel="noopener">www.fhnw.ch</a>'
+        f"{separator}<span>MAKEathon HS26 · Team Pythia</span>"
+        f"{separator}<span>Ihre Angaben bleiben in dieser Sitzung</span></footer>",
+        unsafe_allow_html=True,
+    )
 
 
-def badge(label: str, color: str) -> str:
-    return (f'<span class="pythia-badge"><span class="pythia-badge__dot" style="background:{color}"></span>'
-            f"{escape(label)}</span>")
+def icon(name: str, label: str | None = None) -> str:
+    """FHNW icon font glyph; decorative (aria-hidden) unless it carries a label."""
+    if name not in tokens.ICONS:
+        raise KeyError(f"icon {name!r} is missing in theme/tokens.py::ICONS")
+    accessibility = f'role="img" aria-label="{escape(label)}"' if label else 'aria-hidden="true"'
+    return f'<span class="icn icn-{name}" {accessibility}></span>'
 
 
-def pill(label: str, color: str) -> str:
-    return (f'<span class="pythia-pill" style="background:{color};color:{text_color_on(color)}">'
-            f"{escape(label)}</span>")
+def eyebrow(text: str) -> str:
+    return f'<p class="fhnw-eyebrow" role="heading" aria-level="2">{escape(text)}</p>'
+
+
+def badge(label: str, icon_name: str | None = None) -> str:
+    return f'<span class="fhnw-badge">{icon(icon_name) if icon_name else ""}{escape(label)}</span>'
+
+
+def decision_pill(decision: str) -> str:
+    """Go / Iterate / No-Go in its signal colour, always with icon and text."""
+    swatch = tokens.DECISION_STYLES.get(decision, tokens.UNKNOWN_STYLE)
+    return (f'<span class="fhnw-decision" style="background:{swatch.fill};color:{swatch.text}">'
+            f"{icon(swatch.icon)}{escape(decision or 'offen')}</span>")
+
+
+def step_segments(labels: list[str], current: int) -> str:
+    """Segmented progress: done steps dark, the current one yellow, the rest grey."""
+    items = []
+    for position, label in enumerate(labels):
+        state = "is-done" if position < current else ("is-current" if position == current else "")
+        aria = ' aria-current="step"' if position == current else ""
+        items.append(f'<li class="fhnw-steps__item {state}"{aria}><span class="fhnw-steps__bar"></span>'
+                     f'<span class="fhnw-steps__label">{escape(label)}</span></li>')
+    return f'<ol class="fhnw-steps">{"".join(items)}</ol>'
+
+
+def spinner(label: str) -> str:
+    """FHNW spinner (story komponenten-spinner--default): three bouncing squares and a label."""
+    return (f'<div class="fhnw-spinner" role="status"><span class="fhnw-spinner__squares" aria-hidden="true">'
+            f'<span></span><span></span><span></span></span><span class="fhnw-spinner__label">{escape(label)}</span>'
+            "</div>")
+
+
+def kpi_tiles(tiles: list[Tile]) -> str:
+    cells = []
+    for tile in tiles:
+        note = f'<div class="fhnw-tile__note">{escape(tile.note)}</div>' if tile.note else ""
+        cells.append(f'<div class="fhnw-tile{" fhnw-tile--key" if tile.is_key else ""}">'
+                     f'<div class="fhnw-tile__label">{icon(tile.icon)}{escape(tile.label)}</div>'
+                     f'<div class="fhnw-tile__value"><span>{escape(tile.value)}</span></div>{note}</div>')
+    return f'<div class="fhnw-tiles">{"".join(cells)}</div>'
 
 
 def apply_plotly_theme(figure: go.Figure) -> go.Figure:
+    """Inter, white paper, grid gray-200, axis text gray-700 (prompt 2.7)."""
+    colors = tokens.COLORS
     figure.update_layout(
-        font={"family": FONT_STACK, "color": COLORS["text"], "size": FONT_SIZE_PX["small"]},
-        paper_bgcolor=COLORS["background"],
-        plot_bgcolor=COLORS["background"],
+        font={"family": tokens.FONT_STACK, "color": colors["text_secondary"], "size": 13},
+        paper_bgcolor=colors["background"],
+        plot_bgcolor=colors["background"],
+        hoverlabel={"font": {"family": tokens.FONT_STACK}, "bgcolor": colors["background"],
+                    "bordercolor": colors["text"]},
         margin={"l": 40, "r": 40, "t": 30, "b": 40},
     )
     return figure

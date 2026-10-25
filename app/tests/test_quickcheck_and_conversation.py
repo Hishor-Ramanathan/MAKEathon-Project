@@ -7,8 +7,8 @@ from conversation import (
     conversation_payload,
     conversation_prompt,
     progress_text,
-    progress_value,
     steckbrief,
+    waiting_markup,
 )
 from quickcheck import dimensions_in_order, load_questions, quickcheck_payload
 
@@ -73,6 +73,9 @@ def test_progress_walks_the_four_pipeline_steps(elapsed_s, text):
     assert progress_text(elapsed_s) == text
 
 
-def test_progress_bar_never_looks_done_before_the_answer():
-    assert progress_value(55) == 0.5
-    assert progress_value(300) == 0.95
+def test_waiting_view_shows_spinner_and_marks_the_current_step():
+    markup = waiting_markup(60)
+    assert 'class="fhnw-spinner"' in markup
+    assert markup.count("fhnw-steps__item is-done") == 2
+    current = markup.split('aria-current="step"')[1]
+    assert current.split("</li>")[0].endswith('<span class="fhnw-steps__label">Empfehlung</span>')
