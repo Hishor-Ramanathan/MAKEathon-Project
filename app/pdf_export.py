@@ -1,5 +1,7 @@
-"""Result as PDF: a one-page summary, then the communication sheets KI-Strategie (method step 1.2.4)
-and KI-Ideen (1.3.3.6). Same tokens as the app: Inter, FHNW logo, yellow rule under the title."""
+"""Result as PDF: a one-page summary, the communication sheets KI-Strategie (method step 1.2.4) and
+KI-Ideen (1.3.3.6), then one page per Methodenblatt in Fahrplan order (templates in content/vorlagen.json).
+Same tokens as the app: Inter, FHNW logo, yellow rule under the title."""
+import json
 import logging
 from pathlib import Path
 
@@ -12,6 +14,9 @@ from theme import tokens
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 FONT_DIR = STATIC_DIR / "fonts"
 LOGO_PATH = STATIC_DIR / "img" / "fhnw-logo.svg"
+VORLAGEN_PATH = Path(__file__).resolve().parent.parent / "content" / "vorlagen.json"
+# These two steps already have a page computed from the tool output; a second, model-written one would repeat it.
+COMPUTED_STEPS = {"1.2.4", "1.3.3.6"}
 INTER_FILES = {"": "Inter-Regular.ttf", "B": "Inter-Bold.ttf"}
 TITLE_FONT_FILE = "Inter-Black.ttf"  # H1 weight 900, a family of its own in fpdf2
 FALLBACK_FAMILY = "Helvetica"
@@ -30,13 +35,54 @@ logging.getLogger("fpdf.svg").setLevel(logging.ERROR)  # the logo's <desc> tag i
 
 
 def communication_sheets_pdf(antwort: dict, steckbrief: str) -> bytes:
+    company = company_name(steckbrief)
     pdf = CommunicationSheets()
-    pdf.sheet("Zusammenfassung", SUMMARY_SOURCE, company_name(steckbrief), summary_sections(antwort))
-    pdf.sheet("Kommunikationsblatt KI-Strategie", "Methodenkatalog S. 17 (1.2.4)", company_name(steckbrief),
+    pdf.sheet("Zusammenfassung", SUMMARY_SOURCE, company, summary_sections(antwort))
+    pdf.sheet("Kommunikationsblatt KI-Strategie", "Methodenkatalog S. 17 (1.2.4)", company,
               strategy_sections(antwort, steckbrief))
-    pdf.sheet("Kommunikationsblatt KI-Ideen", "Methodenkatalog S. 33 (1.3.3.6)", company_name(steckbrief),
-              idea_sections(antwort))
+    pdf.sheet("Kommunikationsblatt KI-Ideen", "Methodenkatalog S. 33 (1.3.3.6)", company, idea_sections(antwort))
+    for schritt_id, vorlage, blatt in blatt_pages(antwort):
+        pdf.sheet(vorlage["titel"], f"{vorlage['quelle']} ({schritt_id})", company, blatt_sections(blatt, vorlage))
     return bytes(pdf.output())
+
+
+def blatt_pages(antwort: dict) -> list[tuple[str, dict, dict]]:
+    """(schritt_id, Vorlage, Methodenblatt) for every sheet in the answer, in the order of content/vorlagen.json."""
+    blaetter = antwort.get("methodenblaetter", {})
+    if not blaetter:
+        return []
+    vorlagen = json.loads(VORLAGEN_PATH.read_text(encoding="utf-8"))
+    return [(schritt_id, vorlage, blaetter[schritt_id]) for schritt_id, vorlage in vorlagen.items()
+            if schritt_id in blaetter and schritt_id not in COMPUTED_STEPS]
+
+
+def blatt_sections(blatt: dict, vorlage: dict) -> list[tuple[str, str]]:
+    """Every template type as text sections.
+    ponytail: matrix, graph and abfolge print as text; chart images in fpdf2 need kaleido, add if the poster needs them.
+    """
+    inhalt = blatt["inhalt"]
+    match inhalt["typ"]:
+        case "raster":
+            eintraege = {feld["titel"]: feld["eintraege"] for feld in inhalt["felder"]}
+            sections = [(titel, _bullets(eintraege.get(titel, []))) for titel in vorlage["felder"]]
+        case "tabelle":
+            erste, *weitere = vorlage["spalten"]
+            sections = [(f"{erste}: {zeile[0]}",
+                         " · ".join(f"{spalte}: {wert}" for spalte, wert in zip(weitere, zeile[1:]) if wert)
+                         or STILL_OPEN) for zeile in inhalt["zeilen"]]
+        case "matrix":
+            sections = [(punkt["name"], _matrix_values(punkt, vorlage["achsen"])) for punkt in inhalt["punkte"]]
+        case "graph":
+            labels = {knoten["id"]: knoten["label"] for knoten in inhalt["knoten"]}
+            sections = [(gruppe, _bullets([k["label"] for k in inhalt["knoten"] if k["gruppe"] == gruppe]))
+                        for gruppe in vorlage["gruppen"]]
+            sections.append(("Verbindungen", _bullets([_edge(kante, labels) for kante in inhalt["kanten"]])))
+        case "abfolge":
+            sections = [(f"{nummer}. {karte['titel']}" + (f" ({karte['spalte']})" if karte.get("spalte") else ""),
+                         karte["text"] or STILL_OPEN) for nummer, karte in enumerate(inhalt["karten"], 1)]
+    if blatt.get("annahmen"):
+        sections.append(("Annahmen", _bullets(blatt["annahmen"])))
+    return sections
 
 
 def summary_sections(antwort: dict) -> list[tuple[str, str]]:
@@ -204,6 +250,18 @@ class CommunicationSheets(FPDF):
 
 def _bullets(items: list[str]) -> str:
     return "\n".join(f"- {item}" for item in items) or STILL_OPEN
+
+
+def _matrix_values(punkt: dict, achsen: dict) -> str:
+    werte = [f"{achsen['x']} {punkt['x']:g}", f"{achsen['y']} {punkt['y']:g}"]
+    if punkt.get("groesse") is not None:
+        werte.append(f"{achsen['groesse']} {punkt['groesse']:g}")
+    return " · ".join(werte) + f" (Skala 1-5)\n{punkt['begruendung']}"
+
+
+def _edge(kante: dict, labels: dict[str, str]) -> str:
+    text = f"{labels.get(kante['von'], kante['von'])} -> {labels.get(kante['nach'], kante['nach'])}"
+    return f"{text} ({kante['label']})" if kante.get("label") else text
 
 
 def _value_summary(business_case: dict) -> str:
