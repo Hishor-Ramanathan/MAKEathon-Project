@@ -42,10 +42,10 @@ def render_results(result: PythiaResult | None, steckbrief: str) -> None:
         return
     antwort = result.antwort
     if result.error:
-        st.error(f"**Live-Runtime nicht erreichbar:** {result.error}. "
-                 "Angezeigt wird die Beispielantwort GA Weissenstein.")
+        st.error(f"**KI-Analyse nicht erreichbar:** {result.error}. "
+                 "Angezeigt wird die Beispielberatung GA Weissenstein.")
     elif result.is_demo:
-        st.caption("Demo-Modus · Beispielantwort GA Weissenstein")
+        st.caption("Beispielmodus · Beratung der Beispielfirma GA Weissenstein")
 
     st.markdown(style.eyebrow("Ergebnis für"), unsafe_allow_html=True)
     st.header(company_name(steckbrief) or "Ihr Unternehmen", anchor=False)
@@ -95,8 +95,8 @@ def key_figures(antwort: dict) -> str:
         style.Tile("Amortisation", months(business_case.get("amortisation_monate")), "stopwatch"),
         style.Tile("ROI nach 3 Jahren", roi_percent(business_case.get("roi_3j")), "bar-chart-increase"),
     ]
-    computed = (f'<p class="fhnw-computed">{style.icon("check")}Berechnet, nicht geschätzt: Reifegrad aus dem Tool '
-                "maturity_score, Ersparnis, Amortisation und ROI aus roi_calc.</p>")
+    computed = (f'<p class="fhnw-computed">{style.icon("check")}Berechnet, nicht geschätzt: Reifegrad, '
+                "Ersparnis, Amortisation und ROI rechnet Pythia mit festen Formeln, nicht das Sprachmodell.</p>")
     return style.kpi_tiles(tiles) + computed
 
 

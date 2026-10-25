@@ -189,7 +189,7 @@ def render_blatt(schritt_id: str, antwort: dict, key: str = "blatt") -> None:
     vorlage = load_vorlagen().get(schritt_id, {"typ": "", "titel": "", "quelle": ""})
     created_by = CREATED_BY.get(vorlage.get("gruppe", ""))
     meta = " · ".join(filter(None, [f"KI-4-KMU-Schritt {schritt_id}", vorlage["quelle"],
-                                    created_by and f"erstellt von: Pythia-Agent {created_by}"]))
+                                    created_by and f"erstellt von Pythia ({created_by})"]))
     st.markdown(f'<p class="fhnw-card__meta">{escape(meta)}</p>', unsafe_allow_html=True)
     st.subheader(vorlage["titel"] or schritt_id, anchor=False)
 

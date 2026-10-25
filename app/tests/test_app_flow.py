@@ -33,16 +33,16 @@ def click(app: AppTest, label: str) -> AppTest:
 
 def test_start_page_offers_check_and_demo(app):
     assert not app.exception
-    assert app.title[0].value == "Ihr Navi für die KI-Einführung"
+    assert app.title[0].value == "Ihr KI-Berater für KMU"
     assert [button.label for button in app.button] == ["Quick-Check starten", "Vertiefte Variante starten"]
     start_button = next(button for button in app.button if button.label == "Quick-Check starten")
     assert start_button.proto.type == "primary"
 
 
 def test_demo_mode_is_announced_until_the_switch_goes_live(app):
-    assert app.toggle[0].label == "Live-Runtime"
+    assert app.toggle[0].label == "Echte KI-Analyse"
     assert not app.toggle[0].value
-    assert app.info[0].value.startswith("**Demo-Modus (Mock):**")
+    assert app.info[0].value.startswith("**Beispielmodus:**")
     app.toggle[0].set_value(True).run()
     assert not app.info
 
@@ -73,7 +73,7 @@ def test_quickcheck_leads_back_to_the_start_page_and_keeps_the_answers(app):
     click(app, "Weiter")
     click(app, "Zur Startseite")
     assert not app.exception
-    assert app.title[0].value == "Ihr Navi für die KI-Einführung"
+    assert app.title[0].value == "Ihr KI-Berater für KMU"
     assert len(app.session_state.answers) == 2
     click(app, "Quick-Check starten")
     assert any("Dimension 2 von 6" in markdown.value for markdown in app.markdown)
@@ -90,7 +90,7 @@ def test_demo_case_fills_chat_and_results(app):
     assert app.session_state.messages[0]["content"].startswith("GA Weissenstein GmbH")
     assert quickcheck_payload(load_questions(), app.session_state.answers) == QUICKCHECK_ANSWERS
     assert app.session_state.result.is_demo
-    assert any("Demo-Modus" in caption.value for caption in app.caption)
+    assert any("Beispielmodus" in caption.value for caption in app.caption)
     assert any(subheader.value == "Nächste Schritte" for subheader in app.subheader)
     assert [tab.label for tab in app.tabs] == ["Reifegrad", "Roadmap", "Business Case", "Entscheid",
                                              "Fahrplan & Rollen", "Bericht"]
@@ -109,5 +109,5 @@ def test_failed_live_call_shows_the_cause_and_still_a_result(live_app_without_ru
     app = load_gaw_demo(live_app_without_runtime)
     assert not app.exception
     assert "PYTHIA_RUNTIME_ARN ist nicht gesetzt" in app.error[0].value
-    assert app.session_state.messages[-1]["content"].startswith("Die Live-Runtime hat nicht geantwortet")
+    assert app.session_state.messages[-1]["content"].startswith("Die KI-Analyse hat nicht geantwortet")
     assert any(subheader.value == "Nächste Schritte" for subheader in app.subheader)

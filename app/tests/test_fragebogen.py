@@ -154,7 +154,7 @@ def test_in_depth_variant_opens_on_the_map(survey):
 
 def test_the_map_leads_back_to_the_start_page(survey):
     survey = click(survey, "Zur Startseite")
-    assert survey.title[0].value == "Ihr Navi für die KI-Einführung"
+    assert survey.title[0].value == "Ihr KI-Berater für KMU"
 
 
 def test_an_optional_question_may_stay_empty(survey):

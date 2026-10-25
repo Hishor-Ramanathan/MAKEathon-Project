@@ -19,11 +19,11 @@ Run it from `app/`: Streamlit reads the theme from `.streamlit/config.toml` in t
 
 For the real runtime set `PYTHIA_RUNTIME_ARN` in `.env`, export the AWS credentials from the workshop
 dashboard in the same shell (`aws sts get-caller-identity` must show the workshop account) and switch on
-«Live-Runtime» in the header. One consultation takes about 110 s with the guardrail.
+«Echte KI-Analyse» in the header. One consultation takes about 110 s with the guardrail.
 
 ## Dictation (issue #50)
 
-With «Live-Runtime» on, the chat input has a microphone (`st.chat_input(accept_audio=True)`, 16 kHz WAV).
+With «Echte KI-Analyse» on, the chat input has a microphone (`st.chat_input(accept_audio=True)`, 16 kHz WAV).
 `voice.py` sends the recording to Amazon Transcribe Streaming (`de-CH`) and shows the text above the input for a
 check; «An Pythia senden» sends it like a typed message, «Verwerfen» drops it. No audio is stored. Demo mode and
 `PYTHIA_DICTATION=0` hide the microphone. Needs `transcribe:StartStreamTranscription` (workshop role locally,
@@ -79,7 +79,7 @@ instance (its systemd unit pulls `:latest` on every boot); the URL stays. A chan
 stays (a few minutes until CloudFront has rolled out). App Runner is blocked in the workshop account.
 
 The site opens in demo mode (`PYTHIA_USE_MOCK` defaults to `1`; `export PYTHIA_USE_MOCK=0` before deploying starts it
-live). Anyone with the URL can switch on «Live-Runtime» and start paid Bedrock runs: accepted for the demo,
+live). Anyone with the URL can switch on «Echte KI-Analyse» and start paid Bedrock runs: accepted for the demo,
 terminate the instance after the event.
 
 ## Configuration (`.env`)
@@ -93,7 +93,7 @@ terminate the instance after the event.
 | `PYTHIA_DEMO_EMAIL`, `PYTHIA_DEMO_COMPANY`, `PYTHIA_DEMO_PASSWORD` | demo login for `deploy_aws.py` (defaults `demo@pythia.ch`, `Demo AG`; no password = no demo login) |
 | `AWS_REGION` | default `us-east-1` |
 
-**Demo mode and failures:** the header switch «Live-Runtime» decides per session. It starts on demo mode
+**Demo mode and failures:** the header switch «Echte KI-Analyse» decides per session. It starts on demo mode
 with `PYTHIA_USE_MOCK=1` or without ARN; then the app answers with `mock_output.json` (demo case
 GA Weissenstein, Praxisleitfaden S. 356–358) and shows an info alert on every page, so a pitch never
 passes the mock off as a run. When a live call fails (timeout, `{"error": ...}`, incomplete answer,
@@ -104,7 +104,7 @@ the traceback goes to the log.
 
 | File | Holds |
 |---|---|
-| `app.py` | entry point, header with the switch «Live-Runtime», start page, page routing |
+| `app.py` | entry point, header with the switch «Echte KI-Analyse», start page, page routing |
 | `quickcheck.py` | questions from `content/quickcheck.json`, one page per dimension |
 | `conversation.py` | chat, payload for the runtime, progress display |
 | `backend.py` | `call_pythia(payload, use_mock)`: calls the Pythia runtime, with the demo fallback |
