@@ -5,6 +5,7 @@ from statistics import mean
 import plotly.graph_objects as go
 import streamlit as st
 
+import blatt_view  # plain module import: blatt_view imports results for step 1.1.6
 import style
 from backend import PythiaResult
 from formatting import chf, company_name, months, roi_percent, source
@@ -19,7 +20,8 @@ QUADRANT_RULES = {
     "Maybe": "Auswirkung unter 3, Machbarkeit ab 3",
     "Time Sink": "Auswirkung und Machbarkeit unter 3",
 }
-TABS = ("Reifegrad", "Roadmap", "Business Case", "Entscheid")
+TABS = ("Reifegrad", "Roadmap", "Business Case", "Entscheid", "Bericht")
+ROADMAP_STEP = "1.1.6"  # drawn from the roadmap, so it is in every report
 RADAR_FILL_OPACITY = 0.45
 # Corner of the matrix (x = Machbarkeit, y = Auswirkung) where each quadrant's label sits.
 QUADRANT_LABEL_POSITIONS = {
@@ -50,7 +52,7 @@ def render_results(result: PythiaResult | None, steckbrief: str) -> None:
                    "Angaben)")
     st.markdown(key_figures(antwort), unsafe_allow_html=True)
 
-    maturity_tab, roadmap_tab, business_tab, decision_tab = st.tabs(list(TABS))
+    maturity_tab, roadmap_tab, business_tab, decision_tab, report_tab = st.tabs(list(TABS))
     with maturity_tab:
         st.plotly_chart(maturity_radar(antwort["reifegrad"]), config={"displayModeBar": False})
         st.markdown(maturity_table(antwort["reifegrad"]), unsafe_allow_html=True)
@@ -60,6 +62,8 @@ def render_results(result: PythiaResult | None, steckbrief: str) -> None:
         st.markdown(business_case_section(antwort.get("business_case", {})), unsafe_allow_html=True)
     with decision_tab:
         _render_decision(antwort)
+    with report_tab:
+        _render_report(antwort)
 
     with st.expander("Quellen dieser Analyse"):
         quellen = antwort.get("quellen", [])
@@ -222,6 +226,21 @@ def _render_decision(antwort: dict) -> None:
     if open_questions:
         st.subheader("Offene Fragen", anchor=False)
         st.markdown("\n".join(f"- {question}" for question in open_questions))
+
+
+def _render_report(antwort: dict) -> None:
+    """Every generated sheet plus the roadmap matrix, in Fahrplan order; workshop steps are left out."""
+    blaetter = antwort.get("methodenblaetter", {})
+    st.markdown('<p class="fhnw-small">Methodenblätter nach dem Fahrplan der KI-4-KMU-Methode (vereinfachte '
+                "Variante). Workshop-Schritte sind nicht erstellt.</p>", unsafe_allow_html=True)
+    if not blaetter:
+        st.markdown('<p class="fhnw-small">Für diese Analyse hat Pythia keine Methodenblätter erstellt.</p>',
+                    unsafe_allow_html=True)
+    vorlagen = blatt_view.load_vorlagen()
+    for schritt_id in blatt_view.report_order(vorlagen):
+        if schritt_id in blaetter or schritt_id == ROADMAP_STEP:
+            with st.expander(f"{schritt_id} {vorlagen[schritt_id]['titel']}"):
+                blatt_view.render_blatt(schritt_id, antwort, key="bericht")
 
 
 def _html_list(title: str, icon_name: str, items: list[str]) -> str:
