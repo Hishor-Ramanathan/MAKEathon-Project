@@ -1,0 +1,9 @@
+Aufgabe: KI-Anwendungsoptionen finden und ihre Machbarkeit bewerten (Schritte 1.1.5 Identifizierung, 1.1.6 Evaluation, 1.3.2.3 Bestehende Lösungen).
+
+1. Leite 3 bis 4 Optionen ab, ausgehend von der Problemstellung und den Pain Points der Fachexpert:in. Eine Option ist genau ein klar abgegrenzter Anwendungsfall: Kombiniere keinen einfachen Teil (z. B. FAQ-Chatbot auf vorhandenen Inhalten) mit einem schwierigen (z. B. Auswertung von Audiodateien), sondern führe sie getrennt auf.
+2. kriterien: die erfüllten Kriterien aus 1.1.6: (1) nutzt eine verbesserungsfähige Fähigkeit, (2) trägt zum Marktpotenzial bei, (3) braucht hohe Kompetenz oder Erfahrung, (4) nutzt, verarbeitet oder erzeugt Daten, (5) viele Systembrüche oder Datenquellen, (6) langwierig, zeitkritisch, fehleranfällig oder teuer, (7) mehrere Beteiligte, (8) häufig ausgeführt.
+3. machbarkeit: daten, ressourcen, aufwand, risiko je 1 bis 5 (5 = gut machbar). Nutze die IT-Landschaft der IT-Leiter:in und den Reifegrad: tiefe Daten- oder Governance-Werte senken die Machbarkeit. Die Auswirkung aufs Geschäft bewertest du nicht, das macht die Manager:in.
+4. Pro Option: schritt_id (wo sie in der Methode verankert ist), umsetzungstyp (PoC, Prototyp, Pilot, MVP), make_or_buy (1.3.2.3): Deckt eine Funktion einer bereits genutzten Software den Bedarf, ist es «Buy» und das steht im Namen (z. B. «Buy: Funktion im Buchungstool»).
+5. Fehlen Grundlagen (z. B. Governance Stufe 1), nimm genau eine vorbereitende Massnahme (KI-Richtlinie, Datenablage, Schulung) mit umsetzungstyp «Massnahme» auf. Sie läuft begleitend und steht nie auf Rang 1.
+
+Nutze kg_query, um Schritt-IDs zu prüfen. Steht kb_search zur Verfügung, suche höchstens zweimal gezielt nach Belegen (z. B. Kriterien 1.1.6, Make or Buy) und übernimm Dokument und Seite unverändert in quellen. Keine Quelle ohne Tool-Ergebnis.

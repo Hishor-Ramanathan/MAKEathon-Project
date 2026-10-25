@@ -47,6 +47,37 @@ class BusinessCase(BaseModel):
     entscheid: Literal["Go", "No-Go", "Iterate"]
 
 
+class TeamBeitrag(BaseModel):
+    """What one agent of the Pythia-Team did for this case (one entry per role, in the order of the Fahrplan)."""
+    rolle: str = Field(description="Catalogue role, e.g. 'IT-Leiter:in' (Methodenkatalog S. 4)")
+    kuerzel: str = Field(description="Short label for the avatar, e.g. 'IT'")
+    auftrag: str = Field(description="The role's fixed task in the Pythia-Team, one sentence")
+    schritt_ids: list[str] = Field(description="Method steps this role handles (pythia_rolle in the ontology)")
+    ergebnis: str = Field(description="What the role found for this case, 1 to 3 sentences")
+    punkte: list[str] = Field(default_factory=list, description="Key statements of the role")
+    einwaende: list[str] = Field(default_factory=list, description="Objections to the recommendation; empty = agrees")
+    offene_fragen: list[str] = Field(default_factory=list)
+    details: dict = Field(default_factory=dict, description="Typed task outputs of the role, by task name")
+    modell: str
+    latenz_s: float
+    tokens: int
+
+
+class FahrplanSchritt(BaseModel):
+    schritt_id: str
+    titel: str
+    rolle: str = Field(description="Agent of the Pythia-Team that handled the step; empty for workshop steps")
+    status: Literal["bearbeitet", "uebersprungen", "workshop"] = Field(
+        description="bearbeitet = done by the team; uebersprungen = skipped by the Moderator:in (grund); "
+                    "workshop = only in the in-depth variant with people from the SME")
+    grund: str = ""
+
+
+class Fahrplan(BaseModel):
+    variante: Literal["vereinfacht"] = "vereinfacht"
+    schritte: list[FahrplanSchritt]
+
+
 class PythiaAntwort(BaseModel):
     """Answer of the orchestrator, without costs."""
     ergebnis: str = Field(description="Core statement in 2 to 3 sentences")
@@ -58,6 +89,8 @@ class PythiaAntwort(BaseModel):
     business_case: BusinessCase
     naechste_schritte: list[str]
     offene_fragen: list[str] = Field(default_factory=list, description="What Pythia still needs from the SME")
+    team: list[TeamBeitrag] = Field(default_factory=list, description="Pythia-Team: one entry per role")
+    fahrplan: Fahrplan | None = Field(default=None, description="Status of every method step for this case")
 
 
 class Kosten(BaseModel):
