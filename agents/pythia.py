@@ -1,7 +1,8 @@
 """Pythia: pipeline of four specialised agents and AgentCore Runtime entrypoint.
 
 The order of the KI-4-KMU method is fixed, so the code (not an LLM) orchestrates:
-intake -> assessment -> recommendation -> business case -> summary. Each agent has a
+intake -> assessment -> recommendation -> business case -> summary, with the four sheet
+agents (Methodenblaetter) running alongside summary. Each agent has a
 narrow task, its own prompt, only the tools it needs and a typed output. This is faster
 than an LLM orchestrator and keeps numbers and step IDs consistent.
 
@@ -12,18 +13,23 @@ Local:  python pythia.py "Steckbrief ..."
 Deploy: agentcore deploy (config in .bedrock_agentcore.yaml)
 """
 import json
+import logging
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 from bedrock_agentcore.runtime import BedrockAgentCoreApp
 from pydantic import BaseModel, Field
 from strands import Agent
 
+from methodenblatt import GRUPPEN, Methodenblatt, accept_group, load_vorlagen, sheet_task
 from models import knowledge_tools, model, prompt
 from schema import BusinessCase, Dimension, Kosten, PythiaOutput, Quelle, Reifegrad, RoadmapEintrag
 from tools_stub import DIMENSIONEN, kg_query, maturity_score_logic, prioritize, roi_calc
 
 app = BedrockAgentCoreApp()
+log = logging.getLogger(__name__)
 
 
 class DimAntwort(BaseModel):
@@ -52,6 +58,10 @@ class BusinessCaseOut(BaseModel):
     annahmen: list[str] = Field(description="Every input of roi_calc, marked as assumption")
 
 
+class BlattGruppeOut(BaseModel):
+    blaetter: list[Methodenblatt]
+
+
 class SummaryOut(BaseModel):
     ergebnis: str
     begruendung: str
@@ -67,6 +77,7 @@ def _stufe_gesamt(score: float) -> str:
 class Pipeline:
     def __init__(self):
         self.tokens = 0
+        self._tokens_lock = threading.Lock()  # sheet agents and summary run in threads
 
     def _agent(self, name: str, tools: list, task: str, out: type[BaseModel] | None = None, fast: bool = False):
         """Runs one specialised agent. One retry with a larger token budget if the model stops
@@ -81,7 +92,8 @@ class Pipeline:
                 fehler = e
                 continue
             finally:
-                self.tokens += int(agent.event_loop_metrics.accumulated_usage.get("totalTokens", 0))
+                with self._tokens_lock:
+                    self.tokens += int(agent.event_loop_metrics.accumulated_usage.get("totalTokens", 0))
             if not out:
                 return str(result)
             if result.structured_output is not None:
@@ -110,6 +122,30 @@ class Pipeline:
         return reifegrad, {"gesamt": score["gesamt"], "stufe": _stufe_gesamt(score["gesamt"]),
                            "blocker": score["blocker"]}
 
+    def _methodenblaetter(self, profil: str, rec: RecommendationOut, bc: BusinessCaseOut) -> dict[str, Methodenblatt]:
+        """Four sheet agents in parallel, one per level, each with only the context it needs.
+        A failing group is logged and skipped: sheets never break the main result."""
+        vorlagen = load_vorlagen()
+        roadmap = "Roadmap (KI-Anwendungsoptionen):\n" + "\n".join(f"- {o.name}" for o in rec.roadmap)
+        kontext = {
+            "unternehmen": roadmap,
+            "prozess": roadmap,
+            "aufgabe": f"Beste KI-Option:\n{rec.roadmap[0].model_dump_json()}\n\nZiele und KPIs:\n{rec.ziele_kpis}",
+            "run": f"Business Case:\n{bc.model_dump_json()}",
+        }
+
+        def gruppe(name: str) -> dict[str, Methodenblatt]:
+            try:
+                task = sheet_task(name, vorlagen, profil, kontext[name])
+                out: BlattGruppeOut = self._agent("methodenblatt", [], task, BlattGruppeOut, fast=True)
+            except Exception:  # noqa: BLE001 - a missing group must not fail the run
+                log.warning("Methodenblaetter der Gruppe %s fehlen", name, exc_info=True)
+                return {}
+            return accept_group(name, out.blaetter, vorlagen)
+
+        with ThreadPoolExecutor(len(GRUPPEN)) as pool:
+            return {sid: blatt for blaetter in pool.map(gruppe, GRUPPEN) for sid, blatt in blaetter.items()}
+
     def run(self, eingabe: str, quickcheck: dict | None = None) -> PythiaOutput:
         start = time.perf_counter()
         profil = self._agent("intake", [], eingabe, fast=True)
@@ -126,16 +162,19 @@ class Pipeline:
             "business_case", [roi_calc],
             f"Firmenprofil:\n{profil}\n\nBeste KI-Option:\n{beste.model_dump_json()}\n\nZiele und KPIs:\n{rec.ziele_kpis}",
             BusinessCaseOut, fast=True)
-        summary: SummaryOut = self._agent(
-            "summary", [],
-            f"Firmenprofil:\n{profil}\n\nReifegrad:\n{reife}\n\nRoadmap:\n{rec.model_dump_json()}\n\n"
-            f"Business Case:\n{bc.model_dump_json()}", SummaryOut, fast=True)
+        with ThreadPoolExecutor(1) as pool:  # sheets need only profil, rec and bc, like summary
+            blaetter = pool.submit(self._methodenblaetter, profil, rec, bc)
+            summary: SummaryOut = self._agent(
+                "summary", [],
+                f"Firmenprofil:\n{profil}\n\nReifegrad:\n{reife}\n\nRoadmap:\n{rec.model_dump_json()}\n\n"
+                f"Business Case:\n{bc.model_dump_json()}", SummaryOut, fast=True)
+            methodenblaetter = blaetter.result()
 
         out = PythiaOutput(
             ergebnis=summary.ergebnis, begruendung=summary.begruendung, quellen=rec.quellen,
             confidence=summary.confidence, reifegrad=reifegrad, roadmap=rec.roadmap,
             business_case=bc.business_case, naechste_schritte=summary.naechste_schritte,
-            offene_fragen=summary.offene_fragen,
+            offene_fragen=summary.offene_fragen, methodenblaetter=methodenblaetter,
             kosten=Kosten(tokens=self.tokens, latenz_s=round(time.perf_counter() - start, 1)))
         # Swiss spelling in every field (models sometimes write ß).
         return PythiaOutput.model_validate_json(out.model_dump_json().replace("ß", "ss"))

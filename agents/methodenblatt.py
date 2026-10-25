@@ -8,6 +8,7 @@ Quelle lives here, not in schema.py: schema.py imports Methodenblatt, so definin
 would make the two modules import each other. schema.py re-exports it.
 """
 import json
+import logging
 from pathlib import Path
 from typing import Annotated, Literal
 
@@ -15,6 +16,8 @@ from pydantic import BaseModel, Field
 
 VORLAGEN = Path(__file__).parent / "data" / "vorlagen.json"
 DEFAULT_SCHWELLE = 3
+GRUPPEN = ("unternehmen", "prozess", "aufgabe", "run")
+log = logging.getLogger(__name__)
 
 
 class Quelle(BaseModel):
@@ -134,3 +137,27 @@ def matrix_quadrant(punkt: MatrixPunkt, vorlage: dict) -> str:
     hoehe = "oben" if punkt.y >= schwelle else "unten"
     seite = "rechts" if punkt.x >= schwelle else "links"
     return vorlage["quadranten"][f"{hoehe}_{seite}"]
+
+
+def sheet_task(gruppe: str, vorlagen: dict[str, dict], profil: str, kontext: str) -> str:
+    """Prompt body for one sheet agent: only this group's Vorlagen (as JSON), the profile and its context."""
+    eigene = [{"schritt_id": sid, **{k: v for k, v in vorlage.items() if k not in ("gruppe", "quelle")}}
+              for sid, vorlage in vorlagen.items() if vorlage.get("gruppe") == gruppe]
+    return (f"Vorlagen (genau diese ausfüllen, ein Methodenblatt pro Vorlage):\n"
+            f"{json.dumps(eigene, ensure_ascii=False, indent=1)}\n\n"
+            f"Firmenprofil:\n{profil}\n\n{kontext}")
+
+
+def accept_group(gruppe: str, blaetter: list[Methodenblatt], vorlagen: dict[str, dict]) -> dict[str, Methodenblatt]:
+    """Keeps the sheets of this group that pass validate_blatt, by schritt_id; logs and drops the rest."""
+    angenommen = {}
+    for blatt in blaetter:
+        vorlage = vorlagen.get(blatt.schritt_id)
+        if not vorlage or vorlage.get("gruppe") != gruppe:
+            log.warning("Methodenblatt %s gehoert nicht zur Gruppe %s, verworfen", blatt.schritt_id, gruppe)
+            continue
+        try:
+            angenommen[blatt.schritt_id] = validate_blatt(blatt, vorlage)
+        except ValueError as e:
+            log.warning("Methodenblatt verworfen: %s", e)
+    return angenommen
