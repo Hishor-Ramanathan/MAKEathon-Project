@@ -24,6 +24,7 @@ def init_session() -> None:
         "fragebogen_fall_id": None,  # answer_store key, also in the URL as ?fall=
         "fragebogen_fall_checked": False,  # the ?fall= link was looked up once in this session
         "fragebogen_saved": True,  # False after a failed save; the page says the answers live in the session only
+        "account": None,  # auth.Account of the signed-in company; the Fragebogen needs it when login is on
     }
     for key, value in defaults.items():
         st.session_state.setdefault(key, value)
