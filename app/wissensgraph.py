@@ -25,9 +25,10 @@ READING_EXAMPLE_STEP = "1.1.6"
 STEPS_NOTE = ("Das Piktogramm zeigt den Agenten, der den Schritt bearbeitet. Grau und gestrichelt: Schritte ohne "
               "Agent, sie brauchen Menschen aus dem KMU im Workshop. Agent wählen hebt seine Schritte hervor, Klick "
               "auf einen Schritt zeigt alle Angaben aus der Ontologie.")
-FLOW_NOTE = ("Jede Aufgabe bekommt nur die Artefakte, die sie laut Ontologie braucht. Aufgaben derselben Stufe "
-             "brauchen nichts voneinander und laufen parallel. Klick auf eine Aufgabe: blau, woher ihre Eingaben "
-             "kommen, orange, wer ihre Ergebnisse weiterverwendet.")
+FLOW_NOTE = ("Jede Aufgabe bekommt nur die Artefakte, die sie laut Ontologie braucht, und kommt in die erste Stufe, in "
+             "der alle diese Artefakte vorliegen. Aufgaben derselben Stufe brauchen nichts voneinander und laufen "
+             "parallel. Jede Linie führt von der Aufgabe, die ein Artefakt liefert, zu der, die es braucht. Klick auf "
+             "eine Aufgabe: blau, woher ihre Eingaben kommen, orange, wer ihre Ergebnisse weiterverwendet.")
 FLOW_HINT = "Aufgabe anklicken, um zu sehen, was sie bekommt und wer ihre Ergebnisse braucht."
 WORKSHOP = "Workshop ohne Agent"
 # Jump links at the top of the tab: (anchor id, label); the section titles stay in render_wissensgraph.
@@ -84,8 +85,51 @@ export default function ({ data, parentElement }) {
         show("data-step-detail", card.dataset.step);
     }));
 
+    // Data flow lines: one curve from each supplier to each task that uses its results; the chosen task colours
+    // its incoming lines blue and its outgoing lines orange. Redrawn on resize, since they follow the grid.
+    let chosen = null;
+    const flow = root.querySelector(".fhnw-explorer__flow");
+    const svg = "http://www.w3.org/2000/svg";
+    const lines = flow ? document.createElementNS(svg, "svg") : null;
+    const mark = () => lines && lines.querySelectorAll("path").forEach((path) => {
+        path.classList.toggle("is-in", path.dataset.to === chosen);
+        path.classList.toggle("is-out", path.dataset.from === chosen);
+        path.classList.toggle("is-dim", chosen !== null && path.dataset.to !== chosen && path.dataset.from !== chosen);
+    });
+    const draw = () => {
+        const box = flow.getBoundingClientRect();
+        lines.replaceChildren();
+        lines.setAttribute("width", flow.scrollWidth);
+        lines.setAttribute("height", flow.scrollHeight);
+        all("[data-task]").forEach((target) => {
+            const to = target.getBoundingClientRect();
+            target.dataset.suppliers.split(" ").filter(Boolean).forEach((name) => {
+                const from = root.querySelector(`[data-task="${name}"]`).getBoundingClientRect();
+                const x1 = from.right - box.left + flow.scrollLeft, y1 = from.top + from.height / 2 - box.top;
+                const x2 = to.left - box.left + flow.scrollLeft, y2 = to.top + to.height / 2 - box.top;
+                const bend = Math.max(16, (x2 - x1) / 2);
+                const path = document.createElementNS(svg, "path");
+                path.setAttribute("d", `M${x1},${y1} C${x1 + bend},${y1} ${x2 - bend},${y2} ${x2 - 4},${y2}`);
+                path.dataset.from = name;
+                path.dataset.to = target.dataset.task;
+                lines.appendChild(path);
+            });
+        });
+        mark();
+    };
+    if (lines) {
+        lines.classList.add("fhnw-explorer__lines");
+        lines.setAttribute("aria-hidden", "true");
+        flow.prepend(lines);
+        root._lineObserver?.disconnect();
+        root._lineObserver = new ResizeObserver(draw);  // also fires when the tab becomes visible
+        root._lineObserver.observe(flow);
+    }
+
     // Data flow: a task lights up the tasks it gets input from and the tasks that use its output.
     all("[data-task]").forEach((card) => card.addEventListener("click", () => {
+        chosen = card.dataset.task;
+        mark();
         const suppliers = card.dataset.suppliers.split(" ");
         const consumers = card.dataset.consumers.split(" ");
         all("[data-task]").forEach((other) => {
