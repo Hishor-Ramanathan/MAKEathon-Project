@@ -103,6 +103,7 @@ def rollenkarte(rolle: Rolle) -> str:
         f"Deine Methodenschritte: {', '.join(rolle.schritt_ids)}.\n"
         f"Das machst du nicht, das machen andere Rollen: {'; '.join(rolle.darf_nicht)}.\n\n"
         "Regeln für alle: Erfinde nichts. Was in der Beschreibung des KMU fehlt, gehört in offene_fragen. "
-        "Keine Personennamen. Kurz: jeder Listenpunkt ein Satz. Schweizer Rechtschreibung (ss statt ß). "
+        "Keine Personennamen. Kurz: jeder Listenpunkt ein Satz. Schweizer Rechtschreibung (ss statt ß), "
+        "Anführungszeichen nur als « », keine „ “. "
         "ergebnis fasst in 1 bis 3 Sätzen zusammen, was du für diesen Fall festgestellt hast.\n\n"
     )

@@ -1,0 +1,1149 @@
+{
+  "ergebnis": "GA Weissenstein GmbH steht als regionaler Kabelnetzbetreiber vor der Wahl, KI-Lösungen zur Prozessoptimierung und Datennutzung einzuführen; der Reifegrad ist mit 2.2 („Entdecker\") noch niedrig, Governance ist der identifizierte Blocker. Das Unternehmen sollte parallel drei Prioritäten verfolgen: (1) KI-Richtlinie und Datenschutzkonzept als Fundament, (2) Kundenservice-Assistent für Text-Kanäle als Quick Win, (3) Marktforschung als Big Bet – die Lohnt sich durch Effizienzgewinne und Differenzierungspotenzial, erfordert aber Validierung der ROI-Annahmen durch echte Messdaten.",
+  "begruendung": "Der Reifegrad von 2.2 zeigt, dass GA Weissenstein über funktionale Daten und Prozesse verfügt, aber KI-Skills und Governance fehlen (Governance-Score 1.0). Die Priorisierung folgt dem Auswirkung-×-Machbarkeit-Quadranten: Die KI-Richtlinie (Auswirkung 5, Machbarkeit 4.2) muss zuerst kommen, um die fragile Governance auszuheilen und sensible Massnahmen (Audiodaten, Personendaten) rechtssicher zu gestalten. Der Kundenservice-Assistent (Auswirkung 4, Machbarkeit 3.2) und die Marktforschung (Auswirkung 4, Machbarkeit 2.5) adressieren dokumentierte Pain Points und ermöglichen Differenzierung trotz Quickline-Bindung. Der Business Case zeigt jedoch ein negatives ROI von -1,579 über 3 Jahre (CHF 7'176 Ersparnisse, CHF 12'000 Laufkosten/Jahr); die geschätzten Effizienzgewinne von 30 % müssen in den ersten 12 Monaten validiert werden, bevor weitere Investitionen folgen (Erweiterung Pythia).",
+  "quellen": [
+    {
+      "dokument": "Methodenkatalog",
+      "seite": "11"
+    },
+    {
+      "dokument": "Methodenkatalog",
+      "seite": "12"
+    },
+    {
+      "dokument": "Methodenkatalog",
+      "seite": "27"
+    },
+    {
+      "dokument": "Praxisleitfaden",
+      "seite": "32"
+    },
+    {
+      "dokument": "Praxisleitfaden",
+      "seite": "223"
+    }
+  ],
+  "confidence": 0.65,
+  "reifegrad": {
+    "Strategie": {
+      "score": 2.0,
+      "stufe": "Entdecker",
+      "begruendung": "Die KI-Vision ist offen und es gibt konkrete Ziele für 2–3 KI-Anwendungen (Marktforschung, Kundenservice, Datenanalyse), aber kein ganzheitliches Gesamtbild mit Budget und Kennzahlen."
+    },
+    "Daten": {
+      "score": 3.0,
+      "stufe": "Anwender",
+      "begruendung": "Kerndaten sind im ERP vorhanden und teilweise auswertbar (Kundendaten, Installationsrapporte), aber Datenqualität und strukturierter Zugriff sind noch verbesserungsfähig."
+    },
+    "Prozesse": {
+      "score": 2.0,
+      "stufe": "Entdecker",
+      "begruendung": "Kundenservice-Prozesse sind dokumentiert und gut etabliert, aber KI-basierte Automatisierung ist noch nicht in mehreren Prozessen integriert."
+    },
+    "Technologie": {
+      "score": 3.0,
+      "stufe": "Anwender",
+      "begruendung": "ERP und Infrastruktur sind vorhanden, Cloud wird teilweise genutzt, aber eine integrierte KI-Plattform und Anbindung von KI-Diensten fehlen noch."
+    },
+    "Skills": {
+      "score": 2.0,
+      "stufe": "Entdecker",
+      "begruendung": "Aktuell keine KI-Expertise im Team vorhanden, aber einzelne Mitarbeitende könnten als Power-User aufgebaut werden, erste Schulungen sind geplant."
+    },
+    "Governance": {
+      "score": 1.0,
+      "stufe": "Einsteiger",
+      "begruendung": "Weder eine KI-Richtlinie noch strukturierte Datenschutz- und Governance-Regeln sind dokumentiert; private ChatGPT-Nutzung ist nicht ausgeschlossen."
+    }
+  },
+  "roadmap": [
+    {
+      "name": "Buy: Kundenservice-Assistent für Text-Kanäle (FAQ, Mail, Webseite)",
+      "quadrant": "Quick Win",
+      "schritt_id": "1.1.6",
+      "umsetzungstyp": "MVP",
+      "auswirkung": 4.0,
+      "machbarkeit": 3.2
+    },
+    {
+      "name": "PoC: KI-gestützte Marktforschung und Wettbewerbsbeobachtung",
+      "quadrant": "Big Bet",
+      "schritt_id": "1.1.6",
+      "umsetzungstyp": "PoC",
+      "auswirkung": 4.0,
+      "machbarkeit": 2.5
+    },
+    {
+      "name": "Prototyp: Strukturierung und Auswertung von Installationsrapporten",
+      "quadrant": "Big Bet",
+      "schritt_id": "1.1.6",
+      "umsetzungstyp": "Prototyp",
+      "auswirkung": 3.0,
+      "machbarkeit": 2.2
+    },
+    {
+      "name": "Massnahme: KI-Richtlinie und Datenschutzkonzept für Audio- und Kundendaten",
+      "quadrant": "Quick Win",
+      "schritt_id": "1.1.6",
+      "umsetzungstyp": "Massnahme",
+      "auswirkung": 5.0,
+      "machbarkeit": 4.2
+    }
+  ],
+  "business_case": {
+    "ersparnis_jahr": 7176.0,
+    "amortisation_monate": null,
+    "roi_3j": -1.579,
+    "kpis": [
+      "Kundenservice-Effizienz – Bearbeitungszeit: Reduktion durchschnittliche Bearbeitungszeit pro Anfrage in Text-Kanälen um mindestens 30 % innerhalb 12 Monate",
+      "Automatisierungsquote: Anteil automatisiert priorisierter Anfragen (Text-Kanäle) mindestens 70 % innerhalb 3 Monate nach Go-Live",
+      "Erste Reaktionszeit: Anteil Anfragen mit automatischer Antwort innerhalb 2 Stunden (vs. bisher 4–8 Stunden) mindestens 60 %"
+    ],
+    "risiken": [
+      "Angst vor Kontrollverlust: Mitarbeitende befürchten Schädigung von Kundenbeziehungen durch automatisierte Antworten",
+      "FAQ-Inhalte veraltern: Ohne aktive Pflege gibt Assistent veraltete oder falsche Antworten ab",
+      "Telefonanfragen bleiben aussen: Grösster Kanal nicht erfasst, Effizienzgewinne begrenzt, Parallel-Prozesse weiterhin manuell",
+      "Preissensible Zielgruppe erwartet Echtzeit-Antworten: Verzögerungen bei komplexen Fragen könnten Frustration verstärken"
+    ],
+    "mitigation": [
+      "Explizites Veto-Recht für alle Kundenservice-Mitarbeitenden; alle KI-Antworten müssen vor Versand freigegeben werden; Schulung zur Sichtbarkeit aller KI-Vorschläge",
+      "Quartalsweise FAQ-Review mit Fachexpertise; Audit-Log für alle KI-Antworten; Kennzeichnung von Antworten älter als 6 Monate",
+      "Telefonkanal als separates, späteres Projekt priorisieren; MVP bewusst auf Text beschränkt; parallel Roadmap für Speech-to-Text und Audio-Verarbeitung klären",
+      "SLA für Erste-Reaktions-Zeit definieren (max. 2 Stunden); bei Unsicherheit sofort an Mensch eskalieren; transparente Kennzeichnung \"KI-Antwort – Mensch-Review\"; erste 4 Wochen mit reduzierten Zielwerten fahren"
+    ],
+    "entscheid": "Iterate"
+  },
+  "naechste_schritte": [
+    "1.1.6: KI-Richtlinie und Datenschutzkonzept mit Fokus auf Personendaten (DSG), Audiodaten (Fernmeldegesetz) und Löschfristen erarbeiten – Startereignis für alle weiteren Massnahmen.",
+    "1.2.4: MVP Kundenservice-Assistent für Text-Kanäle (FAQ, Mail, Webseite) als Buy-Lösung mit explizitem Veto-Recht des Kundenservice-Teams planen; Veto-Prozess und FAQ-Pflege-Governance vor Go-Live definieren.",
+    "1.1.6: PoC Marktforschung und Wettbewerbsbeobachtung konzipieren und mit realem Use Case (z. B. 4 Wochen Pilotdaten) evaluieren, um ROI-Annahmen zu validieren.",
+    "1.3.3.6: Power-User im Kundenservice und IT durch Schulungen aufbauen; Change-Management-Plan gegen Ersatz-Ängste fahren (Mehrwert-Kommunikation: \"Entlastung von Routine, mehr Zeit für Kundenpflege\").",
+    "1.1.6: Telefonkanal und Audio-Verarbeitung als separates Folgeprojekt backloggen; Roadmap für Speech-to-Text und Audio-Struktur erst nach Validierung der Governance und KI-Richtlinie klären."
+  ],
+  "offene_fragen": [
+    "Wie sieht die aktuelle ERP-Konfiguration für Kundendaten aus, und welche strukturierten Datenfelder sind für den Kundenservice-Assistenten verfügbar?",
+    "Welche externen Lösungen (Buy) sind technisch am weitesten fortgeschritten und erfüllen bereits das Datenschutzkonzept (DSG, FMG)?",
+    "Mit welcher Genauigkeit kann die 30%-Effizienzersparnis in den ersten 3 Monaten nach MVP-Launch gemessen werden, und welcher Detaillierungsgrad der FAQ-Inhalte ist nötig?"
+  ],
+  "team": [
+    {
+      "rolle": "Moderator:in",
+      "kuerzel": "MO",
+      "auftrag": "Führt durch den Fahrplan: erfasst die Ausgangslage des KMU, legt fest, welche Schritte gelten, und fasst am Schluss die Beiträge aller Rollen für die Geschäftsleitung zusammen.",
+      "schritt_ids": [
+        "1.1.1",
+        "1.1.2",
+        "1.1.3",
+        "1.1.4",
+        "1.2.4",
+        "1.3.3.6"
+      ],
+      "ergebnis": "GA Weissenstein GmbH ist ein regionaler Kabelnetzbetreiber mit etablierter Kundennaehe, der durch unstrukturierte Daten (Anfragen, Rapporte, Audiodateien) und fragmentierte Prozesse über mehrere Kanäle gehindert wird. Das Unternehmen benötigt KI-gestützte Lösungen zur Automatisierung von Kundenservice, Datenintegration und zur Differenzierung trotz Quickline-Abhängigkeit. Die KI-Erfahrung ist minimal, das Potenzial für schnelle Gewinne durch Prozessoptimierung jedoch hoch. GA Weissenstein GmbH steht als regionaler Kabelnetzbetreiber vor der Wahl, KI-Lösungen zur Prozessoptimierung und Datennutzung einzuführen; der Reifegrad ist mit 2.2 („Entdecker\") noch niedrig, Governance ist der identifizierte Blocker. Das Unternehmen sollte parallel drei Prioritäten verfolgen: (1) KI-Richtlinie und Datenschutzkonzept als Fundament, (2) Kundenservice-Assistent für Text-Kanäle als Quick Win, (3) Marktforschung als Big Bet – die Lohnt sich durch Effizienzgewinne und Differenzierungspotenzial, erfordert aber Validierung der ROI-Annahmen durch echte Messdaten.",
+      "punkte": [
+        "Telekommunikation / Kabelnetzbetreiber, ca. 45 Mitarbeitende",
+        "Marktforschung zu Mitbewerbern ist aufwändig und manuell.",
+        "Differenzierung vom Wettbewerb fällt schwer bei begrenztem Spielraum durch Quickline-Vertrieb."
+      ],
+      "einwaende": [],
+      "offene_fragen": [
+        "Welche Umsatzanteile oder Deckungsbeiträge entfallen auf Internet, TV, Mobil/Festnetz, um die BCG-Matrix für Mobil/Festnetz besser zu positionieren?",
+        "Wie viele Anfragen bearbeitet der Kundendienst monatlich, und wie verteilen sich diese auf die Kanäle (Telefon, Mail, FAQ, Shops)?",
+        "Welche spezifischen KI-Anwendungsfälle sind aus Sicht der Geschäftsleitung am dringendsten: Automatisierung im Support, Wettbewerbsbeobachtung, oder Datenstrukturierung?",
+        "Wie sieht die aktuelle ERP-Konfiguration für Kundendaten aus, und welche strukturierten Datenfelder sind für den Kundenservice-Assistenten verfügbar?",
+        "Welche externen Lösungen (Buy) sind technisch am weitesten fortgeschritten und erfüllen bereits das Datenschutzkonzept (DSG, FMG)?",
+        "Mit welcher Genauigkeit kann die 30%-Effizienzersparnis in den ersten 3 Monaten nach MVP-Launch gemessen werden, und welcher Detaillierungsgrad der FAQ-Inhalte ist nötig?"
+      ],
+      "details": {
+        "moderator_ausgangslage": {
+          "ergebnis": "GA Weissenstein GmbH ist ein regionaler Kabelnetzbetreiber mit etablierter Kundennaehe, der durch unstrukturierte Daten (Anfragen, Rapporte, Audiodateien) und fragmentierte Prozesse über mehrere Kanäle gehindert wird. Das Unternehmen benötigt KI-gestützte Lösungen zur Automatisierung von Kundenservice, Datenintegration und zur Differenzierung trotz Quickline-Abhängigkeit. Die KI-Erfahrung ist minimal, das Potenzial für schnelle Gewinne durch Prozessoptimierung jedoch hoch.",
+          "einwaende": [],
+          "offene_fragen": [
+            "Welche Umsatzanteile oder Deckungsbeiträge entfallen auf Internet, TV, Mobil/Festnetz, um die BCG-Matrix für Mobil/Festnetz besser zu positionieren?",
+            "Wie viele Anfragen bearbeitet der Kundendienst monatlich, und wie verteilen sich diese auf die Kanäle (Telefon, Mail, FAQ, Shops)?",
+            "Welche spezifischen KI-Anwendungsfälle sind aus Sicht der Geschäftsleitung am dringendsten: Automatisierung im Support, Wettbewerbsbeobachtung, oder Datenstrukturierung?"
+          ],
+          "firmenprofil": {
+            "branche": "Telekommunikation / Kabelnetzbetreiber",
+            "groesse": "ca. 45 Mitarbeitende",
+            "produkte": [
+              {
+                "name": "Internet (über Glasfaser)",
+                "bcg_quadrant": "Cash Cow"
+              },
+              {
+                "name": "TV (über Glasfaser)",
+                "bcg_quadrant": "Cash Cow"
+              },
+              {
+                "name": "Mobil und Festnetz (Quickline-Produkte)",
+                "bcg_quadrant": "Question Mark"
+              }
+            ],
+            "pain_points": [
+              "Marktforschung zu Mitbewerbern ist aufwändig und manuell.",
+              "Differenzierung vom Wettbewerb fällt schwer bei begrenztem Spielraum durch Quickline-Vertrieb.",
+              "Kundenservice mit anspruchsvollen Kunden und preissensitiven jungen Zielgruppen erfordert hohen Aufwand.",
+              "Anfragen über mehrere Kanäle (Telefon, Mail, FAQ, Shops) sind nicht integriert.",
+              "Installationsrapporte sind unstrukturiert und teilweise nur digital im ERP vorhanden.",
+              "Audiodateien von Telefonanfragen werden nicht systematisch genutzt."
+            ],
+            "ziele_und_erwartungen": [
+              "Bessere Marktforschung und Wettbewerbsbeobachtung.",
+              "Stärkere Differenzierung am Markt trotz Quickline-Bindung.",
+              "Effizientere Bearbeitung anspruchsvoller Kundenanfragen.",
+              "Integration und bessere Nutzung von Kundendaten aus mehreren Kanälen.",
+              "Strukturierung und automatisierte Auswertung von Installationsraporten."
+            ],
+            "ai_vision": "offen",
+            "influencer": [
+              "Interne Stärke: etablierte Kundennaehe und lokale Marke ermöglichen schnelle Akzeptanz von KI-gestützten Services.",
+              "Interne Stärke: Kundendienst-Team und Shops als Touchpoints für Umsetzung.",
+              "Externe Chance: Audiodateien und unstrukturierte Daten bieten Potenzial für KI-basierte Automatisierung.",
+              "Externe Bedrohung: Preissensibilität der jungen Zielgruppe setzt Grenzen für KI-Investitionen.",
+              "Externe Bedrohung: Marktkonzentration und Quickline-Abhängigkeit reduzieren Handlungsspielraum."
+            ],
+            "faehigkeiten": [
+              {
+                "name": "Kundendatenmanagement (strukturiert)",
+                "einschaetzung": "verbesserungsfähig"
+              },
+              {
+                "name": "IT-Infrastruktur und ERP-Integration",
+                "einschaetzung": "offen"
+              },
+              {
+                "name": "Datenerfassung und -dokumentation",
+                "einschaetzung": "verbesserungsfähig"
+              },
+              {
+                "name": "Kundenservice und Supportprozesse",
+                "einschaetzung": "gut"
+              },
+              {
+                "name": "KI und Automation",
+                "einschaetzung": "verbesserungsfähig"
+              }
+            ],
+            "ki_erfahrung": "Minimal: KI nur in einer WLAN-Lösung eingesetzt"
+          },
+          "uebersprungen": []
+        },
+        "moderator_synthese": {
+          "ergebnis": "GA Weissenstein GmbH steht als regionaler Kabelnetzbetreiber vor der Wahl, KI-Lösungen zur Prozessoptimierung und Datennutzung einzuführen; der Reifegrad ist mit 2.2 („Entdecker\") noch niedrig, Governance ist der identifizierte Blocker. Das Unternehmen sollte parallel drei Prioritäten verfolgen: (1) KI-Richtlinie und Datenschutzkonzept als Fundament, (2) Kundenservice-Assistent für Text-Kanäle als Quick Win, (3) Marktforschung als Big Bet – die Lohnt sich durch Effizienzgewinne und Differenzierungspotenzial, erfordert aber Validierung der ROI-Annahmen durch echte Messdaten.",
+          "einwaende": [],
+          "offene_fragen": [
+            "Wie sieht die aktuelle ERP-Konfiguration für Kundendaten aus, und welche strukturierten Datenfelder sind für den Kundenservice-Assistenten verfügbar?",
+            "Welche externen Lösungen (Buy) sind technisch am weitesten fortgeschritten und erfüllen bereits das Datenschutzkonzept (DSG, FMG)?",
+            "Mit welcher Genauigkeit kann die 30%-Effizienzersparnis in den ersten 3 Monaten nach MVP-Launch gemessen werden, und welcher Detaillierungsgrad der FAQ-Inhalte ist nötig?"
+          ],
+          "begruendung": "Der Reifegrad von 2.2 zeigt, dass GA Weissenstein über funktionale Daten und Prozesse verfügt, aber KI-Skills und Governance fehlen (Governance-Score 1.0). Die Priorisierung folgt dem Auswirkung-×-Machbarkeit-Quadranten: Die KI-Richtlinie (Auswirkung 5, Machbarkeit 4.2) muss zuerst kommen, um die fragile Governance auszuheilen und sensible Massnahmen (Audiodaten, Personendaten) rechtssicher zu gestalten. Der Kundenservice-Assistent (Auswirkung 4, Machbarkeit 3.2) und die Marktforschung (Auswirkung 4, Machbarkeit 2.5) adressieren dokumentierte Pain Points und ermöglichen Differenzierung trotz Quickline-Bindung. Der Business Case zeigt jedoch ein negatives ROI von -1,579 über 3 Jahre (CHF 7'176 Ersparnisse, CHF 12'000 Laufkosten/Jahr); die geschätzten Effizienzgewinne von 30 % müssen in den ersten 12 Monaten validiert werden, bevor weitere Investitionen folgen (Erweiterung Pythia).",
+          "confidence": 0.65,
+          "naechste_schritte": [
+            "1.1.6: KI-Richtlinie und Datenschutzkonzept mit Fokus auf Personendaten (DSG), Audiodaten (Fernmeldegesetz) und Löschfristen erarbeiten – Startereignis für alle weiteren Massnahmen.",
+            "1.2.4: MVP Kundenservice-Assistent für Text-Kanäle (FAQ, Mail, Webseite) als Buy-Lösung mit explizitem Veto-Recht des Kundenservice-Teams planen; Veto-Prozess und FAQ-Pflege-Governance vor Go-Live definieren.",
+            "1.1.6: PoC Marktforschung und Wettbewerbsbeobachtung konzipieren und mit realem Use Case (z. B. 4 Wochen Pilotdaten) evaluieren, um ROI-Annahmen zu validieren.",
+            "1.3.3.6: Power-User im Kundenservice und IT durch Schulungen aufbauen; Change-Management-Plan gegen Ersatz-Ängste fahren (Mehrwert-Kommunikation: \"Entlastung von Routine, mehr Zeit für Kundenpflege\").",
+            "1.1.6: Telefonkanal und Audio-Verarbeitung als separates Folgeprojekt backloggen; Roadmap für Speech-to-Text und Audio-Struktur erst nach Validierung der Governance und KI-Richtlinie klären."
+          ],
+          "widersprueche": [
+            "Manager:in betont negatives ROI (-1,579) und fordert Validierung vor Go-Entscheid, während Fachexpert:in und KI-Expert:in den Kundenservice-Assistenten als gelöstes Problem und sichere Option einstufen. Die Divergenz liegt in der Interpretation von \"Go\": Go auf \"Iterate\" bedeutet begrenzte Ressourcen und Messbarkeit der Annahmen, nicht unbegrenztes Rollout."
+          ]
+        }
+      },
+      "modell": "Claude Haiku 4.5",
+      "latenz_s": 44.6,
+      "tokens": 24424
+    },
+    {
+      "rolle": "Fachexpert:in",
+      "kuerzel": "FE",
+      "auftrag": "Bringt die Sicht des Arbeitsalltags ein: belegt Pain Points und Wissensaufgaben mit Aussagen des KMU und prüft, ob die gewählte Lösung im Alltag trägt.",
+      "schritt_ids": [
+        "1.2.1",
+        "1.3.2.2"
+      ],
+      "ergebnis": "GA Weissenstein erfasst wertvolle Kundendaten (Telefon-Audio, Mails, Rapport-Fotos) ohne systematische Nutzung und bearbeitet Marktforschung und Kundenservice-Analysen manuell. Die Kernherausforderung liegt in der fragmentierten Datenerfassung und dem fehlenden Zugang zu strukturierten Erkenntnissen aus diesen Quellen, um sowohl Kundenzufriedenheit als auch Wettbewerbsfähigkeit zu verbessern. Der Kundenservice-Assistent löst ein belegtes Problem (fragmentierte Anfragen über Mail, FAQ, Webseite) durch Automatisierung und Priorisierung. Die Option passt zur dokumentierten Stärke „Kundennaehe\" und zum Arbeitsalltag. Allerdings bleibt die grösste Anfragequelle (Telefon mit Audiodaten) ausserhalb – dies muss bei der Implementierung berücksichtigt werden.",
+      "punkte": [
+        "Das Unternehmen verliert Zeit und Potenzial, weil Kundendaten und Marktinformationen über mehrere unverbundene Kanäle fragmentiert sind und wissensintensive Aufgaben wie Marktforschung und Kundenservice-Auswertung manuell und repetitiv ablaufen.",
+        "Welche Kundenanfragen über Mail, FAQ und Webseite kommen heute am häufigsten vor, und welche davon könnten ein System selbst beantworten, ohne dass Sie eingreifen?",
+        "Wie priorisieren Sie heute zwischen dringenden und weniger wichtigen Anfragen – nach welchen Kriterien und wie lange dauert das?"
+      ],
+      "einwaende": [],
+      "offene_fragen": [
+        "Welche spezifischen Fragen oder Probleme tauchen in den Kundenanfragen am häufigsten auf, und wie werden diese heute dokumentiert?",
+        "Wie sieht der typische Ablauf bei der Bearbeitung einer Kundenanfrage über die verschiedenen Kanäle heute aus?",
+        "Wer trägt heute die Verantwortung für Marktforschung, und welche Informationen aus Wettbewerbern wären am wertvollsten?",
+        "Wie hoch ist der Mengenanteil von Anfragen über textbasierte Kanäle (Mail, FAQ, Webseite) im Vergleich zu Telefonanfragen – löst der Assistent den Kern des Volumens ab?",
+        "Wie aktuell und vollständig sind die vorhandenen FAQ und Wissensinhalte heute – wo gibt es Lücken?",
+        "Wie ist der technische Stand des Ticketing- oder ERP-Systems – kann ein extern gekaufter Assistent gut integriert werden?"
+      ],
+      "details": {
+        "fachexpertin_problem": {
+          "ergebnis": "GA Weissenstein erfasst wertvolle Kundendaten (Telefon-Audio, Mails, Rapport-Fotos) ohne systematische Nutzung und bearbeitet Marktforschung und Kundenservice-Analysen manuell. Die Kernherausforderung liegt in der fragmentierten Datenerfassung und dem fehlenden Zugang zu strukturierten Erkenntnissen aus diesen Quellen, um sowohl Kundenzufriedenheit als auch Wettbewerbsfähigkeit zu verbessern.",
+          "einwaende": [],
+          "offene_fragen": [
+            "Welche spezifischen Fragen oder Probleme tauchen in den Kundenanfragen am häufigsten auf, und wie werden diese heute dokumentiert?",
+            "Wie sieht der typische Ablauf bei der Bearbeitung einer Kundenanfrage über die verschiedenen Kanäle heute aus?",
+            "Wer trägt heute die Verantwortung für Marktforschung, und welche Informationen aus Wettbewerbern wären am wertvollsten?"
+          ],
+          "wissensaufgaben": [
+            {
+              "aussage": "Marktforschung zu Mitbewerbern erfordert manuelle Recherche und Analyse von Konkurrenzbewegungen.",
+              "zitat": "Marktforschung zu Mitbewerbern ist aufwändig und manuell"
+            },
+            {
+              "aussage": "Bearbeitung von Kundenanfragen über mehrere unintegrierten Kanäle erfordert systematisches Erfassen und Zuordnen von Informationen.",
+              "zitat": "Anfragen kommen per Telefon (Audiodateien gespeichert), Mail, Webseiten-FAQ und Shop"
+            },
+            {
+              "aussage": "Auswertung und Strukturierung von Installationsraporten geschieht manuell und inkonsistent ohne systematische Datenerfassung.",
+              "zitat": "Installationsrapporte teils mit Fotos, unstrukturiert, teils im ERP"
+            },
+            {
+              "aussage": "Analyse von Telefonanfragen erfordert Zugriff auf und Verarbeitung von gespeicherten Audiodateien ohne systematische Auswertung.",
+              "zitat": "Anfragen kommen per Telefon (Audiodateien gespeichert)"
+            }
+          ],
+          "pain_points_belegt": [
+            {
+              "aussage": "Marktforschung bindet erhebliche Ressourcen durch manuelle Analyse von Wettbewerbern.",
+              "zitat": "Marktforschung zu Mitbewerbern ist aufwändig und manuell"
+            },
+            {
+              "aussage": "Kundenservice wird durch anspruchsvolle und preissensitive Kundengruppen belastet.",
+              "zitat": "sehr anspruchsvolle Kunden im Kundenservice, preissensitive junge Zielgruppe"
+            },
+            {
+              "aussage": "Kundenanfragen sind fragmentiert über mehrere Kanäle verteilt und nicht integriert.",
+              "zitat": "Anfragen kommen per Telefon (Audiodateien gespeichert), Mail, Webseiten-FAQ und Shop"
+            },
+            {
+              "aussage": "Unstrukturierte Installationsrapporte erschweren systematische Auswertung und Datennutzung.",
+              "zitat": "Installationsrapporte teils mit Fotos, unstrukturiert, teils im ERP"
+            },
+            {
+              "aussage": "Begrenzter Spielraum für eigene Produkte und Differenzierung durch Quickline-Abhängigkeit.",
+              "zitat": "vertreibt Produkte von Quickline (wenig Spielraum fuer eigene Produkte)"
+            }
+          ],
+          "problemstellung": "Das Unternehmen verliert Zeit und Potenzial, weil Kundendaten und Marktinformationen über mehrere unverbundene Kanäle fragmentiert sind und wissensintensive Aufgaben wie Marktforschung und Kundenservice-Auswertung manuell und repetitiv ablaufen."
+        },
+        "fachexpertin_praxis": {
+          "ergebnis": "Der Kundenservice-Assistent löst ein belegtes Problem (fragmentierte Anfragen über Mail, FAQ, Webseite) durch Automatisierung und Priorisierung. Die Option passt zur dokumentierten Stärke „Kundennaehe\" und zum Arbeitsalltag. Allerdings bleibt die grösste Anfragequelle (Telefon mit Audiodaten) ausserhalb – dies muss bei der Implementierung berücksichtigt werden.",
+          "einwaende": [],
+          "offene_fragen": [
+            "Wie hoch ist der Mengenanteil von Anfragen über textbasierte Kanäle (Mail, FAQ, Webseite) im Vergleich zu Telefonanfragen – löst der Assistent den Kern des Volumens ab?",
+            "Wie aktuell und vollständig sind die vorhandenen FAQ und Wissensinhalte heute – wo gibt es Lücken?",
+            "Wie ist der technische Stand des Ticketing- oder ERP-Systems – kann ein extern gekaufter Assistent gut integriert werden?"
+          ],
+          "passt_zum_alltag": true,
+          "belege": [
+            {
+              "aussage": "Die Option adressiert fragmentierte Kundenanfragen über mehrere Kanäle.",
+              "zitat": "Anfragen kommen per Telefon (Audiodateien gespeichert), Mail, Webseiten-FAQ und Shop"
+            },
+            {
+              "aussage": "Das KMU verfügt bereits über strukturierte Inhalte in FAQ und Wissensdatenbanken als Basis.",
+              "zitat": "Anfragen kommen per Telefon (Audiodateien gespeichert), Mail, Webseiten-FAQ und Shop"
+            },
+            {
+              "aussage": "Kundenservice mit anspruchsvollen Kunden ist eine dokumentierte Herausforderung.",
+              "zitat": "sehr anspruchsvolle Kunden im Kundenservice, preissensitive junge Zielgruppe"
+            },
+            {
+              "aussage": "Kundennaehe ist eine Kernstärke, die der Assistent unterstützen kann.",
+              "zitat": "Staerken: Kundennaehe, Kundendienst, Shops, Marke"
+            },
+            {
+              "aussage": "Die Option schliesst Audiodaten bewusst aus, wo FMG-Risiken bestehen.",
+              "zitat": "Audiodaten mit FMG-Risiko bleiben aussen vor"
+            }
+          ],
+          "praxisrisiken": [
+            "Telefon bleibt grösster Kanal und wird von der Lösung nicht erfasst – parallel-Prozesse bleiben manuell, Effizienzgewinne sind begrenzt",
+            "FAQ-Inhalte müssen gepflegt und aktualisiert werden, sonst gibt der Assistent veraltete oder falsche Antworten ab",
+            "Anspruchsvolle Kunden könnten KI-Antworten ablehnen, wenn sie nicht als persönlich oder fachlich ausreichend wahrgenommen werden",
+            "Integration mit Ticketing-System erforderlich – sonst landen priorisierte Anfragen in manueller Warteschlange",
+            "Preissensitive junge Zielgruppe erwartet möglicherweise Antworten in Echtzeit; Verzögerungen bei komplexen Fragen könnten Frustrationen verstärken"
+          ],
+          "fragen_an_mitarbeitende": [
+            "Welche Kundenanfragen über Mail, FAQ und Webseite kommen heute am häufigsten vor, und welche davon könnten ein System selbst beantworten, ohne dass Sie eingreifen?",
+            "Wie priorisieren Sie heute zwischen dringenden und weniger wichtigen Anfragen – nach welchen Kriterien und wie lange dauert das?",
+            "Was fehlt einem automatisierten System, um Sie von repetitiven Antworten wirklich zu entlasten, und woran würden Sie erkennen, dass die Qualität leidet?"
+          ]
+        }
+      },
+      "modell": "Claude Haiku 4.5",
+      "latenz_s": 19.8,
+      "tokens": 8400
+    },
+    {
+      "rolle": "IT-Leiter:in",
+      "kuerzel": "IT",
+      "auftrag": "Prüft die technische Ausgangslage und die Integration: Systeme, Datenquellen, Schnittstellen, Sicherheit und Datenschutz.",
+      "schritt_ids": [
+        "1.3.1.1",
+        "1.3.4.2",
+        "3.1"
+      ],
+      "ergebnis": "GA Weissenstein GmbH betreibt eine fragmentierte IT-Landschaft mit isolierten Datenquellen (ERP, Telefonanlage mit Audiodateien, E-Mail, Webseite, lokale Shops) und kaum durchgängigen Schnittstellen – dadurch entstehen Datenssilos und Redundanzen. Personendaten und sensible Audiodateien unterliegen dem Schweizer Datenschutzgesetz und dem Fernmeldegesetz, was bei KI-Einsätzen besondere Anforderungen an Speicherung, Verarbeitung und Löschung mit sich bringt. Die unstrukturierten Installationsrapporte und fragmentierte Kundendatenverwaltung stellen technische Hürden für KI-gestützte Automatisierung dar. Der Kundenservice-Assistent für Text-Kanäle (FAQ, Mail, Webseite) lässt sich technisch realisieren, da er bewusst Audiodaten ausschliesst und nur auf strukturierte Textquellen angewiesen ist. Die fragmentierte IT-Landschaft mit isolierten Datensilos erfordert jedoch gezielte Integrationsarbeit für Quelldaten-Anbindung und klare Governance für Personendaten und deren Löschung nach DSG/FMG. Offene Fragen zur ERP-Konfiguration und zur Kundendatenverwaltung müssen vor Implementierung geklärt werden.",
+      "punkte": [
+        "Systeme: ERP-System (für Installationsrapporte und Kundenverbindungen), Telefonanlage mit Audioaufzeichnung, Webseite mit FAQ-Bereich, E-Mail-System",
+        "Integration: mit Aufwand"
+      ],
+      "einwaende": [],
+      "offene_fragen": [
+        "Welches ERP-System nutzt GA Weissenstein (Hersteller, Version) und wie ist es derzeit mit anderen Systemen verbunden?",
+        "Wie lange werden Audiodateien derzeit gespeichert und wer hat Zugriff (Compliance mit FMG)?",
+        "Existiert eine zentrale Kundendatenbank oder sind Kundendaten über mehrere Systeme verteilt?",
+        "Welches ERP-System wird verwendet, und lässt es sich via API oder Scheduled Export mit dem KI-Assistenten verbinden (für Kundenkontext)?",
+        "Wie ist heute die Kundendatenverwaltung organisiert (zentraler Kundenstamm oder über mehrere Systeme verteilt), und wie wird Datenkonsistenz zwischen ERP, Mail und Webseite gewährleistet?",
+        "Wer trägt operative Verantwortung für Datenqualität und Eskalation im Kundendienst, und wie ist heute der Workflow für nicht-automatisierbare Anfragen?"
+      ],
+      "details": {
+        "it_leiterin_landschaft": {
+          "ergebnis": "GA Weissenstein GmbH betreibt eine fragmentierte IT-Landschaft mit isolierten Datenquellen (ERP, Telefonanlage mit Audiodateien, E-Mail, Webseite, lokale Shops) und kaum durchgängigen Schnittstellen – dadurch entstehen Datenssilos und Redundanzen. Personendaten und sensible Audiodateien unterliegen dem Schweizer Datenschutzgesetz und dem Fernmeldegesetz, was bei KI-Einsätzen besondere Anforderungen an Speicherung, Verarbeitung und Löschung mit sich bringt. Die unstrukturierten Installationsrapporte und fragmentierte Kundendatenverwaltung stellen technische Hürden für KI-gestützte Automatisierung dar.",
+          "einwaende": [],
+          "offene_fragen": [
+            "Welches ERP-System nutzt GA Weissenstein (Hersteller, Version) und wie ist es derzeit mit anderen Systemen verbunden?",
+            "Wie lange werden Audiodateien derzeit gespeichert und wer hat Zugriff (Compliance mit FMG)?",
+            "Existiert eine zentrale Kundendatenbank oder sind Kundendaten über mehrere Systeme verteilt?"
+          ],
+          "systeme": [
+            "ERP-System (für Installationsrapporte und Kundenverbindungen)",
+            "Telefonanlage mit Audioaufzeichnung",
+            "Webseite mit FAQ-Bereich",
+            "E-Mail-System",
+            "Lokale Shops (Point-of-Sale-Systeme nicht konkretisiert)",
+            "WLAN-Lösung mit KI-Komponente"
+          ],
+          "datenquellen": [
+            "Telefonanfragen (Audiodateien)",
+            "E-Mail-Anfragen",
+            "Webseite-FAQ und Kundeninteraktionen",
+            "Shop-Interaktionen (lokal)",
+            "Installationsrapporte mit Fotos (teils papiergebunden, teils digital im ERP)",
+            "ERP-Kundendaten und Auftragshistorie"
+          ],
+          "schnittstellen": [
+            "Keine oder unvollständige Verbindung zwischen Telefonanlage und ERP",
+            "E-Mail-System isoliert von CRM-Funktionen",
+            "FAQ und Webseite nicht mit Kundenhistorie verknüpft",
+            "Lokale Shops nicht systemisch mit zentralem Kundendatenbestand verbunden",
+            "Installationsrapporte teilweise papiergebunden, dadurch Datensilo",
+            "Keine erkannte Integration zwischen den genannten Systemen für Kundensicht"
+          ],
+          "datenschutz": [
+            "Kundendaten: Name, Kontakt, Adresse (über ERP, Mail, Shops)",
+            "Audiodateien von Telefonanfragen mit potentiell sensiblen Aussagen",
+            "Fotos und Standortdaten in Installationsraporten",
+            "Kundenverhalten und Präferenzen über Anfragenhistorie",
+            "Geltung: Schweizer Datenschutzgesetz (DSG), für Telekommunikation zusätzlich Fernmeldegesetz (FMG)"
+          ],
+          "technische_risiken": [
+            "Fragmentierte Kundendaten über mehrere Systeme und Kanäle erschweren Datenkonsistenz und KI-Training; Qualität von Trainingsdaten bei unstrukturierten Installationsraporten ungewiss.",
+            "Audioaufzeichnungen unterliegen besonderen Anforderungen der FMG (Speicher, Löschung) und erfordern klare Governance; automatische Verarbeitung durch KI benötigt explizite Rechtfertigung.",
+            "ERP-Integration und Datensicherung unklar; Papiergebundene Rapporte und mehrere Dateispeicher (lokal, ERP, Mail) erhöhen Risiko von Datenverlust und erschweren Backup-Strategie."
+          ]
+        },
+        "it_leiterin_systemkontext": {
+          "ergebnis": "Der Kundenservice-Assistent für Text-Kanäle (FAQ, Mail, Webseite) lässt sich technisch realisieren, da er bewusst Audiodaten ausschliesst und nur auf strukturierte Textquellen angewiesen ist. Die fragmentierte IT-Landschaft mit isolierten Datensilos erfordert jedoch gezielte Integrationsarbeit für Quelldaten-Anbindung und klare Governance für Personendaten und deren Löschung nach DSG/FMG. Offene Fragen zur ERP-Konfiguration und zur Kundendatenverwaltung müssen vor Implementierung geklärt werden.",
+          "einwaende": [],
+          "offene_fragen": [
+            "Welches ERP-System wird verwendet, und lässt es sich via API oder Scheduled Export mit dem KI-Assistenten verbinden (für Kundenkontext)?",
+            "Wie ist heute die Kundendatenverwaltung organisiert (zentraler Kundenstamm oder über mehrere Systeme verteilt), und wie wird Datenkonsistenz zwischen ERP, Mail und Webseite gewährleistet?",
+            "Wer trägt operative Verantwortung für Datenqualität und Eskalation im Kundendienst, und wie ist heute der Workflow für nicht-automatisierbare Anfragen?"
+          ],
+          "anbindung": [
+            "E-Mail-System: API-basierte oder IMAP-Anbindung zum Auslesen von Anfragen und zum Zuordnen von Antworten",
+            "Webseite FAQ und Kontaktformular: API, Webhook oder periodischer Export der FAQ-Inhalte und eingegangener Anfragen",
+            "ERP-System: API oder Export-Schnittstelle für Kundenkontext und Auftragshistorie (sofern für Antwortqualität nötig)",
+            "Ticketing-Puffer: Der Assistent priorisiert Anfragen, nicht-automatisierbare Fälle landen in Ticket-Backlog oder weitergeleiteten Mailbox",
+            "Keine direkte Anbindung an Telefonanlage oder Audiodaten (bewusster Ausschluss aus dieser KI-Option)"
+          ],
+          "datenschutz_massnahmen": [
+            "Datenklassifizierung: Personendaten aus Mail, FAQ, Webformularen und ERP unterliegen DSG; Speicherung und Verarbeitung nur mit dokumentiertem berechtigtem Interesse oder Kundenzustimmung",
+            "Datenminimierung: KI-Assistent erhält nur jene Kundendaten, die für Antwortqualität notwendig sind (nicht automatisch vollständiger ERP-Auszug)",
+            "Löschfristen: Anfragen und assoziierte Personendaten nach 24–30 Monaten löschen, sofern nicht für Zweck noch erforderlich; Audit-Logs separat archivieren",
+            "Schnittstellen-Sicherheit: Authentisierung (OAuth 2.0 oder API-Keys), Verschlüsselung (TLS 1.3) für Datenübertragung zwischen Systemen",
+            "Zugriffsschutz: Nur Kundendienst-Personal darf Trainingsmaterial und Fall-Historie sehen; Audit-Logging aller Zugriffe"
+          ],
+          "betrieb": [
+            "Verantwortung: IT-Leitung trägt Verantwortung für Systemintegration und Datenschutz-Compliance; Kundendienst-Leitung trägt Verantwortung für Antwortqualität und Eskalation nicht-lösbarer Fragen",
+            "Monitoring: Dashboard für Quote automatisch beantworteter Anfragen, Eskalations- und Fehlerquoten; wöchentliche Überprüfung von Antwort-Qualität durch Kundendienst",
+            "Kostenkontrolle: Lizenzkosten des SaaS-Assistenten klar budgetieren; API-Call-Kosten überwachen (sofern nutzungsbasiert); Shadow-IT vermeiden durch zentrale Verwaltung und Dokumentation",
+            "Governance: Regelmässig (mind. 1x pro Quartal) überprüfen, ob Trainingsmaterial (FAQ, Historische Anfragen) aktuell und korrekt sind; Änderungsprozess für neues Trainingsmaterial etablieren",
+            "Fallbearbeitung: Non-responder und Eskalations-Backlog täglich prüfen; Fehlerquoten und häufig nicht beantwortbare Fragen in Backlog für Kontinuierliche Verbesserung sammeln"
+          ],
+          "integrierbar": "mit Aufwand"
+        }
+      },
+      "modell": "Claude Haiku 4.5",
+      "latenz_s": 22.8,
+      "tokens": 8040
+    },
+    {
+      "rolle": "KI-Expert:in",
+      "kuerzel": "KI",
+      "auftrag": "Schätzt den KI-Reifegrad ein, findet die KI-Anwendungsoptionen und bewertet deren Machbarkeit nach den 8 Kriterien, inklusive Make or Buy.",
+      "schritt_ids": [
+        "1.1.5",
+        "1.1.6",
+        "1.3.2.3"
+      ],
+      "ergebnis": "Das Unternehmen befindet sich im frühen Stadium der KI-Reifung mit klaren Use Cases und funktionaler IT-Infrastruktur, ist aber durch fehlende Governance und KI-Skills gebremst. Die Kombination aus etablierten Kundenkontakten, unstrukturierten Datenquellen (Installationsrapporte, Audiodateien) und konkrete Automatisierungsbedarfe bildet eine solide Grundlage für Quick-Win-Projekte im Kundenservice und der Datenanalyse. Aus den Pain Points ergeben sich drei eigenständige KI-Anwendungsoptionen (Kundenservice-Textkanäle, Marktforschung, Installationsrapporte) sowie eine begleitende Governance-Massnahme, da Governance mit Stufe 1 der limitierende Faktor im Reifegrad ist. Die Audioauswertung von Telefonanfragen wird bewusst nicht als eigene Option aufgenommen, da FMG-Vorgaben und fehlende Governance zuerst geklärt werden müssen.",
+      "punkte": [
+        "Reifegrad 2.2 (Entdecker), Blocker Governance",
+        "Buy: Kundenservice-Assistent für Text-Kanäle (FAQ, Mail, Webseite): Machbarkeit 3.2",
+        "PoC: KI-gestützte Marktforschung und Wettbewerbsbeobachtung: Machbarkeit 2.5",
+        "Prototyp: Strukturierung und Auswertung von Installationsrapporten: Machbarkeit 2.2"
+      ],
+      "einwaende": [],
+      "offene_fragen": [
+        "Welche Cloud-Infrastruktur wird aktuell genutzt und ist eine Integration mit KI-Diensten geplant?",
+        "Wie ist der aktuelle Datenschutz und die Audit-Bereitschaft bei der Speicherung von Audiodateien und Kundeninteraktionen?",
+        "Wird eine interne KI-Rolle oder externes KI-Consulting für die Umsetzung angestrebt?",
+        "Wie lange werden Audiodateien aktuell gespeichert und ist deren KI-Verarbeitung nach FMG überhaupt zulässig?",
+        "Welche konkreten Felder und Formate enthalten die Installationsrapporte, und wie viele liegen bereits digital im ERP vor?",
+        "Welche externen Datenquellen (z. B. Mitbewerber-Webseiten, Preislisten) stehen für die Marktforschung zur Verfügung?"
+      ],
+      "details": {
+        "ki_expertin_reifegrad": {
+          "ergebnis": "Das Unternehmen befindet sich im frühen Stadium der KI-Reifung mit klaren Use Cases und funktionaler IT-Infrastruktur, ist aber durch fehlende Governance und KI-Skills gebremst. Die Kombination aus etablierten Kundenkontakten, unstrukturierten Datenquellen (Installationsrapporte, Audiodateien) und konkrete Automatisierungsbedarfe bildet eine solide Grundlage für Quick-Win-Projekte im Kundenservice und der Datenanalyse.",
+          "einwaende": [],
+          "offene_fragen": [
+            "Welche Cloud-Infrastruktur wird aktuell genutzt und ist eine Integration mit KI-Diensten geplant?",
+            "Wie ist der aktuelle Datenschutz und die Audit-Bereitschaft bei der Speicherung von Audiodateien und Kundeninteraktionen?",
+            "Wird eine interne KI-Rolle oder externes KI-Consulting für die Umsetzung angestrebt?"
+          ],
+          "Strategie": {
+            "werte": [
+              3,
+              1
+            ],
+            "begruendung": "Die KI-Vision ist offen und es gibt konkrete Ziele für 2–3 KI-Anwendungen (Marktforschung, Kundenservice, Datenanalyse), aber kein ganzheitliches Gesamtbild mit Budget und Kennzahlen."
+          },
+          "Daten": {
+            "werte": [
+              3,
+              3
+            ],
+            "begruendung": "Kerndaten sind im ERP vorhanden und teilweise auswertbar (Kundendaten, Installationsrapporte), aber Datenqualität und strukturierter Zugriff sind noch verbesserungsfähig."
+          },
+          "Prozesse": {
+            "werte": [
+              3,
+              1
+            ],
+            "begruendung": "Kundenservice-Prozesse sind dokumentiert und gut etabliert, aber KI-basierte Automatisierung ist noch nicht in mehreren Prozessen integriert."
+          },
+          "Technologie": {
+            "werte": [
+              3,
+              3
+            ],
+            "begruendung": "ERP und Infrastruktur sind vorhanden, Cloud wird teilweise genutzt, aber eine integrierte KI-Plattform und Anbindung von KI-Diensten fehlen noch."
+          },
+          "Skills": {
+            "werte": [
+              1,
+              3
+            ],
+            "begruendung": "Aktuell keine KI-Expertise im Team vorhanden, aber einzelne Mitarbeitende könnten als Power-User aufgebaut werden, erste Schulungen sind geplant."
+          },
+          "Governance": {
+            "werte": [
+              1,
+              1
+            ],
+            "begruendung": "Weder eine KI-Richtlinie noch strukturierte Datenschutz- und Governance-Regeln sind dokumentiert; private ChatGPT-Nutzung ist nicht ausgeschlossen."
+          }
+        },
+        "ki_expertin_optionen": {
+          "ergebnis": "Aus den Pain Points ergeben sich drei eigenständige KI-Anwendungsoptionen (Kundenservice-Textkanäle, Marktforschung, Installationsrapporte) sowie eine begleitende Governance-Massnahme, da Governance mit Stufe 1 der limitierende Faktor im Reifegrad ist. Die Audioauswertung von Telefonanfragen wird bewusst nicht als eigene Option aufgenommen, da FMG-Vorgaben und fehlende Governance zuerst geklärt werden müssen.",
+          "einwaende": [],
+          "offene_fragen": [
+            "Wie lange werden Audiodateien aktuell gespeichert und ist deren KI-Verarbeitung nach FMG überhaupt zulässig?",
+            "Welche konkreten Felder und Formate enthalten die Installationsrapporte, und wie viele liegen bereits digital im ERP vor?",
+            "Welche externen Datenquellen (z. B. Mitbewerber-Webseiten, Preislisten) stehen für die Marktforschung zur Verfügung?"
+          ],
+          "optionen": [
+            {
+              "name": "Buy: Kundenservice-Assistent für Text-Kanäle (FAQ, Mail, Webseite)",
+              "beschreibung": "Ein KI-gestützter Assistent beantwortet und priorisiert Anfragen aus FAQ, E-Mail und Webseite auf Basis vorhandener Wissensinhalte, ohne Audiodaten zu verarbeiten.",
+              "kriterien": [
+                1,
+                2,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "machbarkeit": {
+                "daten": 3,
+                "ressourcen": 3,
+                "aufwand": 4,
+                "risiko": 3
+              },
+              "schritt_id": "1.1.6",
+              "umsetzungstyp": "MVP",
+              "make_or_buy": "Buy",
+              "begruendung": "Textbasierte Kanäle sind vorhanden und mehrfach dokumentiert; ein bestehendes Chatbot- oder Ticketing-Tool kann die Funktion abdecken, Audiodaten mit FMG-Risiko bleiben aussen vor."
+            },
+            {
+              "name": "PoC: KI-gestützte Marktforschung und Wettbewerbsbeobachtung",
+              "beschreibung": "Ein KI-System sammelt und verdichtet öffentlich zugängliche Informationen zu Mitbewerbern, um die heute manuelle Recherche zu unterstützen.",
+              "kriterien": [
+                2,
+                3,
+                6
+              ],
+              "machbarkeit": {
+                "daten": 2,
+                "ressourcen": 2,
+                "aufwand": 2,
+                "risiko": 4
+              },
+              "schritt_id": "1.1.6",
+              "umsetzungstyp": "PoC",
+              "make_or_buy": "offen",
+              "begruendung": "Trägt direkt zum Marktpotenzial und zur Differenzierung bei, benötigt aber externe Datenquellen und Analysekompetenz, die im Unternehmen noch fehlen."
+            },
+            {
+              "name": "Prototyp: Strukturierung und Auswertung von Installationsrapporten",
+              "beschreibung": "Fotos und unstrukturierte Rapportdaten werden mittels Dokumenten- und Bilderkennung erfasst, klassifiziert und ins ERP überführt.",
+              "kriterien": [
+                1,
+                4,
+                5,
+                6,
+                8
+              ],
+              "machbarkeit": {
+                "daten": 2,
+                "ressourcen": 2,
+                "aufwand": 2,
+                "risiko": 3
+              },
+              "schritt_id": "1.1.6",
+              "umsetzungstyp": "Prototyp",
+              "make_or_buy": "offen",
+              "begruendung": "Die Datenerfassung ist heute fragmentiert zwischen Papier, ERP und Fotos, was die Machbarkeit senkt; eine Kombination aus Buy-OCR-Komponente und Make-ERP-Anbindung ist wahrscheinlich nötig."
+            },
+            {
+              "name": "Massnahme: KI-Richtlinie und Datenschutzkonzept für Audio- und Kundendaten",
+              "beschreibung": "Erarbeitung einer verbindlichen KI-Richtlinie inklusive Vorgaben zu Speicherung, Verarbeitung und Löschung von Audiodateien gemäss DSG und FMG.",
+              "kriterien": [],
+              "machbarkeit": {
+                "daten": 5,
+                "ressourcen": 3,
+                "aufwand": 4,
+                "risiko": 5
+              },
+              "schritt_id": "1.1.6",
+              "umsetzungstyp": "Massnahme",
+              "make_or_buy": "offen",
+              "begruendung": "Governance ist mit Stufe 1 der erkannte Blocker; ohne klare Regeln zu sensiblen Audiodaten können weiterführende KI-Optionen wie eine Audioauswertung rechtlich nicht umgesetzt werden."
+            }
+          ],
+          "quellen": [
+            {
+              "dokument": "Methodenkatalog",
+              "seite": "11"
+            },
+            {
+              "dokument": "Methodenkatalog",
+              "seite": "12"
+            },
+            {
+              "dokument": "Methodenkatalog",
+              "seite": "27"
+            },
+            {
+              "dokument": "Praxisleitfaden",
+              "seite": "32"
+            },
+            {
+              "dokument": "Praxisleitfaden",
+              "seite": "223"
+            }
+          ]
+        }
+      },
+      "modell": "Claude Haiku 4.5, Claude Sonnet 5",
+      "latenz_s": 78.1,
+      "tokens": 41275
+    },
+    {
+      "rolle": "Manager:in",
+      "kuerzel": "MA",
+      "auftrag": "Bewertet die Auswirkung der Optionen auf das Geschäft, setzt Ziele und KPIs, rechnet den Business Case mit dem Tool roi_calc und entscheidet Go, No-Go oder Iterate.",
+      "schritt_ids": [
+        "1.2.2",
+        "1.2.3",
+        "1.3.3.4",
+        "1.3.5.1"
+      ],
+      "ergebnis": "Von den vier Optionen ist die KI-Richtlinie und das Datenschutzkonzept die höchste Priorität (Auswirkung 5), da sie ein erkannter Governance-Blocker ist und die Grundlage für alle sensiblen KI-Massnahmen schafft. Die beiden operativen KI-Optionen Kundenservice-Assistent (Auswirkung 4) und Marktforschung (Auswirkung 4) adressieren zentrale Pain Points und sollten parallel geplant werden; die Installationsrapporte (Auswirkung 3) folgen später. Der Buy-Kundenservice-Assistent für Text-Kanäle ist technisch machbar und adressiert dokumentierte Probleme (fragmentierte Anfragen, manuelle Priorisierung). Mit einer geschätzten Zeitersparnis von 30 % und Laufkosten von CHF 12'000/Jahr ergibt sich jedoch ein negatives ROI von -1,579 über 3 Jahre. Die Effizienzgewinne müssen auf Basis echter Messdaten validiert werden, bevor ein Go-Entscheid fällt.",
+      "punkte": [
+        "Rang 1: Buy: Kundenservice-Assistent für Text-Kanäle (FAQ, Mail, Webseite) (Quick Win)",
+        "Entscheid: Iterate"
+      ],
+      "einwaende": [],
+      "offene_fragen": [
+        "Wie viele Kundenanfragen pro Woche treffen heute über die fragmentierten Kanäle (Telefon, Mail, FAQ, Shops) ein, und wie lange dauert die durchschnittliche Bearbeitung heute?",
+        "Welche externen Datenquellen (Websites, Preislisten, regulatorische Änderungen, Kundenbewertungen) sollen die Marktforschung speisen, und welche davon sind bereits verfügbar oder lizenzierbar?",
+        "Welche sensiblen Datentypen (Audio, GPS, Kundenprofile) müssen in der KI-Richtlinie priorisiert werden, und gibt es bereits interne Datenschutzrichtlinien, auf die aufgebaut werden kann?",
+        "Wie viele Stunden pro Woche fallen tatsächlich für Priorisierung, Recherche und FAQ-Bearbeitung in Text-Kanälen an? (Zu messen über 2 Wochen; Schätzung 8 h/Woche muss validiert werden)",
+        "Welcher Anteil aller Kundenanfragen kommt über Text-Kanäle (Mail, FAQ, Webseite) vs. Telefon? (Bestimmt den realen Umfang der Lösung)",
+        "Welche SaaS-Lösung für Kundenservice-Assistent ist verfügbar und mit bestehender E-Mail-/ERP-Infrastruktur schnell integrierbar? (Kostenvalidierung und Realisierungsdauer klären)"
+      ],
+      "details": {
+        "managerin_prioritaet": {
+          "ergebnis": "Von den vier Optionen ist die KI-Richtlinie und das Datenschutzkonzept die höchste Priorität (Auswirkung 5), da sie ein erkannter Governance-Blocker ist und die Grundlage für alle sensiblen KI-Massnahmen schafft. Die beiden operativen KI-Optionen Kundenservice-Assistent (Auswirkung 4) und Marktforschung (Auswirkung 4) adressieren zentrale Pain Points und sollten parallel geplant werden; die Installationsrapporte (Auswirkung 3) folgen später.",
+          "einwaende": [],
+          "offene_fragen": [
+            "Wie viele Kundenanfragen pro Woche treffen heute über die fragmentierten Kanäle (Telefon, Mail, FAQ, Shops) ein, und wie lange dauert die durchschnittliche Bearbeitung heute?",
+            "Welche externen Datenquellen (Websites, Preislisten, regulatorische Änderungen, Kundenbewertungen) sollen die Marktforschung speisen, und welche davon sind bereits verfügbar oder lizenzierbar?",
+            "Welche sensiblen Datentypen (Audio, GPS, Kundenprofile) müssen in der KI-Richtlinie priorisiert werden, und gibt es bereits interne Datenschutzrichtlinien, auf die aufgebaut werden kann?"
+          ],
+          "auswirkungen": [
+            {
+              "name": "Buy: Kundenservice-Assistent für Text-Kanäle (FAQ, Mail, Webseite)",
+              "auswirkung": 4,
+              "begruendung": "Löst einen zentralen Pain Point (fragmentierte Anfragen über mehrere Kanäle), stärkt die schwache Fähigkeit im Kundendatenmanagement und ermöglicht effizientere Bearbeitung anspruchsvoller Anfragen."
+            },
+            {
+              "name": "PoC: KI-gestützte Marktforschung und Wettbewerbsbeobachtung",
+              "auswirkung": 4,
+              "begruendung": "Behebt die aufwändige manuelle Marktforschung, unterstützt die Differenzierungsstrategie trotz Quickline-Bindung und aktiviert eine strategisch wichtige Fähigkeit."
+            },
+            {
+              "name": "Prototyp: Strukturierung und Auswertung von Installationsrapporten",
+              "auswirkung": 3,
+              "begruendung": "Automatisiert einen fragmentierten Prozess und verbessert die Datenqualität, aber der Pain Point ist operativ und intern orientiert mit geringerer Business-Relevanz als Kundenservice oder Marktforschung."
+            },
+            {
+              "name": "Massnahme: KI-Richtlinie und Datenschutzkonzept für Audio- und Kundendaten",
+              "auswirkung": 5,
+              "begruendung": "Ist ein erkannter Governance-Blocker (Stufe 1) und schafft die rechtliche und organisatorische Grundlage für alle zukünftigen KI-Optionen mit sensiblen Daten wie Audio."
+            }
+          ],
+          "ziele_kpis": [
+            "Finanzen – Kundenservice-Effizienz: Reduktion der durchschnittlichen Bearbeitungszeit pro Kundenanfrage um mindestens 30 % innerhalb von 12 Monaten nach Einführung des Kundenservice-Assistenten.",
+            "Strategie – Wettbewerbsdifferenzierung: Mindestens 4 neue, datengestützte Differenzierungsmassnahmen pro Quartal, identifiziert durch die KI-gestützte Marktforschung.",
+            "Prozesse – Datenqualität: Anteil strukturierter und automatisiert erfasster Installationsrapporte im ERP von heute auf mindestens 80 % innerhalb von 6 Monaten nach Prototyp-Abschluss."
+          ]
+        },
+        "managerin_entscheid": {
+          "ergebnis": "Der Buy-Kundenservice-Assistent für Text-Kanäle ist technisch machbar und adressiert dokumentierte Probleme (fragmentierte Anfragen, manuelle Priorisierung). Mit einer geschätzten Zeitersparnis von 30 % und Laufkosten von CHF 12'000/Jahr ergibt sich jedoch ein negatives ROI von -1,579 über 3 Jahre. Die Effizienzgewinne müssen auf Basis echter Messdaten validiert werden, bevor ein Go-Entscheid fällt.",
+          "einwaende": [],
+          "offene_fragen": [
+            "Wie viele Stunden pro Woche fallen tatsächlich für Priorisierung, Recherche und FAQ-Bearbeitung in Text-Kanälen an? (Zu messen über 2 Wochen; Schätzung 8 h/Woche muss validiert werden)",
+            "Welcher Anteil aller Kundenanfragen kommt über Text-Kanäle (Mail, FAQ, Webseite) vs. Telefon? (Bestimmt den realen Umfang der Lösung)",
+            "Welche SaaS-Lösung für Kundenservice-Assistent ist verfügbar und mit bestehender E-Mail-/ERP-Infrastruktur schnell integrierbar? (Kostenvalidierung und Realisierungsdauer klären)"
+          ],
+          "annahmen": [
+            "Stunden pro Woche für administrative Priorisierung und FAQ-Recherche: 8 h (Schätzung aus Pain Points, muss gemessen werden)",
+            "Zeitersparnis durch KI-Automatisierung: 30 % (da Telefonanfragen und komplexe Fälle weiterhin manuell bearbeitet werden)",
+            "Interner Stundensatz Kundenservice: CHF 65/h (Schweizer Branchendurchschnitt Telekommunikation)",
+            "Einmalkosten Integration und Schulung: CHF 25'000 (Buy-Lösung mit Anbindung an bestehende E-Mail und FAQ-Infrastruktur)",
+            "Laufende Kosten pro Jahr: CHF 12'000 (SaaS-Gebühr, Wartung, Datenverwaltung, ohne Personalkosten)",
+            "Arbeitswochen pro Jahr: 46 (Standard)"
+          ],
+          "ersparnis_jahr": 7176.0,
+          "amortisation_monate": null,
+          "roi_3j": -1.579,
+          "kpis": [
+            "Kundenservice-Effizienz – Bearbeitungszeit: Reduktion durchschnittliche Bearbeitungszeit pro Anfrage in Text-Kanälen um mindestens 30 % innerhalb 12 Monate",
+            "Automatisierungsquote: Anteil automatisiert priorisierter Anfragen (Text-Kanäle) mindestens 70 % innerhalb 3 Monate nach Go-Live",
+            "Erste Reaktionszeit: Anteil Anfragen mit automatischer Antwort innerhalb 2 Stunden (vs. bisher 4–8 Stunden) mindestens 60 %"
+          ],
+          "risiken": [
+            "Angst vor Kontrollverlust: Mitarbeitende befürchten Schädigung von Kundenbeziehungen durch automatisierte Antworten",
+            "FAQ-Inhalte veraltern: Ohne aktive Pflege gibt Assistent veraltete oder falsche Antworten ab",
+            "Telefonanfragen bleiben aussen: Grösster Kanal nicht erfasst, Effizienzgewinne begrenzt, Parallel-Prozesse weiterhin manuell",
+            "Preissensible Zielgruppe erwartet Echtzeit-Antworten: Verzögerungen bei komplexen Fragen könnten Frustration verstärken"
+          ],
+          "mitigation": [
+            "Explizites Veto-Recht für alle Kundenservice-Mitarbeitenden; alle KI-Antworten müssen vor Versand freigegeben werden; Schulung zur Sichtbarkeit aller KI-Vorschläge",
+            "Quartalsweise FAQ-Review mit Fachexpertise; Audit-Log für alle KI-Antworten; Kennzeichnung von Antworten älter als 6 Monate",
+            "Telefonkanal als separates, späteres Projekt priorisieren; MVP bewusst auf Text beschränkt; parallel Roadmap für Speech-to-Text und Audio-Verarbeitung klären",
+            "SLA für Erste-Reaktions-Zeit definieren (max. 2 Stunden); bei Unsicherheit sofort an Mensch eskalieren; transparente Kennzeichnung \"KI-Antwort – Mensch-Review\"; erste 4 Wochen mit reduzierten Zielwerten fahren"
+          ],
+          "entscheid": "Iterate"
+        },
+        "roi_calc": {
+          "eingaben": {
+            "stunden_pro_woche": 8.0,
+            "zeitersparnis": 0.3,
+            "stundensatz": 65.0,
+            "einmalkosten": 25000.0,
+            "laufende_kosten": 12000.0,
+            "wochen": 46
+          },
+          "ergebnis": {
+            "ersparnis_jahr": 7176,
+            "netto_jahr": -4824,
+            "amortisation_monate": null,
+            "roi_3j": -1.579
+          }
+        }
+      },
+      "modell": "Claude Haiku 4.5",
+      "latenz_s": 65.1,
+      "tokens": 40462
+    },
+    {
+      "rolle": "HCD-Expert:in",
+      "kuerzel": "HCD",
+      "auftrag": "Gestaltet die Zusammenarbeit von Mensch und KI für die gewählte Option: wer macht was, was bleibt beim Menschen, wo drohen Akzeptanzprobleme.",
+      "schritt_ids": [
+        "1.3.1.3",
+        "1.3.3.3"
+      ],
+      "ergebnis": "Der Kundenservice-Assistent reduziert manuelle Priorisierung und Recherche, indem die KI Anfragen kategorisiert und passende Antworten aus FAQ, Mail und Webseite vorschlägt. Das Kundenservice-Team bleibt Entscheidungsinstanz für Qualität, Eskalation und Anpassung an Kundenbedürfnisse, wodurch Vertrauen und Akzeptanz gestärkt werden. Die Implementierung muss schrittlich erfolgen und mit klaren Veto-Rechten sowie Mehrwert-Kommunikation gegen Ersatz-Ängste ankämpfen.",
+      "punkte": [
+        "KI schlägt kategorisierte und priorisierte Antworten vor, Kundenservice-Team prüft, entscheidet über Versand oder Eskalation und gibt Feedback zur Verbesserung.",
+        "Prüfung und Validierung der KI-Vorschläge auf Sachrichtigkeit und Kundenzufriedenheit vor dem Versand",
+        "Entscheidung über Eskalation komplexer oder emotionaler Anfragen an spezialisierte Fachpersonen"
+      ],
+      "einwaende": [],
+      "offene_fragen": [
+        "Welche Anfrage-Kategorien sind heute so Routine, dass sie direkt von der KI versendet werden könnten, ohne Prüfung durch Menschen?",
+        "Wie sind heute Prüf- und Freigabe-Prozesse organisiert, und welche Autorität (einzelne Person, Team, System) gibt Antworten frei?",
+        "Welche Eskalations-Kriterien soll die KI nutzen, um zu entscheiden, wann ein Mensch eingreifen muss?"
+      ],
+      "details": {
+        "hcd_expertin_mensch_ki": {
+          "ergebnis": "Der Kundenservice-Assistent reduziert manuelle Priorisierung und Recherche, indem die KI Anfragen kategorisiert und passende Antworten aus FAQ, Mail und Webseite vorschlägt. Das Kundenservice-Team bleibt Entscheidungsinstanz für Qualität, Eskalation und Anpassung an Kundenbedürfnisse, wodurch Vertrauen und Akzeptanz gestärkt werden. Die Implementierung muss schrittlich erfolgen und mit klaren Veto-Rechten sowie Mehrwert-Kommunikation gegen Ersatz-Ängste ankämpfen.",
+          "einwaende": [],
+          "offene_fragen": [
+            "Welche Anfrage-Kategorien sind heute so Routine, dass sie direkt von der KI versendet werden könnten, ohne Prüfung durch Menschen?",
+            "Wie sind heute Prüf- und Freigabe-Prozesse organisiert, und welche Autorität (einzelne Person, Team, System) gibt Antworten frei?",
+            "Welche Eskalations-Kriterien soll die KI nutzen, um zu entscheiden, wann ein Mensch eingreifen muss?"
+          ],
+          "persona": "Mitarbeitende im Kundenservice, die täglich Anfragen über Mail, FAQ und Webseite von preissensitiven und anspruchsvollen Kundinnen und Kunden bearbeiten und dabei zwischen mehreren unintegrierten Kanälen navigieren müssen.",
+          "aufgaben_mensch": [
+            "Prüfung und Validierung der KI-Vorschläge auf Sachrichtigkeit und Kundenzufriedenheit vor dem Versand",
+            "Entscheidung über Eskalation komplexer oder emotionaler Anfragen an spezialisierte Fachpersonen",
+            "Anpassung von Standard-Antworten an individuelle Kundensituationen und Bedürfnisse",
+            "Erfassung von häufigen Anfragen und blinden Flecken im Knowledge-Base-Training der KI",
+            "Feedback an die KI-Qualitätskontrolle, wenn Vorschläge nicht passen"
+          ],
+          "aufgaben_ki": [
+            "Automatische Kategorisierung und Priorisierung von eingehenden Anfragen nach Dringlichkeit",
+            "Recherche in FAQ-, Mail- und Webseiten-Wissensinhalten und Vorschlag von passenden Antworten",
+            "Identifikation von Routine-Anfragen, die direkt ohne Prüfung versendet werden können",
+            "Zusammenfassung von wiederkehrenden Fragen für Wissensmanagement und Schulung",
+            "Bereitstellung von Kontext und bisherigen Kundenkommunikationen für jede Anfrage"
+          ],
+          "muster": "KI schlägt kategorisierte und priorisierte Antworten vor, Kundenservice-Team prüft, entscheidet über Versand oder Eskalation und gibt Feedback zur Verbesserung.",
+          "akzeptanzrisiken": [
+            "Angst vor Kontrollverlust: Mitarbeitende befürchten, dass automatisierte Antworten Kundenbeziehungen schädigen – begegnen durch explizites Veto-Recht und Sichtbarkeit aller KI-Vorschläge vor Versand",
+            "Angst vor Ersatz: Befürchtung, dass Routineaufgaben-Automatisierung zu Jobabbau führt – begegnen durch Reframing: KI übernimmt repetitive Priorisierung und Recherche, Menschen fokussieren auf Komplexes und Beziehungsaufbau",
+            "Mehraufwand in der Übergangphase: Zusätzlicher Prüfaufwand neben Tagesgeschäft – begegnen durch schrittliches Rollout mit Training und angepassten Zielwerten in ersten Wochen"
+          ]
+        }
+      },
+      "modell": "Claude Haiku 4.5",
+      "latenz_s": 18.4,
+      "tokens": 11121
+    },
+    {
+      "rolle": "Softwareentwickler:in",
+      "kuerzel": "SE",
+      "auftrag": "Skizziert die Umsetzung der gewählten Option: Komponenten, Vorgehen in Schritten und die erste Hypothese für den Test.",
+      "schritt_ids": [
+        "2.1",
+        "2.2",
+        "2.3"
+      ],
+      "ergebnis": "Ein MVP für einen textbasierten KI-Kundenservice-Assistenten wird als Buy-Lösung umgesetzt, die FAQ, E-Mail-Anfragen und Webseite-Interaktionen auf Basis existierender Wissensinhalte bedient, ohne Audiodaten zu verarbeiten. Die Lösung integriert sich in die bestehende E-Mail- und Webseite-Infrastruktur, nutzt strukturierte Daten aus dem ERP und vermeidet damit Compliance-Risiken des Fernmeldegesetzes. Der Fokus liegt auf schneller Wertgenerierung durch Automatisierung von FAQ-Anfragen und Ticketpriorisierung, mit minimaler technischer Abhängigkeit von fragmentierten Systemen.",
+      "punkte": [
+        "MVP",
+        "Chatbot-/Ticketing-Plattform (Buy): Textbasierter KI-Assistent mit Schnittstelle zu E-Mail und Webseite (z. B. intercom, zendesk oder Open-Source-Alternative wie Rasa).",
+        "FAQ-Wissensbasis: Strukturierte Sammlung häufiger Fragen und Antworten aus Installationen, Kundendienst und Betrieb, initial manuell kuratiert.",
+        "E-Mail-Gateway-Integration: Automatische Erfassung von Kundenanfragen in das Ticketing-System."
+      ],
+      "einwaende": [],
+      "offene_fragen": [
+        "Welche konkrete Chatbot- oder Ticketing-Plattform ist bereits in Betrieb oder bevorzugt (z. B. Zendesk, Intercom, Jira Service Management, oder soll eine Open-Source-Lösung evaluiert werden)?",
+        "Wie strukturiert und vollständig ist die aktuelle FAQ-Sammlung und wo lagern die Originaldokumente (Webseite, Word-Dateien, ERP-Inhalte)?",
+        "Welche Anfragequoten und Kategorien bestehen aktuell in E-Mail und Webseite, um eine realistische Automationsquote zu prognostizieren?"
+      ],
+      "details": {
+        "softwareentwicklerin_umsetzung": {
+          "ergebnis": "Ein MVP für einen textbasierten KI-Kundenservice-Assistenten wird als Buy-Lösung umgesetzt, die FAQ, E-Mail-Anfragen und Webseite-Interaktionen auf Basis existierender Wissensinhalte bedient, ohne Audiodaten zu verarbeiten. Die Lösung integriert sich in die bestehende E-Mail- und Webseite-Infrastruktur, nutzt strukturierte Daten aus dem ERP und vermeidet damit Compliance-Risiken des Fernmeldegesetzes. Der Fokus liegt auf schneller Wertgenerierung durch Automatisierung von FAQ-Anfragen und Ticketpriorisierung, mit minimaler technischer Abhängigkeit von fragmentierten Systemen.",
+          "einwaende": [],
+          "offene_fragen": [
+            "Welche konkrete Chatbot- oder Ticketing-Plattform ist bereits in Betrieb oder bevorzugt (z. B. Zendesk, Intercom, Jira Service Management, oder soll eine Open-Source-Lösung evaluiert werden)?",
+            "Wie strukturiert und vollständig ist die aktuelle FAQ-Sammlung und wo lagern die Originaldokumente (Webseite, Word-Dateien, ERP-Inhalte)?",
+            "Welche Anfragequoten und Kategorien bestehen aktuell in E-Mail und Webseite, um eine realistische Automationsquote zu prognostizieren?"
+          ],
+          "umsetzungstyp": "MVP",
+          "zielprozess": [
+            "Kundin oder Kunde stellt Anfrage per E-Mail, Webformular oder FAQ-Suchfeld.",
+            "KI-Assistent prüft Anfrage gegen FAQ-Wissensbasis und ordnet Relevanz ein.",
+            "Bei hoher Übereinstimmung: KI antwortet direkt mit FAQ-Antwort; bei Unsicherheit: Ticket wird priorisiert an Fachperson weitergeleitet.",
+            "Fachperson bearbeitet und verfeinert bei Bedarf die KI-Antwort vor Versand.",
+            "Feedback-Loop: Gelöste Anfragen werden zur kontinuierlichen Verbesserung der FAQ-Wissensbasis genutzt."
+          ],
+          "komponenten": [
+            "Chatbot-/Ticketing-Plattform (Buy): Textbasierter KI-Assistent mit Schnittstelle zu E-Mail und Webseite (z. B. intercom, zendesk oder Open-Source-Alternative wie Rasa).",
+            "FAQ-Wissensbasis: Strukturierte Sammlung häufiger Fragen und Antworten aus Installationen, Kundendienst und Betrieb, initial manuell kuratiert.",
+            "E-Mail-Gateway-Integration: Automatische Erfassung von Kundenanfragen in das Ticketing-System.",
+            "Webseite-Widget: Eingebetteter Chat-Interface für Live-FAQ-Abfragen mit Fallback auf Ticketing.",
+            "Logging und Feedback-Modul: Dokumentation von KI-Antworten und Benutzer-Ratings für Modellverbesserung.",
+            "API-Adapter (optional): Leichte Anbindung an ERP für Kundenkontextdaten (z. B. Auftragshistorie), ohne Datenspeicherung im KI-System."
+          ],
+          "vorgehen": [
+            "Phase 1 – Initialisierung: FAQ-Inhalt aus bestehenden Dokumenten (Webseite, E-Mails, Installationsrapporte) sammeln, strukturieren und bereinigen; Datenschutzkonformität prüfen (DSG, keine Personendaten im Trainings-Set).",
+            "Phase 2 – Prototypisches Setup: Chatbot-Plattform in Test-Umgebung deployen, mit vorbereiteter FAQ-Wissensbasis laden und First-User-Interface auf Webseite oder Pilot-E-Mail-Adresse testen.",
+            "Phase 3 – Evaluation mit Fachpersonal: Interne Testgruppe stellt realistische Kundenanfragen, prüft Antwortqualität und dokumentiert Fehlklassifikationen für Nachtraining.",
+            "Phase 4 – Schrittweise Freigabe: FAQ-Chat auf Webseite live schalten, E-Mail-Integration aktivieren; parallel Fachpersonen-Feedback sammeln und FAQ-Basis monatlich überarbeiten.",
+            "Phase 5 – Monitoring und Skalierung: Metriken tracken (Lösungsquote, Zufriedenheit, Time-to-Answer), regelmässig Wissensbasis ergänzen und bei Bedarf auf andere Kanäle (z. B. WhatsApp) erweitern."
+          ],
+          "testhypothese": "Wenn ein textbasierter KI-Assistent FAQ-Anfragen automatisiert beantwortet, dann sinkt die Bearbeitungszeit für wiederkehrende Kundenfragen um mindestens 40 % und die Zufriedenheit mit Antwortgeschwindigkeit steigt."
+        }
+      },
+      "modell": "Claude Haiku 4.5",
+      "latenz_s": 14.1,
+      "tokens": 4954
+    }
+  ],
+  "fahrplan": {
+    "variante": "vereinfacht",
+    "schritte": [
+      {
+        "schritt_id": "1.1.1",
+        "titel": "Situation und Erwartung",
+        "rolle": "Moderator:in",
+        "status": "bearbeitet",
+        "grund": ""
+      },
+      {
+        "schritt_id": "1.1.2",
+        "titel": "Portfolio-Matrix",
+        "rolle": "Moderator:in",
+        "status": "bearbeitet",
+        "grund": ""
+      },
+      {
+        "schritt_id": "1.1.3",
+        "titel": "Business Motivation Model for AI (BMM4AI)",
+        "rolle": "Moderator:in",
+        "status": "bearbeitet",
+        "grund": ""
+      },
+      {
+        "schritt_id": "1.1.4",
+        "titel": "Capability Map",
+        "rolle": "Moderator:in",
+        "status": "bearbeitet",
+        "grund": ""
+      },
+      {
+        "schritt_id": "1.1.5",
+        "titel": "Priorisierung strategischer KI-Ziele",
+        "rolle": "KI-Expert:in",
+        "status": "bearbeitet",
+        "grund": ""
+      },
+      {
+        "schritt_id": "1.1.6",
+        "titel": "Bewertung strategischer KI-Ziele",
+        "rolle": "KI-Expert:in",
+        "status": "bearbeitet",
+        "grund": ""
+      },
+      {
+        "schritt_id": "1.2.1",
+        "titel": "Identifizierung von Wissensaufgaben",
+        "rolle": "Fachexpert:in",
+        "status": "bearbeitet",
+        "grund": ""
+      },
+      {
+        "schritt_id": "1.2.2",
+        "titel": "Balanced Scorecard – KI Potenziale",
+        "rolle": "Manager:in",
+        "status": "bearbeitet",
+        "grund": ""
+      },
+      {
+        "schritt_id": "1.2.3",
+        "titel": "Balanced Scorecard – Ziele & KPIs",
+        "rolle": "Manager:in",
+        "status": "bearbeitet",
+        "grund": ""
+      },
+      {
+        "schritt_id": "1.2.4",
+        "titel": "Kommunikationsblatt für KI-Strategie",
+        "rolle": "Moderator:in",
+        "status": "bearbeitet",
+        "grund": ""
+      },
+      {
+        "schritt_id": "1.3.1.1",
+        "titel": "IT-Landschaft",
+        "rolle": "IT-Leiter:in",
+        "status": "bearbeitet",
+        "grund": ""
+      },
+      {
+        "schritt_id": "1.3.1.2",
+        "titel": "Storyboarding",
+        "rolle": "",
+        "status": "workshop",
+        "grund": "Braucht die Menschen aus dem KMU im Workshop"
+      },
+      {
+        "schritt_id": "1.3.1.3",
+        "titel": "Persona",
+        "rolle": "HCD-Expert:in",
+        "status": "bearbeitet",
+        "grund": ""
+      },
+      {
+        "schritt_id": "1.3.1.4",
+        "titel": "Analyse wissensintensive Aufgabe",
+        "rolle": "",
+        "status": "workshop",
+        "grund": "Nur in der vertieften Variante"
+      },
+      {
+        "schritt_id": "1.3.2.1",
+        "titel": "Prozessmodellierung",
+        "rolle": "",
+        "status": "workshop",
+        "grund": "Braucht die Menschen aus dem KMU im Workshop"
+      },
+      {
+        "schritt_id": "1.3.2.2",
+        "titel": "Problemstellung",
+        "rolle": "Fachexpert:in",
+        "status": "bearbeitet",
+        "grund": ""
+      },
+      {
+        "schritt_id": "1.3.2.3",
+        "titel": "Bestehende Lösungen",
+        "rolle": "KI-Expert:in",
+        "status": "bearbeitet",
+        "grund": ""
+      },
+      {
+        "schritt_id": "1.3.3.1",
+        "titel": "«Wie könnten wir»-Fragen",
+        "rolle": "",
+        "status": "workshop",
+        "grund": "Braucht die Menschen aus dem KMU im Workshop"
+      },
+      {
+        "schritt_id": "1.3.3.2",
+        "titel": "Crazy 8 für KI",
+        "rolle": "",
+        "status": "workshop",
+        "grund": "Braucht die Menschen aus dem KMU im Workshop"
+      },
+      {
+        "schritt_id": "1.3.3.3",
+        "titel": "Mensch-KI-Rollenwerkstatt",
+        "rolle": "HCD-Expert:in",
+        "status": "bearbeitet",
+        "grund": ""
+      },
+      {
+        "schritt_id": "1.3.3.4",
+        "titel": "Wert–Aufwand-Matrix",
+        "rolle": "Manager:in",
+        "status": "bearbeitet",
+        "grund": ""
+      },
+      {
+        "schritt_id": "1.3.3.5",
+        "titel": "Punktabstimmungstechnik",
+        "rolle": "",
+        "status": "workshop",
+        "grund": "Braucht die Menschen aus dem KMU im Workshop"
+      },
+      {
+        "schritt_id": "1.3.3.6",
+        "titel": "Kommunikationsblatt für KI-Ideen",
+        "rolle": "Moderator:in",
+        "status": "bearbeitet",
+        "grund": ""
+      },
+      {
+        "schritt_id": "1.3.4.1",
+        "titel": "KI-Storyboarding",
+        "rolle": "",
+        "status": "workshop",
+        "grund": "Braucht die Menschen aus dem KMU im Workshop"
+      },
+      {
+        "schritt_id": "1.3.4.2",
+        "titel": "Systemkontext",
+        "rolle": "IT-Leiter:in",
+        "status": "bearbeitet",
+        "grund": ""
+      },
+      {
+        "schritt_id": "1.3.4.3",
+        "titel": "Rollen – User Storymap",
+        "rolle": "",
+        "status": "workshop",
+        "grund": "Nur in der vertieften Variante"
+      },
+      {
+        "schritt_id": "1.3.4.4",
+        "titel": "Kollaboration – Mockup",
+        "rolle": "",
+        "status": "workshop",
+        "grund": "Nur in der vertieften Variante"
+      },
+      {
+        "schritt_id": "1.3.5.1",
+        "titel": "Testblatt",
+        "rolle": "Manager:in",
+        "status": "bearbeitet",
+        "grund": ""
+      },
+      {
+        "schritt_id": "2.1",
+        "titel": "Zielprozessmodellierung",
+        "rolle": "Softwareentwickler:in",
+        "status": "bearbeitet",
+        "grund": ""
+      },
+      {
+        "schritt_id": "2.2",
+        "titel": "Softwarekomponenten",
+        "rolle": "Softwareentwickler:in",
+        "status": "bearbeitet",
+        "grund": ""
+      },
+      {
+        "schritt_id": "2.3",
+        "titel": "Vorgehensmodell",
+        "rolle": "Softwareentwickler:in",
+        "status": "bearbeitet",
+        "grund": ""
+      },
+      {
+        "schritt_id": "3.1",
+        "titel": "Rahmenwerk für operative Steuerung",
+        "rolle": "IT-Leiter:in",
+        "status": "bearbeitet",
+        "grund": ""
+      }
+    ]
+  },
+  "kosten": {
+    "tokens": 138676,
+    "latenz_s": 208.2
+  }
+}
