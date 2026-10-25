@@ -18,7 +18,7 @@ flowchart LR
         subgraph runtime["AgentCore Runtime: pythia_agent"]
             team["Pythia-Team: 7 roles, 12 tasks in 7 Stufen"]
             sheets["Methodenblätter: 4 sheet agents"]
-            stubs["Tools in-process: agents/tools_stub.py"]
+            stubs["Tools: agents/tools_stub.py (gateway, local fallback)"]
         end
 
         models["Bedrock: Sonnet 5, Haiku 4.5"]
@@ -53,7 +53,7 @@ flowchart LR
     team -->|"kb_search (KI-Expert:in)"| kb
     team -.->|"once PYTHIA_SESSIONS_TABLE is set"| ddb
     stubs -->|"copy in agents/data/"| onto
-    team -.->|"planned: via Gateway (M14)"| gw
+    stubs -->|"once PYTHIA_GATEWAY_URL is set"| gw
 
     gw -->|"maturity-score___maturity_score"| l1
     gw -->|"prioritize___prioritize"| l2
@@ -65,9 +65,12 @@ flowchart LR
     gw --> cw
 ```
 
-The gateway and its four Lambdas are deployed and pass `tools/smoke_gateway.py`, but the agent
-does not call them yet: `agents/team/ablauf.py` imports the tools from `agents/tools_stub.py`,
-which computes the same calculations in-process (M14 open).
+The agent calls its four tools over the gateway: `agents/tools_stub.py::_ueber_gateway` gets a Cognito token
+and calls the Lambda as soon as `PYTHIA_GATEWAY_URL` is set, and computes the same function locally when the
+variable is missing or the call fails (logged, never fatal). The runtime needs `KNOWLEDGE_BASE_ID`,
+`PYTHIA_GUARDRAIL_ID`, `PYTHIA_GUARDRAIL_VERSION` and the four `PYTHIA_GATEWAY_*`; without them it still answers,
+but silently without Knowledge Base sources, guardrail and gateway (v22 and v23 on 25.10.). Every
+`agentcore deploy` passes all of them as `--env`.
 
 ## Components
 
@@ -76,15 +79,15 @@ which computes the same calculations in-process (M14 open).
 | Frontend (Quick-Check, Methoden-Fragebogen, chat, results, tabs «Fahrplan & Rollen» and «Bericht», PDF) | EC2 `pythia-frontend` (Docker image in ECR) behind CloudFront | [`app/`](../app/README.md), `app/deploy_aws.py` | Jessey, Hishor (deploy) | live: https://d35tps2niia5l7.cloudfront.net |
 | Fragebogen progress `pythia-fragebogen` | DynamoDB | `app/answer_store.py` | Jessey | live |
 | Dictation in the chat | Amazon Transcribe Streaming (de-CH) | `app/voice.py` | Tim | live (HTTPS only) |
-| Pythia runtime `pythia_agent` | Bedrock AgentCore Runtime, Direct Code Deploy | [`agents/`](../agents/README.md) | Tim | live; default `"pipeline": "team"`, old pipeline with `"klassisch"` |
+| Pythia runtime `pythia_agent` | Bedrock AgentCore Runtime, Direct Code Deploy | [`agents/`](../agents/README.md) | Tim | live (v24 with all variables); default `"pipeline": "team"`, old pipeline with `"klassisch"` |
 | Pythia-Team (7 roles, 12 tasks) | in the runtime | `agents/team/` | Tim | live |
 | Methodenblätter (one result sheet per method step) | in the runtime (4 sheet agents) | `agents/methodenblatt.py`, `content/vorlagen.json`, `app/blatt_view.py` | Hishor | live |
 | Models (Sonnet 5, Haiku 4.5 for fast tasks) | Amazon Bedrock | `agents/models.py` | Tim | live |
 | Guardrail | Bedrock Guardrails, on the user input only | `agents/models.py::check_input` | Jack, Tim | live |
 | Knowledge Base `pythia-kb` (KI-4-KMU PDFs) | Bedrock Knowledge Bases (S3 Vectors, Titan V2) | `agents/kb.py` (`KNOWLEDGE_BASE_ID`) | Jessey | live |
 | Arbeitsstand `pythia-sessions` (one item per artefact and session) | DynamoDB | [`tools/create_sessions_table.py`](../tools/create_sessions_table.py), `agents/team/arbeitsstand.py` | Hishor | table live; runtime writes once `PYTHIA_SESSIONS_TABLE` is set (#58) |
-| Tools in the agent | – (in-process) | `agents/tools_stub.py` | Tim | live, what the agent uses today |
-| Gateway `pythia-gateway` | Bedrock AgentCore Gateway (MCP) + Cognito client credentials | `tools/create_gateway.py` | Hishor | live, not yet called by the agent |
+| Tools in the agent | – (in-process) | `agents/tools_stub.py` | Tim | live; gateway first, local fallback |
+| Gateway `pythia-gateway` | Bedrock AgentCore Gateway (MCP) + Cognito client credentials | `tools/create_gateway.py` | Hishor | live, called by the agent |
 | Tools `pythia-maturity-score`, `pythia-prioritize`, `pythia-roi-calc`, `pythia-kg-query` | AWS Lambda (Python 3.12) | [`tools/`](../tools/README.md) | Hishor | live |
 | Method ontology (32 steps, roles, data flow) | – (files, bundled into Lambda, agent and app) | [`ontology/`](../ontology/README.md) | Tim | live |
 | Quick-check, maturity grid, ROI assumptions, test cases | – | `content/`, `eval/testcases.csv` | Mikail | live |
