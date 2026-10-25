@@ -217,6 +217,8 @@ p:teilVon a owl:ObjectProperty ;
 
 p:titel a owl:DatatypeProperty .
 
+p:titelFahrplan a owl:DatatypeProperty .
+
 p:umsetzungAls a owl:ObjectProperty ;
     rdfs:label "umgesetzt als"@de ;
     rdfs:domain p:Anwendungsoption ;
@@ -282,6 +284,7 @@ schritt:s1_1_1 a p:Schritt ;
     p:quelle "Methodenkatalog S. 7" ;
     p:schrittId "1.1.1" ;
     p:titel "Situation und Erwartung"@de ;
+    p:titelFahrplan "Situation und Erwartung"@de ;
     p:vereinfacht true .
 
 schritt:s3_1 a p:Schritt ;
@@ -293,6 +296,7 @@ schritt:s3_1 a p:Schritt ;
     p:quelle "Methodenkatalog S. 44" ;
     p:schrittId "3.1" ;
     p:titel "Rahmenwerk für operative Steuerung"@de ;
+    p:titelFahrplan "Rahmenwerk für operative Steuerung"@de ;
     p:vereinfacht true ;
     p:vorbedingung "KI-Lösung ist bereit für den produktiven Einsatz"@de ;
     p:vorgaenger schritt:s2_3 .
@@ -320,6 +324,7 @@ schritt:s1_1_2 a p:Schritt ;
     p:quelle "Methodenkatalog S. 8" ;
     p:schrittId "1.1.2" ;
     p:titel "Portfolio-Matrix"@de ;
+    p:titelFahrplan "Portfolio-Matrix"@de ;
     p:vereinfacht true ;
     p:vorgaenger schritt:s1_1_1 .
 
@@ -334,6 +339,7 @@ schritt:s1_1_3 a p:Schritt ;
     p:quelle "Methodenkatalog S. 9" ;
     p:schrittId "1.1.3" ;
     p:titel "Business Motivation Model for AI (BMM4AI)"@de ;
+    p:titelFahrplan "Business Motivation Model for AI (BMM4AI)"@de ;
     p:vereinfacht true ;
     p:vorbedingung "Strategisch relevantes Produkt oder Service wurde ausgewählt"@de ;
     p:vorgaenger schritt:s1_1_2 .
@@ -349,6 +355,7 @@ schritt:s1_1_4 a p:Schritt ;
     p:quelle "Methodenkatalog S. 10" ;
     p:schrittId "1.1.4" ;
     p:titel "Capability Map"@de ;
+    p:titelFahrplan "Capability Map"@de ;
     p:vereinfacht true ;
     p:vorbedingung "Interne Influencer aus dem BMM4AI und strategisch relevantes Produkt sind bekannt"@de ;
     p:vorgaenger schritt:s1_1_3 .
@@ -363,6 +370,7 @@ schritt:s1_1_5 a p:Schritt ;
     p:quelle "Methodenkatalog S. 11" ;
     p:schrittId "1.1.5" ;
     p:titel "Priorisierung strategischer KI-Ziele"@de ;
+    p:titelFahrplan "Identifizierung von KI-Anwendungsoptionen"@de ;
     p:vereinfacht true ;
     p:vorbedingung "Relevante Capabilities wurden definiert"@de ;
     p:vorgaenger schritt:s1_1_4 .
@@ -378,6 +386,7 @@ schritt:s1_1_6 a p:Schritt ;
     p:quelle "Methodenkatalog S. 12" ;
     p:schrittId "1.1.6" ;
     p:titel "Bewertung strategischer KI-Ziele"@de ;
+    p:titelFahrplan "Evaluation von KI-Anwendungsoptionen"@de ;
     p:vereinfacht true ;
     p:vorbedingung "KI-Anwendungsoptionen wurden identifiziert"@de ;
     p:vorgaenger schritt:s1_1_5 .
@@ -394,6 +403,7 @@ schritt:s1_2_1 a p:Schritt ;
     p:quelle "Methodenkatalog S. 14" ;
     p:schrittId "1.2.1" ;
     p:titel "Identifizierung von Wissensaufgaben"@de ;
+    p:titelFahrplan "Identifizierung von Wissensaufgaben"@de ;
     p:vereinfacht true ;
     p:vorbedingung "KI-Use-Case wurde ausgewählt"@de ;
     p:vorgaenger schritt:s1_1_6 .
@@ -409,6 +419,7 @@ schritt:s1_2_2 a p:Schritt ;
     p:quelle "Methodenkatalog S. 15" ;
     p:schrittId "1.2.2" ;
     p:titel "Balanced Scorecard – KI Potenziale"@de ;
+    p:titelFahrplan "Balanced Scorecard – KI Potenziale"@de ;
     p:vereinfacht true ;
     p:vorbedingung "Wissensaufgaben und Prozesse wurden identifiziert"@de ;
     p:vorgaenger schritt:s1_2_1 .
@@ -424,6 +435,7 @@ schritt:s1_2_3 a p:Schritt ;
     p:quelle "Methodenkatalog S. 16" ;
     p:schrittId "1.2.3" ;
     p:titel "Balanced Scorecard – Ziele & KPIs"@de ;
+    p:titelFahrplan "Balanced Scorecard – Ziele & KPIs"@de ;
     p:vereinfacht true ;
     p:vorbedingung "KI-Potenziale wurden identifiziert"@de ;
     p:vorgaenger schritt:s1_2_2 .
@@ -439,6 +451,7 @@ schritt:s1_2_4 a p:Schritt ;
     p:quelle "Methodenkatalog S. 17" ;
     p:schrittId "1.2.4" ;
     p:titel "Kommunikationsblatt für KI-Strategie"@de ;
+    p:titelFahrplan "Kommunikationsblatt für KI-Strategie"@de ;
     p:vereinfacht true ;
     p:vorbedingung "KI-Ziele und KPIs wurden definiert"@de ;
     p:vorgaenger schritt:s1_2_3 .
@@ -455,6 +468,7 @@ schritt:s1_3_1_1 a p:Schritt ;
     p:quelle "Methodenkatalog S. 21" ;
     p:schrittId "1.3.1.1" ;
     p:titel "IT-Landschaft"@de ;
+    p:titelFahrplan "IT-Landschaft"@de ;
     p:vereinfacht true ;
     p:vorbedingung "Grundverständnis über Prozess und KI-Einsatz"@de ;
     p:vorgaenger schritt:s1_2_4 .
@@ -471,6 +485,7 @@ schritt:s1_3_1_2 a p:Schritt ;
     p:quelle "Methodenkatalog S. 22" ;
     p:schrittId "1.3.1.2" ;
     p:titel "Storyboarding"@de ;
+    p:titelFahrplan "Storyboarding"@de ;
     p:vereinfacht true ;
     p:vorbedingung "Projektumfang und Zielprozess wurden definiert"@de ;
     p:vorgaenger schritt:s1_3_1_1 .
@@ -487,6 +502,7 @@ schritt:s1_3_1_3 a p:Schritt ;
     p:quelle "Methodenkatalog S. 23" ;
     p:schrittId "1.3.1.3" ;
     p:titel "Persona"@de ;
+    p:titelFahrplan "Persona"@de ;
     p:vereinfacht true ;
     p:vorbedingung "Erste Erkenntnisse über Prozesse und Aufgaben liegen vor"@de ;
     p:vorgaenger schritt:s1_3_1_2 .
@@ -503,6 +519,7 @@ schritt:s1_3_1_4 a p:Schritt ;
     p:quelle "Methodenkatalog S. 24" ;
     p:schrittId "1.3.1.4" ;
     p:titel "Analyse wissensintensive Aufgabe"@de ;
+    p:titelFahrplan "Analyse wissensintensive Aufgabe"@de ;
     p:vereinfacht false ;
     p:vorgaenger schritt:s1_3_1_3 .
 
@@ -518,6 +535,7 @@ schritt:s1_3_2_1 a p:Schritt ;
     p:quelle "Methodenkatalog S. 25" ;
     p:schrittId "1.3.2.1" ;
     p:titel "Prozessmodellierung"@de ;
+    p:titelFahrplan "Prozessmodellierung"@de ;
     p:vereinfacht true ;
     p:vorbedingung "Prozess und Nutzerperspektive grob verstanden"@de ;
     p:vorgaenger schritt:s1_3_1_4 .
@@ -534,6 +552,7 @@ schritt:s1_3_2_2 a p:Schritt ;
     p:quelle "Methodenkatalog S. 26" ;
     p:schrittId "1.3.2.2" ;
     p:titel "Problemstellung"@de ;
+    p:titelFahrplan "Problemstellung"@de ;
     p:vereinfacht true ;
     p:vorbedingung "Persona und aktueller Prozess sind bekannt"@de ;
     p:vorgaenger schritt:s1_3_2_1 .
@@ -550,6 +569,7 @@ schritt:s1_3_2_3 a p:Schritt ;
     p:quelle "Methodenkatalog S. 27" ;
     p:schrittId "1.3.2.3" ;
     p:titel "Bestehende Lösungen"@de ;
+    p:titelFahrplan "Bestehende Lösungen"@de ;
     p:vereinfacht true ;
     p:vorbedingung "Problemstellung und Mensch-KI-Interaktion sind definiert"@de ;
     p:vorgaenger schritt:s1_3_2_2 .
@@ -566,6 +586,7 @@ schritt:s1_3_3_1 a p:Schritt ;
     p:quelle "Methodenkatalog S. 28" ;
     p:schrittId "1.3.3.1" ;
     p:titel "«Wie könnten wir»-Fragen"@de ;
+    p:titelFahrplan "«Wie könnten wir»-Fragen"@de ;
     p:vereinfacht true ;
     p:vorbedingung "Entscheidung für eine eigene oder angepasste KI-Lösung wurde getroffen"@de ;
     p:vorgaenger schritt:s1_3_2_3 .
@@ -582,6 +603,7 @@ schritt:s1_3_3_2 a p:Schritt ;
     p:quelle "Methodenkatalog S. 29" ;
     p:schrittId "1.3.3.2" ;
     p:titel "Crazy 8 für KI"@de ;
+    p:titelFahrplan "Crazy 8 für KI"@de ;
     p:vereinfacht true ;
     p:vorbedingung "Die HMW-Frage ist für alle verständlich"@de ;
     p:vorgaenger schritt:s1_3_3_1 .
@@ -598,6 +620,7 @@ schritt:s1_3_3_3 a p:Schritt ;
     p:quelle "Methodenkatalog S. 30" ;
     p:schrittId "1.3.3.3" ;
     p:titel "Mensch-KI-Rollenwerkstatt"@de ;
+    p:titelFahrplan "Mensch-KI-Rollenwerkstatt"@de ;
     p:vereinfacht true ;
     p:vorgaenger schritt:s1_3_3_2 .
 
@@ -613,6 +636,7 @@ schritt:s1_3_3_4 a p:Schritt ;
     p:quelle "Methodenkatalog S. 31" ;
     p:schrittId "1.3.3.4" ;
     p:titel "Wert–Aufwand-Matrix"@de ;
+    p:titelFahrplan "Wert–Aufwand-Matrix"@de ;
     p:vereinfacht true ;
     p:vorbedingung "Die KI-Ideen wurden arbeitspsychologisch geprüft und gefiltert (1.3.3.3)"@de ;
     p:vorgaenger schritt:s1_3_3_3 .
@@ -629,6 +653,7 @@ schritt:s1_3_3_5 a p:Schritt ;
     p:quelle "Methodenkatalog S. 32" ;
     p:schrittId "1.3.3.5" ;
     p:titel "Punktabstimmungstechnik"@de ;
+    p:titelFahrplan "Punktabstimmungstechnik"@de ;
     p:vereinfacht true ;
     p:vorbedingung "Die 2x2 Matrix wurde fertiggestellt und abgestimmt"@de ;
     p:vorgaenger schritt:s1_3_3_4 .
@@ -645,6 +670,7 @@ schritt:s1_3_3_6 a p:Schritt ;
     p:quelle "Methodenkatalog S. 33" ;
     p:schrittId "1.3.3.6" ;
     p:titel "Kommunikationsblatt für KI-Ideen"@de ;
+    p:titelFahrplan "Kommunikationsblatt für KI-Ideen"@de ;
     p:vereinfacht true ;
     p:vorbedingung "1–2 KI-Zielideen wurden ausgewählt"@de ;
     p:vorgaenger schritt:s1_3_3_5 .
@@ -661,6 +687,7 @@ schritt:s1_3_4_1 a p:Schritt ;
     p:quelle "Methodenkatalog S. 34" ;
     p:schrittId "1.3.4.1" ;
     p:titel "KI-Storyboarding"@de ;
+    p:titelFahrplan "KI-Storyboarding"@de ;
     p:vereinfacht true ;
     p:vorbedingung "Das Idea Communication Sheet wurde abgestimmt"@de ;
     p:vorgaenger schritt:s1_3_3_6 .
@@ -677,6 +704,7 @@ schritt:s1_3_4_2 a p:Schritt ;
     p:quelle "Methodenkatalog S. 35" ;
     p:schrittId "1.3.4.2" ;
     p:titel "Systemkontext"@de ;
+    p:titelFahrplan "Systemkontext"@de ;
     p:vereinfacht true ;
     p:vorbedingung "Prototyp oder Mock-up liegt vor"@de ;
     p:vorgaenger schritt:s1_3_4_1 .
@@ -691,6 +719,7 @@ schritt:s1_3_4_3 a p:Schritt ;
     p:quelle "Methodenkatalog S. 36" ;
     p:schrittId "1.3.4.3" ;
     p:titel "Rollen – User Storymap"@de ;
+    p:titelFahrplan "Rollen – User Storymap"@de ;
     p:vereinfacht true ;
     p:vorgaenger schritt:s1_3_4_2 .
 
@@ -703,6 +732,7 @@ schritt:s1_3_4_4 a p:Schritt ;
     p:quelle "Methodenkatalog S. 37" ;
     p:schrittId "1.3.4.4" ;
     p:titel "Kollaboration – Mockup"@de ;
+    p:titelFahrplan "Kollaboration – Mockup"@de ;
     p:vereinfacht false ;
     p:vorgaenger schritt:s1_3_4_3 .
 
@@ -718,6 +748,7 @@ schritt:s1_3_5_1 a p:Schritt ;
     p:quelle "Methodenkatalog S. 38" ;
     p:schrittId "1.3.5.1" ;
     p:titel "Testblatt"@de ;
+    p:titelFahrplan "Testblatt"@de ;
     p:vereinfacht true ;
     p:vorbedingung "Prototyp und Testfälle wurden vorbereitet"@de ;
     p:vorgaenger schritt:s1_3_4_4 .
@@ -732,6 +763,7 @@ schritt:s2_1 a p:Schritt ;
     p:quelle "Methodenkatalog S. 40" ;
     p:schrittId "2.1" ;
     p:titel "Zielprozessmodellierung"@de ;
+    p:titelFahrplan "Zielprozessmodellierung"@de ;
     p:vereinfacht true ;
     p:vorbedingung "Prototype wurde erfolgreich getestet"@de ;
     p:vorgaenger schritt:s1_3_5_1 .
@@ -746,6 +778,7 @@ schritt:s2_2 a p:Schritt ;
     p:quelle "Methodenkatalog S. 41" ;
     p:schrittId "2.2" ;
     p:titel "Softwarekomponenten"@de ;
+    p:titelFahrplan "Softwarekomponenten"@de ;
     p:vereinfacht true ;
     p:vorbedingung "Zielprozess wurde definiert"@de ;
     p:vorgaenger schritt:s2_1 .
@@ -760,6 +793,7 @@ schritt:s2_3 a p:Schritt ;
     p:quelle "Methodenkatalog S. 42" ;
     p:schrittId "2.3" ;
     p:titel "Vorgehensmodell"@de ;
+    p:titelFahrplan "Vorgehensmodell"@de ;
     p:vereinfacht true ;
     p:vorgaenger schritt:s2_2 .
 

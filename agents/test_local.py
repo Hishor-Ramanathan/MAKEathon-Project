@@ -5,7 +5,7 @@ python test_local.py --live   # full run against Bedrock (needs AWS credentials)
 """
 import sys
 
-from tools_stub import maturity_score_logic, prioritize_logic, roi_calc_logic
+from tools_stub import kg_query_logic, maturity_score_logic, prioritize_logic, roi_calc_logic
 
 GAW = ("GA Weissenstein GmbH, Solothurn: regionaler Kabelnetzbetreiber, ca. 45 Mitarbeitende, versorgt 32 Gemeinden "
        "mit Internet, TV, Mobil und Festnetz ueber Glasfaser, vertreibt Produkte von Quickline (wenig Spielraum fuer "
@@ -31,6 +31,11 @@ def offline() -> int:
     ok = p["optionen"][0]["quadrant"] == "Quick Win" and p["optionen"][0]["machbarkeit"] == 3.8
     fails += not ok
     print("prioritize Quick Win 3.8:", "ok" if ok else f"FEHLER {p}")
+    k = kg_query_logic("1.1.6")
+    ok = (k["schritt"] == "1.1.6 Evaluation von KI-Anwendungsoptionen" and len(k["kriterien"]) == 8
+          and "fehler" in kg_query_logic("9.9"))
+    fails += not ok
+    print("kg_query Fahrplan-Titel, 8 Kriterien, unbekannter Schritt:", "ok" if ok else f"FEHLER {k}")
     return fails
 
 

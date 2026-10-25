@@ -13,13 +13,14 @@ ONTOLOGIE = Path(__file__).parent / "data" / "pythia.json"
 
 
 @lru_cache(maxsize=1)
-def _ontologie() -> dict:
-    """Schritte aus ontology/build.py (agents/data/pythia.json); leer, falls nicht gebaut."""
-    try:
-        daten = json.loads(ONTOLOGIE.read_text(encoding="utf-8"))
-        return {k["schritt_id"]: k for k in daten["knoten"]}
-    except (OSError, ValueError, KeyError):
-        return {}
+def _ontologie() -> tuple[dict, list]:
+    """Steps by ID and the 8 criteria of 1.1.6, from ontology/build.py.
+
+    A missing file raises: it is a packaging bug, not a case to hide. lru_cache does not cache exceptions.
+    """
+    daten = json.loads(ONTOLOGIE.read_text(encoding="utf-8"))
+    return {k["schritt_id"]: k for k in daten["knoten"]}, daten["kriterien_1_1_6"]
+
 
 DIMENSIONEN = ["Strategie", "Daten", "Prozesse", "Technologie", "Skills", "Governance"]
 
@@ -78,24 +79,18 @@ def roi_calc_logic(stunden_pro_woche: float, zeitersparnis: float, stundensatz: 
             "amortisation_monate": amort, "roi_3j": roi}
 
 
-SCHRITTE = {
-    "1.1.1": ("Situation und Erwartung", "Methodenkatalog S. 7"),
-    "1.1.2": ("Portfolio-Matrix", "Methodenkatalog S. 8"),
-    "1.1.3": ("BMM4AI", "Methodenkatalog S. 9"),
-    "1.1.4": ("Capability Map", "Methodenkatalog S. 10"),
-    "1.1.5": ("KI-Anwendungsoptionen identifizieren", "Methodenkatalog S. 11"),
-    "1.1.6": ("Bewertung Auswirkung x Machbarkeit (8 Kriterien)", "Methodenkatalog S. 12"),
-    "1.2.1": ("Wissensaufgaben identifizieren", "Methodenkatalog S. 14"),
-    "1.2.2": ("BSC KI-Potenziale", "Methodenkatalog S. 15"),
-    "1.2.3": ("BSC Ziele und KPIs", "Methodenkatalog S. 16"),
-    "1.2.4": ("Kommunikationsblatt KI-Strategie", "Methodenkatalog S. 17"),
-    "1.3.1.1": ("IT-Landschaft", "Methodenkatalog S. 21"),
-    "1.3.2.3": ("Bestehende Loesungen (Make or Buy)", "Methodenkatalog S. 27"),
-    "1.3.3.4": ("Wert-Aufwand-Matrix", "Methodenkatalog S. 31"),
-    "1.3.3.6": ("Kommunikationsblatt KI-Ideen", "Methodenkatalog S. 33"),
-    "1.3.5.1": ("Testblatt Go / No-Go / Iterate", "Methodenkatalog S. 38"),
-    "3.1": ("Rahmenwerk operative Steuerung (Run)", "Methodenkatalog S. 44"),
-}
+def kg_query_logic(schritt_id: str) -> dict:
+    knoten, kriterien = _ontologie()
+    if schritt_id not in knoten:
+        return {"fehler": f"Schritt {schritt_id} unbekannt", "bekannt": sorted(knoten)}
+    k = knoten[schritt_id]
+    # Fahrplan title, not the onepager title: for 1.1.5/1.1.6 only the Fahrplan names the application options
+    out = {"schritt": f"{schritt_id} {k['titel_fahrplan']}", "phase": k["phase"], "ebene": k["ebene"],
+           "leitfragen": k["leitfragen"], "vorgaenger": k["vorgaenger"], "nachfolger": k["nachfolger"],
+           "quelle": k["quelle"]}
+    if schritt_id == "1.1.6":
+        out["kriterien"] = kriterien
+    return out
 
 
 @tool
@@ -139,23 +134,11 @@ def roi_calc(stunden_pro_woche: float, zeitersparnis: float, stundensatz: float,
 
 @tool
 def kg_query(schritt_id: str) -> str:
-    """Liefert Titel und Quelle eines Schritts der KI-4-KMU-Methode.
+    """Liefert einen Schritt der KI-4-KMU-Methode: Titel, Phase, Ebene, Leitfragen, Vorgaenger,
+    Nachfolger und Quelle (Dokument und Seite). Fuer 1.1.6 zusaetzlich die 8 Kriterien.
+    Nutze die Leitfragen und Vorgaenger/Nachfolger, um Empfehlungen zu begruenden.
 
     Args:
         schritt_id: Schritt-ID aus dem Methodenkatalog, z. B. '1.1.6'.
     """
-    knoten = _ontologie()
-    if schritt_id in knoten:
-        k = knoten[schritt_id]
-        return json.dumps({
-            "schritt": f"{schritt_id} {k['titel']}",
-            "phase": k.get("phase"), "ebene": k.get("ebene"),
-            "leitfragen": k.get("leitfragen", []),
-            "vorgaenger": k.get("vorgaenger"), "nachfolger": k.get("nachfolger"),
-            "quelle": k["quelle"],
-        }, ensure_ascii=False)
-    if schritt_id not in SCHRITTE:
-        bekannt = sorted(set(knoten) | set(SCHRITTE))
-        return json.dumps({"fehler": f"Schritt {schritt_id} unbekannt", "bekannt": bekannt})
-    titel, quelle = SCHRITTE[schritt_id]
-    return json.dumps({"schritt": f"{schritt_id} {titel}", "quelle": quelle}, ensure_ascii=False)
+    return json.dumps(kg_query_logic(schritt_id), ensure_ascii=False)

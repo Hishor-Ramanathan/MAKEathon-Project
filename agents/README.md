@@ -47,6 +47,5 @@ Payload: `prompt` (Pflicht), `session_id`, `quickcheck` (optional, Werte 1/3/5 p
 ## Offen
 
 - Knowledge Base (Jessey) und Gateway-Tools (Hishor) anbinden
-- Ontologie auf Katalog-IDs und BMM4AI, Export `ontology/pythia.json`
 - Memory, Guardrail
 - Laufzeit senken (Ziel unter 60 s)

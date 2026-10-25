@@ -44,12 +44,14 @@ class MethodGraph:
 
 
 def _searchable_text(node: dict) -> str:
-    return " ".join([node.get("titel", ""), *(node.get("leitfragen") or [])]).casefold()
+    titles = [node.get("titel", ""), node.get("titel_fahrplan", "")]
+    return " ".join([*titles, *(node.get("leitfragen") or [])]).casefold()
 
 
 def _answer(node: dict) -> dict:
     return {
-        "schritt": f"{node['schritt_id']} {node.get('titel', '')}".strip(),
+        # Fahrplan title first: for 1.1.5/1.1.6 the onepager title names strategic goals, not application options
+        "schritt": f"{node['schritt_id']} {node.get('titel_fahrplan') or node.get('titel', '')}".strip(),
         "leitfragen": node.get("leitfragen") or [],
         "vorgaenger": node.get("vorgaenger"),
         "nachfolger": node.get("nachfolger"),

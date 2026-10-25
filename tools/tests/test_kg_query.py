@@ -27,6 +27,14 @@ def test_search_is_case_insensitive_over_title_and_questions():
     assert [hit["schritt"] for hit in hits] == ["1.1.6 Auswirkung und Machbarkeit"]
 
 
+def test_prefers_fahrplan_title_and_searches_it():
+    node = {**NODES[0], "titel": "Priorisierung strategischer KI-Ziele",
+            "titel_fahrplan": "Identifizierung von KI-Anwendungsoptionen"}
+    graph = MethodGraph([node])
+    assert graph.step("1.1.5")["schritt"] == "1.1.5 Identifizierung von KI-Anwendungsoptionen"
+    assert len(graph.search("anwendungsoptionen")["treffer"]) == 1
+
+
 def test_unknown_step_lists_known_ones():
     with pytest.raises(ToolInputError, match="1.1.5, 1.1.6"):
         MethodGraph(NODES).step("9.9")
