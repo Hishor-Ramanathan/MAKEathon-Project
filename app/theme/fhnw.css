@@ -144,6 +144,14 @@
 .stApp [data-testid="stRadioOption"] > div > div:first-child { box-shadow: 0 0 0 1px var(--fhnw-text); }
 .stApp [data-testid="stRadio"] [data-testid="stWidgetLabel"] p { font-size: 1.0625rem; font-weight: 700; }
 
+/* Pills (Fahrplan picker of the Methoden-Fragebogen): Streamlit paints the pressed pill in primaryColor,
+   yellow text on white; selected like a radio row instead: dark border and text, yellow fill.
+   Streamlit 1.66 renders them as react-aria radios: button[data-variant="pills"][data-selected]. */
+.stApp [data-testid="stButtonGroup"] button[data-selected="true"] {
+    color: var(--fhnw-text); background: var(--fhnw-accent); border-color: var(--fhnw-text);
+}
+.stApp [data-testid="stButtonGroup"] button[data-selected="true"] * { color: var(--fhnw-text); font-weight: 700; }
+
 /* ---- komponenten-navigation-tabs--*: yellow underline, no frame, active text bold -------------
    Streamlit 1.66 renders react-aria tabs: [data-testid="stTab"][aria-selected] + .react-aria-SelectionIndicator.
    Streamlit paints the active label in primaryColor, which would be yellow text on white. */

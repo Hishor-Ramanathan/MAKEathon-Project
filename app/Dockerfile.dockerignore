@@ -9,3 +9,4 @@ app/.env*
 app/.streamlit/secrets.toml
 app/tests
 **/__pycache__
+app/.fragebogen
