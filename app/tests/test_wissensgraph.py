@@ -1,11 +1,21 @@
 """Page «So funktioniert Pythia» against the real ontology/pythia.json, so the shown counts cannot drift."""
 import json
+import re
 
 import pytest
 from streamlit.testing.v1 import AppTest
 
 import fahrplan
-from wissensgraph import data_flow_stages, limits_list, reading_example, structure_tiles
+from wissensgraph import (
+    READING_EXAMPLE_STEP,
+    agent_filter,
+    data_flow_explorer,
+    limits_list,
+    reading_example,
+    schema_classes,
+    schema_relations,
+    step_explorer,
+)
 
 APP = "../app.py"
 
@@ -16,21 +26,56 @@ def ontology():
     return raw, fahrplan.load_steps(), fahrplan.load_roles(), fahrplan.load_data_flow()
 
 
-def test_tiles_count_what_the_ontology_holds(ontology):
+def test_class_diagram_counts_what_the_ontology_holds(ontology):
     raw, steps, roles, flow = ontology
-    tiles = structure_tiles(steps, roles, flow)
-    workshop = sum(1 for node in raw["knoten"] if not node.get("pythia_rolle"))
-    for value in (len(raw["knoten"]), len(raw["aufgaben"]), len(raw["artefakte"])):
-        assert f"<span>{value}</span>" in tiles
-    assert f"{len(raw['knoten']) - workshop} mit Agent, {workshop} im Workshop" in tiles
+    counts = {box.name: box.count for box in schema_classes(steps, roles, flow)}
+    assert counts == {"Phase": 3, "Ebene": 3, "Schritt": len(raw["knoten"]), "Rolle": 7,
+                      "Aufgabe": len(raw["aufgaben"]), "Artefakt": len(raw["artefakte"])}
+    assert (counts["Schritt"], counts["Aufgabe"], counts["Artefakt"]) == (32, 12, 29)
 
 
-def test_every_task_appears_once_in_its_stufe(ontology):
+def test_class_diagram_counts_the_links_of_each_relation(ontology):
+    raw, steps, _, flow = ontology
+    links = {relation.name: relation.count for relation in schema_relations(steps, flow)}
+    assert links["bearbeitetVon"] == sum(1 for node in raw["knoten"] if node.get("pythia_rolle"))
+    assert links["braucht"] == sum(len(task["braucht"]) for task in raw["aufgaben"])
+    assert links["nachfolger"] == len(raw["knoten"]) - 1
+    assert links["vonRolle"] == len(raw["aufgaben"])
+
+
+def test_every_step_is_a_card_with_its_agent(ontology):
+    raw, steps, _, flow = ontology
+    markup = step_explorer(steps, flow)
+    cards = re.findall(r'data-step="([^"]+)" data-agent="([^"]*)"', markup)
+    assert dict(cards) == {node["schritt_id"]: node.get("pythia_rolle") or "" for node in raw["knoten"]}
+    assert markup.count('data-step-detail="') == len(raw["knoten"])
+    assert markup.count(" hidden>") == len(raw["knoten"]) - 1  # only the reading example is open
+    assert f'data-step-detail="{READING_EXAMPLE_STEP}">' in markup
+
+
+def test_workshop_steps_are_muted(ontology):
+    _, steps, _, flow = ontology
+    markup = step_explorer(steps, flow)
+    workshop = sum(1 for step in steps if not step.pythia_rolle)
+    assert markup.count("fhnw-explorer__card is-muted") == workshop == markup.count('data-agent=""')
+
+
+def test_agent_filter_has_a_chip_per_role_and_one_for_the_workshop(ontology):
+    _, steps, roles, _ = ontology
+    chips = re.findall(r'data-filter="([^"]*)"', agent_filter(steps, roles))
+    assert chips == [*roles, ""] and len(roles) == 7
+
+
+def test_data_flow_links_each_task_to_its_suppliers_and_consumers(ontology):
     raw, _, _, flow = ontology
-    stages = data_flow_stages(flow)
-    for task in raw["aufgaben"]:
-        assert stages.count(f">{task['name']}<br>") == 1
-    assert f"Stufe {max(task['stufe'] for task in raw['aufgaben'])}" in stages
+    markup = data_flow_explorer(flow)
+    tasks = re.findall(r'data-task="([^"]+)" data-suppliers="([^"]*)" data-consumers="([^"]*)"', markup)
+    assert len(tasks) == len(raw["aufgaben"]) == 12
+    links = {name: (set(suppliers.split()), set(consumers.split())) for name, suppliers, consumers in tasks}
+    assert links["moderator_ausgangslage"][0] == set()
+    assert "fachexpertin_problem" in links["moderator_ausgangslage"][1]
+    assert "moderator_ausgangslage" in links["fachexpertin_problem"][0]
+    assert f"Stufe {max(task['stufe'] for task in raw['aufgaben'])}" in markup
 
 
 def test_reading_example_follows_the_relations_of_1_1_6(ontology):
@@ -50,3 +95,13 @@ def test_start_page_explains_pythia_in_its_second_tab(monkeypatch):
     assert not app.exception
     assert [tab.label for tab in app.tabs] == ["Beratung", "So funktioniert Pythia"]
     assert app.tabs[1].header[0].value == "Die Methode als Wissensgraph"
+
+
+def test_tab_explains_missing_data(monkeypatch, tmp_path):
+    old = tmp_path / "pythia.json"
+    old.write_text(json.dumps({"knoten": [{"schritt_id": "1.1.1"}]}))
+    monkeypatch.setenv("PYTHIA_USE_MOCK", "1")
+    monkeypatch.setattr(fahrplan, "STEPS_PATH", old)
+    app = AppTest.from_file(APP, default_timeout=30).run()
+    assert not app.exception
+    assert [info.value for info in app.tabs[1].info] == [fahrplan.MISSING_DATA_NOTE]
