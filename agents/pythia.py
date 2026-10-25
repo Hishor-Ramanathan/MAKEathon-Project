@@ -24,7 +24,7 @@ from pydantic import BaseModel, Field
 from strands import Agent
 
 from methodenblatt import GRUPPEN, Methodenblatt, accept_group, load_vorlagen, sheet_task
-from models import knowledge_tools, model, prompt
+from models import check_input, knowledge_tools, model, prompt
 from schema import BusinessCase, Dimension, Kosten, PythiaOutput, Quelle, Reifegrad, RoadmapEintrag
 from tools_stub import DIMENSIONEN, kg_query, maturity_score_logic, prioritize, roi_calc
 
@@ -120,7 +120,9 @@ class Pipeline:
                                               begruendung=getattr(out, d).begruendung)
                                  for d in DIMENSIONEN})
         return reifegrad, {"gesamt": score["gesamt"], "stufe": _stufe_gesamt(score["gesamt"]),
-                           "blocker": score["blocker"]}
+                           # A dimension at 4 or more blocks nothing (all 5: no "Governance blocker").
+                           "blocker": score["blocker"] if score["dimensionen"][score["blocker"]]["score"] < 4
+                           else "keiner"}
 
     def _methodenblaetter(self, profil: str, rec: RecommendationOut, bc: BusinessCaseOut) -> dict[str, Methodenblatt]:
         """Four sheet agents in parallel, one per level, each with only the context it needs.
@@ -189,7 +191,14 @@ def invoke(payload: dict) -> dict:
     eingabe = (payload.get("prompt") or "").strip()
     if not eingabe:
         return {"error": "Feld 'prompt' fehlt oder ist leer."}
-    return beraten(eingabe, payload.get("quickcheck")).model_dump()
+    try:
+        sperre = check_input(eingabe)
+        if sperre:
+            return {"error": f"Guardrail: {sperre}"}
+        return beraten(eingabe, payload.get("quickcheck")).model_dump()
+    except Exception as e:  # noqa: BLE001 - the app shows the message instead of a bare HTTP 500
+        logging.exception("Pythia-Lauf fehlgeschlagen")
+        return {"error": f"Pythia konnte die Anfrage nicht abschliessen ({type(e).__name__}: {e})"}
 
 
 if __name__ == "__main__":

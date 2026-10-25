@@ -2,6 +2,9 @@
 import pytest
 from streamlit.testing.v1 import AppTest
 
+from demo_case import QUICKCHECK_ANSWERS
+from quickcheck import load_questions, quickcheck_payload
+
 APP = "../app.py"  # relative to this file, as AppTest.from_file expects
 TIMEOUT_S = 30
 
@@ -65,6 +68,7 @@ def test_demo_case_fills_chat_and_results(app):
     click(app, "Beispiel GA Weissenstein laden")
     assert not app.exception
     assert app.session_state.messages[0]["content"].startswith("GA Weissenstein GmbH")
+    assert quickcheck_payload(load_questions(), app.session_state.answers) == QUICKCHECK_ANSWERS
     assert app.session_state.result.is_demo
     assert any("Demo-Modus" in caption.value for caption in app.caption)
     assert any(subheader.value == "Nächste Schritte" for subheader in app.subheader)
