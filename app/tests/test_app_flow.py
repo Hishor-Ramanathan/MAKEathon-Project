@@ -3,7 +3,7 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from demo_case import QUICKCHECK_ANSWERS
-from quickcheck import load_questions, quickcheck_payload
+from quickcheck import EVALUATION_REQUEST, load_questions, quickcheck_payload
 from tests.demo_flow import load_gaw_demo
 
 APP = "../app.py"  # relative to this file, as AppTest.from_file expects
@@ -58,6 +58,11 @@ def test_quickcheck_walks_through_six_dimensions_to_the_conversation(app):
     assert not app.exception
     assert app.title[0].value == "Ihre KI-Beratung"
     assert app.session_state.answers and all(value == 3 for value in app.session_state.answers.values())
+    # the evaluation starts without typing: the answers are the first message, Pythia's result is there
+    first = app.session_state.messages[0]["content"]
+    assert first.startswith(EVALUATION_REQUEST) and "\nGovernance\n" in first
+    assert [message["role"] for message in app.session_state.messages] == ["user", "assistant"]
+    assert app.session_state.result and app.chat_input  # the chat stays for follow-up questions
 
 
 def test_next_is_disabled_until_the_dimension_is_answered(app):

@@ -11,6 +11,8 @@ from session import CONVERSATION, QUICKCHECK_RUN, START, go_to, start_run
 
 QUICKCHECK_PATH = Path(__file__).resolve().parent.parent / "content" / "quickcheck.json"
 DEMO_LABEL = "Demo: GA Weissenstein ausfüllen"
+EVALUATION_REQUEST = ("Ich habe den Quick-Check ausgefüllt. Bitte werten Sie ihn aus und zeigen Sie die nächsten "
+                      "Schritte.")
 
 
 @dataclass(frozen=True)
@@ -62,6 +64,19 @@ def answers_from_payload(questions: list[Question], quickcheck: dict[str, list[i
     return answers
 
 
+def quickcheck_prompt(questions: list[Question], answers: dict[str, int]) -> str:
+    """The first chat message after «Auswertung starten»: the answers in words, by dimension, so Pythia starts
+    right away and the chat shows what was answered; the values also travel as the quickcheck payload."""
+    lines = [EVALUATION_REQUEST]
+    for dimension in dimensions_in_order(questions):
+        lines.append(f"\n{dimension}")
+        for question in (question for question in questions if question.dimension == dimension):
+            chosen = next((option.text for option in question.antworten if option.wert == answers.get(question.id)),
+                          "keine Antwort")
+            lines.append(f"- {question.frage} {chosen}")
+    return "\n".join(lines)
+
+
 def render_quickcheck_page(questions: list[Question]) -> None:
     dimensions = dimensions_in_order(questions)
     step = st.session_state.quickcheck_step
@@ -81,7 +96,8 @@ def render_quickcheck_page(questions: list[Question]) -> None:
     back_column, next_column = st.columns(2)
     back_column.button("Zurück", on_click=_step_back, width="stretch")
     next_column.button("Auswertung starten" if is_last else "Weiter", type="primary", disabled=not is_answered,
-                       on_click=_finish if is_last else _step_forward, width="stretch")
+                       on_click=_finish if is_last else _step_forward, args=(questions,) if is_last else None,
+                       width="stretch")
 
 
 def progress_label(step: int, total: int) -> str:
@@ -109,8 +125,14 @@ def _step_forward() -> None:
     st.session_state.quickcheck_step += 1
 
 
-def _finish() -> None:
+def _finish(questions: list[Question]) -> None:
+    """Starts the evaluation: the conversation page sends the waiting prompt at once, so nobody has to type first.
+    The demo button has already queued the GAW Steckbrief; otherwise the answers become the first message."""
     start_run(QUICKCHECK_RUN)
+    if not st.session_state.pending_prompt:
+        st.session_state.messages = []
+        st.session_state.result = None
+        st.session_state.pending_prompt = quickcheck_prompt(questions, st.session_state.answers)
     go_to(CONVERSATION)
 
 
