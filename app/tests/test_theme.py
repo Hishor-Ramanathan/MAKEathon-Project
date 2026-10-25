@@ -89,9 +89,24 @@ def test_role_avatars_use_palette_colours_with_aa_contrast(role):
 
 
 def test_role_avatar_svg_takes_the_role_colours():
-    from style import role_avatar
+    from style import avatar
 
-    svg = role_avatar("KI-Expert:in")
+    svg = avatar(tokens.ROLE_STYLES["KI-Expert:in"], "KI-Expert:in")
     swatch = tokens.ROLE_STYLES["KI-Expert:in"]
     assert f'fill="{swatch.fill}"' in svg and f'fill="{swatch.text}"' in svg and ">KI</text>" in svg
     assert 'aria-label="KI-Expert:in"' in svg
+
+
+@pytest.mark.parametrize("role", list(tokens.ROLE_STYLES))
+def test_every_role_shows_its_pictogram_from_the_method_slide(role):
+    from style import ROLE_ICON_DIR, ROLE_ICONS, role_avatar
+
+    assert (ROLE_ICON_DIR / ROLE_ICONS[role]).is_file()
+    html = role_avatar(role)
+    assert f"/img/roles/{ROLE_ICONS[role]}" in html and f'alt="{role}"' in html
+
+
+def test_unknown_role_falls_back_to_initials():
+    from style import role_avatar
+
+    assert ">?</text>" in role_avatar("Unbekannt")
