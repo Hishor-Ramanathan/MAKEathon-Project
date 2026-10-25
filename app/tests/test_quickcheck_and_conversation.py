@@ -5,11 +5,15 @@ from pathlib import Path
 import pytest
 
 from conversation import (
+    CHAT_STATUS_LABEL,
+    TEAM_HEADING,
     assistant_reply,
+    chat_status_markup,
     conversation_payload,
     conversation_prompt,
     progress_text,
     steckbrief,
+    team_markup,
     waiting_markup,
 )
 from demo_case import QUICKCHECK_ANSWERS
@@ -82,6 +86,24 @@ def test_waiting_view_shows_spinner_and_marks_the_current_step():
     assert markup.count("fhnw-steps__item is-done") == 2
     current = markup.split('aria-current="step"')[1]
     assert current.split("</li>")[0].endswith('<span class="fhnw-steps__label">Empfehlung</span>')
+
+
+LIVE_STAND = {"laeuft": {"KI-Expert:in": "findet KI-Optionen"}, "fertig": ["Moderator:in"]}
+
+
+def test_live_view_in_the_result_column_is_larger_and_has_a_heading():
+    """Issue: the live view under the chat was too small; in the result column it gets room."""
+    wide = waiting_markup(30, LIVE_STAND, wide=True)
+    narrow = waiting_markup(30, LIVE_STAND)
+    assert TEAM_HEADING in wide and TEAM_HEADING not in narrow
+    assert "width:120px" in team_markup(LIVE_STAND, wide=True)
+    assert "width:84px" in team_markup(LIVE_STAND)
+    assert "Gerade am Arbeiten: KI-Expert:in findet KI-Optionen" in wide
+
+
+def test_chat_column_only_points_to_the_live_view():
+    markup = chat_status_markup(12)
+    assert 'class="fhnw-spinner"' in markup and CHAT_STATUS_LABEL in markup and "12 s" in markup
 
 
 def test_answers_from_payload_is_the_inverse_of_the_payload():

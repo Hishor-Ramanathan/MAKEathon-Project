@@ -26,7 +26,7 @@ logging.basicConfig(level=logging.INFO)
 PAGE_ICON = APP_DIR / "static" / "img" / "avatar-pythia.svg"
 DEMO_NOTICE = ("**Demo-Modus (Mock):** Pythia ruft die Runtime nicht auf und zeigt die Beispielantwort "
                "GA Weissenstein. Für eine echte Analyse «Live-Runtime» einschalten.")
-SWITCH_HELP = ("Ein: echte Analyse über die Runtime pythia_agent, rund 2 Minuten. "
+SWITCH_HELP = ("Ein: echte Analyse über die Runtime pythia_agent, rund 4 Minuten. "
                "Aus: Demo-Modus mit der Beispielantwort GA Weissenstein, ohne AWS.")
 LEAD = ("Pythia zeigt, wo Ihr KMU bei KI steht und welcher Schritt sich als Nächstes lohnt: mit Reifegrad, "
         "Roadmap, Business Case und Quellen aus der KI-4-KMU-Methode der FHNW.")
