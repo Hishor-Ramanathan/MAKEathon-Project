@@ -71,6 +71,8 @@ def _ueber_gateway(werkzeug: str, argumente: dict, lokal):
             if ergebnis.get("isError"):
                 raise RuntimeError(ergebnis["content"][0]["text"])
             daten = json.loads(ergebnis["content"][0]["text"])
+            if isinstance(daten, dict) and "error" in daten:
+                raise RuntimeError(daten["error"])
             GATEWAY_AUFRUFE.append({"tool": werkzeug, "quelle": "gateway",
                                     "sekunden": round(time.perf_counter() - start, 2)})
             return daten

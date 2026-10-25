@@ -45,12 +45,13 @@ def timeout_s() -> int:
     return int(os.environ.get("PYTHIA_TIMEOUT_S", DEFAULT_TIMEOUT_S))
 
 
-def call_pythia(payload: dict, use_mock: bool) -> PythiaResult:
-    """Ask the runtime unless use_mock; on any failure answer with app/mock_output.json and name the cause."""
+def call_pythia(payload: dict, use_mock: bool, on_event=None) -> PythiaResult:
+    """Ask the runtime unless use_mock; on any failure answer with app/mock_output.json and name the cause.
+    With on_event the runtime streams which agent works on what (one dict per event, see agents/pythia.py::_stream)."""
     if use_mock:
         return demo_result()
     try:
-        return PythiaResult(antwort=_invoke_runtime(payload), is_demo=False)
+        return PythiaResult(antwort=_invoke_runtime(payload, on_event), is_demo=False)
     except Exception as error:  # noqa: BLE001 - logged with traceback, the demo answer keeps the UI usable
         logger.warning("Pythia runtime failed, showing the demo answer", exc_info=True)
         return demo_result(error=_describe(error))
@@ -60,25 +61,52 @@ def demo_result(error: str = "") -> PythiaResult:
     return PythiaResult(antwort=json.loads(MOCK_PATH.read_text(encoding="utf-8")), is_demo=True, error=error)
 
 
-def _invoke_runtime(payload: dict) -> dict:
+def _invoke_runtime(payload: dict, on_event=None) -> dict:
     runtime_arn = os.environ.get("PYTHIA_RUNTIME_ARN")
     if not runtime_arn:
         raise RuntimeFailure("PYTHIA_RUNTIME_ARN ist nicht gesetzt")
     # A retry would double the 2-minute wait; one attempt, then the demo answer.
     client = boto3.client("bedrock-agentcore", region_name=REGION, config=Config(
         read_timeout=timeout_s(), connect_timeout=10, retries={"total_max_attempts": 1}))
+    if on_event:
+        payload = {**payload, "stream": True}
     response = client.invoke_agent_runtime(
         agentRuntimeArn=runtime_arn,
         runtimeSessionId=payload["session_id"],
         payload=json.dumps(payload).encode(),
     )
-    antwort = json.loads(response["response"].read())
+    if "text/event-stream" in response.get("contentType", ""):
+        antwort = _read_stream(response["response"], on_event)
+    else:
+        antwort = json.loads(response["response"].read())
     if "error" in antwort:
         raise RuntimeFailure(f"Die Runtime meldet: {antwort['error']}")
     missing = [field for field in REQUIRED_FIELDS if field not in antwort]
     if missing:
         raise RuntimeFailure(f"Die Antwort ist unvollständig, es fehlt {', '.join(missing)}")
     return antwort
+
+
+def _read_stream(body, on_event) -> dict:
+    """Reads the server-sent events; agent events go to on_event, the last event carries the answer."""
+    # chunk_size=1: botocore buffers 1024 bytes by default, an event (~200 bytes) would wait for the next ones
+    for raw in body.iter_lines(chunk_size=1):
+        line = raw.decode("utf-8").strip() if isinstance(raw, bytes) else str(raw).strip()
+        if not line.startswith("data:"):
+            continue
+        event = json.loads(line[5:].strip())
+        if isinstance(event, str):  # the SDK may wrap the dict as a JSON string
+            event = json.loads(event)
+        if event.get("typ") == "ergebnis":
+            return event["antwort"]
+        if event.get("typ") == "fehler" or "error" in event:
+            return {"error": event.get("error", "unbekannter Fehler")}
+        if on_event and event.get("typ") == "rolle":
+            try:
+                on_event(event)
+            except Exception:  # noqa: BLE001 - the live view must not break the call
+                logger.debug("live event failed", exc_info=True)
+    raise RuntimeFailure("Der Stream der Runtime endete ohne Ergebnis")
 
 
 def _describe(error: Exception) -> str:

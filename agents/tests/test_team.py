@@ -92,10 +92,12 @@ def test_every_role_once_in_fahrplan_order_with_its_catalogue_steps(lauf):
 
 def test_twelve_tasks_and_every_prompt_names_its_role(lauf):
     _, llm = lauf()
-    assert len(llm.aufrufe) == 12
-    for name, system, _ in llm.aufrufe:
+    rollen_aufrufe = [x for x in llm.aufrufe if x[0] != "BlattGruppe"]
+    assert len(rollen_aufrufe) == 12
+    assert len(llm.aufrufe) - len(rollen_aufrufe) == 4  # four method-sheet groups (#61), like the pipeline
+    for name, system, _ in rollen_aufrufe:
         assert "im Pythia-Team" in system and "Das machst du nicht" in system
-    sonnet = [name for name, _, fast in llm.aufrufe if not fast]
+    sonnet = [name for name, _, fast in rollen_aufrufe if not fast]
     assert sonnet == ["Optionen"]  # only the KI-Expert:in's options run on Sonnet 5
 
 
@@ -157,3 +159,15 @@ def test_no_blocker_when_every_dimension_is_high():
     out = PythiaTeam(llm=FakeLLM()).run("KMU", hoch)
     ki = next(t for t in out.team if t.rolle == "KI-Expert:in")
     assert "Blocker keiner" in ki.punkte[0]
+
+
+def test_live_events_name_every_role_and_never_break_the_run():
+    ereignisse = []
+    PythiaTeam(llm=FakeLLM(), melden=ereignisse.append).run("GA Weissenstein, Kundenservice.", GAW_QUICKCHECK)
+    laeuft = {e["rolle"] for e in ereignisse if e["status"] == "laeuft"}
+    assert laeuft == set(rollen()) | {"Pythia"}
+    assert all(e["titel"] for e in ereignisse)
+
+    def kaputt(_):
+        raise RuntimeError("Frontend weg")
+    assert PythiaTeam(llm=FakeLLM(), melden=kaputt).run("GA Weissenstein, Kundenservice.", GAW_QUICKCHECK)

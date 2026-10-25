@@ -1,4 +1,5 @@
 """Conversation page: chat on the left, results on the right; every message goes to the Pythia runtime."""
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from html import escape
@@ -7,6 +8,7 @@ from pathlib import Path
 import streamlit as st
 
 import style
+from theme import tokens
 from backend import PythiaResult, call_pythia
 from quickcheck import Question, quickcheck_payload
 from results import render_results
@@ -97,13 +99,27 @@ def _chat_message(role: str, text: str) -> None:
 
 
 def _call_with_progress(payload: dict, use_mock: bool) -> PythiaResult:
-    """Runs the call in a worker thread so the waiting view can tick; only this thread touches Streamlit."""
+    """Runs the call in a worker thread so the waiting view can tick; only this thread touches Streamlit.
+    The runtime streams which agent of the Pythia-Team is working; the worker only writes into `live`."""
+    live = {"laeuft": {}, "fertig": [], "lock": threading.Lock()}
+
+    def on_event(event: dict) -> None:
+        with live["lock"]:
+            if event.get("status") == "laeuft":
+                live["laeuft"][event["rolle"]] = event.get("titel", "")
+            else:
+                live["laeuft"].pop(event["rolle"], None)
+                if event["rolle"] not in live["fertig"]:
+                    live["fertig"].append(event["rolle"])
+
     with ThreadPoolExecutor(max_workers=1) as pool:
-        future = pool.submit(call_pythia, payload, use_mock)
+        future = pool.submit(call_pythia, payload, use_mock, on_event)
         waiting = st.empty()
         start = time.monotonic()
         while not future.done():
-            waiting.markdown(waiting_markup(time.monotonic() - start), unsafe_allow_html=True)
+            with live["lock"]:
+                stand = {"laeuft": dict(live["laeuft"]), "fertig": list(live["fertig"])}
+            waiting.markdown(waiting_markup(time.monotonic() - start, stand), unsafe_allow_html=True)
             time.sleep(POLL_INTERVAL_S)
         waiting.empty()
         return future.result()
@@ -119,8 +135,39 @@ def progress_text(elapsed_s: float) -> str:
     return f"Schritt {step + 1} von {len(PROGRESS_STEPS)} · {PROGRESS_STEPS[step][0]} · {elapsed_s:.0f} s"
 
 
-def waiting_markup(elapsed_s: float) -> str:
-    """FHNW spinner, the four pipeline steps as segments and what Pythia is doing right now."""
+GRAU_TEXT = tokens.COLORS["text_secondary"]
+RAHMEN_AKTIV = f"outline:3px solid {tokens.YELLOW[500]};outline-offset:2px;"
+TEAM_ORDER = ("Moderator:in", "Fachexpert:in", "IT-Leiter:in", "KI-Expert:in", "Manager:in", "HCD-Expert:in",
+              "Softwareentwickler:in")
+
+
+def team_markup(stand: dict) -> str:
+    """One avatar per agent of the Pythia-Team: working = full colour with a yellow frame and its task,
+    done = full colour, not yet = faded. Only real events from the runtime, nothing simulated."""
+    figures = []
+    for rolle in TEAM_ORDER:
+        if rolle in stand["laeuft"]:
+            zustand, rahmen, text = "arbeitet", RAHMEN_AKTIV, stand["laeuft"][rolle]
+        elif rolle in stand["fertig"]:
+            zustand, rahmen, text = "fertig", "", "fertig"
+        else:
+            zustand, rahmen, text = "wartet", "opacity:.35;", ""
+        figures.append(f'<div style="display:flex;flex-direction:column;align-items:center;width:84px;'
+                       f'text-align:center;font-size:12px;line-height:1.25" title="{escape(rolle)}: {zustand}">'
+                       f'<div style="{rahmen}">{style.role_avatar(rolle)}</div>'
+                       f'<div style="margin-top:4px;font-weight:600">{escape(rolle)}</div>'
+                       f'<div style="color:{GRAU_TEXT}">{escape(text)}</div></div>')
+    aktiv = ", ".join(f"{r} {t}" for r, t in stand["laeuft"].items())
+    zeile = (f'<p class="fhnw-progress-text">Gerade am Arbeiten: {escape(aktiv)}</p>' if aktiv else "")
+    return f'<div style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0">{"".join(figures)}</div>{zeile}'
+
+
+def waiting_markup(elapsed_s: float, stand: dict | None = None) -> str:
+    """FHNW spinner, then either the live view of the Pythia-Team (when the runtime streams events)
+    or the four pipeline steps as segments and what Pythia is doing right now."""
+    if stand and (stand["laeuft"] or stand["fertig"]):
+        return (style.spinner(WAITING_LABEL) + team_markup(stand)
+                + f'<p class="fhnw-progress-text">{elapsed_s:.0f} s</p>')
     return (style.spinner(WAITING_LABEL)
             + style.step_segments([name for name, _ in PROGRESS_STEPS], current_step(elapsed_s))
             + f'<p class="fhnw-progress-text">{escape(progress_text(elapsed_s))}</p>')

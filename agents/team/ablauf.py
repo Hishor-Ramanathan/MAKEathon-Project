@@ -19,10 +19,12 @@ needed 263 s and computed the business case for the wrong option (agents/README.
 exactly one role (team/rollen.py); numbers come only from maturity_score, prioritize and roi_calc.
 """
 import json
+import logging
+import os
 import threading
 import time
 from collections.abc import Callable
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, wait
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -55,12 +57,28 @@ from team.ausgaben import (
     Systemkontext,
     Umsetzung,
 )
+from methodenblatt import GRUPPEN, Methodenblatt, accept_group, load_vorlagen, sheet_task
 from team.rollen import rollen, rollenkarte
-from tools_stub import DIMENSIONEN, _ontologie, kg_query, maturity_score_logic, prioritize_logic, roi_calc_logic
+from tools_stub import DIMENSIONEN, _ontologie, _stufe, kg_query, maturity_score_logic, prioritize_logic, roi_calc_logic
 
 PROMPTS = Path(__file__).resolve().parent.parent / "prompts" / "team"
 MODELLNAME = {True: "Claude Haiku 4.5", False: "Claude Sonnet 5"}
 EIGENE_SCHRITTE_MODERATION = {"1.1.2", "1.1.3", "1.1.4"}  # the only steps the Moderator:in may skip
+METHODENBLATT_PROMPT = Path(__file__).resolve().parent.parent / "prompts" / "methodenblatt.md"
+# Readable label per task for the live view in the frontend (which agent is working on what)
+AUFGABEN_TITEL = {
+    "moderator_ausgangslage": "erfasst die Ausgangslage", "fachexpertin_problem": "klärt das Problem",
+    "it_leiterin_landschaft": "prüft die IT-Landschaft", "ki_expertin_reifegrad": "schätzt den Reifegrad ein",
+    "ki_expertin_optionen": "findet KI-Optionen", "managerin_prioritaet": "priorisiert die Optionen",
+    "it_leiterin_systemkontext": "prüft die Integration", "hcd_expertin_mensch_ki": "gestaltet Mensch und KI",
+    "softwareentwicklerin_umsetzung": "skizziert die Umsetzung", "fachexpertin_praxis": "prüft den Alltag",
+    "managerin_entscheid": "rechnet den Business Case", "moderator_synthese": "fasst zusammen",
+    "methodenblaetter": "füllt die Methodenblätter",
+}
+
+
+class BlattGruppe(BaseModel):
+    blaetter: list[Methodenblatt]
 
 # One LLM call: (system prompt, task, output model, tools, fast, max_tokens) -> (structured output or None, tokens)
 LLM = Callable[[str, str, type[BaseModel], list, bool, int | None], tuple[BaseModel | None, int]]
@@ -148,8 +166,10 @@ def _ohne_doppel(texte: list[str]) -> list[str]:
 
 
 class PythiaTeam:
-    def __init__(self, llm: LLM = strands_llm):
+    def __init__(self, llm: LLM = strands_llm, melden: Callable[[dict], None] | None = None):
         self.llm = llm
+        self.melden = melden  # live events for the frontend (stream); never allowed to break a run
+        self.blatt_tokens = 0
         self.rollen = rollen()
         self.protokoll = {name: Rollenprotokoll() for name in self.rollen}
         self._lock = threading.Lock()
@@ -160,6 +180,7 @@ class PythiaTeam:
         """Runs one task with the role card plus the task prompt. One retry with a larger token budget when the
         model returns no structured output or `pruefen` rejects it (issue #23: None from assessment, MaxTokens)."""
         r = self.rollen[rolle]
+        self._melde(rolle, r.kuerzel, name, "laeuft")
         system = rollenkarte(r) + (PROMPTS / f"{name}.md").read_text(encoding="utf-8").strip()
         schnell = r.schnell if schnell is None else schnell
         start, tokens, fehler = time.perf_counter(), 0, None
@@ -173,10 +194,53 @@ class PythiaTeam:
             problem = "kein strukturiertes Ergebnis" if ergebnis is None else (pruefen(ergebnis) if pruefen else None)
             if problem is None:
                 self._buchen(rolle, name, ergebnis, time.perf_counter() - start, tokens, MODELLNAME[schnell])
+                self._melde(rolle, r.kuerzel, name, "fertig")
                 return ergebnis
             fehler = RuntimeError(f"{rolle} ({name}): {problem}")
             task += f"\n\nHinweis nach dem ersten Versuch: {problem}."
         raise fehler
+
+    def _melde(self, rolle: str, kuerzel: str, aufgabe: str, status: str) -> None:
+        if not self.melden:
+            return
+        try:
+            self.melden({"typ": "rolle", "rolle": rolle, "kuerzel": kuerzel, "aufgabe": aufgabe,
+                         "titel": AUFGABEN_TITEL.get(aufgabe, aufgabe), "status": status})
+        except Exception:  # noqa: BLE001 - the live view is optional
+            pass
+
+    def _methodenblaetter(self, profil: str, roadmap: list, beste_json: str, ziele_kpis, bc) -> dict:
+        """Hishor's method sheets (#61) for the team, same four groups as the pipeline; a failing group is skipped."""
+        self._melde("Pythia", "P", "methodenblaetter", "laeuft")
+        vorlagen = load_vorlagen()
+        system = METHODENBLATT_PROMPT.read_text(encoding="utf-8").strip()
+        liste = "Roadmap (KI-Anwendungsoptionen):\n" + "\n".join(f"- {e.name}" for e in roadmap)
+        kontext = {"unternehmen": liste, "prozess": liste,
+                   "aufgabe": f"Beste KI-Option:\n{beste_json}\n\nZiele und KPIs:\n{_json(ziele_kpis)}",
+                   "run": f"Business Case:\n{_json(bc)}"}
+
+        def gruppe(name: str) -> dict:
+            try:
+                out, verbraucht = self.llm(system, sheet_task(name, vorlagen, profil, kontext[name]), BlattGruppe,
+                                           [], True, None)
+                with self._lock:
+                    self.blatt_tokens += verbraucht
+                return accept_group(name, out.blaetter, vorlagen) if out else {}
+            except Exception:  # noqa: BLE001 - sheets never break the main result
+                return {}
+
+        # The sheets must not hold the answer back: whatever is ready after the time limit is shown, the rest
+        # is dropped (logged). Live run 25.10.: sheets alone took up to 200 s, the whole team 170 s.
+        frist = float(os.getenv("PYTHIA_SHEET_LIMIT_S", "75"))
+        pool = ThreadPoolExecutor(len(GRUPPEN))
+        futures = [pool.submit(gruppe, g) for g in GRUPPEN]
+        fertig, offen = wait(futures, timeout=frist)
+        pool.shutdown(wait=False, cancel_futures=True)
+        if offen:
+            logging.warning("Methodenblaetter: %d von %d Gruppen nach %.0f s nicht fertig", len(offen), len(futures), frist)
+        blaetter = {sid: b for f in fertig for sid, b in f.result().items()}
+        self._melde("Pythia", "P", "methodenblaetter", "fertig")
+        return blaetter
 
     def _buchen(self, rolle: str, name: str, ergebnis: BaseModel, latenz: float, tokens: int, modell: str):
         with self._lock:
@@ -249,12 +313,15 @@ class PythiaTeam:
         # Stage 6: Manager:in decides, numbers only from roi_calc
         bc = self._entscheid(profil, fall, prio, pruefungen)
 
-        # Stage 7: Moderator:in
-        synthese: Synthese = self.aufgabe(
-            "Moderator:in", "moderator_synthese",
-            f"Firmenprofil:\n{profil}\n\nReifegrad:\n{reife}\n\nRoadmap:\n{_json([e.model_dump() for e in roadmap])}"
-            f"\n\nBusiness Case:\n{_json(bc)}\n\nBeiträge der Rollen:\n{_json(self._kurzbeitraege())}",
-            Synthese)
+        # Stage 7: Moderator:in, method sheets in parallel (they need only profile, roadmap and business case)
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            f_blaetter = pool.submit(self._methodenblaetter, profil, roadmap, fall, prio.ziele_kpis, bc)
+            synthese: Synthese = self.aufgabe(
+                "Moderator:in", "moderator_synthese",
+                f"Firmenprofil:\n{profil}\n\nReifegrad:\n{reife}\n\nRoadmap:\n{_json([e.model_dump() for e in roadmap])}"
+                f"\n\nBusiness Case:\n{_json(bc)}\n\nBeiträge der Rollen:\n{_json(self._kurzbeitraege())}",
+                Synthese)
+            methodenblaetter = f_blaetter.result()
 
         out = PythiaOutput(
             ergebnis=_einordnung(reife_gesamt) + synthese.ergebnis, begruendung=synthese.begruendung, quellen=optionen.quellen,
@@ -262,7 +329,8 @@ class PythiaTeam:
             naechste_schritte=synthese.naechste_schritte,
             offene_fragen=_ohne_doppel(synthese.offene_fragen)[:5],
             team=self._team(reife_gesamt, roadmap, bc), fahrplan=self._fahrplan(lage),
-            kosten=Kosten(tokens=sum(p.tokens for p in self.protokoll.values()),
+            methodenblaetter=methodenblaetter,
+            kosten=Kosten(tokens=sum(p.tokens for p in self.protokoll.values()) + self.blatt_tokens,
                           latenz_s=round(time.perf_counter() - start, 1)))
         # Swiss spelling in every field (models sometimes write ß).
         return PythiaOutput.model_validate_json(out.model_dump_json().replace("ß", "ss"))
@@ -297,7 +365,7 @@ class PythiaTeam:
         reifegrad = Reifegrad(**{d: Dimension(score=score["dimensionen"][d]["score"],
                                               stufe=score["dimensionen"][d]["stufe"],
                                               begruendung=getattr(out, d).begruendung) for d in DIMENSIONEN})
-        stufe = maturity_score_logic({d: [score["gesamt"]] for d in DIMENSIONEN})["dimensionen"]["Strategie"]["stufe"]
+        stufe = _stufe(score["gesamt"])  # local: the gateway rejects averages like 2.0 (eval R2 crash)
         # A dimension at 4 or more blocks nothing (all 5: no "Governance blocker"), as in the pipeline (dfb623d).
         blocker = score["blocker"] if score["dimensionen"][score["blocker"]]["score"] < 4 else "keiner"
         return reifegrad, {"gesamt": score["gesamt"], "stufe": stufe, "blocker": blocker}
