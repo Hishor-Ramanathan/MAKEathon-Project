@@ -13,6 +13,8 @@ from theme import tokens
 
 SCALE = (1, 5)
 QUADRANT_THRESHOLD = 3  # same split as tools/prioritize.py
+# A dimension at 4 or more blocks nothing, as the runtime decides since PR #40 (agents/pythia.py).
+BLOCKER_BELOW = 4
 QUADRANT_RULES = {
     "Quick Win": "Auswirkung und Machbarkeit ab 3",
     "Big Bet": "Auswirkung ab 3, Machbarkeit unter 3",
@@ -77,8 +79,10 @@ def key_figures(antwort: dict) -> str:
         # Ties go to the later dimension, like tools/maturity_score.py picks its blocker.
         blocker = min(reversed(list(reifegrad)), key=lambda dimension: reifegrad[dimension]["score"])
         average = mean(value["score"] for value in reifegrad.values())
-        tiles.append(style.Tile("Reifegrad Ø", f"{average:.1f} von 5", "speedometer",
-                                note=f"Blocker: {blocker} {reifegrad[blocker]['score']:.1f}"))
+        weakest = reifegrad[blocker]["score"]
+        note = (f"Blocker: {blocker} {weakest:.1f}" if weakest < BLOCKER_BELOW
+                else f"kein Blocker (alle Dimensionen ab {BLOCKER_BELOW})")
+        tiles.append(style.Tile("Reifegrad Ø", f"{average:.1f} von 5", "speedometer", note=note))
     tiles += [
         style.Tile("Ersparnis pro Jahr", chf(business_case.get("ersparnis_jahr")), "grow-money", is_key=True),
         style.Tile("Amortisation", months(business_case.get("amortisation_monate")), "stopwatch"),
