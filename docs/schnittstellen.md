@@ -99,8 +99,8 @@ Every statement about the method needs a source.
 ## Pythia runtime (Tim)
 
 ```json
-// in
-{"prompt": "...", "session_id": "...", "quickcheck": {"...": "optional"}}
+// in ("pipeline" optional: "team" is the default, "klassisch" runs the old 5-step pipeline)
+{"prompt": "...", "session_id": "...", "quickcheck": {"...": "optional"}, "pipeline": "team"}
 ```
 
 Out: the **Pythia-Standard-Output**, always valid JSON (pydantic model in `agents/schema.py`):
@@ -115,5 +115,35 @@ Out: the **Pythia-Standard-Output**, always valid JSON (pydantic model in `agent
 | `business_case` | `{ersparnis_jahr, amortisation_monate, roi_3j, kpis, risiken, mitigation, entscheid}`, numbers from `roi_calc`, `entscheid` ∈ Go / No-Go / Iterate |
 | `naechste_schritte` | `[string]` |
 | `kosten` | `{tokens, latenz_s}`, measured by the runtime |
+| `team` | Pythia-Team, one entry per role in Fahrplan order (see below); empty with `"pipeline": "klassisch"` |
+| `fahrplan` | `{variante: "vereinfacht", schritte: [{schritt_id, titel, rolle, status, grund}]}`, all 32 steps |
 
 Every roadmap entry carries a `schritt_id`.
+
+
+### Pythia-Team (`team`, issue #44)
+
+Seven agents in the roles of the KI-4-KMU catalogue (Methodenkatalog S. 4), order = order of the Fahrplan:
+Moderator:in, Fachexpert:in, IT-Leiter:in, KI-Expert:in, Manager:in, HCD-Expert:in, Softwareentwickler:in.
+
+```json
+{"rolle": "IT-Leiter:in", "kuerzel": "IT",
+ "auftrag": "Prüft die technische Ausgangslage und die Integration: ...",
+ "schritt_ids": ["1.3.1.1", "1.3.4.2", "3.1"],
+ "ergebnis": "1 to 3 sentences for this case",
+ "punkte": ["Systeme: ERP, Website-FAQ", "Integration: mit Aufwand"],
+ "einwaende": ["..."], "offene_fragen": ["..."],
+ "details": {"it_leiterin_landschaft": {"systeme": [], "...": "..."}, "it_leiterin_systemkontext": {"...": "..."}},
+ "modell": "Claude Haiku 4.5", "latenz_s": 14.2, "tokens": 9100}
+```
+
+- `schritt_ids` = steps with `pythia_rolle` of that role in `ontology/pythia.json` (#42).
+- `einwaende` empty = the role agrees with the recommendation.
+- `details` holds the typed task outputs (`agents/team/ausgaben.py`), keyed by task name; the Manager:in also has
+  `roi_calc` (`eingaben`, `ergebnis`), the HCD-Expert:in has `muster` (human-AI pattern for the PDF sheet).
+
+### Fahrplan (`fahrplan`)
+
+`status`: `bearbeitet` (the role in `rolle` handled the step), `uebersprungen` (the Moderator:in skipped one of her
+steps 1.1.2 to 1.1.4, reason in `grund`), `workshop` (no Pythia role: in-depth variant or needs the people of the SME;
+`rolle` empty, reason in `grund`).

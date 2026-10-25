@@ -1,4 +1,7 @@
-"""Pythia: pipeline of four specialised agents and AgentCore Runtime entrypoint.
+"""Pythia: AgentCore Runtime entrypoint. Default is the Pythia-Team of seven role agents (team/, issue #44);
+the earlier pipeline of four specialised agents below stays available with "pipeline": "klassisch".
+
+Pipeline (klassisch):
 
 The order of the KI-4-KMU method is fixed, so the code (not an LLM) orchestrates:
 intake -> assessment -> recommendation -> business case -> summary, with the four sheet
@@ -6,8 +9,9 @@ agents (Methodenblaetter) running alongside summary. Each agent has a
 narrow task, its own prompt, only the tools it needs and a typed output. This is faster
 than an LLM orchestrator and keeps numbers and step IDs consistent.
 
-Request:  {"prompt": "<Steckbrief des KMU>", "session_id": "...", "quickcheck": {optional}}
-Response: Pythia standard output v2 (schema.py)
+Request:  {"prompt": "<Steckbrief des KMU>", "session_id": "...", "quickcheck": {optional},
+           "pipeline": "team" (default) | "klassisch"}
+Response: Pythia standard output (schema.py); the team adds `team` and `fahrplan`
 
 Local:  python pythia.py "Steckbrief ..."
 Deploy: agentcore deploy (config in .bedrock_agentcore.yaml)
@@ -26,6 +30,7 @@ from strands import Agent
 from methodenblatt import GRUPPEN, Methodenblatt, accept_group, load_vorlagen, sheet_task
 from models import check_input, knowledge_tools, model, prompt
 from schema import BusinessCase, Dimension, Kosten, PythiaOutput, Quelle, Reifegrad, RoadmapEintrag
+from team.ablauf import PythiaTeam
 from tools_stub import DIMENSIONEN, kg_query, maturity_score_logic, prioritize, roi_calc
 
 app = BedrockAgentCoreApp()
@@ -182,8 +187,10 @@ class Pipeline:
         return PythiaOutput.model_validate_json(out.model_dump_json().replace("ß", "ss"))
 
 
-def beraten(eingabe: str, quickcheck: dict | None = None) -> PythiaOutput:
-    return Pipeline().run(eingabe, quickcheck)
+def beraten(eingabe: str, quickcheck: dict | None = None, pipeline: str = "team") -> PythiaOutput:
+    if pipeline == "klassisch":
+        return Pipeline().run(eingabe, quickcheck)
+    return PythiaTeam().run(eingabe, quickcheck)
 
 
 @app.entrypoint
@@ -195,7 +202,7 @@ def invoke(payload: dict) -> dict:
         sperre = check_input(eingabe)
         if sperre:
             return {"error": f"Guardrail: {sperre}"}
-        return beraten(eingabe, payload.get("quickcheck")).model_dump()
+        return beraten(eingabe, payload.get("quickcheck"), payload.get("pipeline") or "team").model_dump()
     except Exception as e:  # noqa: BLE001 - the app shows the message instead of a bare HTTP 500
         logging.exception("Pythia-Lauf fehlgeschlagen")
         return {"error": f"Pythia konnte die Anfrage nicht abschliessen ({type(e).__name__}: {e})"}
