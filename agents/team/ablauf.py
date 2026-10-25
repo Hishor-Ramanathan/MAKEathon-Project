@@ -286,7 +286,9 @@ class PythiaTeam:
                                               stufe=score["dimensionen"][d]["stufe"],
                                               begruendung=getattr(out, d).begruendung) for d in DIMENSIONEN})
         stufe = maturity_score_logic({d: [score["gesamt"]] for d in DIMENSIONEN})["dimensionen"]["Strategie"]["stufe"]
-        return reifegrad, {"gesamt": score["gesamt"], "stufe": stufe, "blocker": score["blocker"]}
+        # A dimension at 4 or more blocks nothing (all 5: no "Governance blocker"), as in the pipeline (dfb623d).
+        blocker = score["blocker"] if score["dimensionen"][score["blocker"]]["score"] < 4 else "keiner"
+        return reifegrad, {"gesamt": score["gesamt"], "stufe": stufe, "blocker": blocker}
 
     @staticmethod
     def _roadmap(optionen: Optionen, prio: Priorisierung) -> list[RoadmapEintrag]:

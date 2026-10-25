@@ -150,3 +150,10 @@ def test_missing_structured_output_is_retried_once():
             return super().__call__(system, task, out, tools, fast, max_tokens)
     out = PythiaTeam(llm=Flaky()).run("KMU", None)
     assert out.team[0].tokens == 10 + 100 + 100  # failed try, retry, synthesis
+
+
+def test_no_blocker_when_every_dimension_is_high():
+    hoch = {d: [5] for d in GAW_QUICKCHECK}
+    out = PythiaTeam(llm=FakeLLM()).run("KMU", hoch)
+    ki = next(t for t in out.team if t.rolle == "KI-Expert:in")
+    assert "Blocker keiner" in ki.punkte[0]
