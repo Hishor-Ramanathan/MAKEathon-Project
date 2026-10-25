@@ -1144,6 +1144,12 @@
    "feld": "payload.quickcheck"
   },
   {
+   "name": "Teamprotokoll",
+   "schritt": "",
+   "beschreibung": "Vom Code geführt: Ergebnis und Einwände jeder Rolle bis zu diesem Punkt, damit Entscheid und Synthese Widersprüche sehen",
+   "feld": "PythiaTeam.protokoll (ergebnisse, einwaende)"
+  },
+  {
    "name": "Ausgangslage",
    "schritt": "1.1.1",
    "beschreibung": "Branche, Grösse, Pain Points, Ziele und Erwartungen, bisherige KI-Erfahrung",
@@ -1500,7 +1506,8 @@
     "Betrieb",
     "MenschKIRollen",
     "Vorgehensmodell",
-    "Praxischeck"
+    "Praxischeck",
+    "Teamprotokoll"
    ],
    "liefert": [
     "BusinessCase"
@@ -1518,7 +1525,8 @@
     "Ausgangslage",
     "Reifegrad",
     "Roadmap",
-    "BusinessCase"
+    "BusinessCase",
+    "Teamprotokoll"
    ],
    "liefert": [
     "KommunikationsblattStrategie",
