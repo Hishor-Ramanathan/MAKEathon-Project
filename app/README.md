@@ -67,6 +67,7 @@ the traceback goes to the log.
 | `conversation.py` | chat, payload for the runtime, progress display |
 | `backend.py` | `call_pythia(payload, use_mock)`: the only place that talks to AWS, with the demo fallback |
 | `results.py` | key figures, tabs Reifegrad · Roadmap · Business Case · Entscheid, sources |
+| `blatt_view.py` | Methodenblätter (tab «Bericht»): matrix, raster, tabelle, graph, abfolge drawn from `content/vorlagen.json`; how agents fill them: `agents/README.md` «Methodenblätter» |
 | `pdf_export.py` | summary page, communication sheets (Methodenkatalog 1.2.4 and 1.3.3.6) |
 | `style.py` | tools header and footer, icons, badges, progress segments, spinner, tiles, Plotly theme, WCAG helper |
 | `theme/tokens.py` | the only place with colour values (FHNW palettes, roles, quadrant and decision styles, icons) |
