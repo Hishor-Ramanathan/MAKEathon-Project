@@ -15,6 +15,7 @@ from fragebogen import (
     input_key,
     load_method_steps,
     missing_required,
+    question_sentences,
     questions_for,
     required_keys,
     steckbrief,
@@ -74,6 +75,27 @@ def test_demo_answers_only_match_known_inputs(questions):
     answers = demo_answers(questions)
     assert answers[input_key("Informationen zum aktuellen KI-Einsatz")] == "KI bisher nur im WLAN-Produkt (Plume)."
     assert len(answers) < len(questions)  # the demo leaves what GAW's Steckbrief does not say empty
+
+
+def test_every_input_reads_as_a_short_question(steps):
+    sentences = question_sentences(steps)
+    assert len(sentences) == 114
+    assert all(sentence.endswith("?") and len(sentence) <= 80 for sentence in sentences.values())
+    assert sentences[input_key("Unternehmensinformationen")] == "Wer ist Ihr Unternehmen: Branche, Sitz, Grösse?"
+
+
+def test_a_missing_question_sentence_fails_loading(steps, tmp_path):
+    path = tmp_path / "fragen.json"
+    path.write_text(json.dumps({"fragen": {"Unternehmensinformationen": "Wer sind Sie?"}}), encoding="utf-8")
+    with pytest.raises(ValueError, match="no question for"):
+        question_sentences(steps, path)
+
+
+def test_pythia_gets_the_catalogue_names_not_the_sentences(steps):
+    questions = questions_for(steps, sentences=question_sentences(steps))
+    text = steckbrief(questions, {questions[0].key: "GA Weissenstein"})
+    assert "- Unternehmensinformationen: GA Weissenstein" in text
+    assert "Wer ist Ihr Unternehmen" not in text
 
 
 def test_only_what_every_company_has_is_required(questions):
@@ -137,22 +159,22 @@ def test_the_map_leads_back_to_the_start_page(survey):
 
 def test_an_optional_question_may_stay_empty(survey):
     survey = open_question(survey, OPTIONAL)
-    assert survey.text_area[0].label == "Desk Research über das Unternehmen"
+    assert survey.text_area[0].label == "Was sagen Website, Presse oder Branchenberichte über Sie?"
     survey = click(survey, "Weiter")
-    assert survey.text_area[0].label == "Digitalisierungsgrad"
+    assert survey.text_area[0].label == "Wie digital arbeiten Sie heute im Alltag?"
     assert survey.session_state.fragebogen_answers == {}
 
 
 def test_a_required_question_cannot_stay_empty(survey):
     survey = open_question(survey, 0)
-    assert survey.text_area[0].label == "Unternehmensinformationen (Pflicht)"
+    assert survey.text_area[0].label == "Wer ist Ihr Unternehmen: Branche, Sitz, Grösse? (Pflicht)"
     assert next(button for button in survey.button if button.label == "Überspringen").disabled
     survey = click(survey, "Weiter")
-    assert survey.text_area[0].label == "Unternehmensinformationen (Pflicht)"
+    assert survey.text_area[0].label == "Wer ist Ihr Unternehmen: Branche, Sitz, Grösse? (Pflicht)"
     assert survey.error[0].value == fragebogen.REQUIRED_ERROR
     survey.text_area[0].input("Bergbahn mit Hotel")
     survey = click(survey, "Weiter")
-    assert survey.text_area[0].label == "Unternehmensstrategie, Vision und Mission"
+    assert survey.text_area[0].label == "Wohin will Ihr Unternehmen in den nächsten Jahren?"
     assert not survey.error
 
 
@@ -215,7 +237,7 @@ def test_progress_is_saved_and_a_reload_with_the_link_reopens_it(survey):
     reloaded.query_params["fall"] = fall_id
     reloaded.run()
     assert reloaded.title[0].value == "Vertiefte Variante"
-    assert reloaded.text_area[0].label == "Unternehmensstrategie, Vision und Mission"
+    assert reloaded.text_area[0].label == "Wohin will Ihr Unternehmen in den nächsten Jahren?"
     reloaded = click(reloaded, "Zurück")
     assert reloaded.text_area[0].value == "Bergbahn mit Hotel"
 
@@ -253,5 +275,5 @@ def test_a_failing_store_keeps_the_survey_going(survey, monkeypatch):
     survey = open_question(survey, OPTIONAL)
     survey = click(survey, "Weiter")
     assert not survey.exception
-    assert survey.text_area[0].label == "Digitalisierungsgrad"
+    assert survey.text_area[0].label == "Wie digital arbeiten Sie heute im Alltag?"
     assert survey.caption[0].value == fragebogen.UNSAVED_NOTE

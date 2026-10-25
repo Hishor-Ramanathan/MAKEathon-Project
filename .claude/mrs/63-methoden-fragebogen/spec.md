@@ -97,3 +97,11 @@ summary), `fragebogen_answers` (key -> text), `fragebogen_variant`.
 - **«Von vorne beginnen»** on the map opens an `st.dialog` («Alle Angaben löschen?») with «Abbrechen» and
   «Ja, alles löschen»; only the confirmation empties the answers, in the session and in the store.
   The FHNW button rules in `fhnw.css` also name `[role="dialog"]`, because the dialog renders outside `.stApp`.
+
+## Question sentences (#78)
+
+- Every input reads as a short question with «Sie», at most 80 characters (`content/fragebogen_fragen.json`,
+  key = catalogue input name). The label shows the question, the help names the catalogue input; summary and
+  step lists show «Frage → Antwort». Loading fails when an input has no sentence or a sentence no input.
+- The Steckbrief for Pythia keeps the catalogue names: the agents and the ontology speak the catalogue's
+  terms. Rejected: renaming the inputs in `methodenkatalog_inputs.json` (that file mirrors the catalogue).

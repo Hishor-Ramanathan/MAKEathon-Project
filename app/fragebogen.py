@@ -18,6 +18,7 @@ CONTENT_DIR = Path(__file__).resolve().parent.parent / "content"
 INPUTS_PATH = CONTENT_DIR / "methodenkatalog_inputs.json"
 DEMO_PATH = CONTENT_DIR / "fragebogen_demo_gaw.json"
 REQUIRED_PATH = CONTENT_DIR / "fragebogen_pflicht.json"
+SENTENCES_PATH = CONTENT_DIR / "fragebogen_fragen.json"
 MAP, QUESTION, SUMMARY = "karte", "frage", "uebersicht"
 DEMO_LABEL = "Demo: GA Weissenstein ausfüllen"
 RESET_LABEL = "Von vorne beginnen"
@@ -60,9 +61,14 @@ class MethodStep:
 class InputQuestion:
     """One distinct input; `key` is shared by every step that lists the same input."""
     key: str
-    text: str
+    text: str  # the input as the catalogue names it; Pythia gets this name
     step: MethodStep
     pflicht: bool = False  # every company has this answer (content/fragebogen_pflicht.json)
+    frage: str = ""  # the short question the SME reads (content/fragebogen_fragen.json)
+
+    @property
+    def label(self) -> str:
+        return self.frage or self.text
 
 
 def load_method_steps(path: Path = INPUTS_PATH) -> list[MethodStep]:
@@ -73,16 +79,29 @@ def load_method_steps(path: Path = INPUTS_PATH) -> list[MethodStep]:
     return [_method_step(path, position, item) for position, item in enumerate(raw, 1)]
 
 
-def questions_for(steps: list[MethodStep], required: frozenset[str] = frozenset()) -> list[InputQuestion]:
-    """One question per distinct input, at the first step that lists it; keys in `required` are Pflicht."""
+def questions_for(steps: list[MethodStep], required: frozenset[str] = frozenset(),
+                  sentences: dict[str, str] | None = None) -> list[InputQuestion]:
+    """One question per distinct input, at the first step that lists it; keys in `required` are Pflicht,
+    `sentences` maps a key to the question the SME reads."""
     questions, seen = [], set()
     for step in steps:
         for text in step.inputs:
             key = input_key(text)
             if key not in seen:
                 seen.add(key)
-                questions.append(InputQuestion(key, text, step, key in required))
+                questions.append(InputQuestion(key, text, step, key in required, (sentences or {}).get(key, "")))
     return questions
+
+
+def question_sentences(steps: list[MethodStep], path: Path = SENTENCES_PATH) -> dict[str, str]:
+    """Key -> short question; raises ValueError when an input has none or a sentence names no input."""
+    raw = json.loads(path.read_text(encoding="utf-8"))["fragen"]
+    sentences = {input_key(text): frage for text, frage in raw.items()}
+    inputs = {input_key(text) for step in steps for text in step.inputs}
+    if set(sentences) != inputs:
+        raise ValueError(f"{path}: no question for {sorted(inputs - set(sentences))}, "
+                         f"no input for {sorted(set(sentences) - inputs)}")
+    return sentences
 
 
 def required_keys(steps: list[MethodStep], path: Path = REQUIRED_PATH) -> frozenset[str]:
@@ -166,7 +185,7 @@ def render_fragebogen_page() -> None:
         return
     try:
         steps = load_method_steps()
-        questions = questions_for(steps, required_keys(steps))
+        questions = questions_for(steps, required_keys(steps), question_sentences(steps))
     except (OSError, ValueError, KeyError) as error:
         st.error(f"Die Fragen des Methodenkatalogs konnten nicht geladen werden: {error}")
         return
@@ -255,9 +274,9 @@ def _render_question(questions: list[InputQuestion], index: int) -> None:
     st.subheader(f"{step.schritt_id} {step.titel}", anchor=False)
     if step.vorbedingung:
         st.caption(f"Vorbedingung laut Methodenkatalog: {step.vorbedingung}")
-    label = f"{question.text} (Pflicht)" if question.pflicht else question.text
+    label = f"{question.label} (Pflicht)" if question.pflicht else question.label
     st.text_area(label, value=answers.get(question.key, ""), key=_widget_key(question),
-                 help=REQUIRED_HELP if question.pflicht else ANSWER_HELP,
+                 help=f"{REQUIRED_HELP if question.pflicht else ANSWER_HELP} Im Methodenkatalog: «{question.text}».",
                  placeholder="Ihre Angaben" if question.pflicht else "Ihre Angaben (optional)")
     if st.session_state.fragebogen_missing == question.key:
         st.error(REQUIRED_ERROR)
@@ -286,7 +305,7 @@ def _render_summary(questions: list[InputQuestion]) -> None:
         st.warning(f"Bevor Pythia übernimmt, fehlen noch {len(missing)} Pflichtfragen:")
         for question in missing:
             text_column, button_column = st.columns([5, 1], vertical_alignment="center")
-            text_column.markdown(f"**{question.step.schritt_id}** {question.text}")
+            text_column.markdown(f"**{question.step.schritt_id}** {question.label}")
             button_column.button("Beantworten", key=f"fragebogen_required_{question.key}", on_click=_move,
                                  args=(None, questions.index(question)), width="stretch")
     st.markdown(f"{len(answered)} von {len(questions)} Fragen beantwortet, "
@@ -295,7 +314,7 @@ def _render_summary(questions: list[InputQuestion]) -> None:
         group_questions = [question for question in questions if question.step.group == group]
         count = sum(1 for question in group_questions if answers.get(question.key))
         with st.expander(f"{group} · {count} von {len(group_questions)} beantwortet"):
-            st.markdown("\n".join(f"- **{question.step.schritt_id}** {question.text}: "
+            st.markdown("\n".join(f"- **{question.step.schritt_id}** {question.label} → "
                                   f"{answers.get(question.key) or '_leer gelassen_'}" for question in group_questions))
 
     back_column, send_column = st.columns(2)
@@ -313,8 +332,8 @@ def _render_step_answers(questions: list[InputQuestion], shown: InputQuestion) -
     with st.expander(title):
         for question in step_questions:
             column_text, column_button = st.columns([5, 1], vertical_alignment="center")
-            marker = "**→** " if question is shown else ""
-            column_text.markdown(f"{marker}{question.text}: {answers.get(question.key) or '_leer gelassen_'}")
+            label = f"**{question.label}**" if question is shown else question.label
+            column_text.markdown(f"{label} → {answers.get(question.key) or '_leer gelassen_'}")
             column_button.button("Bearbeiten", key=f"fragebogen_edit_{question.key}", disabled=question is shown,
                                  on_click=_move, args=(shown, questions.index(question)), width="stretch")
 
