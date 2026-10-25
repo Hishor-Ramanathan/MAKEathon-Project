@@ -1,0 +1,242 @@
+"""Methoden-Fragebogen: the inputs of the KI-4-KMU Methodenkatalog, one question per page along the Fahrplan
+(data in content/methodenkatalog_inputs.json, decisions in .claude/mrs/63-methoden-fragebogen/spec.md)."""
+import json
+from dataclasses import dataclass
+from html import escape
+from pathlib import Path
+
+import streamlit as st
+
+import fahrplan
+import style
+from fahrplan import IN_DEPTH, SIMPLIFIED, VARIANT_LABELS
+from session import CONVERSATION, START, go_to
+
+INPUTS_PATH = Path(__file__).resolve().parent.parent / "content" / "methodenkatalog_inputs.json"
+ANSWER_HELP = "Stichworte genügen. Wissen Sie es nicht, lassen Sie das Feld leer und klicken Sie auf «Weiter»."
+INTRO = ("Pythia fragt die Angaben ab, die der KI-4-KMU-Methodenkatalog pro Methodenschritt braucht, "
+         "in der Reihenfolge des Fahrplans. Jede Frage dürfen Sie leer lassen.")
+
+
+@dataclass(frozen=True)
+class MethodStep:
+    """One Methodenschritt of the catalogue with the inputs its onepager lists."""
+    schritt_id: str
+    titel: str
+    phase: str
+    ebene: str
+    design_thinking: str
+    vorbedingung: str
+    inputs: tuple[str, ...]
+    nur_vertieft: bool
+
+    @property
+    def group(self) -> str:
+        """Fahrplan group: the level in Design ("Unternehmensebene"), else the phase ("Build", "Run")."""
+        return self.ebene or self.phase
+
+    @property
+    def context(self) -> str:
+        """"Design · Aufgabenebene · Empathize", "Build"."""
+        return " · ".join(part for part in (self.phase, self.ebene, self.design_thinking) if part)
+
+
+@dataclass(frozen=True)
+class InputQuestion:
+    """One distinct input; `key` is shared by every step that lists the same input."""
+    key: str
+    text: str
+    step: MethodStep
+
+
+def load_method_steps(path: Path = INPUTS_PATH) -> list[MethodStep]:
+    """Raises ValueError naming the broken step, so a slip in the content file is quick to find."""
+    raw = json.loads(path.read_text(encoding="utf-8")).get("schritte")
+    if not isinstance(raw, list) or not raw:
+        raise ValueError(f"{path}: expected a non-empty list «schritte»")
+    return [_method_step(path, position, item) for position, item in enumerate(raw, 1)]
+
+
+def in_depth_only_ids(steps: list[MethodStep]) -> set[str]:
+    """Steps flagged nur_vertieft plus those the Fahrplan leaves out of the simplified variant (as tab
+    «Fahrplan & Rollen» does); without the ontology only the flag counts."""
+    flagged = {step.schritt_id for step in steps if step.nur_vertieft}
+    try:
+        return flagged | {step.schritt_id for step in fahrplan.load_steps() if not step.in_variant(SIMPLIFIED)}
+    except (OSError, ValueError, KeyError, fahrplan.MethodDataMissing):
+        return flagged
+
+
+def questions_for(steps: list[MethodStep], variant: str, in_depth_only: set[str]) -> list[InputQuestion]:
+    """One question per distinct input, at the first step that lists it; the simplified variant skips
+    in-depth-only steps."""
+    questions, seen = [], set()
+    for step in steps:
+        if variant == SIMPLIFIED and step.schritt_id in in_depth_only:
+            continue
+        for text in step.inputs:
+            key = input_key(text)
+            if key not in seen:
+                seen.add(key)
+                questions.append(InputQuestion(key, text, step))
+    return questions
+
+
+def input_key(text: str) -> str:
+    return " ".join(text.split()).casefold()
+
+
+def groups_in_order(questions: list[InputQuestion]) -> list[str]:
+    return list(dict.fromkeys(question.step.group for question in questions))
+
+
+def steckbrief(questions: list[InputQuestion], answers: dict[str, str], variant: str) -> str:
+    """Answered inputs grouped by Methodenschritt, as the first chat message to Pythia."""
+    lines = [f"Angaben aus dem Methoden-Fragebogen (KI-4-KMU-Methodenkatalog, {VARIANT_LABELS[variant]}). "
+             "Nicht aufgeführte Inputs hat das KMU leer gelassen."]
+    current_step = None
+    for question in questions:
+        answer = answers.get(question.key)
+        if not answer:
+            continue
+        if question.step is not current_step:
+            current_step = question.step
+            lines.append(f"\n{current_step.schritt_id} {current_step.titel}")
+        lines.append(f"- {question.text}: {answer}")
+    return "\n".join(lines)
+
+
+def render_fragebogen_page() -> None:
+    try:
+        steps = load_method_steps()
+    except (OSError, ValueError) as error:
+        st.error(f"Die Fragen des Methodenkatalogs konnten nicht geladen werden: {error}")
+        return
+    questions = _current_questions(steps)
+
+    st.title("Methoden-Fragebogen", anchor=False)
+    st.radio("Variante", (SIMPLIFIED, IN_DEPTH), format_func=VARIANT_LABELS.get, horizontal=True,
+             key="fragebogen_variant", on_change=_keep_position, args=(steps,))
+    index = min(st.session_state.fragebogen_index, len(questions))
+    if index == len(questions):
+        _render_summary(questions)
+    else:
+        _render_question(questions, index)
+
+
+def progress_label(index: int, questions: list[InputQuestion], answers: dict[str, str]) -> str:
+    """"Frage 3 von 98 · 2 beantwortet"."""
+    answered = sum(1 for question in questions if answers.get(question.key))
+    return f"Frage {index + 1} von {len(questions)} · {answered} beantwortet"
+
+
+def _render_question(questions: list[InputQuestion], index: int) -> None:
+    question = questions[index]
+    step = question.step
+    answers = st.session_state.fragebogen_answers
+    if index == 0:
+        st.caption(INTRO)
+    st.markdown(_roadmap_markup(questions, step)
+                + f'<p class="fhnw-progress-text">{escape(progress_label(index, questions, answers))}</p>',
+                unsafe_allow_html=True)
+    st.markdown(style.eyebrow(step.context), unsafe_allow_html=True)
+    st.subheader(f"{step.schritt_id} {step.titel}", anchor=False)
+    if step.vorbedingung:
+        st.caption(f"Vorbedingung laut Methodenkatalog: {step.vorbedingung}")
+    st.text_area(question.text, value=answers.get(question.key, ""), key=_widget_key(question), help=ANSWER_HELP,
+                 placeholder="Ihre Angaben (optional)")
+
+    back_column, skip_column, next_column = st.columns(3)
+    back_column.button("Zurück", on_click=_move, args=(question, index - 1), width="stretch")
+    skip_column.button("Überspringen", on_click=_move, args=(None, index + 1), width="stretch")
+    is_last = index == len(questions) - 1
+    next_column.button("Zur Übersicht" if is_last else "Weiter", type="primary", on_click=_move,
+                       args=(question, index + 1), width="stretch")
+
+
+def _render_summary(questions: list[InputQuestion]) -> None:
+    answers = st.session_state.fragebogen_answers
+    answered = [question for question in questions if answers.get(question.key)]
+    st.subheader("Ihre Angaben", anchor=False)
+    st.markdown(f"{len(answered)} von {len(questions)} Fragen beantwortet, "
+                f"{len(questions) - len(answered)} leer gelassen.")
+    for group in groups_in_order(questions):
+        group_questions = [question for question in questions if question.step.group == group]
+        count = sum(1 for question in group_questions if answers.get(question.key))
+        with st.expander(f"{group} · {count} von {len(group_questions)} beantwortet"):
+            st.markdown("\n".join(f"- **{question.step.schritt_id}** {question.text}: "
+                                  f"{answers.get(question.key) or '_leer gelassen_'}" for question in group_questions))
+
+    back_column, send_column = st.columns(2)
+    back_column.button("Zurück zur letzten Frage", on_click=_move, args=(None, len(questions) - 1), width="stretch")
+    send_column.button("An Pythia übergeben", type="primary", disabled=not answered, on_click=_hand_over,
+                       args=(questions,), width="stretch")
+
+
+def _roadmap_markup(questions: list[InputQuestion], current: MethodStep) -> str:
+    """The Fahrplan groups, then the steps of the current group, with the current one highlighted."""
+    groups = groups_in_order(questions)
+    group_steps = list(dict.fromkeys(question.step for question in questions if question.step.group == current.group))
+    return (style.step_segments(groups, groups.index(current.group))
+            + style.step_segments([step.schritt_id for step in group_steps], group_steps.index(current)))
+
+
+def _current_questions(steps: list[MethodStep]) -> list[InputQuestion]:
+    return questions_for(steps, st.session_state.fragebogen_variant, in_depth_only_ids(steps))
+
+
+def _widget_key(question: InputQuestion) -> str:
+    return f"fragebogen_{question.key}"
+
+
+def _move(question: InputQuestion | None, target: int) -> None:
+    """Saves the shown answer (None = skip without saving), then goes to `target`; before the first question
+    lies the start page."""
+    if question is not None:
+        _save(question, st.session_state.get(_widget_key(question), ""))
+    if target < 0:
+        go_to(START)
+    else:
+        st.session_state.fragebogen_index = target
+
+
+def _save(question: InputQuestion, text: str) -> None:
+    answers = st.session_state.fragebogen_answers
+    if text.strip():
+        answers[question.key] = text.strip()
+    else:
+        answers.pop(question.key, None)
+
+
+def _keep_position(steps: list[MethodStep]) -> None:
+    """After a variant switch, stay on the shown question, or on the next one the new variant still has."""
+    previous = questions_for(steps, _other_variant(st.session_state.fragebogen_variant), in_depth_only_ids(steps))
+    index = st.session_state.fragebogen_index
+    if index >= len(previous):
+        return  # the summary stays the summary
+    keys = [question.key for question in _current_questions(steps)]
+    following = (question.key for question in previous[index:] if question.key in keys)
+    st.session_state.fragebogen_index = next((keys.index(key) for key in following), len(keys))
+
+
+def _other_variant(variant: str) -> str:
+    return IN_DEPTH if variant == SIMPLIFIED else SIMPLIFIED
+
+
+def _hand_over(questions: list[InputQuestion]) -> None:
+    """Puts the answers into the chat as the first message; the conversation page sends them right away."""
+    st.session_state.messages = []
+    st.session_state.result = None
+    st.session_state.pending_prompt = steckbrief(questions, st.session_state.fragebogen_answers,
+                                                 st.session_state.fragebogen_variant)
+    go_to(CONVERSATION)
+
+
+def _method_step(path: Path, position: int, item: dict) -> MethodStep:
+    try:
+        return MethodStep(
+            schritt_id=item["id"], titel=item["titel"], phase=item["phase"], ebene=item.get("ebene") or "",
+            design_thinking=item.get("design_thinking_phase") or "", vorbedingung=item.get("vorbedingung") or "",
+            inputs=tuple(str(text) for text in item["inputs"]), nur_vertieft=bool(item.get("nur_vertieft")))
+    except (KeyError, TypeError) as error:
+        raise ValueError(f"{path}, step {position}: {error!r}") from error

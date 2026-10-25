@@ -2,8 +2,9 @@
 import streamlit as st
 
 from backend import mock_by_default, new_session_id
+from fahrplan import SIMPLIFIED
 
-START, QUICKCHECK, CONVERSATION = "start", "quickcheck", "conversation"
+START, QUICKCHECK, CONVERSATION, FRAGEBOGEN = "start", "quickcheck", "conversation", "fragebogen"
 
 
 def init_session() -> None:
@@ -16,6 +17,9 @@ def init_session() -> None:
         "messages": [],  # [{"role": "user" | "assistant", "content": str}]
         "pending_prompt": None,  # a message to send without typing, e.g. the demo Steckbrief
         "result": None,  # backend.PythiaResult of the latest call
+        "fragebogen_index": 0,  # position in the Methoden-Fragebogen; past the last question = summary
+        "fragebogen_answers": {},  # fragebogen.InputQuestion.key -> text; skipped inputs are absent
+        "fragebogen_variant": SIMPLIFIED,
     }
     for key, value in defaults.items():
         st.session_state.setdefault(key, value)
