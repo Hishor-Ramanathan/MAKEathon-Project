@@ -17,3 +17,12 @@ def test_instance_may_only_call_the_given_runtime():
     statements = deploy_aws.instance_policy("arn:aws:ecr:us-east-1:123:repository/pythia-frontend", ARN)["Statement"]
     invoke = next(s for s in statements if s["Action"] == "bedrock-agentcore:InvokeAgentRuntime")
     assert invoke["Resource"] == [ARN, f"{ARN}/*"]
+
+
+def test_cloudfront_serves_https_from_the_http_origin_without_caching():
+    config = deploy_aws.distribution_config("ec2-1-2-3-4.compute-1.amazonaws.com")
+    behavior = config["DefaultCacheBehavior"]
+    assert config["Origins"]["Items"][0]["CustomOriginConfig"]["OriginProtocolPolicy"] == "http-only"
+    assert behavior["ViewerProtocolPolicy"] == "redirect-to-https"
+    assert (behavior["CachePolicyId"], behavior["OriginRequestPolicyId"]) == (
+        deploy_aws.CACHING_DISABLED_POLICY, deploy_aws.ALL_VIEWER_POLICY)

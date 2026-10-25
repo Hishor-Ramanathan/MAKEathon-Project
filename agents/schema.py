@@ -7,10 +7,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-
-class Quelle(BaseModel):
-    dokument: str = Field(description="Document name, e.g. 'Methodenkatalog' or 'Praxisleitfaden'")
-    seite: str = Field(description="Page or step ID; never invented")
+from methodenblatt import Methodenblatt, Quelle  # Quelle is defined there to avoid a circular import
 
 
 class Dimension(BaseModel):
@@ -91,6 +88,8 @@ class PythiaAntwort(BaseModel):
     offene_fragen: list[str] = Field(default_factory=list, description="What Pythia still needs from the SME")
     team: list[TeamBeitrag] = Field(default_factory=list, description="Pythia-Team: one entry per role")
     fahrplan: Fahrplan | None = Field(default=None, description="Status of every method step for this case")
+    methodenblaetter: dict[str, Methodenblatt] = Field(
+        default_factory=dict, description="Result sheets by schritt_id; empty when none was made")
 
 
 class Kosten(BaseModel):

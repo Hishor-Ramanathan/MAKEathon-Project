@@ -48,6 +48,18 @@ def quickcheck_payload(questions: list[Question], answers: dict[str, int]) -> di
     return payload
 
 
+def answers_from_payload(questions: list[Question], quickcheck: dict[str, list[int]]) -> dict[str, int]:
+    """Inverse of quickcheck_payload: the n-th value of a dimension answers its n-th question."""
+    answers = {}
+    for dimension in dimensions_in_order(questions):
+        dimension_questions = [question for question in questions if question.dimension == dimension]
+        values = quickcheck.get(dimension, [])
+        if len(values) != len(dimension_questions):
+            raise ValueError(f"{dimension}: {len(values)} values for {len(dimension_questions)} questions")
+        answers.update({question.id: value for question, value in zip(dimension_questions, values)})
+    return answers
+
+
 def render_quickcheck_page(questions: list[Question]) -> None:
     dimensions = dimensions_in_order(questions)
     step = st.session_state.quickcheck_step

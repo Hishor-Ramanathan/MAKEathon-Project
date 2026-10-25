@@ -1,10 +1,10 @@
-"""Deploy the Streamlit frontend to AWS: one EC2 instance serving the app on port 80. Safe to re-run.
+"""Deploy the Streamlit frontend to AWS: one EC2 instance on port 80, HTTPS via CloudFront. Safe to re-run.
 
     python app/deploy_aws.py
 
 Run from a checkout of main. Needs Docker, the workshop AWS credentials in the shell and PYTHIA_RUNTIME_ARN.
 A re-run pushes a new image and reboots the instance, which pulls the image on every boot, so the URL stays.
-The instance is replaced only when its settings (runtime ARN, start mode) change.
+The instance is replaced only when its settings (runtime ARN, start mode) change; CloudFront then follows it.
 """
 import base64
 import json
@@ -24,6 +24,10 @@ TAGS = [{"Key": "team", "Value": "pythia"}]
 AMI_PARAMETER = "/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64"
 INSTANCE_TYPE = "t3.small"
 LIVE_STATES = ["pending", "running"]
+# AWS managed CloudFront policies: no caching (a live app), and all viewer headers incl. Host, because Streamlit
+# rejects a WebSocket whose Origin does not match Host.
+CACHING_DISABLED_POLICY = "4135ea2d-6df8-44a3-9df3-4b5a84be39ad"
+ALL_VIEWER_POLICY = "216adef6-5c7f-47e4-b989-5492eafa07d3"
 
 EC2_TRUST_POLICY = {
     "Version": "2012-10-17",
@@ -38,8 +42,11 @@ def main() -> None:
     image, repository_arn = push_image(boto3.client("ecr", region_name=REGION))
     ensure_instance_profile(boto3.client("iam"), instance_policy(repository_arn, runtime_arn))
     ec2 = boto3.client("ec2", region_name=REGION)
-    url = deploy_instance(ec2, ensure_security_group(ec2), user_data(image, runtime_arn))
-    print(f"{NAME}: {url}")
+    origin = deploy_instance(ec2, ensure_security_group(ec2), user_data(image, runtime_arn))
+    url = ensure_distribution(boto3.client("cloudfront"), origin.removeprefix("http://"))
+    if not _wait_for_health(url, healthy=True, timeout_s=900):
+        raise SystemExit(f"{url} not healthy after 15 min (origin {origin} is)")
+    print(f"{NAME}: {url} (origin {origin})")
 
 
 def push_image(ecr) -> tuple[str, str]:
@@ -154,6 +161,45 @@ def deploy_instance(ec2, security_group: str, script: str) -> str:
     if stale:
         ec2.terminate_instances(InstanceIds=stale)
     return url
+
+
+def ensure_distribution(cloudfront, origin: str) -> str:
+    """HTTPS in front of the instance, which only speaks HTTP; points an existing distribution at a new origin."""
+    pages = cloudfront.get_paginator("list_distributions").paginate()
+    summaries = (s for page in pages for s in page["DistributionList"].get("Items", []))
+    summary = next((s for s in summaries if s["Comment"] == NAME), None)
+    if summary is None:
+        created = cloudfront.create_distribution(DistributionConfig=distribution_config(origin))["Distribution"]
+        return f"https://{created['DomainName']}"
+    if summary["Origins"]["Items"][0]["DomainName"] != origin:
+        current = cloudfront.get_distribution_config(Id=summary["Id"])
+        config = current["DistributionConfig"]
+        config["Origins"]["Items"][0]["DomainName"] = origin
+        cloudfront.update_distribution(Id=summary["Id"], IfMatch=current["ETag"], DistributionConfig=config)
+    return f"https://{summary['DomainName']}"
+
+
+def distribution_config(origin: str) -> dict:
+    methods = ["GET", "HEAD", "OPTIONS", "PUT", "POST", "PATCH", "DELETE"]
+    return {
+        "CallerReference": f"{NAME}-{time.time_ns()}",
+        "Comment": NAME,  # how a re-run finds the distribution
+        "Enabled": True,
+        "PriceClass": "PriceClass_100",
+        "Origins": {"Quantity": 1, "Items": [{
+            "Id": NAME, "DomainName": origin,
+            "CustomOriginConfig": {"HTTPPort": 80, "HTTPSPort": 443, "OriginProtocolPolicy": "http-only"},
+        }]},
+        "DefaultCacheBehavior": {
+            "TargetOriginId": NAME,
+            "ViewerProtocolPolicy": "redirect-to-https",
+            "AllowedMethods": {"Quantity": len(methods), "Items": methods,
+                               "CachedMethods": {"Quantity": 2, "Items": ["GET", "HEAD"]}},
+            "CachePolicyId": CACHING_DISABLED_POLICY,
+            "OriginRequestPolicyId": ALL_VIEWER_POLICY,
+            "Compress": True,
+        },
+    }
 
 
 def _boot_script(ec2, instance_id: str) -> str:

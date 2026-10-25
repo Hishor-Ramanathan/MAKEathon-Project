@@ -5,21 +5,26 @@ from statistics import mean
 import plotly.graph_objects as go
 import streamlit as st
 
+import blatt_view  # plain module import: blatt_view imports results for step 1.1.6
 import style
 from backend import PythiaResult
+from fahrplan import render_fahrplan
 from formatting import chf, company_name, months, roi_percent, source
 from pdf_export import communication_sheets_pdf
 from theme import tokens
 
 SCALE = (1, 5)
 QUADRANT_THRESHOLD = 3  # same split as tools/prioritize.py
+# A dimension at 4 or more blocks nothing, as the runtime decides since PR #40 (agents/pythia.py).
+BLOCKER_BELOW = 4
 QUADRANT_RULES = {
     "Quick Win": "Auswirkung und Machbarkeit ab 3",
     "Big Bet": "Auswirkung ab 3, Machbarkeit unter 3",
     "Maybe": "Auswirkung unter 3, Machbarkeit ab 3",
     "Time Sink": "Auswirkung und Machbarkeit unter 3",
 }
-TABS = ("Reifegrad", "Roadmap", "Business Case", "Entscheid")
+TABS = ("Reifegrad", "Roadmap", "Business Case", "Entscheid", "Fahrplan & Rollen", "Bericht")
+ROADMAP_STEP = "1.1.6"  # drawn from the roadmap, so it is in every report
 RADAR_FILL_OPACITY = 0.45
 # Corner of the matrix (x = Machbarkeit, y = Auswirkung) where each quadrant's label sits.
 QUADRANT_LABEL_POSITIONS = {
@@ -50,7 +55,7 @@ def render_results(result: PythiaResult | None, steckbrief: str) -> None:
                    "Angaben)")
     st.markdown(key_figures(antwort), unsafe_allow_html=True)
 
-    maturity_tab, roadmap_tab, business_tab, decision_tab = st.tabs(list(TABS))
+    maturity_tab, roadmap_tab, business_tab, decision_tab, fahrplan_tab, report_tab = st.tabs(list(TABS))
     with maturity_tab:
         st.plotly_chart(maturity_radar(antwort["reifegrad"]), config={"displayModeBar": False})
         st.markdown(maturity_table(antwort["reifegrad"]), unsafe_allow_html=True)
@@ -60,6 +65,10 @@ def render_results(result: PythiaResult | None, steckbrief: str) -> None:
         st.markdown(business_case_section(antwort.get("business_case", {})), unsafe_allow_html=True)
     with decision_tab:
         _render_decision(antwort)
+    with fahrplan_tab:
+        render_fahrplan(antwort)
+    with report_tab:
+        _render_report(antwort)
 
     with st.expander("Quellen dieser Analyse"):
         quellen = antwort.get("quellen", [])
@@ -77,8 +86,10 @@ def key_figures(antwort: dict) -> str:
         # Ties go to the later dimension, like tools/maturity_score.py picks its blocker.
         blocker = min(reversed(list(reifegrad)), key=lambda dimension: reifegrad[dimension]["score"])
         average = mean(value["score"] for value in reifegrad.values())
-        tiles.append(style.Tile("Reifegrad Ø", f"{average:.1f} von 5", "speedometer",
-                                note=f"Blocker: {blocker} {reifegrad[blocker]['score']:.1f}"))
+        weakest = reifegrad[blocker]["score"]
+        note = (f"Blocker: {blocker} {weakest:.1f}" if weakest < BLOCKER_BELOW
+                else f"kein Blocker (alle Dimensionen ab {BLOCKER_BELOW})")
+        tiles.append(style.Tile("Reifegrad Ø", f"{average:.1f} von 5", "speedometer", note=note))
     tiles += [
         style.Tile("Ersparnis pro Jahr", chf(business_case.get("ersparnis_jahr")), "grow-money", is_key=True),
         style.Tile("Amortisation", months(business_case.get("amortisation_monate")), "stopwatch"),
@@ -222,6 +233,21 @@ def _render_decision(antwort: dict) -> None:
     if open_questions:
         st.subheader("Offene Fragen", anchor=False)
         st.markdown("\n".join(f"- {question}" for question in open_questions))
+
+
+def _render_report(antwort: dict) -> None:
+    """Every generated sheet plus the roadmap matrix, in Fahrplan order; workshop steps are left out."""
+    blaetter = antwort.get("methodenblaetter", {})
+    st.markdown('<p class="fhnw-small">Methodenblätter nach dem Fahrplan der KI-4-KMU-Methode (vereinfachte '
+                "Variante). Workshop-Schritte sind nicht erstellt.</p>", unsafe_allow_html=True)
+    if not blaetter:
+        st.markdown('<p class="fhnw-small">Für diese Analyse hat Pythia keine Methodenblätter erstellt.</p>',
+                    unsafe_allow_html=True)
+    vorlagen = blatt_view.load_vorlagen()
+    for schritt_id in blatt_view.report_order(vorlagen):
+        if schritt_id in blaetter or schritt_id == ROADMAP_STEP:
+            with st.expander(f"{schritt_id} {vorlagen[schritt_id]['titel']}"):
+                blatt_view.render_blatt(schritt_id, antwort, key="bericht")
 
 
 def _html_list(title: str, icon_name: str, items: list[str]) -> str:

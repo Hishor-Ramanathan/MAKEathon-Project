@@ -30,11 +30,12 @@ Abweichung vom Katalog: In der vereinfachten Variante sieht der Katalog auf der 
 
 ## Dateien
 
-- `pythia.py` AgentCore-Entrypoint, Pythia-Team als Standard, frühere Pipeline als Fallback
+- `pythia.py` AgentCore-Entrypoint, Pythia-Team als Standard, frühere Pipeline als Fallback (nur sie erzeugt bisher Methodenblätter)
 - `team/` Pythia-Team: `rollen.py` (Rollen, Auftrag, was sie nicht machen), `ausgaben.py` (typisierte Ergebnisse pro Aufgabe), `ablauf.py` (Ablauf nach Fahrplan)
 - `prompts/team/` ein Prompt pro Aufgabe einer Rolle
 - `tests/` Offline-Tests des Teams mit einem Fake-Modell: `python -m pytest tests -q`
-- `schema.py` Pythia-Standard-Output (Vertrag aus dem AWS-Bauplan), plus `team` und `fahrplan`
+- `schema.py` Pythia-Standard-Output (Vertrag aus dem AWS-Bauplan), plus `team`, `fahrplan` und `methodenblaetter`
+- `methodenblatt.py` Vertrag und Prüfung der Methodenblätter, Vorlagen aus `data/vorlagen.json` (siehe unten)
 - `tools_stub.py` lokale Stubs von `maturity_score`, `prioritize`, `roi_calc`, `kg_query` mit denselben Ein- und Ausgaben wie Hishors Lambdas
 - `models.py` Modelle, Guardrail und Knowledge Base über Umgebungsvariablen (`.env.example`)
 - `prompts/` ein Prompt pro Agent
@@ -53,6 +54,39 @@ python pythia.py "Steckbrief ..."
 ```
 
 `temperature` wird nicht gesetzt: Claude Sonnet 5 lehnt den Parameter ab.
+
+## Methodenblätter (Bericht nach KI-4-KMU-Fahrplan)
+
+Pro Methodenschritt ein Ergebnisblatt, z.B. Portfolio-Matrix (1.1.2) oder BMM4AI (1.1.3). Spec und alle Schritte:
+`.claude/mrs/49-methodenblaetter/spec.md`.
+
+**Regel: Agenten liefern Daten, Code zeichnet.** Der Agent schreibt Texte und Werte 1–5 in ein `Methodenblatt`.
+Quadrant, Position, Farbe und Icon bestimmt der Code (`methodenblatt.py::matrix_quadrant`, `app/blatt_view.py`,
+`app/theme/tokens.py`). Ein Modell erfindet nie eine Grafik oder einen Quadranten.
+
+| Teil | Wo | Was |
+|---|---|---|
+| Vertrag | `methodenblatt.py` | `Methodenblatt` mit `inhalt` vom Typ `matrix`, `raster`, `tabelle`, `graph` oder `abfolge`; `annahmen`, `quellen` |
+| Vorlagen | `content/vorlagen.json` (Kopie in `data/vorlagen.json`, ein Test hält beide gleich) | pro `schritt_id`: `typ`, `titel`, `quelle`, `gruppe`, `anweisung` und je nach Typ `achsen`/`quadranten`, `felder`, `spalten` oder `gruppen` |
+| Laufzeit | `pythia.py::Pipeline._methodenblaetter` | vier Blatt-Agenten parallel, einer pro `GRUPPEN` (unternehmen, prozess, aufgabe, run), schnelles Modell, Prompt `prompts/methodenblatt.md` |
+| Prüfung | `methodenblatt.py::accept_group` → `validate_blatt` | wirft weg, was die Vorlage nicht kennt (Felder, Spalten, Gruppen, Kanten); eine fehlende Gruppe bricht das Hauptergebnis nie |
+| Ausgabe | `schema.py::PythiaOutput.methodenblaetter` | `dict[schritt_id, Methodenblatt]`, leer = altes Verhalten |
+| Anzeige | `app/blatt_view.py::render_blatt(schritt_id, antwort)` | Tab «Bericht», Fahrplan (M53), PDF-Seiten in `app/pdf_export.py` |
+
+**So setzt du es um:**
+
+- *Schritt hinzufügen oder ändern:* nur JSON. Eintrag in `content/vorlagen.json`, dann nach `agents/data/vorlagen.json`
+  kopieren. Neuer Typ ist nicht nötig, solange einer der fünf passt. `workshop` = Pythia füllt nichts, die App zeigt
+  die Rollen aus der Ontologie.
+- *Eigener Agent liefert ein Blatt* (z.B. ein Rollen-Agent aus #45): Ausgabe als `Methodenblatt` mit passender
+  `schritt_id`, dann `accept_group(gruppe, blaetter, load_vorlagen())` und ins Feld `methodenblaetter` legen.
+  Nur Felder und Gruppen der Vorlage verwenden, alles Angenommene in `annahmen` («Annahme (Beispiel)»).
+- *Neue Darstellung:* nur in `app/blatt_view.py`; Farben und Icons nur aus `app/theme/tokens.py`
+  (`PORTFOLIO_STYLES`, `GRAPH_GROUP_COLORS`, `ICONS` mit FHNW-Iconfont, z.B. `cow`, `dog`).
+  Graphen zeichnet Graphviz mit Arial, weil es nur dafür Schriftmasse kennt; lange Labels bricht
+  `NODE_LABEL_WIDTH` um.
+- *Testen offline:* `python -m pytest app -q` (u.a. `test_methodenblatt_contract.py`, `test_blatt_view.py`),
+  Demo ohne AWS: `PYTHIA_USE_MOCK=1`, «Beispiel GA Weissenstein laden», Tab «Bericht».
 
 ## AgentCore Runtime
 
