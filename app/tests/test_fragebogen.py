@@ -4,6 +4,8 @@ import json
 import pytest
 from streamlit.testing.v1 import AppTest
 
+import answer_store
+import fragebogen
 from fahrplan import IN_DEPTH, SIMPLIFIED
 from fragebogen import in_depth_only_ids, input_key, load_method_steps, questions_for, steckbrief
 
@@ -54,6 +56,14 @@ def test_steckbrief_lists_only_answered_inputs_under_their_step(steps):
     assert "1.1.1 Situation und Erwartung\n- Unternehmensinformationen: Bergbahn, 40 Mitarbeitende" in text
     assert text.rstrip().endswith("CHF 20'000 pro Jahr")
     assert questions[1].text not in text
+
+
+@pytest.fixture(autouse=True)
+def local_store(monkeypatch, tmp_path):
+    """Every test saves into its own folder, never into app/.fragebogen or DynamoDB."""
+    monkeypatch.delenv(answer_store.TABLE_ENV, raising=False)
+    monkeypatch.setattr(answer_store, "LOCAL_DIR", tmp_path)
+    return tmp_path
 
 
 @pytest.fixture
@@ -112,3 +122,54 @@ def test_roadmap_jumps_to_a_group_and_keeps_the_typed_answer(survey):
     survey.button_group[0].set_value("Build").run()
     assert survey.subheader[0].value == "2.1 Zielprozessmodellierung"
     assert survey.session_state.fragebogen_answers  # the answer typed before the jump is saved
+
+
+def test_progress_is_saved_and_a_reload_with_the_link_reopens_it(survey, monkeypatch):
+    survey.text_area[0].input("Bergbahn mit Hotel")
+    survey = click(survey, "Weiter")
+    fall_id = survey.session_state.fragebogen_fall_id
+    assert answer_store.load_progress(fall_id)["index"] == 1
+
+    reloaded = AppTest.from_file(APP, default_timeout=TIMEOUT_S)
+    reloaded.query_params["fall"] = fall_id
+    reloaded.run()
+    assert reloaded.title[0].value == "Methoden-Fragebogen"
+    assert reloaded.text_area[0].label == "Unternehmensstrategie, Vision und Mission"
+    reloaded = click(reloaded, "Zurück")
+    assert reloaded.text_area[0].value == "Bergbahn mit Hotel"
+
+
+def test_a_crafted_fall_id_never_reaches_the_store(local_store):
+    assert answer_store.load_progress("../../etc/passwd") is None
+    assert not answer_store.save_progress("../evil", {"answers": {}})
+    assert list(local_store.iterdir()) == []
+
+
+class FakeDynamo:
+    def __init__(self):
+        self.items = {}
+
+    def put_item(self, TableName, Item):  # noqa: N803 - boto3's parameter names
+        self.items[Item["fall_id"]["S"]] = Item
+
+    def get_item(self, TableName, Key):  # noqa: N803
+        item = self.items.get(Key["fall_id"]["S"])
+        return {"Item": item} if item else {}
+
+
+def test_dynamo_store_round_trips_the_progress_as_json():
+    store = answer_store.DynamoAnswerStore("pythia-fragebogen", client=FakeDynamo())
+    progress = {"answers": {"unternehmensinformationen": "Bergbahn, «Hotel»"}, "index": 3, "variant": IN_DEPTH}
+    store.save("a" * 32, progress)
+    assert store.load("a" * 32) == progress
+    assert store.load("b" * 32) is None
+
+
+def test_a_failing_store_keeps_the_survey_going(survey, monkeypatch):
+    def broken(*_args):
+        raise OSError("disk full")
+    monkeypatch.setattr(answer_store.FileAnswerStore, "save", broken)
+    survey = click(survey, "Weiter")
+    assert not survey.exception
+    assert survey.text_area[0].label == "Unternehmensstrategie, Vision und Mission"
+    assert survey.caption[0].value == fragebogen.UNSAVED_NOTE

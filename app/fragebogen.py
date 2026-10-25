@@ -9,11 +9,15 @@ import streamlit as st
 
 import fahrplan
 import style
+from answer_store import load_progress, new_fall_id, save_progress
 from fahrplan import IN_DEPTH, SIMPLIFIED, VARIANT_LABELS
-from session import CONVERSATION, START, go_to
+from session import CONVERSATION, FRAGEBOGEN, START, go_to
 
 INPUTS_PATH = Path(__file__).resolve().parent.parent / "content" / "methodenkatalog_inputs.json"
 ANSWER_HELP = "Stichworte genügen. Wissen Sie es nicht, lassen Sie das Feld leer und klicken Sie auf «Weiter»."
+FALL_PARAM = "fall"  # ?fall=<id> reopens a saved Fall
+SAVED_NOTE = "Ihre Angaben werden laufend gespeichert. Mit dem Link in der Adresszeile machen Sie später weiter."
+UNSAVED_NOTE = "Speichern ist gerade nicht möglich. Ihre Angaben bleiben erhalten, solange dieses Fenster offen ist."
 GROUP_PICKER, STEP_PICKER = "fragebogen_group_picker", "fragebogen_step_picker"
 INTRO = ("Pythia fragt die Angaben ab, die der KI-4-KMU-Methodenkatalog pro Methodenschritt braucht, "
          "in der Reihenfolge des Fahrplans. Jede Frage dürfen Sie leer lassen.")
@@ -107,6 +111,23 @@ def steckbrief(questions: list[InputQuestion], answers: dict[str, str], variant:
     return "\n".join(lines)
 
 
+def restore_fall() -> None:
+    """Once per session: a ?fall= link reopens the saved progress on the Fragebogen page."""
+    if st.session_state.fragebogen_fall_checked:
+        return
+    st.session_state.fragebogen_fall_checked = True
+    fall_id = st.query_params.get(FALL_PARAM)
+    progress = load_progress(fall_id) if fall_id else None
+    if progress is None:
+        return
+    st.session_state.fragebogen_fall_id = fall_id
+    st.session_state.fragebogen_answers = {str(key): str(text) for key, text in progress.get("answers", {}).items()}
+    st.session_state.fragebogen_index = max(0, int(progress.get("index", 0)))
+    if progress.get("variant") in VARIANT_LABELS:
+        st.session_state.fragebogen_variant = progress["variant"]
+    go_to(FRAGEBOGEN)
+
+
 def render_fragebogen_page() -> None:
     try:
         steps = load_method_steps()
@@ -114,8 +135,12 @@ def render_fragebogen_page() -> None:
         st.error(f"Die Fragen des Methodenkatalogs konnten nicht geladen werden: {error}")
         return
     questions = _current_questions(steps)
+    if not st.session_state.fragebogen_fall_id:
+        st.session_state.fragebogen_fall_id = new_fall_id()
+    st.query_params[FALL_PARAM] = st.session_state.fragebogen_fall_id
 
     st.title("Methoden-Fragebogen", anchor=False)
+    st.caption(SAVED_NOTE if st.session_state.fragebogen_saved else UNSAVED_NOTE)
     st.radio("Variante", (SIMPLIFIED, IN_DEPTH), format_func=VARIANT_LABELS.get, horizontal=True,
              key="fragebogen_variant", on_change=_keep_position, args=(steps,))
     index = min(st.session_state.fragebogen_index, len(questions))
@@ -224,6 +249,14 @@ def _move(question: InputQuestion | None, target: int) -> None:
         go_to(START)
     else:
         st.session_state.fragebogen_index = target
+    _persist()
+
+
+def _persist() -> None:
+    """Writes answers, position and variant of this Fall to the answer store."""
+    progress = {"answers": st.session_state.fragebogen_answers, "index": st.session_state.fragebogen_index,
+                "variant": st.session_state.fragebogen_variant}
+    st.session_state.fragebogen_saved = save_progress(st.session_state.fragebogen_fall_id, progress)
 
 
 def _jump(questions: list[InputQuestion], shown: InputQuestion | None, picker: str) -> None:
@@ -247,11 +280,11 @@ def _keep_position(steps: list[MethodStep]) -> None:
     """After a variant switch, stay on the shown question, or on the next one the new variant still has."""
     previous = questions_for(steps, _other_variant(st.session_state.fragebogen_variant), in_depth_only_ids(steps))
     index = st.session_state.fragebogen_index
-    if index >= len(previous):
-        return  # the summary stays the summary
-    keys = [question.key for question in _current_questions(steps)]
-    following = (question.key for question in previous[index:] if question.key in keys)
-    st.session_state.fragebogen_index = next((keys.index(key) for key in following), len(keys))
+    if index < len(previous):  # the summary stays the summary
+        keys = [question.key for question in _current_questions(steps)]
+        following = (question.key for question in previous[index:] if question.key in keys)
+        st.session_state.fragebogen_index = next((keys.index(key) for key in following), len(keys))
+    _persist()
 
 
 def _other_variant(variant: str) -> str:

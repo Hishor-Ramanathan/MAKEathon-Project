@@ -12,3 +12,6 @@ agents/.bedrock_agentcore/
 
 # Screenshots for PR comments, never committed
 app/tests/screenshots/
+
+# Local progress of the Methoden-Fragebogen (app/answer_store.py)
+app/.fragebogen/

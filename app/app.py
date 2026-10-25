@@ -9,7 +9,7 @@ from dotenv import load_dotenv
 import style
 from conversation import render_conversation_page
 from demo_case import QUICKCHECK_ANSWERS, STECKBRIEF
-from fragebogen import render_fragebogen_page
+from fragebogen import render_fragebogen_page, restore_fall
 from quickcheck import (
     Question,
     answers_from_payload,
@@ -45,6 +45,7 @@ def main() -> None:
     st.set_page_config(page_title="Pythia – KI-Adoptions-Copilot für KMU", page_icon=str(PAGE_ICON), layout="wide")
     style.inject_css()
     init_session()
+    restore_fall()
     render_app_header()
 
     try:

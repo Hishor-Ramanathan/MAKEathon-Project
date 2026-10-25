@@ -46,10 +46,21 @@ summary), `fragebogen_answers` (key -> text), `fragebogen_variant`.
 - **Answers travel as prompt text.** The runtime contract (`docs/schnittstellen.md`) has no field for
   them and `agents/` is not ours; the conversation already sends the first message as Steckbrief.
   Rejected: a new payload field (needs a runtime change before the freeze).
-- **Progress reuses `style.step_segments`** twice (Fahrplan groups, steps of the current group): no new
-  colours or CSS. Rejected: a drawn metro map (visual polish after the freeze).
+- **Roadmap as two rows of pills** (Fahrplan groups, steps of the shown group), clickable (follow-up 1);
+  one CSS rule in `fhnw.css` keeps the selected pill dark text on yellow. Rejected: a drawn metro map
+  (visual polish after the freeze).
 
-## Follow-ups (asked by Jessey on 25.10.)
+## Follow-ups (asked by Jessey on 25.10., done in the same PR)
 
-1. Click a step on the roadmap to jump back and edit its answers.
-2. Save the answers in a database so progress survives a reload.
+1. **Jump back.** Pills for the Fahrplan groups and the steps of the shown group (`st.pills`) save the
+   shown answer and jump to the first question there; an expander lists the step's answers with
+   «Bearbeiten». Rejected: `st.button` per step (15 columns on Aufgabenebene, unusable on mobile).
+2. **Progress in a database** (`app/answer_store.py`). Item `{fall_id, updated_at, progress}` in DynamoDB
+   `pythia-fragebogen` (on-demand, created by `app/deploy_aws.py`, instance role gets GetItem/PutItem on
+   this table only); locally a JSON file per Fall in `app/.fragebogen/` (git- and docker-ignored). The
+   Fall ID is a random 32-hex token in the URL (`?fall=`), validated before any store call; no personal
+   data in the URL. Saved after every move and variant switch. A failing store logs and keeps the
+   answers in the session; the page says so. The table name is an `ENV` in `app/Dockerfile`, not in the
+   boot script, so the deploy still reboots the instance instead of replacing it.
+   Rejected: the table `pythia-sessions` of #36 (not created yet, owned by the runtime, keyed by
+   session_id which changes on every reload).
