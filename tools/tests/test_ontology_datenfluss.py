@@ -41,3 +41,11 @@ def test_optionen_get_the_profile_problem_and_it_but_not_the_business_case(ontol
     optionen = next(t for t in ontologie["aufgaben"] if t["name"] == "ki_expertin_optionen")
     assert {"CapabilityMap", "Problemstellung", "ITLandschaft", "Reifegrad"} <= set(optionen["braucht"])
     assert "BusinessCase" not in optionen["braucht"]
+
+
+def test_a_step_lists_only_what_its_own_task_delivers(ontologie):
+    liefert = {t["name"]: set(t["liefert"]) for t in ontologie["aufgaben"]}
+    for knoten in ontologie["knoten"]:
+        assert set(knoten["liefert"]) <= liefert.get(knoten["pythia_aufgabe"], set()), knoten["schritt_id"]
+    schritte = {k["schritt_id"]: k["liefert"] for k in ontologie["knoten"]}
+    assert "Reifegrad" not in schritte["1.1.1"] and "Praxischeck" not in schritte["1.3.5.1"]

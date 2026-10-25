@@ -44,8 +44,7 @@
    "pythia_rolle": "Moderator:in",
    "pythia_aufgabe": "moderator_ausgangslage",
    "liefert": [
-    "Ausgangslage",
-    "Reifegrad"
+    "Ausgangslage"
    ]
   },
   {
@@ -969,7 +968,6 @@
    "pythia_rolle": "Manager:in",
    "pythia_aufgabe": "managerin_entscheid",
    "liefert": [
-    "Praxischeck",
     "BusinessCase"
    ]
   },

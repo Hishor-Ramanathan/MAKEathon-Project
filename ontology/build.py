@@ -234,6 +234,9 @@ def build():
     g.serialize(HERE / "pythia.ttl", format="turtle")
 
     aufgabe_von = {sid: t["name"] for t in datenfluss["aufgaben"] for sid in t["schritte"]}
+    # A step delivers what its own task delivers for it; Reifegrad (1.1.1) and Praxischeck (1.3.5.1) come from
+    # tasks without steps, so their step does not claim them.
+    liefert_von = {t["name"]: set(t["liefert"]) for t in datenfluss["aufgaben"]}
 
     nodes = [{"schritt_id": s["schritt_id"], "titel": s["titel"], "titel_fahrplan": s["titel_fahrplan"],
               "phase": s["phase"], "ebene": s["ebene"], "design_thinking": s["design_thinking"],
@@ -242,7 +245,8 @@ def build():
               "vorgaenger": s["vorgaenger"], "nachfolger": s["nachfolger"],
               "rollen_vereinfacht": s["rollen_vereinfacht"], "rollen_vertieft": s["rollen_vertieft"],
               "pythia_rolle": s["pythia_rolle"], "pythia_aufgabe": aufgabe_von.get(s["schritt_id"], ""),
-              "liefert": [a["name"] for a in datenfluss["artefakte"] if a["schritt"] == s["schritt_id"]]}
+              "liefert": [a["name"] for a in datenfluss["artefakte"] if a["schritt"] == s["schritt_id"]
+                          and a["name"] in liefert_von.get(aufgabe_von.get(s["schritt_id"], ""), ())]}
              for s in steps]
     aufgaben = sorted(({**t, "stufe": stufe[t["name"]]} for t in datenfluss["aufgaben"]), key=lambda t: t["stufe"])
     data = {"quelle": "KI-4-KMU-Methodenkatalog, Entwurf 08.05.2026 (FHNW); Seiten = PDF-Seiten",

@@ -16,9 +16,11 @@ from fahrplan import (
     MethodDataMissing,
     Step,
     in_fahrplan_order,
+    load_data_flow,
     load_roles,
     load_steps,
     recommended_ids,
+    step_markup,
     step_status,
     team_contribution,
     workshop_roles,
@@ -28,6 +30,10 @@ from tests.demo_flow import load_gaw_demo
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
 STEPS_FIXTURE = FIXTURES / "pythia_roles.json"
 ROLES_FIXTURE = FIXTURES / "rollen.json"
+ONTOLOGY_STEPS = fahrplan.STEPS_PATH  # the real file with the data flow of #57
+INPUTS_OF_1_1_5 = {"Ausgangslage": "1.1.1", "Portfolio": "1.1.2", "BMM4AI": "1.1.3", "CapabilityMap": "1.1.4",
+                   "Wissensaufgaben": "1.2.1", "Problemstellung": "1.3.2.2", "ITLandschaft": "1.3.1.1",
+                   "Reifegrad": "1.1.1"}
 APP = "../app.py"
 TIMEOUT_S = 30
 
@@ -150,3 +156,40 @@ def test_tab_explains_missing_role_data(monkeypatch, tmp_path):
     load_gaw_demo(app)
     assert not app.exception
     assert any(info.value == fahrplan.MISSING_DATA_NOTE for info in app.info)
+
+
+# --- Data flow of the Pythia-Team (#59) -------------------------------------------------------------------------
+
+
+def detail(step_id: str, path: Path = ONTOLOGY_STEPS) -> str:
+    steps = {step.schritt_id: step for step in load_steps(path)}
+    return step_markup(steps[step_id], set(), SIMPLIFIED, {}, load_data_flow(path))
+
+
+def test_a_workshop_step_has_no_agent_task():
+    text = detail("1.3.1.2")
+    assert "nur im Workshop" in text
+    assert "Agent-Aufgabe" not in text
+
+
+def test_data_without_the_data_flow_hides_the_section():
+    assert not load_data_flow(STEPS_FIXTURE).tasks
+    text = detail("1.3.1.1", STEPS_FIXTURE)
+    assert "zuständig im Pythia-Team: <strong>IT-Leiter:in</strong>" in text
+    assert "Agent-Aufgabe" not in text and "bekommt" not in text
+
+
+def test_selecting_1_1_5_shows_its_task_inputs_and_output(monkeypatch):
+    monkeypatch.setenv("PYTHIA_USE_MOCK", "1")
+    app = AppTest.from_file(APP, default_timeout=TIMEOUT_S).run()
+    next(button for button in app.button if button.label == "Beispiel GA Weissenstein laden").click()
+    app.run()
+    app.selectbox(key="fahrplan_step").set_value("1.1.5").run()
+    assert not app.exception
+    text = page_text(app)
+    assert "<strong>ki_expertin_optionen</strong> · Stufe 3 von 7" in text
+    received, delivered = text.split('<p class="fhnw-fahrplan__flow-label">bekommt</p>')[1].split(
+        '<p class="fhnw-fahrplan__flow-label">liefert</p>')
+    assert received.count("<li>") == len(INPUTS_OF_1_1_5)
+    assert all(f"<strong>{name}</strong> aus Schritt {source}" in received for name, source in INPUTS_OF_1_1_5.items())
+    assert delivered.split("</ul>")[0].count("<li>") == 1 and "<strong>Anwendungsoptionen</strong>" in delivered
