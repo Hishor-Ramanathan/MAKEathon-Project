@@ -17,7 +17,9 @@
    "titel_fahrplan": "Situation und Erwartung",
    "phase": "Design",
    "ebene": "Unternehmensebene",
+   "design_thinking": "",
    "vereinfacht": true,
+   "kurz": "Das Unternehmen, die Ausgangslage und die Erwartungen verstehen.",
    "vorbedingung": "",
    "leitfragen": [
     "Welche strategischen Ziele verfolgt das Unternehmen?",
@@ -26,7 +28,20 @@
    ],
    "quelle": "Methodenkatalog S. 7",
    "vorgaenger": null,
-   "nachfolger": "1.1.2"
+   "nachfolger": "1.1.2",
+   "rollen_vereinfacht": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "HCD-Expert:in",
+    "Manager:in"
+   ],
+   "rollen_vertieft": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "HCD-Expert:in",
+    "Manager:in"
+   ],
+   "pythia_rolle": "Moderator:in"
   },
   {
    "schritt_id": "1.1.2",
@@ -34,7 +49,9 @@
    "titel_fahrplan": "Portfolio-Matrix",
    "phase": "Design",
    "ebene": "Unternehmensebene",
+   "design_thinking": "",
    "vereinfacht": true,
+   "kurz": "Die richtigen Produkte und KI-Potenziale priorisieren.",
    "vorbedingung": "",
    "leitfragen": [
     "Kann KI dazu beitragen, dass aus einem Question Mark ein Star wird?",
@@ -43,7 +60,20 @@
    ],
    "quelle": "Methodenkatalog S. 8",
    "vorgaenger": "1.1.1",
-   "nachfolger": "1.1.3"
+   "nachfolger": "1.1.3",
+   "rollen_vereinfacht": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "HCD-Expert:in",
+    "Manager:in"
+   ],
+   "rollen_vertieft": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "HCD-Expert:in",
+    "Manager:in"
+   ],
+   "pythia_rolle": "Moderator:in"
   },
   {
    "schritt_id": "1.1.3",
@@ -51,7 +81,9 @@
    "titel_fahrplan": "Business Motivation Model for AI (BMM4AI)",
    "phase": "Design",
    "ebene": "Unternehmensebene",
+   "design_thinking": "",
    "vereinfacht": true,
+   "kurz": "Strategische KI-Ziele und Handlungsoptionen herleiten.",
    "vorbedingung": "Strategisch relevantes Produkt oder Service wurde ausgewählt",
    "leitfragen": [
     "Welche Influencer stellen Chancen, Bedrohungen, Stärken oder Schwächen dar?",
@@ -60,7 +92,20 @@
    ],
    "quelle": "Methodenkatalog S. 9",
    "vorgaenger": "1.1.2",
-   "nachfolger": "1.1.4"
+   "nachfolger": "1.1.4",
+   "rollen_vereinfacht": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "HCD-Expert:in",
+    "Manager:in"
+   ],
+   "rollen_vertieft": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "HCD-Expert:in",
+    "Manager:in"
+   ],
+   "pythia_rolle": "Moderator:in"
   },
   {
    "schritt_id": "1.1.4",
@@ -68,7 +113,9 @@
    "titel_fahrplan": "Capability Map",
    "phase": "Design",
    "ebene": "Unternehmensebene",
+   "design_thinking": "",
    "vereinfacht": true,
+   "kurz": "Die Fähigkeiten identifizieren, die durch KI unterstützt werden können.",
    "vorbedingung": "Interne Influencer aus dem BMM4AI und strategisch relevantes Produkt sind bekannt",
    "leitfragen": [
     "Welche Fähigkeiten sind für das Produkt besonders wichtig?",
@@ -77,7 +124,20 @@
    ],
    "quelle": "Methodenkatalog S. 10",
    "vorgaenger": "1.1.3",
-   "nachfolger": "1.1.5"
+   "nachfolger": "1.1.5",
+   "rollen_vereinfacht": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "HCD-Expert:in",
+    "Manager:in"
+   ],
+   "rollen_vertieft": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "HCD-Expert:in",
+    "Manager:in"
+   ],
+   "pythia_rolle": "Moderator:in"
   },
   {
    "schritt_id": "1.1.5",
@@ -85,7 +145,9 @@
    "titel_fahrplan": "Identifizierung von KI-Anwendungsoptionen",
    "phase": "Design",
    "ebene": "Unternehmensebene",
+   "design_thinking": "",
    "vereinfacht": true,
+   "kurz": "Mögliche KI-Potenziale systematisch sichtbar machen.",
    "vorbedingung": "Relevante Capabilities wurden definiert",
    "leitfragen": [
     "Welche Fähigkeiten könnten durch KI unterstützt werden?",
@@ -93,7 +155,20 @@
    ],
    "quelle": "Methodenkatalog S. 11",
    "vorgaenger": "1.1.4",
-   "nachfolger": "1.1.6"
+   "nachfolger": "1.1.6",
+   "rollen_vereinfacht": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "HCD-Expert:in",
+    "Manager:in"
+   ],
+   "rollen_vertieft": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "HCD-Expert:in",
+    "Manager:in"
+   ],
+   "pythia_rolle": "KI-Expert:in"
   },
   {
    "schritt_id": "1.1.6",
@@ -101,7 +176,9 @@
    "titel_fahrplan": "Evaluation von KI-Anwendungsoptionen",
    "phase": "Design",
    "ebene": "Unternehmensebene",
+   "design_thinking": "",
    "vereinfacht": true,
+   "kurz": "Die sinnvollsten KI- Anwendungsfälle gezielt bewerten.",
    "vorbedingung": "KI-Anwendungsoptionen wurden identifiziert",
    "leitfragen": [
     "Welche KI-Anwendungsfälle schaffen den grössten Mehrwert?",
@@ -110,7 +187,20 @@
    ],
    "quelle": "Methodenkatalog S. 12",
    "vorgaenger": "1.1.5",
-   "nachfolger": "1.2.1"
+   "nachfolger": "1.2.1",
+   "rollen_vereinfacht": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "HCD-Expert:in",
+    "Manager:in"
+   ],
+   "rollen_vertieft": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "HCD-Expert:in",
+    "Manager:in"
+   ],
+   "pythia_rolle": "KI-Expert:in"
   },
   {
    "schritt_id": "1.2.1",
@@ -118,7 +208,9 @@
    "titel_fahrplan": "Identifizierung von Wissensaufgaben",
    "phase": "Design",
    "ebene": "Prozessebene",
+   "design_thinking": "",
    "vereinfacht": true,
+   "kurz": "Die Aufgaben identifizieren, bei denen KI echten Mehrwert schaffen kann.",
    "vorbedingung": "KI-Use-Case wurde ausgewählt",
    "leitfragen": [
     "Welche Aufgaben benötigen viel Erfahrung oder Fachwissen?",
@@ -128,7 +220,22 @@
    ],
    "quelle": "Methodenkatalog S. 14",
    "vorgaenger": "1.1.6",
-   "nachfolger": "1.2.2"
+   "nachfolger": "1.2.2",
+   "rollen_vereinfacht": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "HCD-Expert:in",
+    "Manager:in",
+    "Fachexpert:in"
+   ],
+   "rollen_vertieft": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "HCD-Expert:in",
+    "Manager:in",
+    "Fachexpert:in"
+   ],
+   "pythia_rolle": "Fachexpert:in"
   },
   {
    "schritt_id": "1.2.2",
@@ -136,7 +243,9 @@
    "titel_fahrplan": "Balanced Scorecard – KI Potenziale",
    "phase": "Design",
    "ebene": "Prozessebene",
+   "design_thinking": "",
    "vereinfacht": true,
+   "kurz": "KI-Potenziale sichtbar machen, strategisch einordnen und Ziele festlegen.",
    "vorbedingung": "Wissensaufgaben und Prozesse wurden identifiziert",
    "leitfragen": [
     "Wo könnten Kunden langfristig von KI profitieren?",
@@ -145,7 +254,22 @@
    ],
    "quelle": "Methodenkatalog S. 15",
    "vorgaenger": "1.2.1",
-   "nachfolger": "1.2.3"
+   "nachfolger": "1.2.3",
+   "rollen_vereinfacht": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "HCD-Expert:in",
+    "Manager:in",
+    "Fachexpert:in"
+   ],
+   "rollen_vertieft": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "HCD-Expert:in",
+    "Manager:in",
+    "Fachexpert:in"
+   ],
+   "pythia_rolle": "Manager:in"
   },
   {
    "schritt_id": "1.2.3",
@@ -153,7 +277,9 @@
    "titel_fahrplan": "Balanced Scorecard – Ziele & KPIs",
    "phase": "Design",
    "ebene": "Prozessebene",
+   "design_thinking": "",
    "vereinfacht": true,
+   "kurz": "KI-Erfolg messbar und steuerbar machen.",
    "vorbedingung": "KI-Potenziale wurden identifiziert",
    "leitfragen": [
     "Woran erkennen wir den Erfolg der KI-Lösung?",
@@ -162,7 +288,22 @@
    ],
    "quelle": "Methodenkatalog S. 16",
    "vorgaenger": "1.2.2",
-   "nachfolger": "1.2.4"
+   "nachfolger": "1.2.4",
+   "rollen_vereinfacht": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "HCD-Expert:in",
+    "Manager:in",
+    "Fachexpert:in"
+   ],
+   "rollen_vertieft": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "HCD-Expert:in",
+    "Manager:in",
+    "Fachexpert:in"
+   ],
+   "pythia_rolle": "Manager:in"
   },
   {
    "schritt_id": "1.2.4",
@@ -170,7 +311,9 @@
    "titel_fahrplan": "Kommunikationsblatt für KI-Strategie",
    "phase": "Design",
    "ebene": "Prozessebene",
+   "design_thinking": "",
    "vereinfacht": true,
+   "kurz": "Alle Erkenntnisse auf einer Seite verständlich zusammenführen.",
    "vorbedingung": "KI-Ziele und KPIs wurden definiert",
    "leitfragen": [
     "Welche Ziele verfolgen wir mit KI?",
@@ -179,7 +322,22 @@
    ],
    "quelle": "Methodenkatalog S. 17",
    "vorgaenger": "1.2.3",
-   "nachfolger": "1.3.1.1"
+   "nachfolger": "1.3.1.1",
+   "rollen_vereinfacht": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "HCD-Expert:in",
+    "Manager:in",
+    "Fachexpert:in"
+   ],
+   "rollen_vertieft": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "HCD-Expert:in",
+    "Manager:in",
+    "Fachexpert:in"
+   ],
+   "pythia_rolle": "Moderator:in"
   },
   {
    "schritt_id": "1.3.1.1",
@@ -187,7 +345,9 @@
    "titel_fahrplan": "IT-Landschaft",
    "phase": "Design",
    "ebene": "Aufgabenebene",
+   "design_thinking": "Empathize",
    "vereinfacht": true,
+   "kurz": "Die technische Ausgangslage sichtbar machen.",
    "vorbedingung": "Grundverständnis über Prozess und KI-Einsatz",
    "leitfragen": [
     "Welche Systeme werden heute genutzt?",
@@ -196,7 +356,19 @@
    ],
    "quelle": "Methodenkatalog S. 21",
    "vorgaenger": "1.2.4",
-   "nachfolger": "1.3.1.2"
+   "nachfolger": "1.3.1.2",
+   "rollen_vereinfacht": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "Manager:in"
+   ],
+   "rollen_vertieft": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "Fachexpert:in",
+    "IT-Leiter:in"
+   ],
+   "pythia_rolle": "IT-Leiter:in"
   },
   {
    "schritt_id": "1.3.1.2",
@@ -204,7 +376,9 @@
    "titel_fahrplan": "Storyboarding",
    "phase": "Design",
    "ebene": "Aufgabenebene",
+   "design_thinking": "Empathize",
    "vereinfacht": true,
+   "kurz": "Prozesse gemeinsam sichtbar und greifbar machen.",
    "vorbedingung": "Projektumfang und Zielprozess wurden definiert",
    "leitfragen": [
     "Welche Schritte passieren im Alltag tatsächlich?",
@@ -213,7 +387,18 @@
    ],
    "quelle": "Methodenkatalog S. 22",
    "vorgaenger": "1.3.1.1",
-   "nachfolger": "1.3.1.3"
+   "nachfolger": "1.3.1.3",
+   "rollen_vereinfacht": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "Manager:in"
+   ],
+   "rollen_vertieft": [
+    "Moderator:in",
+    "Fachexpert:in",
+    "HCD-Expert:in"
+   ],
+   "pythia_rolle": ""
   },
   {
    "schritt_id": "1.3.1.3",
@@ -221,7 +406,9 @@
    "titel_fahrplan": "Persona",
    "phase": "Design",
    "ebene": "Aufgabenebene",
+   "design_thinking": "Empathize",
    "vereinfacht": true,
+   "kurz": "Den Menschen hinter dem Prozess verstehen.",
    "vorbedingung": "Erste Erkenntnisse über Prozesse und Aufgaben liegen vor",
    "leitfragen": [
     "Welche Probleme hat die Person im Arbeitsalltag?",
@@ -230,7 +417,18 @@
    ],
    "quelle": "Methodenkatalog S. 23",
    "vorgaenger": "1.3.1.2",
-   "nachfolger": "1.3.1.4"
+   "nachfolger": "1.3.1.4",
+   "rollen_vereinfacht": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "Manager:in"
+   ],
+   "rollen_vertieft": [
+    "Moderator:in",
+    "Fachexpert:in",
+    "HCD-Expert:in"
+   ],
+   "pythia_rolle": "HCD-Expert:in"
   },
   {
    "schritt_id": "1.3.1.4",
@@ -238,7 +436,9 @@
    "titel_fahrplan": "Analyse wissensintensive Aufgabe",
    "phase": "Design",
    "ebene": "Aufgabenebene",
+   "design_thinking": "Empathize",
    "vereinfacht": false,
+   "kurz": "Arbeit verstehen. Mensch-KI- Zusammenarbeit wirksam gestalten",
    "vorbedingung": "",
    "leitfragen": [
     "Können Sie uns erläutern, wie Sie ihre Aufgabe konkret erledigen?",
@@ -247,7 +447,13 @@
    ],
    "quelle": "Methodenkatalog S. 24",
    "vorgaenger": "1.3.1.3",
-   "nachfolger": "1.3.2.1"
+   "nachfolger": "1.3.2.1",
+   "rollen_vereinfacht": [],
+   "rollen_vertieft": [
+    "Fachexpert:in",
+    "HCD-Expert:in"
+   ],
+   "pythia_rolle": ""
   },
   {
    "schritt_id": "1.3.2.1",
@@ -255,7 +461,9 @@
    "titel_fahrplan": "Prozessmodellierung",
    "phase": "Design",
    "ebene": "Aufgabenebene",
+   "design_thinking": "Define",
    "vereinfacht": true,
+   "kurz": "Den realen Prozess sichtbar machen.",
    "vorbedingung": "Prozess und Nutzerperspektive grob verstanden",
    "leitfragen": [
     "Welche Schritte passieren heute tatsächlich?",
@@ -264,7 +472,18 @@
    ],
    "quelle": "Methodenkatalog S. 25",
    "vorgaenger": "1.3.1.4",
-   "nachfolger": "1.3.2.2"
+   "nachfolger": "1.3.2.2",
+   "rollen_vereinfacht": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "Manager:in"
+   ],
+   "rollen_vertieft": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "Fachexpert:in"
+   ],
+   "pythia_rolle": ""
   },
   {
    "schritt_id": "1.3.2.2",
@@ -272,7 +491,9 @@
    "titel_fahrplan": "Problemstellung",
    "phase": "Design",
    "ebene": "Aufgabenebene",
+   "design_thinking": "Define",
    "vereinfacht": true,
+   "kurz": "Das eigentliche Problem klar auf den Punkt bringen.",
    "vorbedingung": "Persona und aktueller Prozess sind bekannt",
    "leitfragen": [
     "Wer hat das Problem?",
@@ -281,7 +502,17 @@
    ],
    "quelle": "Methodenkatalog S. 26",
    "vorgaenger": "1.3.2.1",
-   "nachfolger": "1.3.2.3"
+   "nachfolger": "1.3.2.3",
+   "rollen_vereinfacht": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "Manager:in"
+   ],
+   "rollen_vertieft": [
+    "Moderator:in",
+    "Fachexpert:in"
+   ],
+   "pythia_rolle": "Fachexpert:in"
   },
   {
    "schritt_id": "1.3.2.3",
@@ -289,7 +520,9 @@
    "titel_fahrplan": "Bestehende Lösungen",
    "phase": "Design",
    "ebene": "Aufgabenebene",
+   "design_thinking": "Define",
    "vereinfacht": true,
+   "kurz": "Bestehende Lösungen verstehen, bevor neu entwickelt wird.",
    "vorbedingung": "Problemstellung und Mensch-KI-Interaktion sind definiert",
    "leitfragen": [
     "Welche bestehenden Lösungen gibt es bereits?",
@@ -298,7 +531,19 @@
    ],
    "quelle": "Methodenkatalog S. 27",
    "vorgaenger": "1.3.2.2",
-   "nachfolger": "1.3.3.1"
+   "nachfolger": "1.3.3.1",
+   "rollen_vereinfacht": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "Manager:in"
+   ],
+   "rollen_vertieft": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "Fachexpert:in",
+    "HCD-Expert:in"
+   ],
+   "pythia_rolle": "KI-Expert:in"
   },
   {
    "schritt_id": "1.3.3.1",
@@ -306,7 +551,9 @@
    "titel_fahrplan": "«Wie könnten wir»-Fragen",
    "phase": "Design",
    "ebene": "Aufgabenebene",
+   "design_thinking": "Ideate",
    "vereinfacht": true,
+   "kurz": "Das Problem in eine kreative Fragestellung verwandeln.",
    "vorbedingung": "Entscheidung für eine eigene oder angepasste KI-Lösung wurde getroffen",
    "leitfragen": [
     "Wie können wir sich wiederholende manuelle Arbeit reduzieren?",
@@ -315,7 +562,16 @@
    ],
    "quelle": "Methodenkatalog S. 28",
    "vorgaenger": "1.3.2.3",
-   "nachfolger": "1.3.3.2"
+   "nachfolger": "1.3.3.2",
+   "rollen_vereinfacht": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "Manager:in"
+   ],
+   "rollen_vertieft": [
+    "Moderator:in"
+   ],
+   "pythia_rolle": ""
   },
   {
    "schritt_id": "1.3.3.2",
@@ -323,7 +579,9 @@
    "titel_fahrplan": "Crazy 8 für KI",
    "phase": "Design",
    "ebene": "Aufgabenebene",
+   "design_thinking": "Ideate",
    "vereinfacht": true,
+   "kurz": "Schnell viele Ideen sichtbar machen.",
    "vorbedingung": "Die HMW-Frage ist für alle verständlich",
    "leitfragen": [
     "Wie könnte der Prozess stark vereinfacht werden?",
@@ -332,7 +590,19 @@
    ],
    "quelle": "Methodenkatalog S. 29",
    "vorgaenger": "1.3.3.1",
-   "nachfolger": "1.3.3.3"
+   "nachfolger": "1.3.3.3",
+   "rollen_vereinfacht": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "Manager:in"
+   ],
+   "rollen_vertieft": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "Fachexpert:in",
+    "IT-Leiter:in"
+   ],
+   "pythia_rolle": ""
   },
   {
    "schritt_id": "1.3.3.3",
@@ -340,7 +610,9 @@
    "titel_fahrplan": "Mensch-KI-Rollenwerkstatt",
    "phase": "Design",
    "ebene": "Aufgabenebene",
+   "design_thinking": "Ideate",
    "vereinfacht": true,
+   "kurz": "Erste Rollenverteilung entwickeln und die Rolle des Menschen psychologisch bewerten.",
    "vorbedingung": "",
    "leitfragen": [
     "Welchen Beitrag leistet der Mensch in dieser Idee?",
@@ -349,7 +621,22 @@
    ],
    "quelle": "Methodenkatalog S. 30",
    "vorgaenger": "1.3.3.2",
-   "nachfolger": "1.3.3.4"
+   "nachfolger": "1.3.3.4",
+   "rollen_vereinfacht": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "Fachexpert:in",
+    "HCD-Expert:in",
+    "Manager:in"
+   ],
+   "rollen_vertieft": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "Fachexpert:in",
+    "HCD-Expert:in",
+    "Manager:in"
+   ],
+   "pythia_rolle": "HCD-Expert:in"
   },
   {
    "schritt_id": "1.3.3.4",
@@ -357,7 +644,9 @@
    "titel_fahrplan": "Wert–Aufwand-Matrix",
    "phase": "Design",
    "ebene": "Aufgabenebene",
+   "design_thinking": "Ideate",
    "vereinfacht": true,
+   "kurz": "Die besten Ideen gezielt priorisieren.",
    "vorbedingung": "Die KI-Ideen wurden arbeitspsychologisch geprüft und gefiltert (1.3.3.3)",
    "leitfragen": [
     "Welche Idee bringt schnell hohen Nutzen?",
@@ -366,7 +655,19 @@
    ],
    "quelle": "Methodenkatalog S. 31",
    "vorgaenger": "1.3.3.3",
-   "nachfolger": "1.3.3.5"
+   "nachfolger": "1.3.3.5",
+   "rollen_vereinfacht": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "Manager:in"
+   ],
+   "rollen_vertieft": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "Fachexpert:in",
+    "IT-Leiter:in"
+   ],
+   "pythia_rolle": "Manager:in"
   },
   {
    "schritt_id": "1.3.3.5",
@@ -374,7 +675,9 @@
    "titel_fahrplan": "Punktabstimmungstechnik",
    "phase": "Design",
    "ebene": "Aufgabenebene",
+   "design_thinking": "Ideate",
    "vereinfacht": true,
+   "kurz": "Gemeinsam die stärkste Idee auswählen.",
    "vorbedingung": "Die 2x2 Matrix wurde fertiggestellt und abgestimmt",
    "leitfragen": [
     "Welche Idee hat den grössten Mehrwert?",
@@ -383,7 +686,20 @@
    ],
    "quelle": "Methodenkatalog S. 32",
    "vorgaenger": "1.3.3.4",
-   "nachfolger": "1.3.3.6"
+   "nachfolger": "1.3.3.6",
+   "rollen_vereinfacht": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "Manager:in"
+   ],
+   "rollen_vertieft": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "Fachexpert:in",
+    "IT-Leiter:in",
+    "HCD-Expert:in"
+   ],
+   "pythia_rolle": ""
   },
   {
    "schritt_id": "1.3.3.6",
@@ -391,7 +707,9 @@
    "titel_fahrplan": "Kommunikationsblatt für KI-Ideen",
    "phase": "Design",
    "ebene": "Aufgabenebene",
+   "design_thinking": "Ideate",
    "vereinfacht": true,
+   "kurz": "Die Idee verständlich und greifbar kommunizieren.",
    "vorbedingung": "1–2 KI-Zielideen wurden ausgewählt",
    "leitfragen": [
     "Welches Problem löst die KI-Idee?",
@@ -400,7 +718,20 @@
    ],
    "quelle": "Methodenkatalog S. 33",
    "vorgaenger": "1.3.3.5",
-   "nachfolger": "1.3.4.1"
+   "nachfolger": "1.3.4.1",
+   "rollen_vereinfacht": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "Manager:in"
+   ],
+   "rollen_vertieft": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "Fachexpert:in",
+    "IT-Leiter:in",
+    "HCD-Expert:in"
+   ],
+   "pythia_rolle": "Moderator:in"
   },
   {
    "schritt_id": "1.3.4.1",
@@ -408,7 +739,9 @@
    "titel_fahrplan": "KI-Storyboarding",
    "phase": "Design",
    "ebene": "Aufgabenebene",
+   "design_thinking": "Prototype",
    "vereinfacht": true,
+   "kurz": "Die zukünftige Mensch-KI- Zusammenarbeit sichtbar machen.",
    "vorbedingung": "Das Idea Communication Sheet wurde abgestimmt",
    "leitfragen": [
     "Wie arbeitet die Person später mit der KI?",
@@ -417,7 +750,19 @@
    ],
    "quelle": "Methodenkatalog S. 34",
    "vorgaenger": "1.3.3.6",
-   "nachfolger": "1.3.4.2"
+   "nachfolger": "1.3.4.2",
+   "rollen_vereinfacht": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "Manager:in"
+   ],
+   "rollen_vertieft": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "Fachexpert:in",
+    "HCD-Expert:in"
+   ],
+   "pythia_rolle": ""
   },
   {
    "schritt_id": "1.3.4.2",
@@ -425,7 +770,9 @@
    "titel_fahrplan": "Systemkontext",
    "phase": "Design",
    "ebene": "Aufgabenebene",
+   "design_thinking": "Prototype",
    "vereinfacht": true,
+   "kurz": "Die Lösung im Unternehmenskontext sichtbar machen.",
    "vorbedingung": "Prototyp oder Mock-up liegt vor",
    "leitfragen": [
     "Mit welchen Systemen muss die Lösung verbunden werden?",
@@ -434,7 +781,18 @@
    ],
    "quelle": "Methodenkatalog S. 35",
    "vorgaenger": "1.3.4.1",
-   "nachfolger": "1.3.4.3"
+   "nachfolger": "1.3.4.3",
+   "rollen_vereinfacht": [
+    "Moderator:in",
+    "Manager:in",
+    "KI-Expert:in"
+   ],
+   "rollen_vertieft": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "IT-Leiter:in"
+   ],
+   "pythia_rolle": "IT-Leiter:in"
   },
   {
    "schritt_id": "1.3.4.3",
@@ -442,7 +800,9 @@
    "titel_fahrplan": "Rollen – User Storymap",
    "phase": "Design",
    "ebene": "Aufgabenebene",
-   "vereinfacht": true,
+   "design_thinking": "Prototype",
+   "vereinfacht": false,
+   "kurz": "Aktive und sinnvolle Rolle gestalten.",
    "vorbedingung": "",
    "leitfragen": [
     "Welche Aufgaben/Beitrag leisten die Nutzenden innerhalb dieses Szenarios?",
@@ -450,7 +810,15 @@
    ],
    "quelle": "Methodenkatalog S. 36",
    "vorgaenger": "1.3.4.2",
-   "nachfolger": "1.3.4.4"
+   "nachfolger": "1.3.4.4",
+   "rollen_vereinfacht": [],
+   "rollen_vertieft": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "Fachexpert:in",
+    "HCD-Expert:in"
+   ],
+   "pythia_rolle": ""
   },
   {
    "schritt_id": "1.3.4.4",
@@ -458,14 +826,24 @@
    "titel_fahrplan": "Kollaboration – Mockup",
    "phase": "Design",
    "ebene": "Aufgabenebene",
+   "design_thinking": "Prototype",
    "vereinfacht": false,
+   "kurz": "Kollaboration zwischen Nutzenden und KI gestalten.",
    "vorbedingung": "",
    "leitfragen": [
     "Was möchte die Persona in diesem Schritt konkret tun, um das Ziel der Teilaufgabe zu erreichen?"
    ],
    "quelle": "Methodenkatalog S. 37",
    "vorgaenger": "1.3.4.3",
-   "nachfolger": "1.3.5.1"
+   "nachfolger": "1.3.5.1",
+   "rollen_vereinfacht": [],
+   "rollen_vertieft": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "Fachexpert:in",
+    "HCD-Expert:in"
+   ],
+   "pythia_rolle": ""
   },
   {
    "schritt_id": "1.3.5.1",
@@ -473,7 +851,9 @@
    "titel_fahrplan": "Testblatt",
    "phase": "Design",
    "ebene": "Aufgabenebene",
+   "design_thinking": "Test",
    "vereinfacht": true,
+   "kurz": "Früh testen, bevor teuer entwickelt wird.",
    "vorbedingung": "Prototyp und Testfälle wurden vorbereitet",
    "leitfragen": [
     "Versteht die Person die Lösung ohne Erklärung?",
@@ -482,7 +862,19 @@
    ],
    "quelle": "Methodenkatalog S. 38",
    "vorgaenger": "1.3.4.4",
-   "nachfolger": "2.1"
+   "nachfolger": "2.1",
+   "rollen_vereinfacht": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "Manager:in"
+   ],
+   "rollen_vertieft": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "Fachexpert:in",
+    "HCD-Expert:in"
+   ],
+   "pythia_rolle": "Manager:in"
   },
   {
    "schritt_id": "2.1",
@@ -490,7 +882,9 @@
    "titel_fahrplan": "Zielprozessmodellierung",
    "phase": "Build",
    "ebene": "",
+   "design_thinking": "",
    "vereinfacht": true,
+   "kurz": "Die zukünftige Zusammenarbeit zwischen Mensch und KI sichtbar machen.",
    "vorbedingung": "Prototype wurde erfolgreich getestet",
    "leitfragen": [
     "Welche Aufgaben übernimmt künftig die KI?",
@@ -499,7 +893,24 @@
    ],
    "quelle": "Methodenkatalog S. 40",
    "vorgaenger": "1.3.5.1",
-   "nachfolger": "2.2"
+   "nachfolger": "2.2",
+   "rollen_vereinfacht": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "HCD-Expert:in",
+    "Fachexpert:in",
+    "IT-Leiter:in",
+    "Softwareentwickler:in"
+   ],
+   "rollen_vertieft": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "HCD-Expert:in",
+    "Fachexpert:in",
+    "IT-Leiter:in",
+    "Softwareentwickler:in"
+   ],
+   "pythia_rolle": "Softwareentwickler:in"
   },
   {
    "schritt_id": "2.2",
@@ -507,7 +918,9 @@
    "titel_fahrplan": "Softwarekomponenten",
    "phase": "Build",
    "ebene": "",
+   "design_thinking": "",
    "vereinfacht": true,
+   "kurz": "Die technische Architektur der KI-Lösung verständlich darstellen.",
    "vorbedingung": "Zielprozess wurde definiert",
    "leitfragen": [
     "Welche Systeme müssen miteinander verbunden werden?",
@@ -516,7 +929,22 @@
    ],
    "quelle": "Methodenkatalog S. 41",
    "vorgaenger": "2.1",
-   "nachfolger": "2.3"
+   "nachfolger": "2.3",
+   "rollen_vereinfacht": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "Fachexpert:in",
+    "IT-Leiter:in",
+    "Softwareentwickler:in"
+   ],
+   "rollen_vertieft": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "Fachexpert:in",
+    "IT-Leiter:in",
+    "Softwareentwickler:in"
+   ],
+   "pythia_rolle": "Softwareentwickler:in"
   },
   {
    "schritt_id": "2.3",
@@ -524,7 +952,9 @@
    "titel_fahrplan": "Vorgehensmodell",
    "phase": "Build",
    "ebene": "",
+   "design_thinking": "",
    "vereinfacht": true,
+   "kurz": "Die KI-Lösung strukturiert entwickeln, evaluieren und einführen.",
    "vorbedingung": "",
    "leitfragen": [
     "Welcher Lösungsweg eignet sich für die Aufgabe?",
@@ -533,7 +963,22 @@
    ],
    "quelle": "Methodenkatalog S. 42",
    "vorgaenger": "2.2",
-   "nachfolger": "3.1"
+   "nachfolger": "3.1",
+   "rollen_vereinfacht": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "Fachexpert:in",
+    "IT-Leiter:in",
+    "Softwareentwickler:in"
+   ],
+   "rollen_vertieft": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "Fachexpert:in",
+    "IT-Leiter:in",
+    "Softwareentwickler:in"
+   ],
+   "pythia_rolle": "Softwareentwickler:in"
   },
   {
    "schritt_id": "3.1",
@@ -541,7 +986,9 @@
    "titel_fahrplan": "Rahmenwerk für operative Steuerung",
    "phase": "Run",
    "ebene": "",
+   "design_thinking": "",
    "vereinfacht": true,
+   "kurz": "KI sicher, kontrolliert und nachhaltig im Unternehmen verankern.",
    "vorbedingung": "KI-Lösung ist bereit für den produktiven Einsatz",
    "leitfragen": [
     "Wer ist für die KI-Lösung verantwortlich?",
@@ -550,7 +997,24 @@
    ],
    "quelle": "Methodenkatalog S. 44",
    "vorgaenger": "2.3",
-   "nachfolger": null
+   "nachfolger": null,
+   "rollen_vereinfacht": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "HCD-Expert:in",
+    "IT-Leiter:in",
+    "Manager:in",
+    "Softwareentwickler:in"
+   ],
+   "rollen_vertieft": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "HCD-Expert:in",
+    "IT-Leiter:in",
+    "Manager:in",
+    "Softwareentwickler:in"
+   ],
+   "pythia_rolle": "IT-Leiter:in"
   }
  ]
 }
