@@ -73,6 +73,16 @@ def test_key_figures_come_from_the_tools_and_highlight_the_saving(antwort):
     assert "Berechnet, nicht geschätzt" in tiles
 
 
+def test_no_blocker_once_every_dimension_reaches_4(antwort):
+    """Tim's case: every quick-check answer at 5 must not show «Blocker: Governance 5.0»."""
+    for dimension in antwort["reifegrad"].values():
+        dimension["score"] = 5.0
+    tiles = key_figures(antwort)
+    assert "Blocker:" not in tiles and "kein Blocker (alle Dimensionen ab 4)" in tiles
+    antwort["reifegrad"]["Governance"]["score"] = 3.5
+    assert "Blocker: Governance 3.5" in key_figures(antwort)
+
+
 def test_reasons_name_step_rule_and_the_matching_source(antwort):
     reasons = recommendation_reasons(antwort["roadmap"][0], antwort["quellen"])
     assert "KI-4-KMU-Schritt 1.1.6" in reasons
