@@ -5,6 +5,7 @@ content/vorlagen.json (spec rule 1: agents fill data, code draws). The app canno
 so the one rule it shares with it, matrix_quadrant, is mirrored and kept equal by a test.
 """
 import json
+import textwrap
 from functools import cache
 from html import escape
 from pathlib import Path
@@ -24,6 +25,7 @@ SCALE = (1, 5)
 OPEN_FIELD = "Noch offen"
 NO_LANE = "Ohne Rolle"
 MISSING_SHEET = "Für diesen Schritt hat Pythia kein Methodenblatt erstellt."
+NODE_LABEL_WIDTH = 28  # characters per line in a graph box, keeps four boxes side by side readable
 # Corner of the matrix where each quadrant key's label sits: (x, y, xanchor, yanchor).
 QUADRANT_CORNERS = {
     "oben_rechts": (SCALE[1], SCALE[1], "right", "top"),
@@ -95,7 +97,8 @@ def matrix_figure(blatt: dict, vorlage: dict) -> go.Figure:
         annotations=[_quadrant_label(vorlage["quadranten"][key], *corner)
                      for key, corner in QUADRANT_CORNERS.items()],
     )
-    return style.apply_plotly_theme(figure)
+    # Axis titles need more room than the theme's 40 px margin, or the x title is cut off at the bottom.
+    return style.apply_plotly_theme(figure).update_layout(margin={"b": 70, "l": 70})
 
 
 def matrix_list_html(blatt: dict, vorlage: dict) -> str:
@@ -152,7 +155,9 @@ def graph_dot(blatt: dict, vorlage: dict) -> str:
     """Graphviz DOT, one cluster per Vorlage group; nodes outside the groups and edges to them are left out
     (validate_blatt already dropped them on the agent side)."""
     inhalt = blatt["inhalt"]
-    font = tokens.FONT_STACK.split(",")[0].strip('"')  # Inter
+    # Arial, not Inter: in the browser Graphviz sizes boxes from built-in metrics, which exist for Arial only;
+    # for Inter it guesses narrower and the text runs out of its box.
+    font = "Arial"
     text, secondary = tokens.COLORS["text"], tokens.COLORS["text_secondary"]
     lines = ["digraph {",
              f'graph [rankdir="TB", fontname="{font}", fontsize=12, color="{secondary}", fontcolor="{text}"];',
@@ -163,7 +168,8 @@ def graph_dot(blatt: dict, vorlage: dict) -> str:
         fill, label_color = tokens.GRAPH_GROUP_COLORS[index % len(tokens.GRAPH_GROUP_COLORS)]
         lines.append(f'subgraph cluster_{index} {{ label="{_dot(gruppe)}";')
         for knoten in (k for k in inhalt["knoten"] if k["gruppe"] == gruppe):
-            lines.append(f'"{_dot(knoten["id"])}" [label="{_dot(knoten["label"])}", fillcolor="{fill}", '
+            lines.append(f'"{_dot(knoten["id"])}" [label="{_dot(textwrap.fill(knoten["label"], NODE_LABEL_WIDTH))}", '
+                         f'fillcolor="{fill}", '
                          f'fontcolor="{label_color}"];')
             drawn.add(knoten["id"])
         lines.append("}")
@@ -251,8 +257,11 @@ def _threshold_line(axis: str, schwelle: float) -> dict:
 
 
 def _quadrant_label(name: str, x: float, y: float, x_anchor: str, y_anchor: str) -> dict:
-    # Dark text plus a square in the quadrant's colour: yellow text on white would miss AA.
+    # Dark text plus a square in the quadrant's colour: yellow text on white would miss AA. The FHNW icon
+    # (cow, dog, ...) names the quadrant without colour; the page loads both icon fonts (tokens.icon_rules).
     swatch = tokens.PORTFOLIO_STYLES.get(name, tokens.UNKNOWN_STYLE)
+    glyph = tokens.ICONS[swatch.icon]
+    icon = f"<span style='font-family:fhnw-{glyph.font}'>{chr(int(glyph.codepoint, 16))}</span>"
     return {"x": x, "y": y, "xanchor": x_anchor, "yanchor": y_anchor, "showarrow": False,
-            "text": f"<span style='color:{swatch.border or swatch.fill}'>■</span> <b>{escape(name)}</b>",
+            "text": f"<span style='color:{swatch.border or swatch.fill}'>■</span> {icon} <b>{escape(name)}</b>",
             "font": {"color": tokens.COLORS["text_secondary"], "size": 13}}

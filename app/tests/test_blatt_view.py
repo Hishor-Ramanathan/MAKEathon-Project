@@ -113,7 +113,7 @@ def test_graph_dot_has_one_cluster_per_group_and_keeps_every_valid_node(antwort,
     assert f"cluster_{len(vorlage['gruppen'])}" not in dot
     assert all(f'"{k["id"]}" [label=' in dot for k in blatt["inhalt"]["knoten"])
     assert dot.count(" -> ") == len(blatt["inhalt"]["kanten"])
-    assert 'Fachkräfte \\"knapp\\"' in dot and 'fontname="Inter"' in dot
+    assert 'Fachkräfte \\"knapp\\"' in dot and 'fontname="Arial"' in dot
 
 
 def test_graph_dot_leaves_out_nodes_outside_the_groups(vorlagen):
@@ -175,3 +175,14 @@ def test_results_view_has_the_tab_bericht(monkeypatch):
     assert not app.exception
     assert "Bericht" in [tab.label for tab in app.tabs]
     assert any(expander.label == "1.1.6 Bewertung strategischer KI-Ziele" for expander in app.expander)
+
+
+def test_long_graph_labels_wrap_so_they_fit_their_box():
+    vorlage = {"gruppen": ["Influencer"]}
+    label = "Viele gleiche Anfragen per Telefon, Mail und im Shop"
+    blatt = {"inhalt": {"knoten": [{"id": "i1", "gruppe": "Influencer", "label": label}], "kanten": []}}
+    assert r'label="Viele gleiche Anfragen per\nTelefon, Mail und im Shop"' in blatt_view.graph_dot(blatt, vorlage)
+
+
+def test_portfolio_uses_the_fhnw_cow_and_dog_icons():
+    assert (tokens.PORTFOLIO_STYLES["Cash Cow"].icon, tokens.PORTFOLIO_STYLES["Poor Dog"].icon) == ("cow", "dog")
