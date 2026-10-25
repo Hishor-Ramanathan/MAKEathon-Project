@@ -1,0 +1,93 @@
+{
+ "quelle": "Auszug aus ontology/pythia.json (PR #43, M52) für app/tests: 3 Schritte",
+ "knoten": [
+  {
+   "schritt_id": "1.1.2",
+   "titel": "Portfolio-Matrix",
+   "titel_fahrplan": "Portfolio-Matrix",
+   "phase": "Design",
+   "ebene": "Unternehmensebene",
+   "design_thinking": "",
+   "vereinfacht": true,
+   "kurz": "Die richtigen Produkte und KI-Potenziale priorisieren.",
+   "vorbedingung": "",
+   "leitfragen": [
+    "Kann KI dazu beitragen, dass aus einem Question Mark ein Star wird?",
+    "Ist eine Investition in einen Star sinnvoll, um in einem wachsenden Markt den Marktanteil mindestens zu halten?",
+    "Wie bedroht sind unsere Cash Cows?"
+   ],
+   "quelle": "Methodenkatalog S. 8",
+   "vorgaenger": "1.1.1",
+   "nachfolger": "1.1.3",
+   "rollen_vereinfacht": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "HCD-Expert:in",
+    "Manager:in"
+   ],
+   "rollen_vertieft": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "HCD-Expert:in",
+    "Manager:in"
+   ],
+   "pythia_rolle": "Moderator:in"
+  },
+  {
+   "schritt_id": "1.3.1.1",
+   "titel": "IT-Landschaft",
+   "titel_fahrplan": "IT-Landschaft",
+   "phase": "Design",
+   "ebene": "Aufgabenebene",
+   "design_thinking": "Empathize",
+   "vereinfacht": true,
+   "kurz": "Die technische Ausgangslage sichtbar machen.",
+   "vorbedingung": "Grundverständnis über Prozess und KI-Einsatz",
+   "leitfragen": [
+    "Welche Systeme werden heute genutzt?",
+    "Wo liegen die relevanten Daten?",
+    "Gibt es fehlende Schnittstellen oder Datensilos?"
+   ],
+   "quelle": "Methodenkatalog S. 21",
+   "vorgaenger": "1.2.4",
+   "nachfolger": "1.3.1.2",
+   "rollen_vereinfacht": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "Manager:in"
+   ],
+   "rollen_vertieft": [
+    "Moderator:in",
+    "KI-Expert:in",
+    "Fachexpert:in",
+    "IT-Leiter:in"
+   ],
+   "pythia_rolle": "IT-Leiter:in"
+  },
+  {
+   "schritt_id": "1.3.1.4",
+   "titel": "Analyse wissensintensive Aufgabe",
+   "titel_fahrplan": "Analyse wissensintensive Aufgabe",
+   "phase": "Design",
+   "ebene": "Aufgabenebene",
+   "design_thinking": "Empathize",
+   "vereinfacht": false,
+   "kurz": "Arbeit verstehen. Mensch-KI- Zusammenarbeit wirksam gestalten",
+   "vorbedingung": "",
+   "leitfragen": [
+    "Können Sie uns erläutern, wie Sie ihre Aufgabe konkret erledigen?",
+    "Welches Wissen benötigen Sie, um die Aufgabe erledigen zu können?",
+    "Wie haben Sie sich dieses Wissen angeeignet?"
+   ],
+   "quelle": "Methodenkatalog S. 24",
+   "vorgaenger": "1.3.1.3",
+   "nachfolger": "1.3.2.1",
+   "rollen_vereinfacht": [],
+   "rollen_vertieft": [
+    "Fachexpert:in",
+    "HCD-Expert:in"
+   ],
+   "pythia_rolle": ""
+  }
+ ]
+}

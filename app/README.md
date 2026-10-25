@@ -35,15 +35,17 @@ deployed site needs HTTPS (#48) for dictation. `de-CH` is standard German with S
 On `main`, with Docker running, the workshop credentials and `PYTHIA_RUNTIME_ARN` exported:
 
 ```bash
-python app/deploy_aws.py      # prints http://ec2-….compute-1.amazonaws.com
+python app/deploy_aws.py      # prints https://….cloudfront.net (origin http://ec2-….compute-1.amazonaws.com)
 ```
 
 `app/deploy_aws.py` builds `app/Dockerfile` (context: repo root, allow-list in `app/Dockerfile.dockerignore`),
 pushes it to ECR `pythia-frontend` and runs it on one EC2 instance `pythia-frontend` (t3.small, port 80, plain
-HTTP, open to everyone). The instance role may only pull the image and call the runtime, so no workshop keys
-live on the server and the app keeps working after they expire. A re-run pushes the new image and reboots the
+HTTP, open to everyone). A CloudFront distribution (comment `pythia-frontend`, no caching, WebSockets pass through)
+adds HTTPS, because Chrome upgrades to HTTPS and does not show the HTTP-only URL; share the https URL.
+The instance role may only pull the image and call the runtime, so no workshop keys live on the server and the app keeps working after they expire. A re-run pushes the new image and reboots the
 instance (its systemd unit pulls `:latest` on every boot); the URL stays. A changed `PYTHIA_RUNTIME_ARN` or
-`PYTHIA_USE_MOCK` replaces the instance, and with it the URL. App Runner is blocked in the workshop account.
+`PYTHIA_USE_MOCK` replaces the instance and its http URL; the script then points CloudFront at it, so the https URL
+stays (a few minutes until CloudFront has rolled out). App Runner is blocked in the workshop account.
 
 The site opens in demo mode (`PYTHIA_USE_MOCK` defaults to `1`; `export PYTHIA_USE_MOCK=0` before deploying starts it
 live). Anyone with the URL can switch on «Live-Runtime» and start paid Bedrock runs: accepted for the demo,
@@ -75,6 +77,7 @@ the traceback goes to the log.
 | `backend.py` | `call_pythia(payload, use_mock)`: calls the Pythia runtime, with the demo fallback |
 | `voice.py` | `transcribe(wav)`: dictation with Amazon Transcribe, the only other AWS call |
 | `results.py` | key figures, tabs Reifegrad · Roadmap · Business Case · Entscheid, sources |
+| `blatt_view.py` | Methodenblätter (tab «Bericht»): matrix, raster, tabelle, graph, abfolge drawn from `content/vorlagen.json`; how agents fill them: `agents/README.md` «Methodenblätter» |
 | `pdf_export.py` | summary page, communication sheets (Methodenkatalog 1.2.4 and 1.3.3.6) |
 | `style.py` | tools header and footer, icons, badges, progress segments, spinner, tiles, Plotly theme, WCAG helper |
 | `theme/tokens.py` | the only place with colour values (FHNW palettes, roles, quadrant and decision styles, icons) |

@@ -16,7 +16,20 @@
   "vereinfacht": true,
   "vorgaenger": null,
   "nachfolger": "1.1.2",
-  "titel_fahrplan": "Situation und Erwartung"
+  "titel_fahrplan": "Situation und Erwartung",
+  "rollen_vereinfacht": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "HCD-Expert:in",
+   "Manager:in"
+  ],
+  "rollen_vertieft": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "HCD-Expert:in",
+   "Manager:in"
+  ],
+  "pythia_rolle": "Moderator:in"
  },
  {
   "schritt_id": "1.1.2",
@@ -35,7 +48,20 @@
   "vereinfacht": true,
   "vorgaenger": "1.1.1",
   "nachfolger": "1.1.3",
-  "titel_fahrplan": "Portfolio-Matrix"
+  "titel_fahrplan": "Portfolio-Matrix",
+  "rollen_vereinfacht": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "HCD-Expert:in",
+   "Manager:in"
+  ],
+  "rollen_vertieft": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "HCD-Expert:in",
+   "Manager:in"
+  ],
+  "pythia_rolle": "Moderator:in"
  },
  {
   "schritt_id": "1.1.3",
@@ -54,7 +80,20 @@
   "vereinfacht": true,
   "vorgaenger": "1.1.2",
   "nachfolger": "1.1.4",
-  "titel_fahrplan": "Business Motivation Model for AI (BMM4AI)"
+  "titel_fahrplan": "Business Motivation Model for AI (BMM4AI)",
+  "rollen_vereinfacht": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "HCD-Expert:in",
+   "Manager:in"
+  ],
+  "rollen_vertieft": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "HCD-Expert:in",
+   "Manager:in"
+  ],
+  "pythia_rolle": "Moderator:in"
  },
  {
   "schritt_id": "1.1.4",
@@ -73,7 +112,20 @@
   "vereinfacht": true,
   "vorgaenger": "1.1.3",
   "nachfolger": "1.1.5",
-  "titel_fahrplan": "Capability Map"
+  "titel_fahrplan": "Capability Map",
+  "rollen_vereinfacht": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "HCD-Expert:in",
+   "Manager:in"
+  ],
+  "rollen_vertieft": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "HCD-Expert:in",
+   "Manager:in"
+  ],
+  "pythia_rolle": "Moderator:in"
  },
  {
   "schritt_id": "1.1.5",
@@ -91,7 +143,20 @@
   "vereinfacht": true,
   "vorgaenger": "1.1.4",
   "nachfolger": "1.1.6",
-  "titel_fahrplan": "Identifizierung von KI-Anwendungsoptionen"
+  "titel_fahrplan": "Identifizierung von KI-Anwendungsoptionen",
+  "rollen_vereinfacht": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "HCD-Expert:in",
+   "Manager:in"
+  ],
+  "rollen_vertieft": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "HCD-Expert:in",
+   "Manager:in"
+  ],
+  "pythia_rolle": "KI-Expert:in"
  },
  {
   "schritt_id": "1.1.6",
@@ -110,7 +175,20 @@
   "vereinfacht": true,
   "vorgaenger": "1.1.5",
   "nachfolger": "1.2.1",
-  "titel_fahrplan": "Evaluation von KI-Anwendungsoptionen"
+  "titel_fahrplan": "Evaluation von KI-Anwendungsoptionen",
+  "rollen_vereinfacht": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "HCD-Expert:in",
+   "Manager:in"
+  ],
+  "rollen_vertieft": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "HCD-Expert:in",
+   "Manager:in"
+  ],
+  "pythia_rolle": "KI-Expert:in"
  },
  {
   "schritt_id": "1.2.1",
@@ -130,7 +208,22 @@
   "vereinfacht": true,
   "vorgaenger": "1.1.6",
   "nachfolger": "1.2.2",
-  "titel_fahrplan": "Identifizierung von Wissensaufgaben"
+  "titel_fahrplan": "Identifizierung von Wissensaufgaben",
+  "rollen_vereinfacht": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "HCD-Expert:in",
+   "Manager:in",
+   "Fachexpert:in"
+  ],
+  "rollen_vertieft": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "HCD-Expert:in",
+   "Manager:in",
+   "Fachexpert:in"
+  ],
+  "pythia_rolle": "Fachexpert:in"
  },
  {
   "schritt_id": "1.2.2",
@@ -149,7 +242,22 @@
   "vereinfacht": true,
   "vorgaenger": "1.2.1",
   "nachfolger": "1.2.3",
-  "titel_fahrplan": "Balanced Scorecard – KI Potenziale"
+  "titel_fahrplan": "Balanced Scorecard – KI Potenziale",
+  "rollen_vereinfacht": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "HCD-Expert:in",
+   "Manager:in",
+   "Fachexpert:in"
+  ],
+  "rollen_vertieft": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "HCD-Expert:in",
+   "Manager:in",
+   "Fachexpert:in"
+  ],
+  "pythia_rolle": "Manager:in"
  },
  {
   "schritt_id": "1.2.3",
@@ -168,7 +276,22 @@
   "vereinfacht": true,
   "vorgaenger": "1.2.2",
   "nachfolger": "1.2.4",
-  "titel_fahrplan": "Balanced Scorecard – Ziele & KPIs"
+  "titel_fahrplan": "Balanced Scorecard – Ziele & KPIs",
+  "rollen_vereinfacht": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "HCD-Expert:in",
+   "Manager:in",
+   "Fachexpert:in"
+  ],
+  "rollen_vertieft": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "HCD-Expert:in",
+   "Manager:in",
+   "Fachexpert:in"
+  ],
+  "pythia_rolle": "Manager:in"
  },
  {
   "schritt_id": "1.2.4",
@@ -187,7 +310,22 @@
   "vereinfacht": true,
   "vorgaenger": "1.2.3",
   "nachfolger": "1.3.1.1",
-  "titel_fahrplan": "Kommunikationsblatt für KI-Strategie"
+  "titel_fahrplan": "Kommunikationsblatt für KI-Strategie",
+  "rollen_vereinfacht": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "HCD-Expert:in",
+   "Manager:in",
+   "Fachexpert:in"
+  ],
+  "rollen_vertieft": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "HCD-Expert:in",
+   "Manager:in",
+   "Fachexpert:in"
+  ],
+  "pythia_rolle": "Moderator:in"
  },
  {
   "schritt_id": "1.3.1.1",
@@ -206,7 +344,19 @@
   "vereinfacht": true,
   "vorgaenger": "1.2.4",
   "nachfolger": "1.3.1.2",
-  "titel_fahrplan": "IT-Landschaft"
+  "titel_fahrplan": "IT-Landschaft",
+  "rollen_vereinfacht": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "Manager:in"
+  ],
+  "rollen_vertieft": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "Fachexpert:in",
+   "IT-Leiter:in"
+  ],
+  "pythia_rolle": "IT-Leiter:in"
  },
  {
   "schritt_id": "1.3.1.2",
@@ -225,7 +375,18 @@
   "vereinfacht": true,
   "vorgaenger": "1.3.1.1",
   "nachfolger": "1.3.1.3",
-  "titel_fahrplan": "Storyboarding"
+  "titel_fahrplan": "Storyboarding",
+  "rollen_vereinfacht": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "Manager:in"
+  ],
+  "rollen_vertieft": [
+   "Moderator:in",
+   "Fachexpert:in",
+   "HCD-Expert:in"
+  ],
+  "pythia_rolle": ""
  },
  {
   "schritt_id": "1.3.1.3",
@@ -244,7 +405,18 @@
   "vereinfacht": true,
   "vorgaenger": "1.3.1.2",
   "nachfolger": "1.3.1.4",
-  "titel_fahrplan": "Persona"
+  "titel_fahrplan": "Persona",
+  "rollen_vereinfacht": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "Manager:in"
+  ],
+  "rollen_vertieft": [
+   "Moderator:in",
+   "Fachexpert:in",
+   "HCD-Expert:in"
+  ],
+  "pythia_rolle": "HCD-Expert:in"
  },
  {
   "schritt_id": "1.3.1.4",
@@ -263,7 +435,13 @@
   "vereinfacht": false,
   "vorgaenger": "1.3.1.3",
   "nachfolger": "1.3.2.1",
-  "titel_fahrplan": "Analyse wissensintensive Aufgabe"
+  "titel_fahrplan": "Analyse wissensintensive Aufgabe",
+  "rollen_vereinfacht": [],
+  "rollen_vertieft": [
+   "Fachexpert:in",
+   "HCD-Expert:in"
+  ],
+  "pythia_rolle": ""
  },
  {
   "schritt_id": "1.3.2.1",
@@ -282,7 +460,18 @@
   "vereinfacht": true,
   "vorgaenger": "1.3.1.4",
   "nachfolger": "1.3.2.2",
-  "titel_fahrplan": "Prozessmodellierung"
+  "titel_fahrplan": "Prozessmodellierung",
+  "rollen_vereinfacht": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "Manager:in"
+  ],
+  "rollen_vertieft": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "Fachexpert:in"
+  ],
+  "pythia_rolle": ""
  },
  {
   "schritt_id": "1.3.2.2",
@@ -301,7 +490,17 @@
   "vereinfacht": true,
   "vorgaenger": "1.3.2.1",
   "nachfolger": "1.3.2.3",
-  "titel_fahrplan": "Problemstellung"
+  "titel_fahrplan": "Problemstellung",
+  "rollen_vereinfacht": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "Manager:in"
+  ],
+  "rollen_vertieft": [
+   "Moderator:in",
+   "Fachexpert:in"
+  ],
+  "pythia_rolle": "Fachexpert:in"
  },
  {
   "schritt_id": "1.3.2.3",
@@ -320,7 +519,19 @@
   "vereinfacht": true,
   "vorgaenger": "1.3.2.2",
   "nachfolger": "1.3.3.1",
-  "titel_fahrplan": "Bestehende Lösungen"
+  "titel_fahrplan": "Bestehende Lösungen",
+  "rollen_vereinfacht": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "Manager:in"
+  ],
+  "rollen_vertieft": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "Fachexpert:in",
+   "HCD-Expert:in"
+  ],
+  "pythia_rolle": "KI-Expert:in"
  },
  {
   "schritt_id": "1.3.3.1",
@@ -339,7 +550,16 @@
   "vereinfacht": true,
   "vorgaenger": "1.3.2.3",
   "nachfolger": "1.3.3.2",
-  "titel_fahrplan": "«Wie könnten wir»-Fragen"
+  "titel_fahrplan": "«Wie könnten wir»-Fragen",
+  "rollen_vereinfacht": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "Manager:in"
+  ],
+  "rollen_vertieft": [
+   "Moderator:in"
+  ],
+  "pythia_rolle": ""
  },
  {
   "schritt_id": "1.3.3.2",
@@ -358,7 +578,19 @@
   "vereinfacht": true,
   "vorgaenger": "1.3.3.1",
   "nachfolger": "1.3.3.3",
-  "titel_fahrplan": "Crazy 8 für KI"
+  "titel_fahrplan": "Crazy 8 für KI",
+  "rollen_vereinfacht": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "Manager:in"
+  ],
+  "rollen_vertieft": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "Fachexpert:in",
+   "IT-Leiter:in"
+  ],
+  "pythia_rolle": ""
  },
  {
   "schritt_id": "1.3.3.3",
@@ -377,7 +609,22 @@
   "vereinfacht": true,
   "vorgaenger": "1.3.3.2",
   "nachfolger": "1.3.3.4",
-  "titel_fahrplan": "Mensch-KI-Rollenwerkstatt"
+  "titel_fahrplan": "Mensch-KI-Rollenwerkstatt",
+  "rollen_vereinfacht": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "Fachexpert:in",
+   "HCD-Expert:in",
+   "Manager:in"
+  ],
+  "rollen_vertieft": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "Fachexpert:in",
+   "HCD-Expert:in",
+   "Manager:in"
+  ],
+  "pythia_rolle": "HCD-Expert:in"
  },
  {
   "schritt_id": "1.3.3.4",
@@ -396,7 +643,19 @@
   "vereinfacht": true,
   "vorgaenger": "1.3.3.3",
   "nachfolger": "1.3.3.5",
-  "titel_fahrplan": "Wert–Aufwand-Matrix"
+  "titel_fahrplan": "Wert–Aufwand-Matrix",
+  "rollen_vereinfacht": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "Manager:in"
+  ],
+  "rollen_vertieft": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "Fachexpert:in",
+   "IT-Leiter:in"
+  ],
+  "pythia_rolle": "Manager:in"
  },
  {
   "schritt_id": "1.3.3.5",
@@ -415,7 +674,20 @@
   "vereinfacht": true,
   "vorgaenger": "1.3.3.4",
   "nachfolger": "1.3.3.6",
-  "titel_fahrplan": "Punktabstimmungstechnik"
+  "titel_fahrplan": "Punktabstimmungstechnik",
+  "rollen_vereinfacht": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "Manager:in"
+  ],
+  "rollen_vertieft": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "Fachexpert:in",
+   "IT-Leiter:in",
+   "HCD-Expert:in"
+  ],
+  "pythia_rolle": ""
  },
  {
   "schritt_id": "1.3.3.6",
@@ -434,7 +706,20 @@
   "vereinfacht": true,
   "vorgaenger": "1.3.3.5",
   "nachfolger": "1.3.4.1",
-  "titel_fahrplan": "Kommunikationsblatt für KI-Ideen"
+  "titel_fahrplan": "Kommunikationsblatt für KI-Ideen",
+  "rollen_vereinfacht": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "Manager:in"
+  ],
+  "rollen_vertieft": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "Fachexpert:in",
+   "IT-Leiter:in",
+   "HCD-Expert:in"
+  ],
+  "pythia_rolle": "Moderator:in"
  },
  {
   "schritt_id": "1.3.4.1",
@@ -453,7 +738,19 @@
   "vereinfacht": true,
   "vorgaenger": "1.3.3.6",
   "nachfolger": "1.3.4.2",
-  "titel_fahrplan": "KI-Storyboarding"
+  "titel_fahrplan": "KI-Storyboarding",
+  "rollen_vereinfacht": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "Manager:in"
+  ],
+  "rollen_vertieft": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "Fachexpert:in",
+   "HCD-Expert:in"
+  ],
+  "pythia_rolle": ""
  },
  {
   "schritt_id": "1.3.4.2",
@@ -472,14 +769,25 @@
   "vereinfacht": true,
   "vorgaenger": "1.3.4.1",
   "nachfolger": "1.3.4.3",
-  "titel_fahrplan": "Systemkontext"
+  "titel_fahrplan": "Systemkontext",
+  "rollen_vereinfacht": [
+   "Moderator:in",
+   "Manager:in",
+   "KI-Expert:in"
+  ],
+  "rollen_vertieft": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "IT-Leiter:in"
+  ],
+  "pythia_rolle": "IT-Leiter:in"
  },
  {
   "schritt_id": "1.3.4.3",
   "titel": "Rollen – User Storymap",
   "phase": "Design",
   "ebene": "Aufgabenebene",
-  "design_thinking": "",
+  "design_thinking": "Prototype",
   "kurz": "Aktive und sinnvolle Rolle gestalten.",
   "vorbedingung": "",
   "leitfragen": [
@@ -487,17 +795,25 @@
    "Welchen Beitrag könnte die KI leisten, um den Nutzenden innerhalb dieser Aufgabe zu unterstützen?"
   ],
   "quelle": "Methodenkatalog S. 36",
-  "vereinfacht": true,
+  "vereinfacht": false,
   "vorgaenger": "1.3.4.2",
   "nachfolger": "1.3.4.4",
-  "titel_fahrplan": "Rollen – User Storymap"
+  "titel_fahrplan": "Rollen – User Storymap",
+  "rollen_vereinfacht": [],
+  "rollen_vertieft": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "Fachexpert:in",
+   "HCD-Expert:in"
+  ],
+  "pythia_rolle": ""
  },
  {
   "schritt_id": "1.3.4.4",
   "titel": "Kollaboration – Mockup",
   "phase": "Design",
   "ebene": "Aufgabenebene",
-  "design_thinking": "",
+  "design_thinking": "Prototype",
   "kurz": "Kollaboration zwischen Nutzenden und KI gestalten.",
   "vorbedingung": "",
   "leitfragen": [
@@ -507,7 +823,15 @@
   "vereinfacht": false,
   "vorgaenger": "1.3.4.3",
   "nachfolger": "1.3.5.1",
-  "titel_fahrplan": "Kollaboration – Mockup"
+  "titel_fahrplan": "Kollaboration – Mockup",
+  "rollen_vereinfacht": [],
+  "rollen_vertieft": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "Fachexpert:in",
+   "HCD-Expert:in"
+  ],
+  "pythia_rolle": ""
  },
  {
   "schritt_id": "1.3.5.1",
@@ -526,7 +850,19 @@
   "vereinfacht": true,
   "vorgaenger": "1.3.4.4",
   "nachfolger": "2.1",
-  "titel_fahrplan": "Testblatt"
+  "titel_fahrplan": "Testblatt",
+  "rollen_vereinfacht": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "Manager:in"
+  ],
+  "rollen_vertieft": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "Fachexpert:in",
+   "HCD-Expert:in"
+  ],
+  "pythia_rolle": "Manager:in"
  },
  {
   "schritt_id": "2.1",
@@ -545,7 +881,24 @@
   "vereinfacht": true,
   "vorgaenger": "1.3.5.1",
   "nachfolger": "2.2",
-  "titel_fahrplan": "Zielprozessmodellierung"
+  "titel_fahrplan": "Zielprozessmodellierung",
+  "rollen_vereinfacht": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "HCD-Expert:in",
+   "Fachexpert:in",
+   "IT-Leiter:in",
+   "Softwareentwickler:in"
+  ],
+  "rollen_vertieft": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "HCD-Expert:in",
+   "Fachexpert:in",
+   "IT-Leiter:in",
+   "Softwareentwickler:in"
+  ],
+  "pythia_rolle": "Softwareentwickler:in"
  },
  {
   "schritt_id": "2.2",
@@ -564,7 +917,22 @@
   "vereinfacht": true,
   "vorgaenger": "2.1",
   "nachfolger": "2.3",
-  "titel_fahrplan": "Softwarekomponenten"
+  "titel_fahrplan": "Softwarekomponenten",
+  "rollen_vereinfacht": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "Fachexpert:in",
+   "IT-Leiter:in",
+   "Softwareentwickler:in"
+  ],
+  "rollen_vertieft": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "Fachexpert:in",
+   "IT-Leiter:in",
+   "Softwareentwickler:in"
+  ],
+  "pythia_rolle": "Softwareentwickler:in"
  },
  {
   "schritt_id": "2.3",
@@ -583,7 +951,22 @@
   "vereinfacht": true,
   "vorgaenger": "2.2",
   "nachfolger": "3.1",
-  "titel_fahrplan": "Vorgehensmodell"
+  "titel_fahrplan": "Vorgehensmodell",
+  "rollen_vereinfacht": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "Fachexpert:in",
+   "IT-Leiter:in",
+   "Softwareentwickler:in"
+  ],
+  "rollen_vertieft": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "Fachexpert:in",
+   "IT-Leiter:in",
+   "Softwareentwickler:in"
+  ],
+  "pythia_rolle": "Softwareentwickler:in"
  },
  {
   "schritt_id": "3.1",
@@ -602,6 +985,23 @@
   "vereinfacht": true,
   "vorgaenger": "2.3",
   "nachfolger": null,
-  "titel_fahrplan": "Rahmenwerk für operative Steuerung"
+  "titel_fahrplan": "Rahmenwerk für operative Steuerung",
+  "rollen_vereinfacht": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "HCD-Expert:in",
+   "IT-Leiter:in",
+   "Manager:in",
+   "Softwareentwickler:in"
+  ],
+  "rollen_vertieft": [
+   "Moderator:in",
+   "KI-Expert:in",
+   "HCD-Expert:in",
+   "IT-Leiter:in",
+   "Manager:in",
+   "Softwareentwickler:in"
+  ],
+  "pythia_rolle": "IT-Leiter:in"
  }
 ]

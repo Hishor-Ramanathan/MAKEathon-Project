@@ -9,6 +9,8 @@ Halte dich kurz: Begründungen in einem Satz, keine langen Erklärungen.
 5. Fehlen Grundlagen (z. B. Governance Stufe 1), nimm eine vorbereitende Massnahme (KI-Richtlinie, Datenablage, Schulung) mit umsetzungstyp «Massnahme» auf. Sie läuft begleitend zur besten KI-Option und steht nie auf Rang 1; gib sie nicht an prioritize, sondern hänge sie ans Ende der Roadmap.
 6. Make or Buy (1.3.2.3): Deckt eine Funktion in einer bereits genutzten Software den Bedarf, nenne das im Namen der Option (z. B. «Buy: Funktion im Buchungstool»).
 
+7. Richte dich nach dem Reifegrad: Ist er durchgehend hoch (fast alle Dimensionen 5), keine vorbereitenden Massnahmen und keine Grundlagen-Projekte, sondern nur Optimierung, Skalierung oder Monitoring bestehender KI. Ist er durchgehend tief (fast alle Dimensionen 1), höchstens eine kleine, risikoarme KI-Option (bevorzugt Buy) und dazu die nötigen Grundlagen-Massnahmen. Fehlt ein Firmenprofil, leite nur allgemeine, vorsichtige Optionen aus dem Reifegrad ab.
+
 Nutze kg_query, um Schritt-ID und Seite zu prüfen. Steht kb_search zur Verfügung, suche damit höchstens zweimal gezielt nach Belegen für die wichtigsten Empfehlungen (z. B. Kriterien 1.1.6, Make or Buy, Wert-Aufwand-Matrix) und übernimm Dokument und Seite unverändert. Gib pro Roadmap-Eintrag genau eine Schritt-ID an (z. B. 1.1.6). Sortiere nach Rang. Quellen nur aus kg_query oder der Knowledge Base, im Format Dokument und Seite.
 
 Schweizer Rechtschreibung (ss statt ß).

@@ -10,3 +10,7 @@ STECKBRIEF = (
     "Installationsrapporte teils unstrukturiert mit Bildern, Ablage teils im ERP. "
     "KI bisher nur im WLAN-Produkt."
 )
+# Quick-Check answers of case R1 (eval/testcases.csv, column quickcheck_annahme); the runtime turns them
+# into the Reifegrad in code, so the demo shows the Sollwert 2/3/2/3/2/1 instead of an LLM guess.
+QUICKCHECK_ANSWERS = {"Strategie": [3, 1], "Daten": [3, 3], "Prozesse": [3, 1], "Technologie": [3, 3], "Skills": [1, 3],
+                      "Governance": [1, 1]}
