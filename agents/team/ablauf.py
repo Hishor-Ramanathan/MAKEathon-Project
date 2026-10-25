@@ -131,6 +131,18 @@ def _name(text: str) -> str:
     return " ".join(text.casefold().split())
 
 
+def _einordnung(reife_gesamt: dict) -> str:
+    """Honest first sentence at the extremes, set in code so no model can bury it (Tim, 25.10.)."""
+    gesamt = reife_gesamt["gesamt"]
+    if gesamt >= 4:
+        return (f"Laut Quick-Check ist das KMU bereits auf hohem KI-Niveau (Reifegrad {gesamt:.1f} von 5): "
+                "Grundlagen-Aufbau ist nicht nötig, sinnvoll sind nur noch gezielte Optimierung, Skalierung und Monitoring. ")
+    if gesamt < 1.5:
+        return (f"Laut Quick-Check steht das KMU bei KI ganz am Anfang (Reifegrad {gesamt:.1f} von 5): "
+                "Zuerst braucht es Grundlagen bei Daten, Regeln und Kompetenzen, bevor sich grössere KI-Projekte lohnen. ")
+    return ""
+
+
 def _ohne_doppel(texte: list[str]) -> list[str]:
     return list(dict.fromkeys(t.strip() for t in texte if t and t.strip()))
 
@@ -245,7 +257,7 @@ class PythiaTeam:
             Synthese)
 
         out = PythiaOutput(
-            ergebnis=synthese.ergebnis, begruendung=synthese.begruendung, quellen=optionen.quellen,
+            ergebnis=_einordnung(reife_gesamt) + synthese.ergebnis, begruendung=synthese.begruendung, quellen=optionen.quellen,
             confidence=synthese.confidence, reifegrad=reifegrad, roadmap=roadmap, business_case=bc,
             naechste_schritte=synthese.naechste_schritte,
             offene_fragen=_ohne_doppel(synthese.offene_fragen)[:5],
