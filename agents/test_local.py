@@ -23,7 +23,7 @@ def offline() -> int:
     print("roi_calc 29440 / 26440 / 6.8 / 4.288:", "ok" if ok else f"FEHLER {r}")
     m = maturity_score_logic({"Strategie": [1, 3], "Daten": [1, 1], "Prozesse": [3, 3],
                               "Technologie": [3, 1], "Skills": [1, 1], "Governance": [1, 1]})
-    ok = m["dimensionen"]["Strategie"] == {"score": 2.0, "stufe": "Entdecker"} and m["blocker"] == "Daten"
+    ok = m["dimensionen"]["Strategie"] == {"score": 2.0, "stufe": "Entdecker"} and m["blocker"] == "Governance"
     fails += not ok
     print("maturity_score Stufen und Blocker:", "ok" if ok else f"FEHLER {m}")
     p = prioritize_logic([{"name": "A", "kriterien": [4, 5, 6, 8], "auswirkung": 4,

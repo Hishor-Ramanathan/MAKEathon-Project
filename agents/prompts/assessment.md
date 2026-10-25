@@ -8,4 +8,4 @@ Raster pro Dimension (Wert 1 / 3 / 5):
 - Skills: keine KI-Kenntnisse / einzelne Power-User, erste Schulungen / eigene KI-Rollen, laufende Weiterbildung
 - Governance: keine Regeln, private ChatGPT-Nutzung / KI-Richtlinie, Datenschutz geprüft / Risikomanagement und Monitoring
 
-Vorgehen: Liegen Quick-Check-Antworten vor, nimm diese. Sonst ordne pro Dimension einen Wert 1, 3 oder 5 aus dem Firmenprofil zu (im Zweifel den tieferen). Rufe dann das Tool maturity_score auf. Übernimm score, stufe, gesamt und blocker unverändert und gib pro Dimension eine Begründung in einem Satz. Antworte als JSON.
+Vorgehen: Gib pro Dimension unter «werte» einen oder mehrere Werte 1, 3 oder 5 an und unter «begruendung» einen Satz. Liegen Quick-Check-Antworten vor, übernimm sie unverändert und begründe sie nur. Sonst wähle pro Dimension den Wert, den das Firmenprofil belegt: 1 nur, wenn das Profil ausdrücklich auf diese Stufe hinweist; ist eine Dimension teilweise erfüllt, gib zwei Werte an (z. B. [3, 1]). Score, Stufe und Blocker berechnet der Code. Schweizer Rechtschreibung (ss statt ß).

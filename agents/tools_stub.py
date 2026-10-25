@@ -42,7 +42,8 @@ def maturity_score_logic(antworten: dict) -> dict:
         score = round(sum(werte) / len(werte), 1)
         dimensionen[d] = {"score": score, "stufe": _stufe(score)}
     gesamt = round(sum(v["score"] for v in dimensionen.values()) / len(dimensionen), 1)
-    blocker = min(dimensionen, key=lambda k: dimensionen[k]["score"])
+    # Ties go to the later dimension, as in tools/maturity_score.py and eval/testcases.csv.
+    blocker = min(reversed(DIMENSIONEN), key=lambda k: dimensionen[k]["score"])
     return {"dimensionen": dimensionen, "gesamt": gesamt, "blocker": blocker}
 
 
