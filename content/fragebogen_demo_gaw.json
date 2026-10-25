@@ -1,0 +1,18 @@
+{
+  "quelle": "Demo-Fall GA Weissenstein GmbH: nur Angaben aus app/demo_case.py::STECKBRIEF und eval/testcases.csv (R1, Steckbrief). Inputs ohne belegte Angabe bleiben leer.",
+  "antworten": {
+    "Unternehmensinformationen": "GA Weissenstein GmbH (GAW), Solothurn. Regionaler Kabelnetzbetreiber, ca. 45 Mitarbeitende, im Besitz der Gemeinden.",
+    "Unternehmensstrategie, Vision und Mission": "Differenzierung als lokale Marke; verkauft Produkte von Quickline, eigener Spielraum begrenzt.",
+    "Informationen zum aktuellen KI-Einsatz": "KI bisher nur im WLAN-Produkt (Plume).",
+    "Bestehende Herausforderungen und Ziele": "Anspruchsvolle Kundschaft im Kundenservice, preissensible junge Zielgruppe, Differenzierung als lokale Marke.",
+    "Digitalisierungsgrad": "Kundenservice über Telefon (Audiodateien gespeichert), Mail, Website-FAQ und lokale Shops. Installationsrapporte teils unstrukturiert mit Bildern, Ablage teils im ERP.",
+    "Übersicht bestehender Produkte und Services": "Internet, digitales TV, Mobilfunk und Festnetz über Glasfaser (Produkte von Quickline).",
+    "Markt- und Wettbewerbsinformationen": "Versorgt 32 Gemeinden in SO und BE; preissensible junge Zielgruppe.",
+    "Erste Herausforderungen und Pain Points": "Anspruchsvolle Kundschaft im Kundenservice; Installationsrapporte teils unstrukturiert.",
+    "Wissen über verfügbare Daten und Systeme": "Gespeicherte Audiodateien aus dem Telefon-Kundenservice, Mails, Website-FAQ, Installationsrapporte mit Bildern, ERP.",
+    "Übersicht bestehender Prozesse": "Kundenservice (Telefon, Mail, Website-FAQ, lokale Shops), Installation mit Rapporten, Marketing (Briefings an Agentur, Social Media intern).",
+    "Bestehende Systemlandschaft": "ERP (Ablage der Installationsrapporte teils dort), Telefonie mit gespeicherten Audiodateien, Mail, Website mit FAQ.",
+    "Datenquellen": "Audiodateien Kundenservice, Mails, Website-FAQ, Installationsrapporte mit Bildern, ERP.",
+    "Bekannte Probleme und Herausforderungen": "Anspruchsvolle Kundschaft im Kundenservice; Rapporte teils unstrukturiert, Ablage nur teils im ERP."
+  }
+}

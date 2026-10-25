@@ -6,9 +6,11 @@ from pathlib import Path
 import streamlit as st
 
 import style
+from demo_case import QUICKCHECK_ANSWERS, STECKBRIEF
 from session import CONVERSATION, START, go_to
 
 QUICKCHECK_PATH = Path(__file__).resolve().parent.parent / "content" / "quickcheck.json"
+DEMO_LABEL = "Demo: GA Weissenstein ausfüllen"
 
 
 @dataclass(frozen=True)
@@ -67,6 +69,7 @@ def render_quickcheck_page(questions: list[Question]) -> None:
     dimension_questions = [question for question in questions if question.dimension == dimension]
 
     st.title("Quick-Check", anchor=False)
+    st.button(DEMO_LABEL, on_click=_fill_demo, args=(questions,))
     st.markdown(style.step_segments(dimensions, step)
                 + f'<p class="fhnw-progress-text">{progress_label(step, len(dimensions))}</p>', unsafe_allow_html=True)
     st.subheader(dimension, anchor=False)
@@ -108,6 +111,19 @@ def _step_forward() -> None:
 
 def _finish() -> None:
     go_to(CONVERSATION)
+
+
+def _fill_demo(questions: list[Question]) -> None:
+    """Answers every question as case R1 (GA Weissenstein) and shows the last dimension; «Auswertung starten»
+    then sends the GAW Steckbrief with these answers, so the result shows the Sollwert 2,2."""
+    st.session_state.answers = answers_from_payload(questions, QUICKCHECK_ANSWERS)
+    for question in questions:
+        chosen = next(option for option in question.antworten if option.wert == st.session_state.answers[question.id])
+        st.session_state[f"quickcheck_{question.id}"] = chosen.text
+    st.session_state.quickcheck_step = len(dimensions_in_order(questions)) - 1
+    st.session_state.messages = []
+    st.session_state.result = None
+    st.session_state.pending_prompt = STECKBRIEF
 
 
 def _question(path: Path, position: int, item: dict) -> Question:

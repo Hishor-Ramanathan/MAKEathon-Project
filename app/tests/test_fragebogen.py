@@ -1,4 +1,5 @@
-"""Methoden-Fragebogen: data loading, question order and the wizard in demo mode (AppTest, no AWS)."""
+"""Methoden-Fragebogen (vertiefte Variante): data, question order, the map page and the questions in demo mode
+(AppTest, no AWS). AppTest cannot click inside the map component, so tests open a station through the session."""
 import json
 
 import pytest
@@ -6,8 +7,18 @@ from streamlit.testing.v1 import AppTest
 
 import answer_store
 import fragebogen
-from fahrplan import IN_DEPTH, SIMPLIFIED
-from fragebogen import in_depth_only_ids, input_key, load_method_steps, questions_for, steckbrief
+from fragebogen import (
+    QUESTION,
+    SUMMARY,
+    demo_answers,
+    first_question_of,
+    input_key,
+    load_method_steps,
+    missing_required,
+    questions_for,
+    required_keys,
+    steckbrief,
+)
 
 APP = "../app.py"
 TIMEOUT_S = 30
@@ -18,28 +29,38 @@ def steps():
     return load_method_steps()
 
 
+@pytest.fixture(scope="module")
+def questions(steps):
+    return questions_for(steps, required_keys(steps))
+
+
+OPTIONAL = 4  # 1.1.1 «Desk Research über das Unternehmen», the first question that may stay empty
+
+
 def test_catalogue_has_all_32_steps_in_fahrplan_order(steps):
     assert len(steps) == 32
     assert [steps[0].schritt_id, steps[-1].schritt_id] == ["1.1.1", "3.1"]
     assert steps[-1].group == "Run" and steps[0].group == "Unternehmensebene"
+    titles = {step.schritt_id: step.titel_fahrplan for step in steps}
+    assert titles["1.1.5"] == "Identifizierung von KI-Anwendungsoptionen"  # the Fahrplan name, not the onepager's
 
 
-def test_simplified_variant_leaves_out_the_in_depth_steps(steps):
-    in_depth_only = in_depth_only_ids(steps)
-    assert {"1.3.1.4", "1.3.4.3", "1.3.4.4"} <= in_depth_only
-    simplified = {question.step.schritt_id for question in questions_for(steps, SIMPLIFIED, in_depth_only)}
-    in_depth = {question.step.schritt_id for question in questions_for(steps, IN_DEPTH, in_depth_only)}
-    assert not simplified & in_depth_only
-    assert in_depth_only <= in_depth
-
-
-def test_a_repeated_input_is_asked_once_at_its_first_step(steps):
-    questions = questions_for(steps, IN_DEPTH, set())
+def test_a_repeated_input_is_asked_once_at_its_first_step(questions):
     keys = [question.key for question in questions]
     assert len(keys) == len(set(keys)) == 114
-    strategy = next(question for question in questions if question.key == input_key("Unternehmensstrategie, "
-                                                                                     "Vision und Mission"))
+    strategy = next(question for question in questions
+                    if question.key == input_key("Unternehmensstrategie, Vision und Mission"))
     assert strategy.step.schritt_id == "1.1.1"
+
+
+def test_every_station_opens_one_of_its_own_inputs(steps, questions):
+    for step in steps:
+        assert questions[first_question_of(questions, step)].key in {input_key(text) for text in step.inputs}
+
+
+def test_a_station_opens_its_own_question_before_one_asked_earlier(steps, questions):
+    portfolio = next(step for step in steps if step.schritt_id == "1.1.2")  # also lists 1.1.1's «Strategie»
+    assert questions[first_question_of(questions, portfolio)].text == "Business Model Canvas"
 
 
 def test_broken_step_names_its_position(tmp_path):
@@ -49,10 +70,27 @@ def test_broken_step_names_its_position(tmp_path):
         load_method_steps(path)
 
 
-def test_steckbrief_lists_only_answered_inputs_under_their_step(steps):
-    questions = questions_for(steps, SIMPLIFIED, set())
+def test_demo_answers_only_match_known_inputs(questions):
+    answers = demo_answers(questions)
+    assert answers[input_key("Informationen zum aktuellen KI-Einsatz")] == "KI bisher nur im WLAN-Produkt (Plume)."
+    assert len(answers) < len(questions)  # the demo leaves what GAW's Steckbrief does not say empty
+
+
+def test_only_what_every_company_has_is_required(questions):
+    required = [question.text for question in questions if question.pflicht]
+    assert required == ["Unternehmensinformationen", "Informationen zum aktuellen KI-Einsatz",
+                        "Bestehende Herausforderungen und Ziele", "Übersicht bestehender Produkte und Services",
+                        "Übersicht bestehender Prozesse", "Bestehende Systemlandschaft"]
+    assert not questions[OPTIONAL].pflicht
+
+
+def test_the_demo_answers_every_required_question(questions):
+    assert missing_required(questions, demo_answers(questions)) == []
+
+
+def test_steckbrief_lists_only_answered_inputs_under_their_step(questions):
     answers = {questions[0].key: "Bergbahn, 40 Mitarbeitende", questions[-1].key: "CHF 20'000 pro Jahr"}
-    text = steckbrief(questions, answers, SIMPLIFIED)
+    text = steckbrief(questions, answers)
     assert "1.1.1 Situation und Erwartung\n- Unternehmensinformationen: Bergbahn, 40 Mitarbeitende" in text
     assert text.rstrip().endswith("CHF 20'000 pro Jahr")
     assert questions[1].text not in text
@@ -70,7 +108,7 @@ def local_store(monkeypatch, tmp_path):
 def survey(monkeypatch) -> AppTest:
     monkeypatch.setenv("PYTHIA_USE_MOCK", "1")
     app = AppTest.from_file(APP, default_timeout=TIMEOUT_S).run()
-    return click(app, "Methoden-Fragebogen starten")
+    return click(app, "Vertiefte Variante starten")
 
 
 def click(app: AppTest, label: str) -> AppTest:
@@ -78,53 +116,96 @@ def click(app: AppTest, label: str) -> AppTest:
     return app.run()
 
 
-def test_survey_asks_one_question_and_lets_it_stay_empty(survey):
+def open_question(app: AppTest, index: int) -> AppTest:
+    """What a click on a station does: show that question."""
+    app.session_state.fragebogen_index = index
+    app.session_state.fragebogen_view = QUESTION
+    return app.run()
+
+
+def test_in_depth_variant_opens_on_the_map(survey):
     assert not survey.exception
-    assert survey.title[0].value == "Methoden-Fragebogen"
-    assert len(survey.text_area) == 1
-    assert survey.text_area[0].label == "Unternehmensinformationen"
+    assert survey.title[0].value == "Vertiefte Variante"
+    assert not survey.text_area
+    assert {fragebogen.DEMO_LABEL, "Übersicht und an Pythia übergeben"} <= {button.label for button in survey.button}
+
+
+def test_the_map_leads_back_to_the_start_page(survey):
+    survey = click(survey, "Zur Startseite")
+    assert survey.title[0].value == "Ihr Navi für die KI-Einführung"
+
+
+def test_an_optional_question_may_stay_empty(survey):
+    survey = open_question(survey, OPTIONAL)
+    assert survey.text_area[0].label == "Desk Research über das Unternehmen"
     survey = click(survey, "Weiter")
-    assert survey.text_area[0].label == "Unternehmensstrategie, Vision und Mission"
+    assert survey.text_area[0].label == "Digitalisierungsgrad"
     assert survey.session_state.fragebogen_answers == {}
 
 
-def test_answers_survive_going_back(survey):
+def test_a_required_question_cannot_stay_empty(survey):
+    survey = open_question(survey, 0)
+    assert survey.text_area[0].label == "Unternehmensinformationen (Pflicht)"
+    assert next(button for button in survey.button if button.label == "Überspringen").disabled
+    survey = click(survey, "Weiter")
+    assert survey.text_area[0].label == "Unternehmensinformationen (Pflicht)"
+    assert survey.error[0].value == fragebogen.REQUIRED_ERROR
     survey.text_area[0].input("Bergbahn mit Hotel")
     survey = click(survey, "Weiter")
-    survey = click(survey, "Zurück")
+    assert survey.text_area[0].label == "Unternehmensstrategie, Vision und Mission"
+    assert not survey.error
+
+
+def test_reset_asks_first_then_empties_every_answer(survey):
+    survey = click(survey, fragebogen.DEMO_LABEL)
+    survey = click(survey, fragebogen.RESET_LABEL)
+    assert survey.session_state.fragebogen_answers  # only the dialog opened, nothing is deleted yet
+    assert "Ja, alles löschen" in [button.label for button in survey.button]
+    survey = click(survey, "Ja, alles löschen")
+    assert survey.session_state.fragebogen_answers == {}
+    assert answer_store.load_progress(survey.session_state.fragebogen_fall_id)["answers"] == {}
+
+
+def test_answers_survive_going_back_and_to_the_map(survey):
+    survey = open_question(survey, 0)
+    survey.text_area[0].input("Bergbahn mit Hotel")
+    survey = click(survey, "Weiter")
+    survey = click(survey, "Zur Karte")
+    assert not survey.text_area
+    survey = open_question(survey, 0)
     assert survey.text_area[0].value == "Bergbahn mit Hotel"
+    assert any("Bergbahn mit Hotel" in item.value for item in survey.markdown)  # the step's answer list
 
 
-def test_summary_hands_the_answers_to_pythia(survey):
+def test_demo_fills_the_gaw_answers(survey):
+    survey = click(survey, fragebogen.DEMO_LABEL)
+    answers = survey.session_state.fragebogen_answers
+    assert answers[input_key("Informationen zum aktuellen KI-Einsatz")] == "KI bisher nur im WLAN-Produkt (Plume)."
+    survey = open_question(survey, 0)
+    assert survey.text_area[0].value.startswith("GA Weissenstein GmbH")
+
+
+def test_summary_waits_for_the_required_answers_then_hands_over(survey):
+    survey = open_question(survey, 0)
     survey.text_area[0].input("Bergbahn mit Hotel")
     survey = click(survey, "Weiter")
-    survey.session_state.fragebogen_index = 10_000  # jump to the summary
-    survey = survey.run()
+    survey = click(survey, "Zur Karte")
+    survey = click(survey, "Übersicht und an Pythia übergeben")
+    assert survey.session_state.fragebogen_view == SUMMARY
     assert any(item.value.startswith("1 von") for item in survey.markdown)
+    assert next(button for button in survey.button if button.label == "An Pythia übergeben").disabled
+    assert survey.warning[0].value.startswith("Bevor Pythia übernimmt, fehlen noch 5 Pflichtfragen")
+
+    survey = click(survey, "Zur Karte")
+    survey = click(survey, fragebogen.DEMO_LABEL)
+    survey = click(survey, "Übersicht und an Pythia übergeben")
     survey = click(survey, "An Pythia übergeben")
     assert not survey.exception
-    first_message = survey.session_state.messages[0]["content"]
-    assert "Unternehmensinformationen: Bergbahn mit Hotel" in first_message
+    assert "Unternehmensinformationen: GA Weissenstein GmbH" in survey.session_state.messages[0]["content"]
 
 
-def test_roadmap_jumps_back_to_a_step_and_shows_its_answers(survey):
-    survey.text_area[0].input("Bergbahn mit Hotel")
-    survey = click(survey, "Weiter")
-    survey.button_group[1].set_value("1.1.2").run()  # second picker: steps of the shown group
-    assert survey.subheader[0].value == "1.1.2 Portfolio-Matrix"
-    survey.button_group[1].set_value("1.1.1").run()
-    assert survey.text_area[0].value == "Bergbahn mit Hotel"
-    assert any("Bergbahn mit Hotel" in item.value for item in survey.markdown)
-
-
-def test_roadmap_jumps_to_a_group_and_keeps_the_typed_answer(survey):
-    survey.text_area[0].input("Bergbahn mit Hotel")
-    survey.button_group[0].set_value("Build").run()
-    assert survey.subheader[0].value == "2.1 Zielprozessmodellierung"
-    assert survey.session_state.fragebogen_answers  # the answer typed before the jump is saved
-
-
-def test_progress_is_saved_and_a_reload_with_the_link_reopens_it(survey, monkeypatch):
+def test_progress_is_saved_and_a_reload_with_the_link_reopens_it(survey):
+    survey = open_question(survey, 0)
     survey.text_area[0].input("Bergbahn mit Hotel")
     survey = click(survey, "Weiter")
     fall_id = survey.session_state.fragebogen_fall_id
@@ -133,7 +214,7 @@ def test_progress_is_saved_and_a_reload_with_the_link_reopens_it(survey, monkeyp
     reloaded = AppTest.from_file(APP, default_timeout=TIMEOUT_S)
     reloaded.query_params["fall"] = fall_id
     reloaded.run()
-    assert reloaded.title[0].value == "Methoden-Fragebogen"
+    assert reloaded.title[0].value == "Vertiefte Variante"
     assert reloaded.text_area[0].label == "Unternehmensstrategie, Vision und Mission"
     reloaded = click(reloaded, "Zurück")
     assert reloaded.text_area[0].value == "Bergbahn mit Hotel"
@@ -159,7 +240,7 @@ class FakeDynamo:
 
 def test_dynamo_store_round_trips_the_progress_as_json():
     store = answer_store.DynamoAnswerStore("pythia-fragebogen", client=FakeDynamo())
-    progress = {"answers": {"unternehmensinformationen": "Bergbahn, «Hotel»"}, "index": 3, "variant": IN_DEPTH}
+    progress = {"answers": {"unternehmensinformationen": "Bergbahn, «Hotel»"}, "index": 3, "view": QUESTION}
     store.save("a" * 32, progress)
     assert store.load("a" * 32) == progress
     assert store.load("b" * 32) is None
@@ -169,7 +250,8 @@ def test_a_failing_store_keeps_the_survey_going(survey, monkeypatch):
     def broken(*_args):
         raise OSError("disk full")
     monkeypatch.setattr(answer_store.FileAnswerStore, "save", broken)
+    survey = open_question(survey, OPTIONAL)
     survey = click(survey, "Weiter")
     assert not survey.exception
-    assert survey.text_area[0].label == "Unternehmensstrategie, Vision und Mission"
+    assert survey.text_area[0].label == "Digitalisierungsgrad"
     assert survey.caption[0].value == fragebogen.UNSAVED_NOTE

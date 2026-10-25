@@ -8,11 +8,9 @@ from dotenv import load_dotenv
 
 import style
 from conversation import render_conversation_page
-from demo_case import QUICKCHECK_ANSWERS, STECKBRIEF
-from fragebogen import render_fragebogen_page, restore_fall
+from fragebogen import MAP, render_fragebogen_page, restore_fall
 from quickcheck import (
     Question,
-    answers_from_payload,
     dimensions_in_order,
     load_questions,
     render_quickcheck_page,
@@ -81,19 +79,18 @@ def render_start_page(questions: list[Question]) -> None:
     badges = "".join(style.badge(benefit, "check") for benefit in BENEFITS)
     st.markdown(f'<p class="fhnw-lead">{escape(LEAD)}</p><div class="fhnw-badges">{badges}</div>',
                 unsafe_allow_html=True)
-    render_entry_paths(questions)
-    st.caption("Quick-Check ohne Login, kein Formular vor dem Ergebnis. Für den Methoden-Fragebogen melden Sie "
+    render_entry_paths()
+    st.caption("Quick-Check ohne Login, kein Formular vor dem Ergebnis. Für die vertiefte Variante melden Sie "
                "Ihre Firma an, damit Ihre Angaben gespeichert bleiben.")
     st.markdown(style.eyebrow("So geht's") + _steps_grid() + style.eyebrow("Sechs Dimensionen")
                 + _dimensions_grid(questions), unsafe_allow_html=True)
 
 
-def render_entry_paths(questions: list[Question]) -> None:
+def render_entry_paths() -> None:
     """The ways into a consultation; voice input or a document upload would join here later (prompt 3.2)."""
-    start_column, survey_column, demo_column, _ = st.columns([1.1, 1.4, 1.4, 0.6])
+    start_column, in_depth_column, _ = st.columns([1.1, 1.3, 1.6])
     start_column.button("Quick-Check starten", type="primary", on_click=go_to, args=(QUICKCHECK,), width="stretch")
-    survey_column.button("Methoden-Fragebogen starten", on_click=go_to, args=(FRAGEBOGEN,), width="stretch")
-    demo_column.button("Beispiel GA Weissenstein laden", on_click=_load_demo_case, args=(questions,), width="stretch")
+    in_depth_column.button("Vertiefte Variante starten", on_click=_start_in_depth, width="stretch")
 
 
 def _steps_grid() -> str:
@@ -116,14 +113,10 @@ def _dimensions_grid(questions: list[Question]) -> str:
     return f'<div class="fhnw-grid">{cards}</div>'
 
 
-def _load_demo_case(questions: list[Question]) -> None:
-    """Fills the Quick-Check with GAW's answers and puts the Steckbrief into the chat; the conversation page
-    sends both right away."""
-    st.session_state.answers = answers_from_payload(questions, QUICKCHECK_ANSWERS)
-    st.session_state.messages = []
-    st.session_state.result = None
-    st.session_state.pending_prompt = STECKBRIEF
-    go_to(CONVERSATION)
+def _start_in_depth() -> None:
+    """The Methoden-Fragebogen opens on its Fahrplan map."""
+    st.session_state.fragebogen_view = MAP
+    go_to(FRAGEBOGEN)
 
 
 main()

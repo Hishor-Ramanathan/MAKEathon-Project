@@ -1,0 +1,11 @@
+{
+  "regel": "Pflicht ist nur, was jedes KMU allein dadurch hat, dass es existiert: ohne Workshop, ohne Vorarbeit aus einem früheren Methodenschritt, ohne Fachwissen zu KI. Alles andere darf leer bleiben.",
+  "pflicht": {
+    "Unternehmensinformationen": "Name, Branche, Sitz und Grösse kennt jedes Unternehmen.",
+    "Bestehende Herausforderungen und Ziele": "Jedes KMU weiss, wo heute der Schuh drückt; ohne diese Angabe hat Pythia keinen Ansatzpunkt.",
+    "Informationen zum aktuellen KI-Einsatz": "Lässt sich immer beantworten, auch mit «bisher keiner».",
+    "Übersicht bestehender Produkte und Services": "Was es verkauft oder leistet, weiss jedes Unternehmen.",
+    "Übersicht bestehender Prozesse": "Die wichtigsten Abläufe (z. B. Verkauf, Service, Buchhaltung) kann jedes KMU aufzählen.",
+    "Bestehende Systemlandschaft": "Jedes KMU arbeitet mit irgendeiner Software (Mail, Buchhaltung, ERP, Excel); die Liste braucht kein IT-Wissen."
+  }
+}
