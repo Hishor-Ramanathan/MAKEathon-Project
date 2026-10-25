@@ -65,6 +65,20 @@ def test_quickcheck_walks_through_six_dimensions_to_the_conversation(app):
     assert app.session_state.result and app.chat_input  # the chat stays for follow-up questions
 
 
+def test_quickcheck_leads_back_to_the_start_page_and_keeps_the_answers(app):
+    click(app, "Quick-Check starten")
+    for radio in app.radio:
+        radio.set_value(radio.options[1])
+    app.run()
+    click(app, "Weiter")
+    click(app, "Zur Startseite")
+    assert not app.exception
+    assert app.title[0].value == "Ihr Navi für die KI-Einführung"
+    assert len(app.session_state.answers) == 2
+    click(app, "Quick-Check starten")
+    assert any("Dimension 2 von 6" in markdown.value for markdown in app.markdown)
+
+
 def test_next_is_disabled_until_the_dimension_is_answered(app):
     click(app, "Quick-Check starten")
     assert next(button for button in app.button if button.label == "Weiter").disabled

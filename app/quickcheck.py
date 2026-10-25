@@ -84,6 +84,8 @@ def render_quickcheck_page(questions: list[Question]) -> None:
     dimension_questions = [question for question in questions if question.dimension == dimension]
 
     st.title("Quick-Check", anchor=False)
+    # Back to the start page at any step; the answers stay in the session, so the check resumes where it was.
+    st.button("Zur Startseite", on_click=go_to, args=(START,), key="quickcheck_home")
     st.button(DEMO_LABEL, on_click=_fill_demo, args=(questions,))
     st.markdown(style.step_segments(dimensions, step)
                 + f'<p class="fhnw-progress-text">{progress_label(step, len(dimensions))}</p>', unsafe_allow_html=True)
