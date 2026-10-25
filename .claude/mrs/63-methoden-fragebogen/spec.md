@@ -82,3 +82,18 @@ summary), `fragebogen_answers` (key -> text), `fragebogen_variant`.
   empty. Rejected: invented answers for all 114 inputs.
 - The simplified-variant branch on the right of the catalogue's overview is left out: the Quick-Check is
   the short path now.
+
+## Pflichtfragen and reset (25.10., Jessey's review of PR #74)
+
+- **Pflicht only for what every company has** (`content/fragebogen_pflicht.json`, one reason per input):
+  Unternehmensinformationen, Informationen zum aktuellen KI-Einsatz («bisher keiner» counts),
+  Bestehende Herausforderungen und Ziele, Übersicht bestehender Produkte und Services, Übersicht
+  bestehender Prozesse, Bestehende Systemlandschaft. Rejected as Pflicht: strategy/vision (many SMEs have
+  none written down), market data, budget, and every input that is the output of an earlier method step.
+- A Pflicht question shows «(Pflicht)», «Überspringen» is disabled, «Weiter» with an empty field keeps the
+  question and shows a hint. «Zurück» and «Zur Karte» stay open, so the map remains free to navigate; the
+  summary lists the missing Pflicht answers and «An Pythia übergeben» waits for them. Rejected: a disabled
+  «Weiter» (a text area only commits on blur, so the button would stay grey while the user types).
+- **«Von vorne beginnen»** on the map opens an `st.dialog` («Alle Angaben löschen?») with «Abbrechen» and
+  «Ja, alles löschen»; only the confirmation empties the answers, in the session and in the store.
+  The FHNW button rules in `fhnw.css` also name `[role="dialog"]`, because the dialog renders outside `.stApp`.

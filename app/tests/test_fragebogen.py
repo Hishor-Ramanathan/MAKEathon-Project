@@ -14,7 +14,9 @@ from fragebogen import (
     first_question_of,
     input_key,
     load_method_steps,
+    missing_required,
     questions_for,
+    required_keys,
     steckbrief,
 )
 
@@ -29,7 +31,10 @@ def steps():
 
 @pytest.fixture(scope="module")
 def questions(steps):
-    return questions_for(steps)
+    return questions_for(steps, required_keys(steps))
+
+
+OPTIONAL = 4  # 1.1.1 «Desk Research über das Unternehmen», the first question that may stay empty
 
 
 def test_catalogue_has_all_32_steps_in_fahrplan_order(steps):
@@ -69,6 +74,18 @@ def test_demo_answers_only_match_known_inputs(questions):
     answers = demo_answers(questions)
     assert answers[input_key("Informationen zum aktuellen KI-Einsatz")] == "KI bisher nur im WLAN-Produkt (Plume)."
     assert len(answers) < len(questions)  # the demo leaves what GAW's Steckbrief does not say empty
+
+
+def test_only_what_every_company_has_is_required(questions):
+    required = [question.text for question in questions if question.pflicht]
+    assert required == ["Unternehmensinformationen", "Informationen zum aktuellen KI-Einsatz",
+                        "Bestehende Herausforderungen und Ziele", "Übersicht bestehender Produkte und Services",
+                        "Übersicht bestehender Prozesse", "Bestehende Systemlandschaft"]
+    assert not questions[OPTIONAL].pflicht
+
+
+def test_the_demo_answers_every_required_question(questions):
+    assert missing_required(questions, demo_answers(questions)) == []
 
 
 def test_steckbrief_lists_only_answered_inputs_under_their_step(questions):
@@ -113,12 +130,35 @@ def test_in_depth_variant_opens_on_the_map(survey):
     assert {fragebogen.DEMO_LABEL, "Übersicht und an Pythia übergeben"} <= {button.label for button in survey.button}
 
 
-def test_a_question_may_stay_empty(survey):
+def test_an_optional_question_may_stay_empty(survey):
+    survey = open_question(survey, OPTIONAL)
+    assert survey.text_area[0].label == "Desk Research über das Unternehmen"
+    survey = click(survey, "Weiter")
+    assert survey.text_area[0].label == "Digitalisierungsgrad"
+    assert survey.session_state.fragebogen_answers == {}
+
+
+def test_a_required_question_cannot_stay_empty(survey):
     survey = open_question(survey, 0)
-    assert survey.text_area[0].label == "Unternehmensinformationen"
+    assert survey.text_area[0].label == "Unternehmensinformationen (Pflicht)"
+    assert next(button for button in survey.button if button.label == "Überspringen").disabled
+    survey = click(survey, "Weiter")
+    assert survey.text_area[0].label == "Unternehmensinformationen (Pflicht)"
+    assert survey.error[0].value == fragebogen.REQUIRED_ERROR
+    survey.text_area[0].input("Bergbahn mit Hotel")
     survey = click(survey, "Weiter")
     assert survey.text_area[0].label == "Unternehmensstrategie, Vision und Mission"
+    assert not survey.error
+
+
+def test_reset_asks_first_then_empties_every_answer(survey):
+    survey = click(survey, fragebogen.DEMO_LABEL)
+    survey = click(survey, fragebogen.RESET_LABEL)
+    assert survey.session_state.fragebogen_answers  # only the dialog opened, nothing is deleted yet
+    assert "Ja, alles löschen" in [button.label for button in survey.button]
+    survey = click(survey, "Ja, alles löschen")
     assert survey.session_state.fragebogen_answers == {}
+    assert answer_store.load_progress(survey.session_state.fragebogen_fall_id)["answers"] == {}
 
 
 def test_answers_survive_going_back_and_to_the_map(survey):
@@ -140,7 +180,7 @@ def test_demo_fills_the_gaw_answers(survey):
     assert survey.text_area[0].value.startswith("GA Weissenstein GmbH")
 
 
-def test_summary_hands_the_answers_to_pythia(survey):
+def test_summary_waits_for_the_required_answers_then_hands_over(survey):
     survey = open_question(survey, 0)
     survey.text_area[0].input("Bergbahn mit Hotel")
     survey = click(survey, "Weiter")
@@ -148,9 +188,15 @@ def test_summary_hands_the_answers_to_pythia(survey):
     survey = click(survey, "Übersicht und an Pythia übergeben")
     assert survey.session_state.fragebogen_view == SUMMARY
     assert any(item.value.startswith("1 von") for item in survey.markdown)
+    assert next(button for button in survey.button if button.label == "An Pythia übergeben").disabled
+    assert survey.warning[0].value.startswith("Bevor Pythia übernimmt, fehlen noch 5 Pflichtfragen")
+
+    survey = click(survey, "Zur Karte")
+    survey = click(survey, fragebogen.DEMO_LABEL)
+    survey = click(survey, "Übersicht und an Pythia übergeben")
     survey = click(survey, "An Pythia übergeben")
     assert not survey.exception
-    assert "Unternehmensinformationen: Bergbahn mit Hotel" in survey.session_state.messages[0]["content"]
+    assert "Unternehmensinformationen: GA Weissenstein GmbH" in survey.session_state.messages[0]["content"]
 
 
 def test_progress_is_saved_and_a_reload_with_the_link_reopens_it(survey):
@@ -199,8 +245,8 @@ def test_a_failing_store_keeps_the_survey_going(survey, monkeypatch):
     def broken(*_args):
         raise OSError("disk full")
     monkeypatch.setattr(answer_store.FileAnswerStore, "save", broken)
-    survey = open_question(survey, 0)
+    survey = open_question(survey, OPTIONAL)
     survey = click(survey, "Weiter")
     assert not survey.exception
-    assert survey.text_area[0].label == "Unternehmensstrategie, Vision und Mission"
+    assert survey.text_area[0].label == "Digitalisierungsgrad"
     assert survey.caption[0].value == fragebogen.UNSAVED_NOTE

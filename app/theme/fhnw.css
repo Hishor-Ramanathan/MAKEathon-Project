@@ -79,27 +79,34 @@
 .stApp .fhnw-tools-footer a:hover { text-decoration: underline; }
 .stApp .fhnw-tools-footer__sep { display: inline-block; margin: 0 0.75rem; }
 
-/* ---- komponenten-button--*: square, 700, no shadow ----------------------------------------- */
-.stApp [data-testid^="stBaseButton-"] {
+/* ---- komponenten-button--*: square, 700, no shadow -----------------------------------------
+   st.dialog renders in a portal outside .stApp, so each rule names [role="dialog"] too. */
+.stApp [data-testid^="stBaseButton-"], [role="dialog"] [data-testid^="stBaseButton-"] {
     border-radius: 0; font-weight: 700; box-shadow: none; min-height: 3.5rem; padding: 0 1rem;
     transition: color var(--fhnw-motion), background-color var(--fhnw-motion), border-color var(--fhnw-motion);
 }
-.stApp [data-testid^="stBaseButton-"] p { font-size: 1.125rem; font-weight: 700; }
+.stApp [data-testid^="stBaseButton-"] p, [role="dialog"] [data-testid^="stBaseButton-"] p {
+    font-size: 1.125rem; font-weight: 700;
+}
 /* .btn.btn-primary: yellow, dark text; hover/focus/active yellow-300. Streamlit would paint white text. */
-.stApp [data-testid="stBaseButton-primary"] {
+.stApp [data-testid="stBaseButton-primary"], [role="dialog"] [data-testid="stBaseButton-primary"] {
     background: var(--fhnw-accent); border: 1px solid var(--fhnw-accent); color: var(--fhnw-text);
 }
-.stApp [data-testid="stBaseButton-primary"] p { color: var(--fhnw-text); }
+.stApp [data-testid="stBaseButton-primary"] p, [role="dialog"] [data-testid="stBaseButton-primary"] p {
+    color: var(--fhnw-text);
+}
 .stApp button[data-testid="stBaseButton-primary"]:hover, .stApp button[data-testid="stBaseButton-primary"]:focus,
-.stApp button[data-testid="stBaseButton-primary"]:active {
+.stApp button[data-testid="stBaseButton-primary"]:active, [role="dialog"] button[data-testid="stBaseButton-primary"]:hover,
+[role="dialog"] button[data-testid="stBaseButton-primary"]:focus, [role="dialog"] button[data-testid="stBaseButton-primary"]:active {
     background: var(--fhnw-accent-hover); border-color: var(--fhnw-accent-hover); color: var(--fhnw-text);
 }
 /* .btn.btn-secondary: gray-100, hover gray-200, no border. */
-.stApp [data-testid="stBaseButton-secondary"] {
+.stApp [data-testid="stBaseButton-secondary"], [role="dialog"] [data-testid="stBaseButton-secondary"] {
     background: var(--fhnw-surface); border: 1px solid var(--fhnw-surface); color: var(--fhnw-text);
 }
 .stApp button[data-testid="stBaseButton-secondary"]:hover, .stApp button[data-testid="stBaseButton-secondary"]:focus,
-.stApp button[data-testid="stBaseButton-secondary"]:active {
+.stApp button[data-testid="stBaseButton-secondary"]:active, [role="dialog"] button[data-testid="stBaseButton-secondary"]:hover,
+[role="dialog"] button[data-testid="stBaseButton-secondary"]:focus, [role="dialog"] button[data-testid="stBaseButton-secondary"]:active {
     background: var(--fhnw-line); border-color: var(--fhnw-line); color: var(--fhnw-text);
 }
 /* .btn.btn-plain: transparent, underlined 2 px with 4 px offset; hover gray-900. */
