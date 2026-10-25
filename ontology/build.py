@@ -4,6 +4,7 @@ Outputs:
 - pythia.ttl            OWL/RDF ontology (classes, relations, all method steps as individuals)
 - pythia.json           node list for kg_query: the Lambda (tools/kg_query.py) reads this one
 - ../agents/data/pythia.json  same file for the agent's local kg_query; AgentCore only packages agents/
+- ../agents/data/rollen.json  copy of rollen.json (the 7 roles, Katalog S. 4) for the Pythia-Team
 
 python build.py && python kompetenzfragen.py
 """
@@ -52,6 +53,8 @@ OBJ_PROPS = {  # name: (domain, range, label)
     "vorgaenger": ("Schritt", "Schritt", "hat Vorgänger"),
     "nachfolger": ("Schritt", "Schritt", "hat Nachfolger"),
     "rolleVereinfacht": ("Schritt", "Rolle", "Rolle in der vereinfachten Variante"),
+    "rolleVertieft": ("Schritt", "Rolle", "Rolle in der vertieften Variante"),
+    "bearbeitetVon": ("Schritt", "Rolle", "im Pythia-Team bearbeitet von"),
     "hatProdukt": ("Unternehmen", "Produkt", "bietet an"),
     "inQuadrant": ("Produkt", "BCGQuadrant", "liegt im BCG-Quadranten"),
     "benoetigt": ("Produkt", "Capability", "benötigt Fähigkeit"),
@@ -100,8 +103,15 @@ def key(sid: str) -> str:
     return "s" + sid.replace(".", "_")
 
 
+def rolle_key(name: str) -> str:
+    """'KI-Expert:in' -> 'Rolle_KIExpertin' (IRI-safe, label keeps the catalogue name)."""
+    return "Rolle_" + "".join(ch for ch in name if ch.isalnum())
+
+
 def build():
     steps = json.loads((HERE / "methode.json").read_text(encoding="utf-8"))
+    rollen = json.loads((HERE / "rollen.json").read_text(encoding="utf-8"))
+    namen = {r["name"] for r in rollen}
     g = Graph()
     g.bind("p", P)
     g.bind("schritt", STEP)
@@ -119,8 +129,22 @@ def build():
             g.add((P[i], RDF.type, P[cls])); g.add((P[i], RDFS.label, Literal(i)))
     for i, k in enumerate(KRITERIEN, 1):
         g.add((P[f"Kriterium{i}"], RDF.type, P.Kriterium)); g.add((P[f"Kriterium{i}"], RDFS.label, Literal(k, lang="de")))
+    for r in rollen:
+        u = P[rolle_key(r["name"])]
+        g.add((u, RDF.type, P.Rolle)); g.add((u, RDFS.label, Literal(r["name"], lang="de")))
+        g.add((u, RDFS.comment, Literal(r["kurz"], lang="de")))
     for s in steps:
         u = STEP[key(s["schritt_id"])]
+        for feld, prop in (("rollen_vereinfacht", P.rolleVereinfacht), ("rollen_vertieft", P.rolleVertieft)):
+            for name in s[feld]:
+                if name not in namen:
+                    raise ValueError(f"{s['schritt_id']}: unbekannte Rolle {name!r}")
+                g.add((u, prop, P[rolle_key(name)]))
+        if s["pythia_rolle"]:
+            if s["pythia_rolle"] not in s["rollen_vereinfacht"] + s["rollen_vertieft"]:
+                raise ValueError(f"{s['schritt_id']}: {s['pythia_rolle']} ist im Katalog "
+                                 "nicht für diesen Schritt vorgesehen")
+            g.add((u, P.bearbeitetVon, P[rolle_key(s["pythia_rolle"])]))
         g.add((u, RDF.type, P.Schritt))
         g.add((u, P.schrittId, Literal(s["schritt_id"])))
         g.add((u, P.titel, Literal(s["titel"], lang="de")))
@@ -141,14 +165,19 @@ def build():
     g.serialize(HERE / "pythia.ttl", format="turtle")
 
     nodes = [{"schritt_id": s["schritt_id"], "titel": s["titel"], "titel_fahrplan": s["titel_fahrplan"],
-              "phase": s["phase"], "ebene": s["ebene"], "vereinfacht": s["vereinfacht"],
-              "vorbedingung": s["vorbedingung"], "leitfragen": s["leitfragen"], "quelle": s["quelle"],
-              "vorgaenger": s["vorgaenger"], "nachfolger": s["nachfolger"]} for s in steps]
+              "phase": s["phase"], "ebene": s["ebene"], "design_thinking": s["design_thinking"],
+              "vereinfacht": s["vereinfacht"], "kurz": s["kurz"], "vorbedingung": s["vorbedingung"],
+              "leitfragen": s["leitfragen"], "quelle": s["quelle"],
+              "vorgaenger": s["vorgaenger"], "nachfolger": s["nachfolger"],
+              "rollen_vereinfacht": s["rollen_vereinfacht"], "rollen_vertieft": s["rollen_vertieft"],
+              "pythia_rolle": s["pythia_rolle"]} for s in steps]
     data = {"quelle": "KI-4-KMU-Methodenkatalog, Entwurf 08.05.2026 (FHNW); Seiten = PDF-Seiten",
             "kriterien_1_1_6": KRITERIEN, "knoten": nodes}
     (HERE.parent / "agents" / "data").mkdir(exist_ok=True)
     for path in (HERE / "pythia.json", HERE.parent / "agents" / "data" / "pythia.json"):
         path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+    (HERE.parent / "agents" / "data" / "rollen.json").write_text(
+        (HERE / "rollen.json").read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
     print(f"{len(g)} Tripel, {len(nodes)} Schritte")
 
 

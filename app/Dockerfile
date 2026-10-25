@@ -1,4 +1,4 @@
-# Build from the repo root, the app reads ../content/*.json and ../ontology/pythia.json:
+# Build from the repo root, the app reads ../content/*.json and ../ontology/ (Bericht, Fahrplan & Rollen):
 #   docker build -f app/Dockerfile .
 FROM python:3.12-slim
 WORKDIR /srv/app

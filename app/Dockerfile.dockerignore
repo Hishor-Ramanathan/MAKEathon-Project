@@ -2,7 +2,8 @@
 **
 !app
 !content
-!ontology
+!ontology/pythia.json
+!ontology/rollen.json
 app/.env*
 !app/.env.example
 app/.streamlit/secrets.toml

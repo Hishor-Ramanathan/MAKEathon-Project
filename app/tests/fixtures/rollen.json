@@ -1,0 +1,125 @@
+[
+ {
+  "name": "Moderator:in",
+  "kuerzel": "MO",
+  "kurz": "Moderiert und koordiniert den Prozess und sorgt für Fokus.",
+  "verantwortlichkeiten": [
+   "Prozess moderieren",
+   "Workshops leiten",
+   "Anforderungen strukturieren",
+   "Auswahl und Anpassung der relevanten Schritte an die Ausgangslage"
+  ],
+  "aufgaben": [
+   "Workshops vorbereiten und durchführen",
+   "Pain Points analysieren",
+   "Mockups und Prozessmodelle erstellen",
+   "Ergebnisse dokumentieren",
+   "Stakeholder koordinieren"
+  ],
+  "quelle": "Methodenkatalog S. 4"
+ },
+ {
+  "name": "KI-Expert:in",
+  "kuerzel": "KI",
+  "kurz": "Entwickelt das Grobkonzept der KI sowie deren Architektur.",
+  "verantwortlichkeiten": [
+   "Umsetzbarkeit einschätzen",
+   "Technologieauswahl",
+   "Technische Machbarkeit einschätzen"
+  ],
+  "aufgaben": [
+   "Datenbedarf analysieren",
+   "Interaktionsmuster definieren",
+   "KI-Ideen ausarbeiten und strukturieren",
+   "Umsetzungsaufwand schätzen"
+  ],
+  "quelle": "Methodenkatalog S. 4"
+ },
+ {
+  "name": "HCD-Expert:in",
+  "kuerzel": "HCD",
+  "kurz": "Stellt menschzentrierte Gestaltung (Human-Centred Design) sicher.",
+  "verantwortlichkeiten": [
+   "Motivations- und lernförderliche Mensch-KI-Interaktion anleiten",
+   "Nutzerbedürfnisse und Erwartungen vertreten",
+   "Nutzerfeedback in Entscheidungen einbringen"
+  ],
+  "aufgaben": [
+   "Aufgabenanalyse durchführen",
+   "Nutzeranforderungen erheben und analysieren",
+   "User Storymap und Mockup kollaborativ entwickeln",
+   "Handlungsempfehlung für die menschenzentrierte Gestaltung ableiten"
+  ],
+  "quelle": "Methodenkatalog S. 4"
+ },
+ {
+  "name": "Fachexpert:in",
+  "kuerzel": "FE",
+  "kurz": "Kennt den echten Arbeitsalltag und die Probleme.",
+  "verantwortlichkeiten": [
+   "Fachliche Validierung",
+   "Praxiswissen einbringen",
+   "Nutzerakzeptanz sichern"
+  ],
+  "aufgaben": [
+   "Prozesse erklären",
+   "Pain Points aufzeigen",
+   "Ideen bewerten",
+   "Prototyp testen",
+   "Fehler und Risiken identifizieren"
+  ],
+  "quelle": "Methodenkatalog S. 4"
+ },
+ {
+  "name": "IT-Leiter:in",
+  "kuerzel": "IT",
+  "kurz": "Prüft Sicherheit, Architektur und technische Machbarkeit.",
+  "verantwortlichkeiten": [
+   "Architektur verantworten",
+   "Datenschutz und Compliance",
+   "Schnittstellen freigeben"
+  ],
+  "aufgaben": [
+   "IT-Landschaft analysieren",
+   "Systemintegration prüfen",
+   "Infrastruktur-Aufwand schätzen",
+   "Architektur validieren"
+  ],
+  "quelle": "Methodenkatalog S. 4"
+ },
+ {
+  "name": "Manager:in",
+  "kuerzel": "MA",
+  "kurz": "Gibt Richtung, Budget und Entscheidungen vor.",
+  "verantwortlichkeiten": [
+   "Strategische Ausrichtung",
+   "Budgetfreigabe",
+   "Priorisierung",
+   "Go / No-Go Entscheidungen"
+  ],
+  "aufgaben": [
+   "Ziele definieren",
+   "Ressourcen freigeben",
+   "Business Value bewerten",
+   "Ergebnisse final entscheiden"
+  ],
+  "quelle": "Methodenkatalog S. 4"
+ },
+ {
+  "name": "Softwareentwickler:in",
+  "kuerzel": "SE",
+  "kurz": "Entwickelt die Lösung technisch und produktiv.",
+  "verantwortlichkeiten": [
+   "Umsetzung der Lösung",
+   "Codequalität sicherstellen",
+   "Skalierbarkeit gewährleisten"
+  ],
+  "aufgaben": [
+   "Software entwickeln",
+   "KI integrieren",
+   "Systeme verbinden",
+   "Testing und Optimierung"
+  ],
+  "quelle": "Methodenkatalog S. 4"
+ }
+]

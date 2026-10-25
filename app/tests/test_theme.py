@@ -74,3 +74,24 @@ def test_stylesheet_only_uses_defined_custom_properties():
     css = (APP_DIR / "theme" / "fhnw.css").read_text(encoding="utf-8")
     defined = set(re.findall(r"(--fhnw-[a-z0-9-]+):", tokens.css_custom_properties() + css))
     assert set(re.findall(r"var\((--fhnw-[a-z0-9-]+)", css)) <= defined
+
+
+@pytest.mark.parametrize("role", list(tokens.ROLE_STYLES))
+def test_role_avatars_use_palette_colours_with_aa_contrast(role):
+    """Avatar initials are small text: 4.5:1; yellow stays Pythia's."""
+    from style import contrast_ratio
+
+    swatch = tokens.ROLE_STYLES[role]
+    palette_values = {value for palette in tokens.PALETTES.values() for value in palette.values()}
+    assert {swatch.fill, swatch.text} <= palette_values
+    assert swatch.fill not in tokens.YELLOW.values()
+    assert contrast_ratio(swatch.text, swatch.fill) >= 4.5
+
+
+def test_role_avatar_svg_takes_the_role_colours():
+    from style import role_avatar
+
+    svg = role_avatar("KI-Expert:in")
+    swatch = tokens.ROLE_STYLES["KI-Expert:in"]
+    assert f'fill="{swatch.fill}"' in svg and f'fill="{swatch.text}"' in svg and ">KI</text>" in svg
+    assert 'aria-label="KI-Expert:in"' in svg

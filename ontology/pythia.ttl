@@ -110,6 +110,11 @@ p:aufEbene a owl:ObjectProperty ;
     rdfs:domain p:Schritt ;
     rdfs:range p:Ebene .
 
+p:bearbeitetVon a owl:ObjectProperty ;
+    rdfs:label "im Pythia-Team bearbeitet von"@de ;
+    rdfs:domain p:Schritt ;
+    rdfs:range p:Rolle .
+
 p:beeinflusst a owl:ObjectProperty ;
     rdfs:label "Ursache-Wirkung"@de ;
     rdfs:domain p:Ziel ;
@@ -208,6 +213,11 @@ p:rolleVereinfacht a owl:ObjectProperty ;
     rdfs:domain p:Schritt ;
     rdfs:range p:Rolle .
 
+p:rolleVertieft a owl:ObjectProperty ;
+    rdfs:label "Rolle in der vertieften Variante"@de ;
+    rdfs:domain p:Schritt ;
+    rdfs:range p:Rolle .
+
 p:schrittId a owl:DatatypeProperty .
 
 p:teilVon a owl:ObjectProperty ;
@@ -261,9 +271,6 @@ p:Potenzial a owl:Class ;
 p:Prozess a owl:Class ;
     rdfs:comment "Geschäftsprozess (1.2.1)"@de .
 
-p:Rolle a owl:Class ;
-    rdfs:comment "Rolle im Workshop, z. B. Moderator:in, KI-Expert:in (Katalog S. 4)"@de .
-
 p:Run a p:Phase ;
     rdfs:label "Run" .
 
@@ -275,6 +282,7 @@ p:Unternehmen a owl:Class ;
 
 schritt:s1_1_1 a p:Schritt ;
     p:aufEbene p:Unternehmensebene ;
+    p:bearbeitetVon p:Rolle_Moderatorin ;
     p:inPhase p:Design ;
     p:kurz "Das Unternehmen, die Ausgangslage und die Erwartungen verstehen."@de ;
     p:leitfrage "Welche Erwartungen bestehen an zukünftige KI-Lösungen?"@de,
@@ -282,18 +290,39 @@ schritt:s1_1_1 a p:Schritt ;
         "Wo wird KI heute bereits eingesetzt?"@de ;
     p:nachfolger schritt:s1_1_2 ;
     p:quelle "Methodenkatalog S. 7" ;
+    p:rolleVereinfacht p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:rolleVertieft p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
     p:schrittId "1.1.1" ;
     p:titel "Situation und Erwartung"@de ;
     p:titelFahrplan "Situation und Erwartung"@de ;
     p:vereinfacht true .
 
 schritt:s3_1 a p:Schritt ;
+    p:bearbeitetVon p:Rolle_ITLeiterin ;
     p:inPhase p:Run ;
     p:kurz "KI sicher, kontrolliert und nachhaltig im Unternehmen verankern."@de ;
     p:leitfrage "Welche Daten dürfen verarbeitet werden?"@de,
         "Wer ist für die KI-Lösung verantwortlich?"@de,
         "Wie werden Kosten, Risiken und Änderungen kontrolliert?"@de ;
     p:quelle "Methodenkatalog S. 44" ;
+    p:rolleVereinfacht p:Rolle_HCDExpertin,
+        p:Rolle_ITLeiterin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin,
+        p:Rolle_Softwareentwicklerin ;
+    p:rolleVertieft p:Rolle_HCDExpertin,
+        p:Rolle_ITLeiterin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin,
+        p:Rolle_Softwareentwicklerin ;
     p:schrittId "3.1" ;
     p:titel "Rahmenwerk für operative Steuerung"@de ;
     p:titelFahrplan "Rahmenwerk für operative Steuerung"@de ;
@@ -315,6 +344,7 @@ p:Wissensaufgabe a owl:Class ;
 
 schritt:s1_1_2 a p:Schritt ;
     p:aufEbene p:Unternehmensebene ;
+    p:bearbeitetVon p:Rolle_Moderatorin ;
     p:inPhase p:Design ;
     p:kurz "Die richtigen Produkte und KI-Potenziale priorisieren."@de ;
     p:leitfrage "Ist eine Investition in einen Star sinnvoll, um in einem wachsenden Markt den Marktanteil mindestens zu halten?"@de,
@@ -322,6 +352,14 @@ schritt:s1_1_2 a p:Schritt ;
         "Wie bedroht sind unsere Cash Cows?"@de ;
     p:nachfolger schritt:s1_1_3 ;
     p:quelle "Methodenkatalog S. 8" ;
+    p:rolleVereinfacht p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:rolleVertieft p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
     p:schrittId "1.1.2" ;
     p:titel "Portfolio-Matrix"@de ;
     p:titelFahrplan "Portfolio-Matrix"@de ;
@@ -330,6 +368,7 @@ schritt:s1_1_2 a p:Schritt ;
 
 schritt:s1_1_3 a p:Schritt ;
     p:aufEbene p:Unternehmensebene ;
+    p:bearbeitetVon p:Rolle_Moderatorin ;
     p:inPhase p:Design ;
     p:kurz "Strategische KI-Ziele und Handlungsoptionen herleiten."@de ;
     p:leitfrage "Mit welchen unterschiedlichen Strategien könnten diese Ziele erreicht werden?"@de,
@@ -337,6 +376,14 @@ schritt:s1_1_3 a p:Schritt ;
         "Welche Influencer stellen Chancen, Bedrohungen, Stärken oder Schwächen dar?"@de ;
     p:nachfolger schritt:s1_1_4 ;
     p:quelle "Methodenkatalog S. 9" ;
+    p:rolleVereinfacht p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:rolleVertieft p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
     p:schrittId "1.1.3" ;
     p:titel "Business Motivation Model for AI (BMM4AI)"@de ;
     p:titelFahrplan "Business Motivation Model for AI (BMM4AI)"@de ;
@@ -346,6 +393,7 @@ schritt:s1_1_3 a p:Schritt ;
 
 schritt:s1_1_4 a p:Schritt ;
     p:aufEbene p:Unternehmensebene ;
+    p:bearbeitetVon p:Rolle_Moderatorin ;
     p:inPhase p:Design ;
     p:kurz "Die Fähigkeiten identifizieren, die durch KI unterstützt werden können."@de ;
     p:leitfrage "Welche Fähigkeiten könnten durch KI unterstützt werden?"@de,
@@ -353,6 +401,14 @@ schritt:s1_1_4 a p:Schritt ;
         "Wo bestehen aktuell Engpässe, Ineffizienzen oder suboptimale Ergebnisse?"@de ;
     p:nachfolger schritt:s1_1_5 ;
     p:quelle "Methodenkatalog S. 10" ;
+    p:rolleVereinfacht p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:rolleVertieft p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
     p:schrittId "1.1.4" ;
     p:titel "Capability Map"@de ;
     p:titelFahrplan "Capability Map"@de ;
@@ -362,12 +418,21 @@ schritt:s1_1_4 a p:Schritt ;
 
 schritt:s1_1_5 a p:Schritt ;
     p:aufEbene p:Unternehmensebene ;
+    p:bearbeitetVon p:Rolle_KIExpertin ;
     p:inPhase p:Design ;
     p:kurz "Mögliche KI-Potenziale systematisch sichtbar machen."@de ;
     p:leitfrage "Welche Fähigkeiten könnten durch KI unterstützt werden?"@de,
         "Welche Prozesse basieren stark auf Wissen oder Daten?"@de ;
     p:nachfolger schritt:s1_1_6 ;
     p:quelle "Methodenkatalog S. 11" ;
+    p:rolleVereinfacht p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:rolleVertieft p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
     p:schrittId "1.1.5" ;
     p:titel "Priorisierung strategischer KI-Ziele"@de ;
     p:titelFahrplan "Identifizierung von KI-Anwendungsoptionen"@de ;
@@ -377,6 +442,7 @@ schritt:s1_1_5 a p:Schritt ;
 
 schritt:s1_1_6 a p:Schritt ;
     p:aufEbene p:Unternehmensebene ;
+    p:bearbeitetVon p:Rolle_KIExpertin ;
     p:inPhase p:Design ;
     p:kurz "Die sinnvollsten KI- Anwendungsfälle gezielt bewerten."@de ;
     p:leitfrage "Welche KI-Anwendungsfälle schaffen den grössten Mehrwert?"@de,
@@ -384,6 +450,14 @@ schritt:s1_1_6 a p:Schritt ;
         "Wo sind genügend Daten und Wissen vorhanden?"@de ;
     p:nachfolger schritt:s1_2_1 ;
     p:quelle "Methodenkatalog S. 12" ;
+    p:rolleVereinfacht p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:rolleVertieft p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
     p:schrittId "1.1.6" ;
     p:titel "Bewertung strategischer KI-Ziele"@de ;
     p:titelFahrplan "Evaluation von KI-Anwendungsoptionen"@de ;
@@ -393,6 +467,7 @@ schritt:s1_1_6 a p:Schritt ;
 
 schritt:s1_2_1 a p:Schritt ;
     p:aufEbene p:Prozessebene ;
+    p:bearbeitetVon p:Rolle_Fachexpertin ;
     p:inPhase p:Design ;
     p:kurz "Die Aufgaben identifizieren, bei denen KI echten Mehrwert schaffen kann."@de ;
     p:leitfrage "Welche Aufgaben benötigen viel Erfahrung oder Fachwissen?"@de,
@@ -401,6 +476,16 @@ schritt:s1_2_1 a p:Schritt ;
         "Wo werden grosse Mengen an Informationen verarbeitet?"@de ;
     p:nachfolger schritt:s1_2_2 ;
     p:quelle "Methodenkatalog S. 14" ;
+    p:rolleVereinfacht p:Rolle_Fachexpertin,
+        p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:rolleVertieft p:Rolle_Fachexpertin,
+        p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
     p:schrittId "1.2.1" ;
     p:titel "Identifizierung von Wissensaufgaben"@de ;
     p:titelFahrplan "Identifizierung von Wissensaufgaben"@de ;
@@ -410,6 +495,7 @@ schritt:s1_2_1 a p:Schritt ;
 
 schritt:s1_2_2 a p:Schritt ;
     p:aufEbene p:Prozessebene ;
+    p:bearbeitetVon p:Rolle_Managerin ;
     p:inPhase p:Design ;
     p:kurz "KI-Potenziale sichtbar machen, strategisch einordnen und Ziele festlegen."@de ;
     p:leitfrage "Welche Optimierungen sollten durch KI erreicht werden?"@de,
@@ -417,6 +503,16 @@ schritt:s1_2_2 a p:Schritt ;
         "Wo könnten Kunden langfristig von KI profitieren?"@de ;
     p:nachfolger schritt:s1_2_3 ;
     p:quelle "Methodenkatalog S. 15" ;
+    p:rolleVereinfacht p:Rolle_Fachexpertin,
+        p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:rolleVertieft p:Rolle_Fachexpertin,
+        p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
     p:schrittId "1.2.2" ;
     p:titel "Balanced Scorecard – KI Potenziale"@de ;
     p:titelFahrplan "Balanced Scorecard – KI Potenziale"@de ;
@@ -426,6 +522,7 @@ schritt:s1_2_2 a p:Schritt ;
 
 schritt:s1_2_3 a p:Schritt ;
     p:aufEbene p:Prozessebene ;
+    p:bearbeitetVon p:Rolle_Managerin ;
     p:inPhase p:Design ;
     p:kurz "KI-Erfolg messbar und steuerbar machen."@de ;
     p:leitfrage "Welche Kennzahlen sollen verbessert werden?"@de,
@@ -433,6 +530,16 @@ schritt:s1_2_3 a p:Schritt ;
         "Woran erkennen wir den Erfolg der KI-Lösung?"@de ;
     p:nachfolger schritt:s1_2_4 ;
     p:quelle "Methodenkatalog S. 16" ;
+    p:rolleVereinfacht p:Rolle_Fachexpertin,
+        p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:rolleVertieft p:Rolle_Fachexpertin,
+        p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
     p:schrittId "1.2.3" ;
     p:titel "Balanced Scorecard – Ziele & KPIs"@de ;
     p:titelFahrplan "Balanced Scorecard – Ziele & KPIs"@de ;
@@ -442,6 +549,7 @@ schritt:s1_2_3 a p:Schritt ;
 
 schritt:s1_2_4 a p:Schritt ;
     p:aufEbene p:Prozessebene ;
+    p:bearbeitetVon p:Rolle_Moderatorin ;
     p:inPhase p:Design ;
     p:kurz "Alle Erkenntnisse auf einer Seite verständlich zusammenführen."@de ;
     p:leitfrage "Welche Kennzahlen definieren den Erfolg?"@de,
@@ -449,6 +557,16 @@ schritt:s1_2_4 a p:Schritt ;
         "Welche Ziele verfolgen wir mit KI?"@de ;
     p:nachfolger schritt:s1_3_1_1 ;
     p:quelle "Methodenkatalog S. 17" ;
+    p:rolleVereinfacht p:Rolle_Fachexpertin,
+        p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:rolleVertieft p:Rolle_Fachexpertin,
+        p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
     p:schrittId "1.2.4" ;
     p:titel "Kommunikationsblatt für KI-Strategie"@de ;
     p:titelFahrplan "Kommunikationsblatt für KI-Strategie"@de ;
@@ -458,6 +576,7 @@ schritt:s1_2_4 a p:Schritt ;
 
 schritt:s1_3_1_1 a p:Schritt ;
     p:aufEbene p:Aufgabenebene ;
+    p:bearbeitetVon p:Rolle_ITLeiterin ;
     p:designThinking "Empathize"@de ;
     p:inPhase p:Design ;
     p:kurz "Die technische Ausgangslage sichtbar machen."@de ;
@@ -466,6 +585,13 @@ schritt:s1_3_1_1 a p:Schritt ;
         "Wo liegen die relevanten Daten?"@de ;
     p:nachfolger schritt:s1_3_1_2 ;
     p:quelle "Methodenkatalog S. 21" ;
+    p:rolleVereinfacht p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:rolleVertieft p:Rolle_Fachexpertin,
+        p:Rolle_ITLeiterin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Moderatorin ;
     p:schrittId "1.3.1.1" ;
     p:titel "IT-Landschaft"@de ;
     p:titelFahrplan "IT-Landschaft"@de ;
@@ -483,6 +609,12 @@ schritt:s1_3_1_2 a p:Schritt ;
         "Wo entstehen Probleme oder Wartezeiten?"@de ;
     p:nachfolger schritt:s1_3_1_3 ;
     p:quelle "Methodenkatalog S. 22" ;
+    p:rolleVereinfacht p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:rolleVertieft p:Rolle_Fachexpertin,
+        p:Rolle_HCDExpertin,
+        p:Rolle_Moderatorin ;
     p:schrittId "1.3.1.2" ;
     p:titel "Storyboarding"@de ;
     p:titelFahrplan "Storyboarding"@de ;
@@ -492,6 +624,7 @@ schritt:s1_3_1_2 a p:Schritt ;
 
 schritt:s1_3_1_3 a p:Schritt ;
     p:aufEbene p:Aufgabenebene ;
+    p:bearbeitetVon p:Rolle_HCDExpertin ;
     p:designThinking "Empathize"@de ;
     p:inPhase p:Design ;
     p:kurz "Den Menschen hinter dem Prozess verstehen."@de ;
@@ -500,6 +633,12 @@ schritt:s1_3_1_3 a p:Schritt ;
         "Welche Probleme hat die Person im Arbeitsalltag?"@de ;
     p:nachfolger schritt:s1_3_1_4 ;
     p:quelle "Methodenkatalog S. 23" ;
+    p:rolleVereinfacht p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:rolleVertieft p:Rolle_Fachexpertin,
+        p:Rolle_HCDExpertin,
+        p:Rolle_Moderatorin ;
     p:schrittId "1.3.1.3" ;
     p:titel "Persona"@de ;
     p:titelFahrplan "Persona"@de ;
@@ -517,6 +656,8 @@ schritt:s1_3_1_4 a p:Schritt ;
         "Wie haben Sie sich dieses Wissen angeeignet?"@de ;
     p:nachfolger schritt:s1_3_2_1 ;
     p:quelle "Methodenkatalog S. 24" ;
+    p:rolleVertieft p:Rolle_Fachexpertin,
+        p:Rolle_HCDExpertin ;
     p:schrittId "1.3.1.4" ;
     p:titel "Analyse wissensintensive Aufgabe"@de ;
     p:titelFahrplan "Analyse wissensintensive Aufgabe"@de ;
@@ -533,6 +674,12 @@ schritt:s1_3_2_1 a p:Schritt ;
         "Wo wird besonders viel Wissen benötigt?"@de ;
     p:nachfolger schritt:s1_3_2_2 ;
     p:quelle "Methodenkatalog S. 25" ;
+    p:rolleVereinfacht p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:rolleVertieft p:Rolle_Fachexpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Moderatorin ;
     p:schrittId "1.3.2.1" ;
     p:titel "Prozessmodellierung"@de ;
     p:titelFahrplan "Prozessmodellierung"@de ;
@@ -542,6 +689,7 @@ schritt:s1_3_2_1 a p:Schritt ;
 
 schritt:s1_3_2_2 a p:Schritt ;
     p:aufEbene p:Aufgabenebene ;
+    p:bearbeitetVon p:Rolle_Fachexpertin ;
     p:designThinking "Define"@de ;
     p:inPhase p:Design ;
     p:kurz "Das eigentliche Problem klar auf den Punkt bringen."@de ;
@@ -550,6 +698,11 @@ schritt:s1_3_2_2 a p:Schritt ;
         "Wer hat das Problem?"@de ;
     p:nachfolger schritt:s1_3_2_3 ;
     p:quelle "Methodenkatalog S. 26" ;
+    p:rolleVereinfacht p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:rolleVertieft p:Rolle_Fachexpertin,
+        p:Rolle_Moderatorin ;
     p:schrittId "1.3.2.2" ;
     p:titel "Problemstellung"@de ;
     p:titelFahrplan "Problemstellung"@de ;
@@ -559,6 +712,7 @@ schritt:s1_3_2_2 a p:Schritt ;
 
 schritt:s1_3_2_3 a p:Schritt ;
     p:aufEbene p:Aufgabenebene ;
+    p:bearbeitetVon p:Rolle_KIExpertin ;
     p:designThinking "Define"@de ;
     p:inPhase p:Design ;
     p:kurz "Bestehende Lösungen verstehen, bevor neu entwickelt wird."@de ;
@@ -567,6 +721,13 @@ schritt:s1_3_2_3 a p:Schritt ;
         "Wie gut lösen sie das Problem?"@de ;
     p:nachfolger schritt:s1_3_3_1 ;
     p:quelle "Methodenkatalog S. 27" ;
+    p:rolleVereinfacht p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:rolleVertieft p:Rolle_Fachexpertin,
+        p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Moderatorin ;
     p:schrittId "1.3.2.3" ;
     p:titel "Bestehende Lösungen"@de ;
     p:titelFahrplan "Bestehende Lösungen"@de ;
@@ -584,6 +745,10 @@ schritt:s1_3_3_1 a p:Schritt ;
         "Wie können wir sich wiederholende manuelle Arbeit reduzieren?"@de ;
     p:nachfolger schritt:s1_3_3_2 ;
     p:quelle "Methodenkatalog S. 28" ;
+    p:rolleVereinfacht p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:rolleVertieft p:Rolle_Moderatorin ;
     p:schrittId "1.3.3.1" ;
     p:titel "«Wie könnten wir»-Fragen"@de ;
     p:titelFahrplan "«Wie könnten wir»-Fragen"@de ;
@@ -601,6 +766,13 @@ schritt:s1_3_3_2 a p:Schritt ;
         "Wie könnte der Prozess stark vereinfacht werden?"@de ;
     p:nachfolger schritt:s1_3_3_3 ;
     p:quelle "Methodenkatalog S. 29" ;
+    p:rolleVereinfacht p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:rolleVertieft p:Rolle_Fachexpertin,
+        p:Rolle_ITLeiterin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Moderatorin ;
     p:schrittId "1.3.3.2" ;
     p:titel "Crazy 8 für KI"@de ;
     p:titelFahrplan "Crazy 8 für KI"@de ;
@@ -610,6 +782,7 @@ schritt:s1_3_3_2 a p:Schritt ;
 
 schritt:s1_3_3_3 a p:Schritt ;
     p:aufEbene p:Aufgabenebene ;
+    p:bearbeitetVon p:Rolle_HCDExpertin ;
     p:designThinking "Ideate"@de ;
     p:inPhase p:Design ;
     p:kurz "Erste Rollenverteilung entwickeln und die Rolle des Menschen psychologisch bewerten."@de ;
@@ -618,6 +791,16 @@ schritt:s1_3_3_3 a p:Schritt ;
         "Welchen Beitrag leistet die KI in dieser Idee, um den Menschen zu unterstützen?"@de ;
     p:nachfolger schritt:s1_3_3_4 ;
     p:quelle "Methodenkatalog S. 30" ;
+    p:rolleVereinfacht p:Rolle_Fachexpertin,
+        p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:rolleVertieft p:Rolle_Fachexpertin,
+        p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
     p:schrittId "1.3.3.3" ;
     p:titel "Mensch-KI-Rollenwerkstatt"@de ;
     p:titelFahrplan "Mensch-KI-Rollenwerkstatt"@de ;
@@ -626,6 +809,7 @@ schritt:s1_3_3_3 a p:Schritt ;
 
 schritt:s1_3_3_4 a p:Schritt ;
     p:aufEbene p:Aufgabenebene ;
+    p:bearbeitetVon p:Rolle_Managerin ;
     p:designThinking "Ideate"@de ;
     p:inPhase p:Design ;
     p:kurz "Die besten Ideen gezielt priorisieren."@de ;
@@ -634,6 +818,13 @@ schritt:s1_3_3_4 a p:Schritt ;
         "Welche Lösung wäre technisch sehr aufwendig?"@de ;
     p:nachfolger schritt:s1_3_3_5 ;
     p:quelle "Methodenkatalog S. 31" ;
+    p:rolleVereinfacht p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:rolleVertieft p:Rolle_Fachexpertin,
+        p:Rolle_ITLeiterin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Moderatorin ;
     p:schrittId "1.3.3.4" ;
     p:titel "Wert–Aufwand-Matrix"@de ;
     p:titelFahrplan "Wert–Aufwand-Matrix"@de ;
@@ -651,6 +842,14 @@ schritt:s1_3_3_5 a p:Schritt ;
         "Welche Lösung wirkt am realistischsten?"@de ;
     p:nachfolger schritt:s1_3_3_6 ;
     p:quelle "Methodenkatalog S. 32" ;
+    p:rolleVereinfacht p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:rolleVertieft p:Rolle_Fachexpertin,
+        p:Rolle_HCDExpertin,
+        p:Rolle_ITLeiterin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Moderatorin ;
     p:schrittId "1.3.3.5" ;
     p:titel "Punktabstimmungstechnik"@de ;
     p:titelFahrplan "Punktabstimmungstechnik"@de ;
@@ -660,6 +859,7 @@ schritt:s1_3_3_5 a p:Schritt ;
 
 schritt:s1_3_3_6 a p:Schritt ;
     p:aufEbene p:Aufgabenebene ;
+    p:bearbeitetVon p:Rolle_Moderatorin ;
     p:designThinking "Ideate"@de ;
     p:inPhase p:Design ;
     p:kurz "Die Idee verständlich und greifbar kommunizieren."@de ;
@@ -668,6 +868,14 @@ schritt:s1_3_3_6 a p:Schritt ;
         "Welches Problem löst die KI-Idee?"@de ;
     p:nachfolger schritt:s1_3_4_1 ;
     p:quelle "Methodenkatalog S. 33" ;
+    p:rolleVereinfacht p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:rolleVertieft p:Rolle_Fachexpertin,
+        p:Rolle_HCDExpertin,
+        p:Rolle_ITLeiterin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Moderatorin ;
     p:schrittId "1.3.3.6" ;
     p:titel "Kommunikationsblatt für KI-Ideen"@de ;
     p:titelFahrplan "Kommunikationsblatt für KI-Ideen"@de ;
@@ -685,6 +893,13 @@ schritt:s1_3_4_1 a p:Schritt ;
         "Wie verändert sich der zukünftige Prozess?"@de ;
     p:nachfolger schritt:s1_3_4_2 ;
     p:quelle "Methodenkatalog S. 34" ;
+    p:rolleVereinfacht p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:rolleVertieft p:Rolle_Fachexpertin,
+        p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Moderatorin ;
     p:schrittId "1.3.4.1" ;
     p:titel "KI-Storyboarding"@de ;
     p:titelFahrplan "KI-Storyboarding"@de ;
@@ -694,6 +909,7 @@ schritt:s1_3_4_1 a p:Schritt ;
 
 schritt:s1_3_4_2 a p:Schritt ;
     p:aufEbene p:Aufgabenebene ;
+    p:bearbeitetVon p:Rolle_ITLeiterin ;
     p:designThinking "Prototype"@de ;
     p:inPhase p:Design ;
     p:kurz "Die Lösung im Unternehmenskontext sichtbar machen."@de ;
@@ -702,6 +918,12 @@ schritt:s1_3_4_2 a p:Schritt ;
         "Welche Nutzer oder Systeme interagieren mit der Lösung?"@de ;
     p:nachfolger schritt:s1_3_4_3 ;
     p:quelle "Methodenkatalog S. 35" ;
+    p:rolleVereinfacht p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:rolleVertieft p:Rolle_ITLeiterin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Moderatorin ;
     p:schrittId "1.3.4.2" ;
     p:titel "Systemkontext"@de ;
     p:titelFahrplan "Systemkontext"@de ;
@@ -711,25 +933,35 @@ schritt:s1_3_4_2 a p:Schritt ;
 
 schritt:s1_3_4_3 a p:Schritt ;
     p:aufEbene p:Aufgabenebene ;
+    p:designThinking "Prototype"@de ;
     p:inPhase p:Design ;
     p:kurz "Aktive und sinnvolle Rolle gestalten."@de ;
     p:leitfrage "Welche Aufgaben/Beitrag leisten die Nutzenden innerhalb dieses Szenarios?"@de,
         "Welchen Beitrag könnte die KI leisten, um den Nutzenden innerhalb dieser Aufgabe zu unterstützen?"@de ;
     p:nachfolger schritt:s1_3_4_4 ;
     p:quelle "Methodenkatalog S. 36" ;
+    p:rolleVertieft p:Rolle_Fachexpertin,
+        p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Moderatorin ;
     p:schrittId "1.3.4.3" ;
     p:titel "Rollen – User Storymap"@de ;
     p:titelFahrplan "Rollen – User Storymap"@de ;
-    p:vereinfacht true ;
+    p:vereinfacht false ;
     p:vorgaenger schritt:s1_3_4_2 .
 
 schritt:s1_3_4_4 a p:Schritt ;
     p:aufEbene p:Aufgabenebene ;
+    p:designThinking "Prototype"@de ;
     p:inPhase p:Design ;
     p:kurz "Kollaboration zwischen Nutzenden und KI gestalten."@de ;
     p:leitfrage "Was möchte die Persona in diesem Schritt konkret tun, um das Ziel der Teilaufgabe zu erreichen?"@de ;
     p:nachfolger schritt:s1_3_5_1 ;
     p:quelle "Methodenkatalog S. 37" ;
+    p:rolleVertieft p:Rolle_Fachexpertin,
+        p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Moderatorin ;
     p:schrittId "1.3.4.4" ;
     p:titel "Kollaboration – Mockup"@de ;
     p:titelFahrplan "Kollaboration – Mockup"@de ;
@@ -738,6 +970,7 @@ schritt:s1_3_4_4 a p:Schritt ;
 
 schritt:s1_3_5_1 a p:Schritt ;
     p:aufEbene p:Aufgabenebene ;
+    p:bearbeitetVon p:Rolle_Managerin ;
     p:designThinking "Test"@de ;
     p:inPhase p:Design ;
     p:kurz "Früh testen, bevor teuer entwickelt wird."@de ;
@@ -746,6 +979,13 @@ schritt:s1_3_5_1 a p:Schritt ;
         "Wo entstehen Unsicherheiten oder Probleme?"@de ;
     p:nachfolger schritt:s2_1 ;
     p:quelle "Methodenkatalog S. 38" ;
+    p:rolleVereinfacht p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:rolleVertieft p:Rolle_Fachexpertin,
+        p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Moderatorin ;
     p:schrittId "1.3.5.1" ;
     p:titel "Testblatt"@de ;
     p:titelFahrplan "Testblatt"@de ;
@@ -754,6 +994,7 @@ schritt:s1_3_5_1 a p:Schritt ;
     p:vorgaenger schritt:s1_3_4_4 .
 
 schritt:s2_1 a p:Schritt ;
+    p:bearbeitetVon p:Rolle_Softwareentwicklerin ;
     p:inPhase p:Build ;
     p:kurz "Die zukünftige Zusammenarbeit zwischen Mensch und KI sichtbar machen."@de ;
     p:leitfrage "Welche Aufgaben übernimmt künftig die KI?"@de,
@@ -761,6 +1002,18 @@ schritt:s2_1 a p:Schritt ;
         "Wie verändert sich der zukünftige Arbeitsablauf?"@de ;
     p:nachfolger schritt:s2_2 ;
     p:quelle "Methodenkatalog S. 40" ;
+    p:rolleVereinfacht p:Rolle_Fachexpertin,
+        p:Rolle_HCDExpertin,
+        p:Rolle_ITLeiterin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Moderatorin,
+        p:Rolle_Softwareentwicklerin ;
+    p:rolleVertieft p:Rolle_Fachexpertin,
+        p:Rolle_HCDExpertin,
+        p:Rolle_ITLeiterin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Moderatorin,
+        p:Rolle_Softwareentwicklerin ;
     p:schrittId "2.1" ;
     p:titel "Zielprozessmodellierung"@de ;
     p:titelFahrplan "Zielprozessmodellierung"@de ;
@@ -769,6 +1022,7 @@ schritt:s2_1 a p:Schritt ;
     p:vorgaenger schritt:s1_3_5_1 .
 
 schritt:s2_2 a p:Schritt ;
+    p:bearbeitetVon p:Rolle_Softwareentwicklerin ;
     p:inPhase p:Build ;
     p:kurz "Die technische Architektur der KI-Lösung verständlich darstellen."@de ;
     p:leitfrage "Welche KI-Komponenten werden benötigt?"@de,
@@ -776,6 +1030,16 @@ schritt:s2_2 a p:Schritt ;
         "Wo werden Daten gespeichert und verarbeitet?"@de ;
     p:nachfolger schritt:s2_3 ;
     p:quelle "Methodenkatalog S. 41" ;
+    p:rolleVereinfacht p:Rolle_Fachexpertin,
+        p:Rolle_ITLeiterin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Moderatorin,
+        p:Rolle_Softwareentwicklerin ;
+    p:rolleVertieft p:Rolle_Fachexpertin,
+        p:Rolle_ITLeiterin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Moderatorin,
+        p:Rolle_Softwareentwicklerin ;
     p:schrittId "2.2" ;
     p:titel "Softwarekomponenten"@de ;
     p:titelFahrplan "Softwarekomponenten"@de ;
@@ -784,6 +1048,7 @@ schritt:s2_2 a p:Schritt ;
     p:vorgaenger schritt:s2_1 .
 
 schritt:s2_3 a p:Schritt ;
+    p:bearbeitetVon p:Rolle_Softwareentwicklerin ;
     p:inPhase p:Build ;
     p:kurz "Die KI-Lösung strukturiert entwickeln, evaluieren und einführen."@de ;
     p:leitfrage "Welche Daten oder welches Wissen werden benötigt?"@de,
@@ -791,6 +1056,16 @@ schritt:s2_3 a p:Schritt ;
         "Wie können die Daten bzw. das Wissen aufbereitet werden?"@de ;
     p:nachfolger schritt:s3_1 ;
     p:quelle "Methodenkatalog S. 42" ;
+    p:rolleVereinfacht p:Rolle_Fachexpertin,
+        p:Rolle_ITLeiterin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Moderatorin,
+        p:Rolle_Softwareentwicklerin ;
+    p:rolleVertieft p:Rolle_Fachexpertin,
+        p:Rolle_ITLeiterin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Moderatorin,
+        p:Rolle_Softwareentwicklerin ;
     p:schrittId "2.3" ;
     p:titel "Vorgehensmodell"@de ;
     p:titelFahrplan "Vorgehensmodell"@de ;
@@ -842,12 +1117,43 @@ p:Anwendungsoption a owl:Class ;
 p:Kriterium a owl:Class ;
     rdfs:comment "Bewertungskriterium für Anwendungsoptionen (1.1.6)"@de .
 
+p:Rolle a owl:Class ;
+    rdfs:comment "Rolle im Workshop, z. B. Moderator:in, KI-Expert:in (Katalog S. 4)"@de .
+
+p:Rolle_Softwareentwicklerin a p:Rolle ;
+    rdfs:label "Softwareentwickler:in"@de ;
+    rdfs:comment "Entwickelt die Lösung technisch und produktiv."@de .
+
+p:Rolle_ITLeiterin a p:Rolle ;
+    rdfs:label "IT-Leiter:in"@de ;
+    rdfs:comment "Prüft Sicherheit, Architektur und technische Machbarkeit."@de .
+
 p:Aufgabenebene a p:Ebene ;
     rdfs:label "Aufgabenebene" .
 
 p:Design a p:Phase ;
     rdfs:label "Design" .
 
+p:Rolle_Fachexpertin a p:Rolle ;
+    rdfs:label "Fachexpert:in"@de ;
+    rdfs:comment "Kennt den echten Arbeitsalltag und die Probleme."@de .
+
+p:Rolle_HCDExpertin a p:Rolle ;
+    rdfs:label "HCD-Expert:in"@de ;
+    rdfs:comment "Stellt menschzentrierte Gestaltung (Human-Centred Design) sicher."@de .
+
+p:Rolle_Managerin a p:Rolle ;
+    rdfs:label "Manager:in"@de ;
+    rdfs:comment "Gibt Richtung, Budget und Entscheidungen vor."@de .
+
 p:Schritt a owl:Class ;
     rdfs:comment "Methodenschritt des KI-4-KMU-Methodenkatalogs (Onepager mit Schritt-ID)"@de .
+
+p:Rolle_KIExpertin a p:Rolle ;
+    rdfs:label "KI-Expert:in"@de ;
+    rdfs:comment "Entwickelt das Grobkonzept der KI sowie deren Architektur."@de .
+
+p:Rolle_Moderatorin a p:Rolle ;
+    rdfs:label "Moderator:in"@de ;
+    rdfs:comment "Moderiert und koordiniert den Prozess und sorgt für Fokus."@de .
 
