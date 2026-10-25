@@ -30,6 +30,22 @@ check; «An Pythia senden» sends it like a typed message, «Verwerfen» drops i
 instance role on AWS via `deploy_aws.py`). The browser only allows the microphone on `localhost` or HTTPS, so the
 deployed site needs HTTPS (#48) for dictation. `de-CH` is standard German with Swiss accent; dialect is untested.
 
+## Company login (Methoden-Fragebogen)
+
+The Methoden-Fragebogen asks for a sign-in first; Quick-Check and chat stay without login. One Cognito account
+is one company: «Konto erstellen» asks for email, company name (`custom:company`) and a password of 8 characters
+or more, and signs the company in right away. No email code: the app confirms the account itself
+(`AdminConfirmSignUp`), so the email is not checked.
+`auth.py` turns the account's `sub` into the Fall ID, so `answer_store.py` keeps the answers per company and the
+next sign-in continues where the company stopped. With login on, a `?fall=` link opens nothing. A reload signs
+out (the account lives in the Streamlit session only); the answers stay saved.
+
+`deploy_aws.py` creates the user pool and app client `pythia-frontend` (no secret, `USER_PASSWORD_AUTH`), lets the
+instance role call `AdminConfirmSignUp` on that pool and passes `PYTHIA_USER_POOL_ID` and
+`PYTHIA_USER_POOL_CLIENT_ID` to the container. Without them (local runs, tests) there is no login and the
+`?fall=` link works as before. To try the login locally, put both IDs from the Cognito console into `.env`
+(the workshop credentials cover the admin call).
+
 ## Deploy to AWS
 
 On `main`, with Docker running, the workshop credentials and `PYTHIA_RUNTIME_ARN` exported:
@@ -58,6 +74,7 @@ terminate the instance after the event.
 | `PYTHIA_RUNTIME_ARN` | ARN of the AgentCore Runtime `pythia_agent` (Tim) |
 | `PYTHIA_USE_MOCK` | start value of the header switch: `1` demo mode (`mock_output.json`, no AWS call), `0` live runtime |
 | `PYTHIA_TIMEOUT_S` | read timeout of the runtime call, default 300 |
+| `PYTHIA_USER_POOL_ID`, `PYTHIA_USER_POOL_CLIENT_ID` | Cognito user pool and app client of the company login; empty = Fragebogen without login |
 | `AWS_REGION` | default `us-east-1` |
 
 **Demo mode and failures:** the header switch «Live-Runtime» decides per session. It starts on demo mode
@@ -75,7 +92,8 @@ the traceback goes to the log.
 | `quickcheck.py` | questions from `content/quickcheck.json`, one page per dimension |
 | `conversation.py` | chat, payload for the runtime, progress display |
 | `backend.py` | `call_pythia(payload, use_mock)`: calls the Pythia runtime, with the demo fallback |
-| `voice.py` | `transcribe(wav)`: dictation with Amazon Transcribe, the only other AWS call |
+| `voice.py` | `transcribe(wav)`: dictation with Amazon Transcribe |
+| `auth.py` | company accounts with Amazon Cognito: sign-up, sign-in, login page of the Fragebogen |
 | `results.py` | key figures, tabs Reifegrad · Roadmap · Business Case · Entscheid, sources |
 | `blatt_view.py` | Methodenblätter (tab «Bericht»): matrix, raster, tabelle, graph, abfolge drawn from `content/vorlagen.json`; how agents fill them: `agents/README.md` «Methodenblätter» |
 | `pdf_export.py` | summary page, communication sheets (Methodenkatalog 1.2.4 and 1.3.3.6) |
