@@ -8,8 +8,14 @@ from dotenv import load_dotenv
 
 import style
 from conversation import render_conversation_page
-from demo_case import STECKBRIEF
-from quickcheck import Question, dimensions_in_order, load_questions, render_quickcheck_page
+from demo_case import QUICKCHECK_ANSWERS, STECKBRIEF
+from quickcheck import (
+    Question,
+    answers_from_payload,
+    dimensions_in_order,
+    load_questions,
+    render_quickcheck_page,
+)
 from session import CONVERSATION, QUICKCHECK, go_to, init_session
 
 APP_DIR = Path(__file__).resolve().parent
@@ -71,17 +77,17 @@ def render_start_page(questions: list[Question]) -> None:
     badges = "".join(style.badge(benefit, "check") for benefit in BENEFITS)
     st.markdown(f'<p class="fhnw-lead">{escape(LEAD)}</p><div class="fhnw-badges">{badges}</div>',
                 unsafe_allow_html=True)
-    render_entry_paths()
+    render_entry_paths(questions)
     st.caption("Ihre Angaben bleiben in dieser Sitzung. Kein Login, kein Formular vor dem Ergebnis.")
     st.markdown(style.eyebrow("So geht's") + _steps_grid() + style.eyebrow("Sechs Dimensionen")
                 + _dimensions_grid(questions), unsafe_allow_html=True)
 
 
-def render_entry_paths() -> None:
+def render_entry_paths(questions: list[Question]) -> None:
     """The ways into a consultation; voice input or a document upload would join here later (prompt 3.2)."""
     start_column, demo_column, _ = st.columns([1.1, 1.4, 1.5])
     start_column.button("Quick-Check starten", type="primary", on_click=go_to, args=(QUICKCHECK,), width="stretch")
-    demo_column.button("Beispiel GA Weissenstein laden", on_click=_load_demo_case, width="stretch")
+    demo_column.button("Beispiel GA Weissenstein laden", on_click=_load_demo_case, args=(questions,), width="stretch")
 
 
 def _steps_grid() -> str:
@@ -104,8 +110,10 @@ def _dimensions_grid(questions: list[Question]) -> str:
     return f'<div class="fhnw-grid">{cards}</div>'
 
 
-def _load_demo_case() -> None:
-    """Puts the demo Steckbrief into the chat; the conversation page sends it right away."""
+def _load_demo_case(questions: list[Question]) -> None:
+    """Fills the Quick-Check with GAW's answers and puts the Steckbrief into the chat; the conversation page
+    sends both right away."""
+    st.session_state.answers = answers_from_payload(questions, QUICKCHECK_ANSWERS)
     st.session_state.messages = []
     st.session_state.result = None
     st.session_state.pending_prompt = STECKBRIEF
