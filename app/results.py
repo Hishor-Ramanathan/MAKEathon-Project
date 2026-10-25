@@ -1,16 +1,26 @@
 """Results panel built from the Pythia standard output (agents/schema.py::PythiaOutput)."""
 from html import escape
+from statistics import mean
 
 import plotly.graph_objects as go
 import streamlit as st
 
 import style
 from backend import PythiaResult
-from formatting import chf, months, roi_percent, source
+from formatting import chf, company_name, months, roi_percent, source
 from pdf_export import communication_sheets_pdf
+from theme import tokens
 
 SCALE = (1, 5)
 QUADRANT_THRESHOLD = 3  # same split as tools/prioritize.py
+QUADRANT_RULES = {
+    "Quick Win": "Auswirkung und Machbarkeit ab 3",
+    "Big Bet": "Auswirkung ab 3, Machbarkeit unter 3",
+    "Maybe": "Auswirkung unter 3, Machbarkeit ab 3",
+    "Time Sink": "Auswirkung und Machbarkeit unter 3",
+}
+TABS = ("Reifegrad", "Roadmap", "Business Case", "Entscheid")
+RADAR_FILL_OPACITY = 0.45
 # Corner of the matrix (x = Machbarkeit, y = Auswirkung) where each quadrant's label sits.
 QUADRANT_LABEL_POSITIONS = {
     "Quick Win": (5, 5, "right", "top"),
@@ -22,7 +32,8 @@ QUADRANT_LABEL_POSITIONS = {
 
 def render_results(result: PythiaResult | None, steckbrief: str) -> None:
     if result is None:
-        st.info("Hier erscheinen Reifegrad, Roadmap und Business Case, sobald Pythia geantwortet hat.")
+        st.markdown(style.eyebrow("Ergebnis") + '<p class="fhnw-small">Hier erscheinen Reifegrad, Roadmap, '
+                    "Business Case und Entscheid, sobald Pythia geantwortet hat.</p>", unsafe_allow_html=True)
         return
     antwort = result.antwort
     if result.error:
@@ -31,84 +42,114 @@ def render_results(result: PythiaResult | None, steckbrief: str) -> None:
     elif result.is_demo:
         st.caption("Demo-Modus · Beispielantwort GA Weissenstein")
 
-    st.subheader("Ergebnis")
-    st.markdown(antwort.get("ergebnis", ""))
-    st.markdown(antwort.get("begruendung", ""))
+    st.markdown(style.eyebrow("Ergebnis für"), unsafe_allow_html=True)
+    st.header(company_name(steckbrief) or "Ihr Unternehmen", anchor=False)
+    st.markdown(f'<p class="fhnw-lead">{escape(antwort.get("ergebnis", ""))}</p>', unsafe_allow_html=True)
     if "confidence" in antwort:
-        st.caption(f"Confidence: {antwort['confidence'] * 100:.0f} %")
+        st.caption(f"Sicherheit laut Pythia: {antwort['confidence'] * 100:.0f} % (geschätzt, sinkt bei fehlenden "
+                   "Angaben)")
+    st.markdown(key_figures(antwort), unsafe_allow_html=True)
 
-    maturity_tab, roadmap_tab, business_tab, sources_tab = st.tabs(
-        ["Reifegrad", "Roadmap", "Business Case", "Quellen"])
+    maturity_tab, roadmap_tab, business_tab, decision_tab = st.tabs(list(TABS))
     with maturity_tab:
         st.plotly_chart(maturity_radar(antwort["reifegrad"]), config={"displayModeBar": False})
+        st.markdown(maturity_table(antwort["reifegrad"]), unsafe_allow_html=True)
     with roadmap_tab:
-        roadmap = antwort.get("roadmap", [])
-        st.plotly_chart(priority_matrix(roadmap), config={"displayModeBar": False})
-        for rank, entry in enumerate(roadmap, 1):
-            st.markdown(roadmap_card(rank, entry), unsafe_allow_html=True)
+        _render_roadmap(antwort.get("roadmap", []), antwort.get("quellen", []))
     with business_tab:
-        st.markdown(business_case_card(antwort.get("business_case", {})), unsafe_allow_html=True)
-    with sources_tab:
+        st.markdown(business_case_section(antwort.get("business_case", {})), unsafe_allow_html=True)
+    with decision_tab:
+        _render_decision(antwort)
+
+    with st.expander("Quellen dieser Analyse"):
         quellen = antwort.get("quellen", [])
         st.markdown("\n".join(f"- {source(quelle)}" for quelle in quellen) or "Keine Quellen angegeben.")
+    st.download_button("Ergebnis als PDF herunterladen", data=communication_sheets_pdf(antwort, steckbrief),
+                       file_name="pythia-ergebnis.pdf", mime="application/pdf", type="primary")
 
-    next_steps = antwort.get("naechste_schritte", [])
-    if next_steps:
-        st.subheader("Nächste Schritte")
-        st.markdown("\n".join(f"{i}. {step}" for i, step in enumerate(next_steps, 1)))
 
-    st.download_button("Kommunikationsblätter als PDF", data=communication_sheets_pdf(antwort, steckbrief),
-                       file_name="pythia-kommunikationsblaetter.pdf", mime="application/pdf", type="primary",
-                       icon=":material/download:")
+def key_figures(antwort: dict) -> str:
+    """Tiles above the tabs; every number comes from a tool (maturity_score, roi_calc), not from the model."""
+    reifegrad = antwort.get("reifegrad", {})
+    business_case = antwort.get("business_case", {})
+    tiles = []
+    if reifegrad:
+        # Ties go to the later dimension, like tools/maturity_score.py picks its blocker.
+        blocker = min(reversed(list(reifegrad)), key=lambda dimension: reifegrad[dimension]["score"])
+        average = mean(value["score"] for value in reifegrad.values())
+        tiles.append(style.Tile("Reifegrad Ø", f"{average:.1f} von 5", "speedometer",
+                                note=f"Blocker: {blocker} {reifegrad[blocker]['score']:.1f}"))
+    tiles += [
+        style.Tile("Ersparnis pro Jahr", chf(business_case.get("ersparnis_jahr")), "grow-money", is_key=True),
+        style.Tile("Amortisation", months(business_case.get("amortisation_monate")), "stopwatch"),
+        style.Tile("ROI nach 3 Jahren", roi_percent(business_case.get("roi_3j")), "bar-chart-increase"),
+    ]
+    computed = (f'<p class="fhnw-computed">{style.icon("check")}Berechnet, nicht geschätzt: Reifegrad aus dem Tool '
+                "maturity_score, Ersparnis, Amortisation und ROI aus roi_calc.</p>")
+    return style.kpi_tiles(tiles) + computed
 
 
 def maturity_radar(reifegrad: dict) -> go.Figure:
+    """Yellow is the main series as a filled area; the outline is dark, a yellow line on white would vanish."""
     dimensions = list(reifegrad)
     scores = [reifegrad[d]["score"] for d in dimensions]
     labels = [f"{d}<br>{reifegrad[d]['stufe']}" for d in dimensions]
     hover = [f"{d}: {reifegrad[d]['score']:.1f} ({reifegrad[d]['stufe']})<br>{reifegrad[d].get('begruendung', '')}"
              for d in dimensions]
-    red, green, blue = style.hex_to_rgb(style.COLORS["primary"])
+    colors = tokens.COLORS
+    red, green, blue = style.hex_to_rgb(colors["accent"])
     figure = go.Figure(go.Scatterpolar(
         r=[*scores, scores[0]], theta=[*labels, labels[0]],  # repeat the first point to close the shape
-        fill="toself", fillcolor=f"rgba({red},{green},{blue},0.2)",
-        line={"color": style.COLORS["primary"], "width": 3}, marker={"size": 7},
+        fill="toself", fillcolor=f"rgba({red},{green},{blue},{RADAR_FILL_OPACITY})",
+        line={"color": colors["text"], "width": 2}, marker={"size": 7, "color": colors["text"]},
         text=[*hover, hover[0]], hoverinfo="text", name="Reifegrad",
     ))
     figure.update_layout(
         showlegend=False, height=420,
-        polar={"bgcolor": style.COLORS["background"],
+        polar={"bgcolor": colors["background"],
                # 0 as origin, so a score of 1 stays visible instead of collapsing into the centre.
                "radialaxis": {"range": [0, SCALE[1]], "tickvals": list(range(SCALE[0], SCALE[1] + 1)),
-                              "gridcolor": style.COLORS["line"], "linecolor": style.COLORS["line"]},
+                              "gridcolor": colors["line"], "linecolor": colors["line"]},
                "angularaxis": {"rotation": 90, "direction": "clockwise",  # first dimension at the top
-                               "gridcolor": style.COLORS["line"], "linecolor": style.COLORS["line"]}},
+                               "gridcolor": colors["line"], "linecolor": colors["line"]}},
     )
-    # The two-line label of the top dimension needs more room than the theme's default margin.
-    return style.apply_plotly_theme(figure).update_layout(margin_t=70)
+    # The two-line labels around the circle need more room than the theme's default margin, also at 390 px.
+    return style.apply_plotly_theme(figure).update_layout(margin={"t": 70, "b": 70, "l": 85, "r": 85})
+
+
+def maturity_table(reifegrad: dict) -> str:
+    """Table «Mit Linien»: every score with its stage and reason, so the radar is traceable."""
+    rows = "".join(
+        f'<tr><th scope="row">{escape(dimension)}</th><td class="fhnw-num">{value["score"]:.1f}</td>'
+        f'<td>{escape(value["stufe"])}</td><td>{escape(value.get("begruendung", ""))}</td></tr>'
+        for dimension, value in reifegrad.items())
+    return ('<div class="fhnw-table-wrap"><table class="fhnw-table"><thead><tr><th scope="col">Dimension</th>'
+            '<th scope="col">Wert</th><th scope="col">Stufe</th><th scope="col">Begründung</th></tr></thead>'
+            f"<tbody>{rows}</tbody></table></div>")
 
 
 def priority_matrix(roadmap: list[dict]) -> go.Figure:
     """Auswirkung × Machbarkeit (step 1.1.6); markers carry the roadmap rank, the cards below the names."""
+    colors = tokens.COLORS
     figure = go.Figure()
-    for quadrant, color in style.QUADRANT_COLORS.items():
+    for quadrant, swatch in tokens.QUADRANT_STYLES.items():
         entries = [(rank, e) for rank, e in enumerate(roadmap, 1) if e.get("quadrant") == quadrant]
         if not entries:
             continue
         figure.add_trace(go.Scatter(
             x=[e["machbarkeit"] for _, e in entries], y=[e["auswirkung"] for _, e in entries],
             mode="markers+text", text=[str(rank) for rank, _ in entries], textposition="middle center",
-            # Bold 19 px counts as large text, so white on green or blue meets the 3:1 it needs.
-            textfont={"color": style.text_color_on(color), "size": 19, "weight": 700},
-            marker={"size": 34, "color": color, "line": {"color": style.COLORS["text_secondary"], "width": 1.5}},
+            textfont={"color": swatch.text, "size": 19, "weight": 700},
+            marker={"size": 34, "color": swatch.fill, "symbol": "square",
+                    "line": {"color": swatch.border or colors["text"], "width": 1.5}},
             hovertext=[f"{rank}. {e['name']}" for rank, e in entries], hoverinfo="text", name=quadrant,
         ))
     figure.update_layout(
         height=420, showlegend=False,
         xaxis={"title": "Machbarkeit", "range": [SCALE[0] - 0.3, SCALE[1] + 0.3], "dtick": 1,
-               "gridcolor": style.COLORS["line"], "zeroline": False},
+               "gridcolor": colors["line"], "zeroline": False},
         yaxis={"title": "Auswirkung", "range": [SCALE[0] - 0.3, SCALE[1] + 0.3], "dtick": 1,
-               "gridcolor": style.COLORS["line"], "zeroline": False},
+               "gridcolor": colors["line"], "zeroline": False},
         shapes=[_threshold_line("x"), _threshold_line("y")],
         annotations=[_quadrant_label(name, *position) for name, position in QUADRANT_LABEL_POSITIONS.items()],
     )
@@ -117,35 +158,81 @@ def priority_matrix(roadmap: list[dict]) -> go.Figure:
 
 def roadmap_card(rank: int, entry: dict) -> str:
     quadrant = entry.get("quadrant", "")
-    meta = f"{rank} · Schritt {entry.get('schritt_id', '–')} · {entry.get('umsetzungstyp', '')}"
-    return (f'<div class="pythia-card"><div class="pythia-card__meta">{escape(meta)}</div>'
-            f'<div class="pythia-card__title">{escape(entry.get("name", ""))}</div>'
-            f'{style.badge(quadrant, style.QUADRANT_COLORS.get(quadrant, style.COLORS["disabled"]))}</div>')
+    swatch = tokens.QUADRANT_STYLES.get(quadrant, tokens.UNKNOWN_STYLE)
+    meta = f"Rang {rank} · KI-4-KMU-Schritt {entry.get('schritt_id', '–')} · {entry.get('umsetzungstyp', '')}"
+    return (f'<article class="fhnw-card">{style.badge(quadrant, swatch.icon)}'
+            f'<p class="fhnw-card__meta">{escape(meta)}</p>'
+            f'<p class="fhnw-card__title">{escape(entry.get("name", ""))}</p></article>')
 
 
-def business_case_card(business_case: dict) -> str:
-    decision = business_case.get("entscheid", "")
-    figures = [("Ersparnis pro Jahr", chf(business_case.get("ersparnis_jahr"))),
-               ("Amortisation", months(business_case.get("amortisation_monate"))),
-               ("ROI nach 3 Jahren", roi_percent(business_case.get("roi_3j")))]
-    figures_html = "".join(f'<div><div class="pythia-figure__label">{label}</div>'
-                           f'<div class="pythia-figure__value">{escape(value)}</div></div>' for label, value in figures)
-    return (f'<div class="pythia-card"><div class="pythia-card__meta">Entscheid</div>'
-            f'{style.pill(decision, style.DECISION_COLORS.get(decision, style.COLORS["disabled"]))}'
-            f'<div class="pythia-figures">{figures_html}</div>'
-            f'{_html_list("KPIs", business_case.get("kpis", []))}'
-            f'{_html_list("Risiken", business_case.get("risiken", []))}'
-            f'{_html_list("Mitigation", business_case.get("mitigation", []))}</div>')
+def recommendation_reasons(entry: dict, quellen: list[dict]) -> str:
+    """«Warum diese Empfehlung?»: step, rule and sources; the schema has no source per recommendation."""
+    step = str(entry.get("schritt_id", ""))
+    quadrant = entry.get("quadrant", "")
+    step_sources = [q for q in quellen if step and f"({step})" in str(q.get("seite", ""))]
+    other_sources = [q for q in quellen if q not in step_sources]
+    lines = [
+        f"- **KI-4-KMU-Schritt {step or '–'}**, Umsetzungstyp {entry.get('umsetzungstyp', '–')}",
+        f"- **Auswirkung {entry.get('auswirkung', 0):.1f} von 5, Machbarkeit {entry.get('machbarkeit', 0):.1f} "
+        f"von 5:** {QUADRANT_RULES.get(quadrant, 'keine Regel')} ergibt **{quadrant}** "
+        "(Regel des Tools prioritize, berechnet)",
+    ]
+    if step_sources:
+        lines.append("- **Quelle zu diesem Schritt:** " + " · ".join(source(q) for q in step_sources))
+    if other_sources:
+        lines.append("- **Weitere Quellen der Analyse:** " + " · ".join(source(q) for q in other_sources))
+    return "\n".join(lines)
 
 
-def _html_list(title: str, items: list[str]) -> str:
+def business_case_section(business_case: dict) -> str:
+    return (_html_list("KPIs (Balanced Scorecard)", "bar-chart-increase", business_case.get("kpis", []))
+            + _html_list("Risiken", "alert", business_case.get("risiken", []))
+            + _html_list("Mitigation", "check", business_case.get("mitigation", []))
+            or '<p class="fhnw-small">Noch kein Business Case.</p>')
+
+
+def first_quick_win(roadmap: list[dict]) -> dict | None:
+    return next((entry for entry in roadmap if entry.get("quadrant") == "Quick Win"), None)
+
+
+def _render_roadmap(roadmap: list[dict], quellen: list[dict]) -> None:
+    if not roadmap:
+        st.markdown('<p class="fhnw-small">Noch keine Empfehlungen.</p>', unsafe_allow_html=True)
+        return
+    st.plotly_chart(priority_matrix(roadmap), config={"displayModeBar": False})
+    for rank, entry in enumerate(roadmap, 1):
+        st.markdown(roadmap_card(rank, entry), unsafe_allow_html=True)
+        with st.expander("Warum diese Empfehlung?"):
+            st.markdown(recommendation_reasons(entry, quellen))
+
+
+def _render_decision(antwort: dict) -> None:
+    business_case = antwort.get("business_case", {})
+    st.markdown(style.decision_pill(business_case.get("entscheid", "")), unsafe_allow_html=True)
+    st.markdown(antwort.get("begruendung", ""))
+    quick_win = first_quick_win(antwort.get("roadmap", []))
+    if quick_win:
+        st.markdown(f'<div class="fhnw-callout">{style.icon("round-arrow-right")}<div><strong>Der nächste Schritt ist '
+                    f'der erste Quick Win:</strong> {escape(quick_win["name"])}</div></div>', unsafe_allow_html=True)
+    next_steps = antwort.get("naechste_schritte", [])
+    if next_steps:
+        st.subheader("Nächste Schritte", anchor=False)
+        st.markdown("\n".join(f"{i}. {step}" for i, step in enumerate(next_steps, 1)))
+    open_questions = antwort.get("offene_fragen", [])
+    if open_questions:
+        st.subheader("Offene Fragen", anchor=False)
+        st.markdown("\n".join(f"- {question}" for question in open_questions))
+
+
+def _html_list(title: str, icon_name: str, items: list[str]) -> str:
     if not items:
         return ""
-    return f"<h4>{title}</h4><ul>{''.join(f'<li>{escape(item)}</li>' for item in items)}</ul>"
+    return (f'<p class="fhnw-list-title">{style.icon(icon_name)}{escape(title)}</p><ul class="fhnw-list">'
+            f"{''.join(f'<li>{escape(item)}</li>' for item in items)}</ul>")
 
 
 def _threshold_line(axis: str) -> dict:
-    line = {"type": "line", "line": {"color": style.COLORS["text_secondary"], "width": 1, "dash": "dash"},
+    line = {"type": "line", "line": {"color": tokens.COLORS["text_secondary"], "width": 1, "dash": "dash"},
             "layer": "below"}
     if axis == "x":
         return {**line, "x0": QUADRANT_THRESHOLD, "x1": QUADRANT_THRESHOLD, "y0": 0, "y1": 1, "yref": "paper"}
@@ -153,8 +240,8 @@ def _threshold_line(axis: str) -> dict:
 
 
 def _quadrant_label(name: str, x: float, y: float, x_anchor: str, y_anchor: str) -> dict:
-    # Dark text plus a coloured square: grey and green text on white would miss the AA contrast.
-    color = style.QUADRANT_COLORS[name]
+    # Dark text plus a square in the quadrant's colour: yellow or grey text on white would miss AA.
+    swatch = tokens.QUADRANT_STYLES[name]
     return {"x": x, "y": y, "xanchor": x_anchor, "yanchor": y_anchor, "showarrow": False,
-            "text": f"<span style='color:{color}'>■</span> <b>{name}</b>",
-            "font": {"color": style.COLORS["text_secondary"], "size": 13}}
+            "text": f"<span style='color:{swatch.border or swatch.fill}'>■</span> <b>{name}</b>",
+            "font": {"color": tokens.COLORS["text_secondary"], "size": 13}}

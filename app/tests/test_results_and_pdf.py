@@ -4,17 +4,33 @@ import zlib
 
 import pytest
 
+import pdf_export
 import style
 from backend import MOCK_PATH
 from demo_case import STECKBRIEF
-from formatting import chf, months, roi_percent, source
-from pdf_export import best_ai_option, communication_sheets_pdf, company_name
-from results import business_case_card, maturity_radar, priority_matrix, roadmap_card
+from formatting import chf, company_name, months, roi_percent, source
+from pdf_export import best_ai_option, communication_sheets_pdf
+from results import (
+    business_case_section,
+    first_quick_win,
+    key_figures,
+    maturity_radar,
+    priority_matrix,
+    recommendation_reasons,
+    roadmap_card,
+)
+from theme import tokens
 
 
 @pytest.fixture
 def antwort() -> dict:
     return json.loads(MOCK_PATH.read_text(encoding="utf-8"))
+
+
+@pytest.fixture
+def without_inter(monkeypatch, tmp_path):
+    """Helvetica fallback: Latin-1 only, and its text stays readable in the PDF streams."""
+    monkeypatch.setattr(pdf_export, "FONT_DIR", tmp_path)
 
 
 def test_swiss_formats():
@@ -35,27 +51,52 @@ def test_radar_closes_the_shape_over_six_dimensions(antwort):
 def test_matrix_colours_markers_by_quadrant(antwort):
     figure = priority_matrix(antwort["roadmap"])
     assert {trace.name: trace.marker.color for trace in figure.data} == {
-        "Quick Win": style.QUADRANT_COLORS["Quick Win"], "Big Bet": style.QUADRANT_COLORS["Big Bet"]}
+        "Quick Win": tokens.QUADRANT_STYLES["Quick Win"].fill, "Big Bet": tokens.QUADRANT_STYLES["Big Bet"].fill}
     assert len(figure.layout.annotations) == 4
 
 
 def test_cards_escape_model_text(antwort):
     entry = {**antwort["roadmap"][0], "name": "<script>alert(1)</script>"}
     assert "<script>" not in roadmap_card(1, entry)
-    card = business_case_card(antwort["business_case"])
-    assert "29&#x27;440 CHF" in card and "429 %" in card and "Go" in card
+    section = business_case_section({**antwort["business_case"], "risiken": ["<b>laut</b>"]})
+    assert "&lt;b&gt;laut&lt;/b&gt;" in section and "<b>laut</b>" not in section
 
 
-def test_pdf_has_two_pages_and_survives_the_latin1_fallback(antwort):
+def test_key_figures_come_from_the_tools_and_highlight_the_saving(antwort):
+    tiles = key_figures(antwort)
+    assert "2.2 von 5" in tiles and "Blocker: Governance 1.0" in tiles
+    assert "29&#x27;440 CHF" in tiles and "6.8 Monate" in tiles and "429 %" in tiles
+    assert tiles.count("fhnw-tile--key") == 1
+    assert "Berechnet, nicht geschätzt" in tiles
+
+
+def test_reasons_name_step_rule_and_the_matching_source(antwort):
+    reasons = recommendation_reasons(antwort["roadmap"][0], antwort["quellen"])
+    assert "KI-4-KMU-Schritt 1.1.6" in reasons
+    assert "Auswirkung und Machbarkeit ab 3 ergibt **Quick Win**" in reasons
+    assert "Quelle zu diesem Schritt:** Methodenkatalog, S. 12 (1.1.6)" in reasons
+
+
+def test_first_quick_win_is_the_next_step(antwort):
+    assert first_quick_win(antwort["roadmap"])["schritt_id"] == "1.1.6"
+    assert first_quick_win([]) is None
+
+
+def test_pdf_has_summary_and_two_sheets_in_inter(antwort):
     pdf_bytes = communication_sheets_pdf(antwort, STECKBRIEF)
     assert pdf_bytes.startswith(b"%PDF")
-    assert len(re.findall(rb"/Type /Page(?!s)", pdf_bytes)) == 2
+    assert len(re.findall(rb"/Type /Page(?!s)", pdf_bytes)) == 3
+    assert re.search(rb"/BaseFont /[A-Z]{6}\+Inter", pdf_bytes)
 
 
-def test_each_pdf_page_names_its_own_template(antwort):
-    streams = [zlib.decompress(stream) for stream in re.findall(
-        rb"stream\r?\n(.*?)\r?\nendstream", communication_sheets_pdf(antwort, STECKBRIEF), re.S)]
-    footers = [re.search(rb"Vorlage: Methodenkatalog S\. (\d+)", stream).group(1) for stream in streams]
+def test_pdf_survives_the_latin1_fallback(antwort, without_inter):
+    assert len(re.findall(rb"/Type /Page(?!s)", communication_sheets_pdf(antwort, STECKBRIEF))) == 3
+
+
+def test_each_pdf_sheet_names_its_own_template(antwort, without_inter):
+    raw_streams = re.findall(rb"stream\r?\n(.*?)\r?\nendstream", communication_sheets_pdf(antwort, STECKBRIEF), re.S)
+    footers = [match.group(1) for stream in map(_inflate, raw_streams)
+               if (match := re.search(rb"Vorlage: Methodenkatalog S\. (\d+)", stream))]
     assert footers == [b"17", b"33"]
 
 
@@ -74,21 +115,31 @@ def test_company_name_is_the_first_sentence():
 
 
 @pytest.mark.parametrize("text, background, minimum", [
-    (style.COLORS["text"], style.COLORS["background"], 4.5),
-    (style.COLORS["text_secondary"], style.COLORS["surface"], 4.5),
-    (style.COLORS["background"], style.COLORS["primary"], 4.5),  # primary buttons
-    (style.COLORS["text"], style.COLORS["accent"], 4.5),
-    (style.COLORS["text"], style.COLORS["warning"], 4.5),
-    # Filled pills and matrix numbers are bold and >= 19 px: WCAG large text, 3:1.
-    (style.COLORS["background"], style.COLORS["success"], 3),
-    (style.COLORS["background"], style.COLORS["info"], 3),
-    (style.COLORS["background"], style.COLORS["error"], 3),
+    (tokens.COLORS["text"], tokens.COLORS["background"], 4.5),
+    (tokens.COLORS["text_secondary"], tokens.COLORS["surface"], 4.5),
+    (tokens.COLORS["text"], tokens.COLORS["accent"], 4.5),  # primary button
+    (tokens.COLORS["text"], tokens.COLORS["accent_hover"], 4.5),
+    (tokens.COLORS["text"], tokens.COLORS["line"], 4.5),  # secondary hover
+    (tokens.COLORS["text"], tokens.COLORS["badge"], 4.5),
+    (tokens.COLORS["muted"], tokens.COLORS["background"], 4.5),  # eyebrow, link hover
+    (tokens.COLORS["text"], tokens.COLORS["info_bg"], 4.5),  # alerts carry dark text
+    (tokens.COLORS["text"], tokens.COLORS["danger_bg"], 4.5),
+    (tokens.COLORS["background"], tokens.COLORS["inverse"], 4.5),  # footer
 ])
 def test_text_colour_pairs_meet_wcag_aa(text, background, minimum):
     assert style.contrast_ratio(text, background) >= minimum
 
 
-def test_pill_text_colour_follows_the_contrast_rule():
-    assert style.text_color_on(style.COLORS["warning"]) == style.COLORS["text"]
-    assert style.text_color_on(style.COLORS["accent"]) == style.COLORS["text"]
-    assert style.text_color_on(style.COLORS["primary"]) == style.COLORS["background"]
+@pytest.mark.parametrize("swatch", [*tokens.QUADRANT_STYLES.values(), *tokens.DECISION_STYLES.values()])
+def test_labels_on_colour_meet_large_text_contrast(swatch):
+    """Matrix numbers and decision pills are bold and at least 19 px: WCAG large text, 3:1."""
+    assert style.contrast_ratio(swatch.text, swatch.fill) >= 3
+    assert swatch.icon in tokens.ICONS
+
+
+def _inflate(stream: bytes) -> bytes:
+    """Page content is deflated; the embedded logo and fonts may not be, and do not matter here."""
+    try:
+        return zlib.decompress(stream)
+    except zlib.error:
+        return b""

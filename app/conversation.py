@@ -1,9 +1,12 @@
 """Conversation page: chat on the left, results on the right; every message goes to the Pythia runtime."""
 import time
 from concurrent.futures import ThreadPoolExecutor
+from html import escape
+from pathlib import Path
 
 import streamlit as st
 
+import style
 from backend import PythiaResult, call_pythia
 from quickcheck import Question, quickcheck_payload
 from results import render_results
@@ -11,16 +14,17 @@ from results import render_results
 GREETING = ("Beschreiben Sie Ihr Unternehmen: Branche, Grösse, Kundschaft, wichtige Abläufe, "
             "welche Daten Sie haben und wo heute der Schuh drückt.")
 SPEAKERS = {"user": "KMU", "assistant": "Pythia"}
+AVATAR_DIR = Path(__file__).resolve().parent / "static" / "img"
+AVATARS = {"user": str(AVATAR_DIR / "avatar-kmu.svg"), "assistant": str(AVATAR_DIR / "avatar-pythia.svg")}
 # The runtime reports no progress; these offsets (seconds) only mirror its typical run of about
-# 110 s with the guardrail (review 24.10.). The bar stops short of full until the answer is there.
+# 110 s with the guardrail (review 24.10.).
 PROGRESS_STEPS = (("Intake", 0), ("Reifegrad", 20), ("Empfehlung", 50), ("Business Case", 85))
-EXPECTED_RUN_S = 110
-MAX_PROGRESS_BEFORE_ANSWER = 0.95
+WAITING_LABEL = "Pythia analysiert Ihr Unternehmen … rund 2 Minuten"
 POLL_INTERVAL_S = 0.5
 
 
 def render_conversation_page(questions: list[Question]) -> None:
-    st.title("Ihre KI-Beratung")
+    st.title("Ihre KI-Beratung", anchor=False)
     chat_column, result_column = st.columns([2, 3], gap="large")
     # Results first: while the chat waits up to two minutes, the right column already shows something.
     with result_column:
@@ -66,9 +70,9 @@ def _render_chat(questions: list[Question]) -> None:
     messages = st.session_state.messages
     history = st.container(height=520)
     with history:
-        st.chat_message("assistant").markdown(GREETING)
+        _chat_message("assistant", GREETING)
         for message in messages:
-            st.chat_message(message["role"]).markdown(message["content"])
+            _chat_message(message["role"], message["content"])
 
     typed = st.chat_input("Ihre Nachricht an Pythia")
     new_message = st.session_state.pending_prompt or typed
@@ -77,7 +81,8 @@ def _render_chat(questions: list[Question]) -> None:
         return
 
     messages.append({"role": "user", "content": new_message})
-    history.chat_message("user").markdown(new_message)
+    with history:
+        _chat_message("user", new_message)
     quickcheck = quickcheck_payload(questions, st.session_state.answers)
     payload = conversation_payload(messages, st.session_state.session_id, quickcheck)
     result = _call_with_progress(payload, use_mock=not st.session_state.live_runtime)
@@ -87,29 +92,25 @@ def _render_chat(questions: list[Question]) -> None:
     st.rerun()
 
 
+def _chat_message(role: str, text: str) -> None:
+    st.chat_message(role, avatar=AVATARS[role]).markdown(text)
+
+
 def _call_with_progress(payload: dict, use_mock: bool) -> PythiaResult:
-    """Runs the call in a worker thread so the status box can tick; only this thread touches Streamlit."""
+    """Runs the call in a worker thread so the waiting view can tick; only this thread touches Streamlit."""
     with ThreadPoolExecutor(max_workers=1) as pool:
         future = pool.submit(call_pythia, payload, use_mock)
-        with st.status("Pythia analysiert Ihr Unternehmen … (rund 2 Minuten)", expanded=True) as status:
-            bar = st.progress(0.0)
-            steps = st.empty()
-            start = time.monotonic()
-            while not future.done():
-                elapsed_s = time.monotonic() - start
-                bar.progress(progress_value(elapsed_s), text=progress_text(elapsed_s))
-                steps.markdown(_progress_markdown(elapsed_s))
-                time.sleep(POLL_INTERVAL_S)
-            status.update(label="Analyse abgeschlossen", state="complete", expanded=False)
+        waiting = st.empty()
+        start = time.monotonic()
+        while not future.done():
+            waiting.markdown(waiting_markup(time.monotonic() - start), unsafe_allow_html=True)
+            time.sleep(POLL_INTERVAL_S)
+        waiting.empty()
         return future.result()
 
 
 def current_step(elapsed_s: float) -> int:
     return max(i for i, (_, offset) in enumerate(PROGRESS_STEPS) if elapsed_s >= offset)
-
-
-def progress_value(elapsed_s: float) -> float:
-    return min(elapsed_s / EXPECTED_RUN_S, MAX_PROGRESS_BEFORE_ANSWER)
 
 
 def progress_text(elapsed_s: float) -> str:
@@ -118,11 +119,8 @@ def progress_text(elapsed_s: float) -> str:
     return f"Schritt {step + 1} von {len(PROGRESS_STEPS)} · {PROGRESS_STEPS[step][0]} · {elapsed_s:.0f} s"
 
 
-def _progress_markdown(elapsed_s: float) -> str:
-    current = current_step(elapsed_s)
-    lines = []
-    for i, (name, _) in enumerate(PROGRESS_STEPS):
-        icon = ":material/check_circle:" if i < current else (
-            ":material/pending:" if i == current else ":material/radio_button_unchecked:")
-        lines.append(f"{icon} {'**' + name + '**' if i == current else name}")
-    return "  \n".join(lines)
+def waiting_markup(elapsed_s: float) -> str:
+    """FHNW spinner, the four pipeline steps as segments and what Pythia is doing right now."""
+    return (style.spinner(WAITING_LABEL)
+            + style.step_segments([name for name, _ in PROGRESS_STEPS], current_step(elapsed_s))
+            + f'<p class="fhnw-progress-text">{escape(progress_text(elapsed_s))}</p>')

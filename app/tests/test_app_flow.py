@@ -29,8 +29,10 @@ def click(app: AppTest, label: str) -> AppTest:
 
 def test_start_page_offers_check_and_demo(app):
     assert not app.exception
-    assert app.title[0].value == "Wo steht Ihr KMU mit KI?"
-    assert {"Check starten", "Beispiel GA Weissenstein laden"} <= {button.label for button in app.button}
+    assert app.title[0].value == "Ihr Navi für die KI-Einführung"
+    assert {"Quick-Check starten", "Beispiel GA Weissenstein laden"} <= {button.label for button in app.button}
+    start_button = next(button for button in app.button if button.label == "Quick-Check starten")
+    assert start_button.proto.type == "primary"
 
 
 def test_demo_mode_is_announced_until_the_switch_goes_live(app):
@@ -42,9 +44,9 @@ def test_demo_mode_is_announced_until_the_switch_goes_live(app):
 
 
 def test_quickcheck_walks_through_six_dimensions_to_the_conversation(app):
-    click(app, "Check starten")
+    click(app, "Quick-Check starten")
     for step in range(1, 7):
-        assert f"Dimension {step} von 6" in app.get("progress")[0].proto.text
+        assert any(f"Dimension {step} von 6" in markdown.value for markdown in app.markdown)
         for radio in app.radio:
             radio.set_value(radio.options[1])
         app.run()
@@ -55,7 +57,7 @@ def test_quickcheck_walks_through_six_dimensions_to_the_conversation(app):
 
 
 def test_next_is_disabled_until_the_dimension_is_answered(app):
-    click(app, "Check starten")
+    click(app, "Quick-Check starten")
     assert next(button for button in app.button if button.label == "Weiter").disabled
 
 
@@ -66,6 +68,9 @@ def test_demo_case_fills_chat_and_results(app):
     assert app.session_state.result.is_demo
     assert any("Demo-Modus" in caption.value for caption in app.caption)
     assert any(subheader.value == "Nächste Schritte" for subheader in app.subheader)
+    assert [tab.label for tab in app.tabs] == ["Reifegrad", "Roadmap", "Business Case", "Entscheid"]
+    assert app.header[0].value == "GA Weissenstein GmbH, Solothurn"
+    assert sum(expander.label == "Warum diese Empfehlung?" for expander in app.expander) == 3
 
 
 def test_chat_message_is_answered(app):

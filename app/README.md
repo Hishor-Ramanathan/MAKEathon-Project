@@ -1,8 +1,10 @@
 # Pythia frontend (Streamlit)
 
 «Pythia – KI-Adoptions-Copilot für KMU»: Quick-Check, conversation with the Pythia runtime, results
-(Reifegrad radar, Auswirkung × Machbarkeit matrix, roadmap, business case, sources) and the two
-communication sheets (KI-Strategie, KI-Ideen) as PDF. Design: FHNW design system, tokens in `style.py`.
+(key figures, Reifegrad radar, Auswirkung × Machbarkeit matrix, roadmap with «Warum diese Empfehlung?»,
+business case, decision, sources) and the PDF (summary, then the communication sheets KI-Strategie and
+KI-Ideen). Design: [FHNW Designsystem Webdienste](https://web.fhnw.ch/designsystem-webdienste/) v1.71.0,
+colours in `theme/tokens.py`, rules in `theme/fhnw.css` (decisions: `.claude/mrs/26-fhnw-redesign/spec.md`).
 
 ## Start
 
@@ -43,15 +45,22 @@ the traceback goes to the log.
 | `quickcheck.py` | questions from `content/quickcheck.json`, one page per dimension |
 | `conversation.py` | chat, payload for the runtime, progress display |
 | `backend.py` | `call_pythia(payload, use_mock)`: the only place that talks to AWS, with the demo fallback |
-| `results.py` | radar, matrix, roadmap and business case cards |
-| `pdf_export.py` | communication sheets (Methodenkatalog 1.2.4 and 1.3.3.6) |
-| `style.py` | FHNW tokens, CSS, Plotly theme, WCAG contrast helper |
+| `results.py` | key figures, tabs Reifegrad · Roadmap · Business Case · Entscheid, sources |
+| `pdf_export.py` | summary page, communication sheets (Methodenkatalog 1.2.4 and 1.3.3.6) |
+| `style.py` | tools header and footer, icons, badges, progress segments, spinner, tiles, Plotly theme, WCAG helper |
+| `theme/tokens.py` | the only place with colour values (FHNW palettes, roles, quadrant and decision styles, icons) |
+| `theme/fhnw.css` | FHNW components mapped onto Streamlit selectors, colours only via `var(--fhnw-…)` |
+| `.streamlit/config.toml` | theme colours Streamlit needs before any CSS (kept equal to the tokens by a test) |
+| `static/` | Inter (OFL, Fontsource 5.2.5), FHNW icon fonts and logo from the design system, chat avatars |
 | `demo_case.py`, `mock_output.json` | demo case GA Weissenstein |
-
-**PDF font:** put `Inter-Regular.ttf` and `Inter-Bold.ttf` (OFL, https://fonts.google.com/specimen/Inter)
-into `app/assets/fonts/` to embed Inter; without them the PDF uses Helvetica.
 
 ## Test
 
 From the repo root: `python -m pytest app -q` (needs `pydantic` for the schema check) and `ruff check app`.
-The flow tests click through the app with Streamlit's `AppTest` in demo mode.
+The flow tests click through the app with Streamlit's `AppTest` in demo mode; `tests/test_theme.py` checks
+the design rules (no hex outside the tokens, square corners, FHNW icons only).
+
+**Screenshots for a PR:** with the app running, `python app/tests/compare_axians.py --label after` saves
+Pythia and the «Axians AI Maturity Check» at 1440 × 900 and 390 × 844 into `app/tests/screenshots/`
+(git-ignored). Needs `pip install playwright` and `playwright install chromium`; at Axians it stops on the
+contact form and types nothing.

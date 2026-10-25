@@ -5,6 +5,7 @@ from pathlib import Path
 
 import streamlit as st
 
+import style
 from session import CONVERSATION, START, go_to
 
 QUICKCHECK_PATH = Path(__file__).resolve().parent.parent / "content" / "quickcheck.json"
@@ -53,9 +54,10 @@ def render_quickcheck_page(questions: list[Question]) -> None:
     dimension = dimensions[step]
     dimension_questions = [question for question in questions if question.dimension == dimension]
 
-    st.title("Quick-Check")
-    st.progress((step + 1) / len(dimensions), text=f"Dimension {step + 1} von {len(dimensions)}")
-    st.subheader(dimension)
+    st.title("Quick-Check", anchor=False)
+    st.markdown(style.step_segments(dimensions, step)
+                + f'<p class="fhnw-progress-text">{progress_label(step, len(dimensions))}</p>', unsafe_allow_html=True)
+    st.subheader(dimension, anchor=False)
     for question in dimension_questions:
         _render_question(question)
 
@@ -65,6 +67,11 @@ def render_quickcheck_page(questions: list[Question]) -> None:
     back_column.button("Zurück", on_click=_step_back, width="stretch")
     next_column.button("Auswertung starten" if is_last else "Weiter", type="primary", disabled=not is_answered,
                        on_click=_finish if is_last else _step_forward, width="stretch")
+
+
+def progress_label(step: int, total: int) -> str:
+    """Step 1 of 6 has nothing answered yet: "Dimension 1 von 6 · 0 % abgeschlossen"."""
+    return f"Dimension {step + 1} von {total} · {round(step / total * 100)} % abgeschlossen"
 
 
 def _render_question(question: Question) -> None:

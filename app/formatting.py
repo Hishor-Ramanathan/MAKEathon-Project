@@ -1,4 +1,4 @@
-"""Swiss number formats shared by the results panel and the PDF."""
+"""Swiss number formats and text snippets shared by the results panel and the PDF."""
 
 MISSING = "–"
 
@@ -24,3 +24,8 @@ def source(quelle: dict) -> str:
     if page and not page.startswith("S."):
         page = f"S. {page}"
     return ", ".join(part for part in (quelle.get("dokument", ""), page) if part)
+
+
+def company_name(steckbrief: str) -> str:
+    """The Steckbrief opens with "<Firma>, <Ort>." by convention (demo case, eval/testcases.csv)."""
+    return steckbrief.split(". ")[0][:90] if steckbrief else ""
