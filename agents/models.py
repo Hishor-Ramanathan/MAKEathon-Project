@@ -6,6 +6,8 @@ from strands.models.bedrock import BedrockModel
 
 REGION = os.getenv("AWS_REGION", os.getenv("AWS_DEFAULT_REGION", "us-east-1"))
 PROMPTS = Path(__file__).parent / "prompts"
+INPUT_FRAME = ("Anfrage eines Schweizer KMU an einen KI-Berater "
+               "(Beschreibung des Unternehmens oder Frage zur KI-Einführung):\n\n")
 
 
 def prompt(name: str) -> str:
@@ -30,9 +32,13 @@ def check_input(text: str) -> str | None:
     if not guardrail_id:
         return None
     import boto3
+    # Without context, short follow-ups («Was können wir noch verbessern?», «Wie geht es weiter?») count
+    # as off-topic. The frame keeps them in the consulting setting; tax advice and off-topic questions
+    # such as sports are still blocked (tested 25.10. against guardrail version 1).
+    framed = INPUT_FRAME + text
     response = boto3.client("bedrock-runtime", region_name=REGION).apply_guardrail(
         guardrailIdentifier=guardrail_id, guardrailVersion=os.getenv("PYTHIA_GUARDRAIL_VERSION", "DRAFT"),
-        source="INPUT", content=[{"text": {"text": text}}])
+        source="INPUT", content=[{"text": {"text": framed}}])
     if response.get("action") != "GUARDRAIL_INTERVENED":
         return None
     texte = [o.get("text", "") for o in response.get("outputs", [])]

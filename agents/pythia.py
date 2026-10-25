@@ -109,7 +109,9 @@ class Pipeline:
                                               begruendung=getattr(out, d).begruendung)
                                  for d in DIMENSIONEN})
         return reifegrad, {"gesamt": score["gesamt"], "stufe": _stufe_gesamt(score["gesamt"]),
-                           "blocker": score["blocker"]}
+                           # A dimension at 4 or more blocks nothing (all 5: no "Governance blocker").
+                           "blocker": score["blocker"] if score["dimensionen"][score["blocker"]]["score"] < 4
+                           else "keiner"}
 
     def run(self, eingabe: str, quickcheck: dict | None = None) -> PythiaOutput:
         start = time.perf_counter()
