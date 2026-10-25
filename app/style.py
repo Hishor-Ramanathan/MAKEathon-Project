@@ -95,6 +95,23 @@ def spinner(label: str) -> str:
             "</div>")
 
 
+def avatar(style: tokens.RoleStyle, label: str) -> str:
+    """Square 40 x 40 SVG like static/img/avatar-pythia.svg: initials in Inter Black on one token colour."""
+    font_size = 16 if len(style.kuerzel) < 3 else 13
+    return (f'<svg class="fhnw-avatar" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" '
+            f'role="img" aria-label="{escape(label)}"><rect width="40" height="40" fill="{style.fill}"/>'
+            f'<text x="20" y="25.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="{font_size}" '
+            f'font-weight="900" fill="{style.text}">{escape(style.kuerzel)}</text></svg>')
+
+
+def role_avatar(role: str) -> str:
+    return avatar(tokens.ROLE_STYLES.get(role, tokens.UNKNOWN_ROLE_STYLE), role)
+
+
+def pythia_avatar() -> str:
+    return avatar(tokens.PYTHIA_STYLE, "Pythia")
+
+
 def kpi_tiles(tiles: list[Tile]) -> str:
     cells = []
     for tile in tiles:

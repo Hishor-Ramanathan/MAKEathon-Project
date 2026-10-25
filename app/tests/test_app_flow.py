@@ -72,7 +72,8 @@ def test_demo_case_fills_chat_and_results(app):
     assert app.session_state.result.is_demo
     assert any("Demo-Modus" in caption.value for caption in app.caption)
     assert any(subheader.value == "Nächste Schritte" for subheader in app.subheader)
-    assert [tab.label for tab in app.tabs] == ["Reifegrad", "Roadmap", "Business Case", "Entscheid"]
+    assert [tab.label for tab in app.tabs] == ["Reifegrad", "Roadmap", "Business Case", "Entscheid",
+                                             "Fahrplan & Rollen"]
     assert app.header[0].value == "GA Weissenstein GmbH, Solothurn"
     assert sum(expander.label == "Warum diese Empfehlung?" for expander in app.expander) == 3
 
