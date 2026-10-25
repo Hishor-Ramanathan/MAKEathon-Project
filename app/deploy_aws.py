@@ -86,7 +86,8 @@ def ensure_table(dynamodb) -> str:
 
 
 def instance_policy(repository_arn: str, runtime_arn: str, table_arn: str) -> dict:
-    """The instance may pull its image, call the Pythia runtime and read and write Fragebogen progress, nothing else."""
+    """The instance may pull its image, call the Pythia runtime, transcribe dictation and read and write
+    Fragebogen progress, nothing else."""
     return {
         "Version": "2012-10-17",
         "Statement": [
@@ -95,6 +96,8 @@ def instance_policy(repository_arn: str, runtime_arn: str, table_arn: str) -> di
              "Resource": repository_arn},
             {"Effect": "Allow", "Action": "bedrock-agentcore:InvokeAgentRuntime",
              "Resource": [runtime_arn, f"{runtime_arn}/*"]},
+            # Dictation in the chat (issue #50); Transcribe streaming has no resource-level permissions.
+            {"Effect": "Allow", "Action": "transcribe:StartStreamTranscription", "Resource": "*"},
             {"Effect": "Allow", "Action": ["dynamodb:GetItem", "dynamodb:PutItem"], "Resource": table_arn},
         ],
     }
