@@ -19,6 +19,7 @@ Deploy: agentcore deploy (config in .bedrock_agentcore.yaml)
 """
 import json
 import logging
+import queue
 import sys
 import threading
 import time
@@ -32,7 +33,7 @@ from methodenblatt import GRUPPEN, Methodenblatt, accept_group, load_vorlagen, s
 from models import check_input, knowledge_tools, model, prompt
 from schema import BusinessCase, Dimension, Kosten, PythiaOutput, Quelle, Reifegrad, RoadmapEintrag
 from team.ablauf import PythiaTeam
-from tools_stub import DIMENSIONEN, kg_query, maturity_score_logic, prioritize, roi_calc
+from tools_stub import DIMENSIONEN, _stufe, kg_query, maturity_score_logic, prioritize, roi_calc
 
 app = BedrockAgentCoreApp()
 log = logging.getLogger(__name__)
@@ -77,7 +78,8 @@ class SummaryOut(BaseModel):
 
 
 def _stufe_gesamt(score: float) -> str:
-    return maturity_score_logic({d: [score] for d in DIMENSIONEN})["dimensionen"]["Strategie"]["stufe"]
+    # Local lookup: the gateway accepts only answers 1, 3 or 5, not an average like 2.0 (eval R2 crash).
+    return _stufe(score)
 
 
 class Pipeline:
@@ -189,10 +191,40 @@ class Pipeline:
 
 
 def beraten(eingabe: str, quickcheck: dict | None = None, pipeline: str = "team",
-            session_id: str | None = None) -> PythiaOutput:
+            session_id: str | None = None, melden=None) -> PythiaOutput:
     if pipeline == "klassisch":
         return Pipeline().run(eingabe, quickcheck)
-    return PythiaTeam().run(eingabe, quickcheck, session_id)
+    return PythiaTeam(melden=melden).run(eingabe, quickcheck, session_id)
+
+
+def _stream(eingabe: str, quickcheck: dict | None, pipeline: str, session_id: str | None):
+    """Server-sent events for the frontend: which agent works on what, then the result.
+    The run happens in a thread; a ping every 15 s keeps the connection and the read timeout alive."""
+    ereignisse: queue.Queue = queue.Queue()
+
+    def arbeit():
+        try:
+            ereignisse.put({"typ": "ergebnis",
+                            "antwort": beraten(eingabe, quickcheck, pipeline, session_id,
+                                               melden=ereignisse.put).model_dump()})
+        except Exception as e:  # noqa: BLE001 - reported as event instead of a broken stream
+            logging.exception("Pythia-Lauf fehlgeschlagen")
+            ereignisse.put({"typ": "fehler",
+                            "error": f"Pythia konnte die Anfrage nicht abschliessen ({type(e).__name__}: {e})"})
+        finally:
+            ereignisse.put(None)
+
+    threading.Thread(target=arbeit, daemon=True).start()
+    yield {"typ": "start", "pipeline": pipeline}
+    while True:
+        try:
+            ereignis = ereignisse.get(timeout=15)
+        except queue.Empty:
+            yield {"typ": "ping"}
+            continue
+        if ereignis is None:
+            return
+        yield ereignis
 
 
 @app.entrypoint
@@ -204,8 +236,10 @@ def invoke(payload: dict) -> dict:
         sperre = check_input(eingabe)
         if sperre:
             return {"error": f"Guardrail: {sperre}"}
-        return beraten(eingabe, payload.get("quickcheck"), payload.get("pipeline") or "team",
-                       payload.get("session_id")).model_dump()
+        pipeline = payload.get("pipeline") or "team"
+        if payload.get("stream"):
+            return _stream(eingabe, payload.get("quickcheck"), pipeline, payload.get("session_id"))
+        return beraten(eingabe, payload.get("quickcheck"), pipeline, payload.get("session_id")).model_dump()
     except Exception as e:  # noqa: BLE001 - the app shows the message instead of a bare HTTP 500
         logging.exception("Pythia-Lauf fehlgeschlagen")
         return {"error": f"Pythia konnte die Anfrage nicht abschliessen ({type(e).__name__}: {e})"}
