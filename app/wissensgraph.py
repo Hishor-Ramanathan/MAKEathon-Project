@@ -195,7 +195,7 @@ def render_wissensgraph() -> None:
     _explorer(data=agent_filter(steps, roles) + step_explorer(steps, flow), key="wissensgraph_steps")
     st.markdown(_section("wg-datenfluss", f"Datenfluss: {len(flow.tasks)} Aufgaben in {flow.stufen} Stufen")
                 + f'<p class="fhnw-small">{escape(FLOW_NOTE)}</p>', unsafe_allow_html=True)
-    _explorer(data=data_flow_explorer(flow), key="wissensgraph_flow")
+    _explorer(data=data_flow_explorer(flow, steps), key="wissensgraph_flow")
     st.markdown(_section("wg-graph-kb", "Wissensgraph oder Knowledge Base?") + graph_vs_base_table()
                 + f'<p class="fhnw-card__text">«{escape(PITCH)}»</p>', unsafe_allow_html=True)
     st.markdown(_section("wg-grenzen", "Grenzen") + limits_list(steps), unsafe_allow_html=True)
@@ -333,22 +333,30 @@ def step_detail(step: Step, by_id: dict[str, Step], flow: DataFlow) -> str:
     return fahrplan.step_markup(step, set(), SIMPLIFIED, {}, flow) + f'<dl class="fhnw-explorer__facts">{rows}</dl>'
 
 
-def data_flow_explorer(flow: DataFlow) -> str:
+def data_flow_explorer(flow: DataFlow, steps: list[Step]) -> str:
     """One column per Stufe with its task cards, and the detail of the chosen task below."""
+    titles = {step.schritt_id: step.titel for step in steps}
     columns = []
     for stufe in range(1, flow.stufen + 1):
         tasks = [task for task in flow.tasks.values() if task.stufe == stufe]
         title = f"Stufe {stufe}" + (" · parallel" if len(tasks) > 1 else "")
         columns.append(f'<div class="fhnw-explorer__stage"><p class="fhnw-fahrplan__group-title">{title}</p>'
-                       f'{"".join(_task_card(task, flow) for task in tasks)}</div>')
-    details = "".join(f'<div data-task-detail="{escape(task.name)}" hidden>{task_detail(task, flow)}</div>'
+                       f'{"".join(_task_card(task, flow, titles) for task in tasks)}</div>')
+    details = "".join(f'<div data-task-detail="{escape(task.name)}" hidden>{task_detail(task, flow, titles)}</div>'
                       for task in flow.tasks.values())
     return (f'<div class="fhnw-explorer__flow">{"".join(columns)}</div><div class="fhnw-explorer__task-detail" '
             f'aria-live="polite"><p class="fhnw-small" data-task-detail="">{escape(FLOW_HINT)}</p>{details}</div>')
 
 
-def task_detail(task: AgentTask, flow: DataFlow) -> str:
-    """Where each input comes from and who uses each result."""
+def responsibility(task: AgentTask, titles: dict[str, str]) -> str:
+    """What the agent is in charge of in this call: its Methodenschritte, else the results it delivers."""
+    if task.schritte:
+        return ", ".join(titles.get(step_id, step_id) for step_id in task.schritte)
+    return ", ".join(task.liefert)
+
+
+def task_detail(task: AgentTask, flow: DataFlow, titles: dict[str, str]) -> str:
+    """What the agent is in charge of, where each input comes from and who uses each result."""
     def source(artefact: str) -> str:
         supplier = flow.supplier_of(artefact)
         if supplier:
@@ -364,9 +372,14 @@ def task_detail(task: AgentTask, flow: DataFlow) -> str:
                    for name in task.braucht)
     delivers = "".join(f'<li><span class="fhnw-explorer__out">{escape(name)}</span> {users(name)}</li>'
                        for name in task.liefert)
+    steps = "".join(f"<li>{escape(step_id)} {escape(titles.get(step_id, ''))}</li>" for step_id in task.schritte)
+    in_charge = (f'<p class="fhnw-fahrplan__flow-label">zuständig für</p><ul class="fhnw-list">{steps}</ul>' if steps
+                 else '<p class="fhnw-small">Kein eigener Methodenschritt: liefert '
+                      f"{escape(responsibility(task, titles))} für die nächsten Aufgaben.</p>")
     return (f'<div class="fhnw-fahrplan__owner">{style.role_avatar(task.rolle)}<div><p class="fhnw-card__title">'
-            f'{escape(task.name)}</p><p class="fhnw-small">{escape(task.rolle)} · Stufe {task.stufe} von '
-            f'{flow.stufen}</p></div></div><div class="fhnw-explorer__io"><div><p class="fhnw-fahrplan__flow-label">'
+            f'{escape(task.rolle)}</p><p class="fhnw-small"><span class="fhnw-explorer__code">{escape(task.name)}'
+            f'</span> · Stufe {task.stufe} von {flow.stufen}</p></div></div>{in_charge}'
+            '<div class="fhnw-explorer__io"><div><p class="fhnw-fahrplan__flow-label">'
             f'bekommt ({len(task.braucht)})</p><ul class="fhnw-list">{gets}</ul></div><div>'
             f'<p class="fhnw-fahrplan__flow-label">liefert ({len(task.liefert)})</p><ul class="fhnw-list">{delivers}'
             "</ul></div></div>")
@@ -434,11 +447,12 @@ def _step_card(step: Step) -> str:
             f'<span class="fhnw-fahrplan__title">{escape(step.titel)}</span></button>')
 
 
-def _task_card(task: AgentTask, flow: DataFlow) -> str:
+def _task_card(task: AgentTask, flow: DataFlow, titles: dict[str, str]) -> str:
     suppliers = " ".join(sorted({supplier.name for name in task.braucht if (supplier := flow.supplier_of(name))}))
     consumers = " ".join(sorted({consumer.name for name in task.liefert for consumer in flow.consumers_of(name)}))
     return (f'<button type="button" class="fhnw-explorer__card fhnw-explorer__task" data-task="{escape(task.name)}" '
             f'data-suppliers="{escape(suppliers)}" data-consumers="{escape(consumers)}" '
             f'aria-pressed="false"><span class="fhnw-explorer__card-head">{_agent_badge(task.rolle)}'
-            f'<span class="fhnw-explorer__code">{escape(task.name).replace("_", "_<wbr>")}</span></span>'
+            f'<span class="fhnw-explorer__task-role">{escape(task.rolle)}</span></span>'
+            f'<span class="fhnw-explorer__duty">{escape(responsibility(task, titles))}</span>'
             f'<span class="fhnw-small">bekommt {len(task.braucht)} · liefert {len(task.liefert)}</span></button>')

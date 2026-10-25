@@ -14,6 +14,7 @@ from wissensgraph import (
     data_flow_explorer,
     limits_list,
     reading_example,
+    responsibility,
     schema_classes,
     schema_relations,
     section_nav,
@@ -71,7 +72,8 @@ def test_agent_filter_has_a_chip_per_role_and_one_for_the_workshop(ontology):
 
 def test_data_flow_links_each_task_to_its_suppliers_and_consumers(ontology):
     raw, _, _, flow = ontology
-    markup = data_flow_explorer(flow)
+    _, steps, _, _ = ontology
+    markup = data_flow_explorer(flow, steps)
     tasks = re.findall(r'data-task="([^"]+)" data-suppliers="([^"]*)" data-consumers="([^"]*)"', markup)
     assert len(tasks) == len(raw["aufgaben"]) == 12
     links = {name: (set(suppliers.split()), set(consumers.split())) for name, suppliers, consumers in tasks}
@@ -115,3 +117,11 @@ def test_section_nav_links_to_every_section_anchor():
     for anchor, _ in SECTIONS:
         assert f'href="#{anchor}"' in nav
         assert f'id="{anchor}"' in _section(anchor, "Titel")
+
+
+def test_task_card_says_what_the_agent_is_in_charge_of(ontology):
+    _, steps, _, flow = ontology
+    titles = {step.schritt_id: step.titel for step in steps}
+    options = flow.tasks["ki_expertin_optionen"]
+    assert titles["1.1.6"] in responsibility(options, titles)
+    assert responsibility(flow.tasks["ki_expertin_reifegrad"], titles) == "Reifegrad"

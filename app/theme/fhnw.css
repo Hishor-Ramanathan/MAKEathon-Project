@@ -384,3 +384,6 @@
 @media (prefers-reduced-motion: reduce) {
     .stApp *, .stApp *::before, .stApp *::after { transition: none !important; animation: none !important; }
 }
+/* Data-flow card: role and what the agent is in charge of in this call. */
+.stApp .fhnw-explorer__task-role { font-size: 0.875rem; font-weight: 700; }
+.stApp .fhnw-explorer__duty { font-size: 0.8125rem; line-height: 1.35; color: var(--fhnw-text); }
