@@ -104,7 +104,28 @@ def avatar(style: tokens.RoleStyle, label: str) -> str:
             f'font-weight="900" fill="{style.text}">{escape(style.kuerzel)}</text></svg>')
 
 
-def role_avatar(role: str) -> str:
+ROLE_ICONS = {  # pictograms from the role description slide of the method (static/img/roles)
+    "Moderator:in": "role-moderatorin.png",
+    "Fachexpert:in": "role-fachexpertin.png",
+    "IT-Leiter:in": "role-it-leiterin.png",
+    "KI-Expert:in": "role-ki-expertin.png",
+    "Manager:in": "role-managerin.png",
+    "HCD-Expert:in": "role-hcd-expertin.png",
+    "Softwareentwickler:in": "role-softwareentwicklerin.png",
+}
+ROLE_ICON_DIR = Path(__file__).resolve().parent / "static" / "img" / "roles"
+
+
+def _role_icon_uri(file_name: str) -> str | None:
+    return f"{tokens.STATIC_URL}/img/roles/{file_name}" if (ROLE_ICON_DIR / file_name).is_file() else None
+
+
+def role_avatar(role: str, size: int = 40) -> str:
+    """The role's pictogram from the method slide; initials on the role colour if there is none."""
+    uri = _role_icon_uri(ROLE_ICONS[role]) if role in ROLE_ICONS else None
+    if uri:
+        return (f'<img class="fhnw-avatar" src="{uri}" width="{size}" height="{size}" alt="{escape(role)}" '
+                f'style="width:{size}px;height:{size}px">')
     return avatar(tokens.ROLE_STYLES.get(role, tokens.UNKNOWN_ROLE_STYLE), role)
 
 

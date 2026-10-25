@@ -145,7 +145,7 @@ def stufen(datenfluss: dict, steps: list[dict]) -> dict[str, int]:
         if not ist_eingabe and a["schritt"] not in by_id:
             raise ValueError(f"Artefakt {a['name']}: Schritt {a['schritt']} unbekannt")
         if ist_eingabe == (a["name"] in quelle):
-            raise ValueError(f"Artefakt {a['name']}: Eingaben liefert keine Aufgabe, alle anderen genau eine")
+            raise ValueError(f"Artefakt {a['name']}: ohne Schritt liefert es keine Aufgabe, mit Schritt genau eine")
     bearbeitet = [sid for t in aufgaben for sid in t["schritte"]]
     if sorted(bearbeitet) != sorted(s["schritt_id"] for s in steps if s["pythia_rolle"]):
         raise ValueError("Jeder Schritt mit pythia_rolle braucht genau eine Aufgabe, die ihn bearbeitet")

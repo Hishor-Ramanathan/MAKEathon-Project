@@ -31,7 +31,7 @@ Abweichung vom Katalog: In der vereinfachten Variante sieht der Katalog auf der 
 ## Dateien
 
 - `pythia.py` AgentCore-Entrypoint, Pythia-Team als Standard, frühere Pipeline als Fallback (nur sie erzeugt bisher Methodenblätter)
-- `team/` Pythia-Team: `rollen.py` (Rollen, Auftrag, was sie nicht machen), `ausgaben.py` (typisierte Ergebnisse pro Aufgabe), `ablauf.py` (Ablauf nach Fahrplan)
+- `team/` Pythia-Team: `rollen.py` (Rollen, Auftrag, was sie nicht machen), `ausgaben.py` (typisierte Ergebnisse pro Aufgabe), `ablauf.py` (Ablauf nach Fahrplan), `arbeitsstand.py` (Arbeitsstand: jede Aufgabe bekommt nur die Artefakte aus ihrem `braucht` in der Ontologie und legt ihr `liefert` ab; mit `PYTHIA_SESSIONS_TABLE` in DynamoDB, sonst im Speicher, Issue #58)
 - `prompts/team/` ein Prompt pro Aufgabe einer Rolle
 - `tests/` Offline-Tests des Teams mit einem Fake-Modell: `python -m pytest tests -q`
 - `schema.py` Pythia-Standard-Output (Vertrag aus dem AWS-Bauplan), plus `team`, `fahrplan` und `methodenblaetter`

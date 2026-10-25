@@ -3,6 +3,7 @@
  "artefakte": [
   {"name": "Steckbrief", "schritt": "", "beschreibung": "Eingabe: Beschreibung des KMU aus dem Chat oder dem Formular", "feld": "payload.prompt"},
   {"name": "QuickCheck", "schritt": "", "beschreibung": "Eingabe, optional: Antworten 1, 3 oder 5 pro Reifegraddimension", "feld": "payload.quickcheck"},
+  {"name": "Teamprotokoll", "schritt": "", "beschreibung": "Vom Code geführt: Ergebnis und Einwände jeder Rolle bis zu diesem Punkt, damit Entscheid und Synthese Widersprüche sehen", "feld": "PythiaTeam.protokoll (ergebnisse, einwaende)"},
   {"name": "Ausgangslage", "schritt": "1.1.1", "beschreibung": "Branche, Grösse, Pain Points, Ziele und Erwartungen, bisherige KI-Erfahrung", "feld": "Ausgangslage.firmenprofil (branche, groesse, pain_points, ziele_und_erwartungen, ki_erfahrung)"},
   {"name": "Portfolio", "schritt": "1.1.2", "beschreibung": "Produkte und Dienstleistungen mit BCG-Quadrant", "feld": "Ausgangslage.firmenprofil.produkte"},
   {"name": "BMM4AI", "schritt": "1.1.3", "beschreibung": "KI-Vision und Influencer mit ihrer Wirkung", "feld": "Ausgangslage.firmenprofil (ai_vision, influencer)"},
@@ -62,10 +63,10 @@
    "braucht": ["GewaehlteOption", "Steckbrief", "Wissensaufgaben", "Problemstellung"],
    "liefert": ["Praxischeck"]},
   {"name": "managerin_entscheid", "rolle": "Manager:in", "schritte": ["1.3.5.1"],
-   "braucht": ["Ausgangslage", "GewaehlteOption", "ZieleKPIs", "Systemkontext", "Betrieb", "MenschKIRollen", "Vorgehensmodell", "Praxischeck"],
+   "braucht": ["Ausgangslage", "GewaehlteOption", "ZieleKPIs", "Systemkontext", "Betrieb", "MenschKIRollen", "Vorgehensmodell", "Praxischeck", "Teamprotokoll"],
    "liefert": ["BusinessCase"]},
   {"name": "moderator_synthese", "rolle": "Moderator:in", "schritte": ["1.2.4", "1.3.3.6"],
-   "braucht": ["Ausgangslage", "Reifegrad", "Roadmap", "BusinessCase"],
+   "braucht": ["Ausgangslage", "Reifegrad", "Roadmap", "BusinessCase", "Teamprotokoll"],
    "liefert": ["KommunikationsblattStrategie", "KommunikationsblattIdee"]}
  ]
 }
