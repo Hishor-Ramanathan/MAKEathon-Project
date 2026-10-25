@@ -9,6 +9,7 @@ import streamlit as st
 
 import style
 from backend import PythiaResult, call_pythia
+from durchgaenge import save_result
 from quickcheck import Question, quickcheck_payload
 from results import render_results
 from theme import tokens
@@ -101,6 +102,8 @@ def _render_chat(questions: list[Question]) -> None:
     st.session_state.result = result
     reply = failure_reply(result.error) if result.error else assistant_reply(result.antwort)
     messages.append({"role": "assistant", "content": reply})
+    if st.session_state.account:
+        st.session_state.run_saved = save_result(st.session_state.account, messages, result)
     st.rerun()
 
 
