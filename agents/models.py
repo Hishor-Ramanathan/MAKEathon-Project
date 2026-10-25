@@ -25,8 +25,8 @@ def model(fast: bool = False, max_tokens: int | None = None) -> BedrockModel:
 
 
 def knowledge_tools() -> list:
-    """Bedrock Knowledge Base retrieve tool, once Jessey's KNOWLEDGE_BASE_ID is set."""
+    """Search in Jessey's Bedrock Knowledge Base (T5), once KNOWLEDGE_BASE_ID is set."""
     if not os.getenv("KNOWLEDGE_BASE_ID"):
         return []
-    from strands_tools import retrieve
-    return [retrieve]
+    from kb import kb_search
+    return [kb_search]
