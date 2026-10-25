@@ -8,10 +8,10 @@ from pathlib import Path
 import streamlit as st
 
 import style
-from theme import tokens
 from backend import PythiaResult, call_pythia
 from quickcheck import Question, quickcheck_payload
 from results import render_results
+from theme import tokens
 
 GREETING = ("Beschreiben Sie Ihr Unternehmen: Branche, Grösse, Kundschaft, wichtige Abläufe, "
             "welche Daten Sie haben und wo heute der Schuh drückt.")
