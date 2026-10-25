@@ -8,12 +8,15 @@ from streamlit.testing.v1 import AppTest
 import fahrplan
 from wissensgraph import (
     READING_EXAMPLE_STEP,
+    SECTIONS,
+    _section,
     agent_filter,
     data_flow_explorer,
     limits_list,
     reading_example,
     schema_classes,
     schema_relations,
+    section_nav,
     step_explorer,
 )
 
@@ -105,3 +108,10 @@ def test_tab_explains_missing_data(monkeypatch, tmp_path):
     app = AppTest.from_file(APP, default_timeout=30).run()
     assert not app.exception
     assert [info.value for info in app.tabs[1].info] == [fahrplan.MISSING_DATA_NOTE]
+
+
+def test_section_nav_links_to_every_section_anchor():
+    nav = section_nav()
+    for anchor, _ in SECTIONS:
+        assert f'href="#{anchor}"' in nav
+        assert f'id="{anchor}"' in _section(anchor, "Titel")

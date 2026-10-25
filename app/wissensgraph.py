@@ -14,7 +14,6 @@ import streamlit as st
 import fahrplan
 import style
 from fahrplan import SIMPLIFIED, AgentTask, DataFlow, Role, Step
-from theme import tokens
 
 INTRO = ("Pythia kennt die Methode KI-4-KMU der FHNW nicht aus dem Gedächtnis eines Sprachmodells, sondern aus einem "
          "Wissensgraphen: die Methodenschritte mit Reihenfolge, Rollen und Quelle, dazu der Datenfluss des "
@@ -23,14 +22,17 @@ INTRO = ("Pythia kennt die Methode KI-4-KMU der FHNW nicht aus dem Gedächtnis e
 SCHEMA_NOTE = ("Sechs Kernklassen: vier aus dem Methodenkatalog, zwei beschreiben, wie das Pythia-Team die Schritte "
                "abarbeitet. Jeder Pfeil ist eine Relation in pythia.ttl, die Zahl zählt ihre Verbindungen.")
 READING_EXAMPLE_STEP = "1.1.6"
-STEPS_NOTE = ("Das Kürzel zeigt den Agenten, der den Schritt bearbeitet. Grau und gestrichelt: Schritte ohne Agent, "
-              "sie brauchen Menschen aus dem KMU im Workshop. Agent wählen hebt seine Schritte hervor, Klick auf einen "
-              "Schritt zeigt alle Angaben aus der Ontologie.")
+STEPS_NOTE = ("Das Piktogramm zeigt den Agenten, der den Schritt bearbeitet. Grau und gestrichelt: Schritte ohne "
+              "Agent, sie brauchen Menschen aus dem KMU im Workshop. Agent wählen hebt seine Schritte hervor, Klick "
+              "auf einen Schritt zeigt alle Angaben aus der Ontologie.")
 FLOW_NOTE = ("Jede Aufgabe bekommt nur die Artefakte, die sie laut Ontologie braucht. Aufgaben derselben Stufe "
              "brauchen nichts voneinander und laufen parallel. Klick auf eine Aufgabe: blau, woher ihre Eingaben "
              "kommen, orange, wer ihre Ergebnisse weiterverwendet.")
 FLOW_HINT = "Aufgabe anklicken, um zu sehen, was sie bekommt und wer ihre Ergebnisse braucht."
 WORKSHOP = "Workshop ohne Agent"
+# Jump links at the top of the tab: (anchor id, label); the section titles stay in render_wissensgraph.
+SECTIONS = (("wg-aufbau", "Aufbau"), ("wg-schritte", "32 Schritte"), ("wg-datenfluss", "Datenfluss"),
+            ("wg-graph-kb", "Graph oder Knowledge Base?"), ("wg-grenzen", "Grenzen"))
 GRAPH_VS_BASE = (
     ("Inhalt", "Die Methode als Struktur: Schritte, Reihenfolge, Phase, Ebene, Rollen pro Schritt, zuständiger "
                "Agent, Datenfluss",
@@ -139,18 +141,31 @@ def render_wissensgraph() -> None:
     except (OSError, KeyError, ValueError, fahrplan.MethodDataMissing):
         st.info(fahrplan.MISSING_DATA_NOTE)
         return
-    st.markdown(style.eyebrow("Aufbau: Klassen und Relationen") + f'<p class="fhnw-small">{escape(SCHEMA_NOTE)}</p>'
+    st.markdown(section_nav(), unsafe_allow_html=True)
+    st.markdown(_section("wg-aufbau", "Aufbau: Klassen und Relationen")
+                + f'<p class="fhnw-small">{escape(SCHEMA_NOTE)}</p>'
                 + schema_svg(schema_classes(steps, roles, flow), schema_relations(steps, flow)) + SCHEMA_LEGEND
                 + f'<p class="fhnw-card__text">{escape(reading_example(steps, flow))}</p>', unsafe_allow_html=True)
-    st.markdown(style.eyebrow(f"Die {len(steps)} Schritte des Fahrplans")
+    st.markdown(_section("wg-schritte", f"Die {len(steps)} Schritte des Fahrplans")
                 + f'<p class="fhnw-small">{escape(STEPS_NOTE)}</p>', unsafe_allow_html=True)
     _explorer(data=agent_filter(steps, roles) + step_explorer(steps, flow), key="wissensgraph_steps")
-    st.markdown(style.eyebrow(f"Datenfluss: {len(flow.tasks)} Aufgaben in {flow.stufen} Stufen")
+    st.markdown(_section("wg-datenfluss", f"Datenfluss: {len(flow.tasks)} Aufgaben in {flow.stufen} Stufen")
                 + f'<p class="fhnw-small">{escape(FLOW_NOTE)}</p>', unsafe_allow_html=True)
     _explorer(data=data_flow_explorer(flow), key="wissensgraph_flow")
-    st.markdown(style.eyebrow("Wissensgraph oder Knowledge Base?") + graph_vs_base_table()
+    st.markdown(_section("wg-graph-kb", "Wissensgraph oder Knowledge Base?") + graph_vs_base_table()
                 + f'<p class="fhnw-card__text">«{escape(PITCH)}»</p>', unsafe_allow_html=True)
-    st.markdown(style.eyebrow("Grenzen") + limits_list(steps), unsafe_allow_html=True)
+    st.markdown(_section("wg-grenzen", "Grenzen") + limits_list(steps), unsafe_allow_html=True)
+
+
+def section_nav() -> str:
+    """Jump links to the sections of the tab, like the table of contents of the ontology overview."""
+    links = "".join(f'<a href="#{anchor}">{escape(label)}</a>' for anchor, label in SECTIONS)
+    return f'<nav class="fhnw-section-nav" aria-label="Abschnitte">{links}</nav>'
+
+
+def _section(anchor: str, title: str) -> str:
+    """Eyebrow title with the anchor the section nav jumps to."""
+    return f'<span id="{anchor}" class="fhnw-section-anchor"></span>' + style.eyebrow(title)
 
 
 def schema_classes(steps: list[Step], roles: dict[str, Role], flow: DataFlow) -> list[SchemaClass]:
@@ -359,12 +374,10 @@ def _filter_chip(agent: str, count: int) -> str:
 
 
 def _agent_badge(role: str) -> str:
-    """The agent's Kürzel on its role colour; a dash in a dashed box for a workshop step."""
+    """The agent's pictogram, the same as in «Das Pythia-Team»; a dash in a dashed box for a workshop step."""
     if not role:
         return f'<span class="fhnw-explorer__agent is-workshop" title="{WORKSHOP}">–</span>'
-    swatch = tokens.ROLE_STYLES.get(role, tokens.UNKNOWN_ROLE_STYLE)
-    return (f'<span class="fhnw-explorer__agent" style="background:{swatch.fill};color:{swatch.text}" '
-            f'title="{escape(role)}">{escape(swatch.kuerzel)}</span>')
+    return f'<span class="fhnw-explorer__agent is-icon" title="{escape(role)}">{style.role_avatar(role, 28)}</span>'
 
 
 def _step_card(step: Step) -> str:
