@@ -3,6 +3,7 @@
     python app/deploy_aws.py
 
 Run from a checkout of main. Needs Docker, the workshop AWS credentials in the shell and PYTHIA_RUNTIME_ARN.
+Also creates the DynamoDB table for the Methoden-Fragebogen progress (app/answer_store.py) if it is missing.
 A re-run pushes a new image and reboots the instance, which pulls the image on every boot, so the URL stays.
 The instance is replaced only when its settings (runtime ARN, start mode) change; CloudFront then follows it.
 """
@@ -23,6 +24,8 @@ NAME = "pythia-frontend"  # ECR repository, IAM role and instance profile, secur
 TAGS = [{"Key": "team", "Value": "pythia"}]
 AMI_PARAMETER = "/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64"
 INSTANCE_TYPE = "t3.small"
+# Progress of the Methoden-Fragebogen; app/Dockerfile passes the same name as PYTHIA_FRAGEBOGEN_TABLE.
+TABLE_NAME = "pythia-fragebogen"
 LIVE_STATES = ["pending", "running"]
 # AWS managed CloudFront policies: no caching (a live app), and all viewer headers incl. Host, because Streamlit
 # rejects a WebSocket whose Origin does not match Host.
@@ -40,7 +43,8 @@ def main() -> None:
     if not runtime_arn:
         raise SystemExit("PYTHIA_RUNTIME_ARN is missing: export it (value in app/.env)")
     image, repository_arn = push_image(boto3.client("ecr", region_name=REGION))
-    ensure_instance_profile(boto3.client("iam"), instance_policy(repository_arn, runtime_arn))
+    table_arn = ensure_table(boto3.client("dynamodb", region_name=REGION))
+    ensure_instance_profile(boto3.client("iam"), instance_policy(repository_arn, runtime_arn, table_arn))
     ec2 = boto3.client("ec2", region_name=REGION)
     origin = deploy_instance(ec2, ensure_security_group(ec2), user_data(image, runtime_arn))
     url = ensure_distribution(boto3.client("cloudfront"), origin.removeprefix("http://"))
@@ -68,8 +72,22 @@ def _docker(*args: str, stdin: str | None = None) -> None:
     subprocess.run(["docker", *args], cwd=REPO_ROOT, input=stdin, text=True, check=True)
 
 
-def instance_policy(repository_arn: str, runtime_arn: str) -> dict:
-    """The instance may pull its image and call the Pythia runtime, nothing else."""
+def ensure_table(dynamodb) -> str:
+    """On-demand table keyed by fall_id; returns its ARN."""
+    try:
+        dynamodb.create_table(
+            TableName=TABLE_NAME, BillingMode="PAY_PER_REQUEST", Tags=TAGS,
+            AttributeDefinitions=[{"AttributeName": "fall_id", "AttributeType": "S"}],
+            KeySchema=[{"AttributeName": "fall_id", "KeyType": "HASH"}])
+        dynamodb.get_waiter("table_exists").wait(TableName=TABLE_NAME)
+    except dynamodb.exceptions.ResourceInUseException:
+        pass
+    return dynamodb.describe_table(TableName=TABLE_NAME)["Table"]["TableArn"]
+
+
+def instance_policy(repository_arn: str, runtime_arn: str, table_arn: str) -> dict:
+    """The instance may pull its image, call the Pythia runtime, transcribe dictation and read and write
+    Fragebogen progress, nothing else."""
     return {
         "Version": "2012-10-17",
         "Statement": [
@@ -78,6 +96,9 @@ def instance_policy(repository_arn: str, runtime_arn: str) -> dict:
              "Resource": repository_arn},
             {"Effect": "Allow", "Action": "bedrock-agentcore:InvokeAgentRuntime",
              "Resource": [runtime_arn, f"{runtime_arn}/*"]},
+            # Dictation in the chat (issue #50); Transcribe streaming has no resource-level permissions.
+            {"Effect": "Allow", "Action": "transcribe:StartStreamTranscription", "Resource": "*"},
+            {"Effect": "Allow", "Action": ["dynamodb:GetItem", "dynamodb:PutItem"], "Resource": table_arn},
         ],
     }
 

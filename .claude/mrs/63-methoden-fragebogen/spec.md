@@ -1,0 +1,66 @@
+# #63 Methoden-Fragebogen
+
+The SME answers the inputs of the KI-4-KMU Methodenkatalog (field «Input» of each onepager) one at a
+time, in Fahrplan order, and hands the answers to Pythia as the first chat message.
+
+## Data
+
+`content/methodenkatalog_inputs.json`: 32 Methodenschritte, 125 inputs (114 distinct). One question
+per distinct input, asked at the first step that needs it; a repeat in a later step shares the answer.
+
+Simplified variant leaves out the steps that are in-depth only: `nur_vertieft` in the inputs file plus
+the steps whose simplified role list is empty in `ontology/pythia.json` (same rule as tab «Fahrplan &
+Rollen», `fahrplan.py::Step.in_variant`). Result: 1.3.1.4, 1.3.4.3, 1.3.4.4.
+
+## Shape (`app/fragebogen.py`)
+
+```python
+@dataclass(frozen=True)
+class MethodStep:
+    """One Methodenschritt of the catalogue with the inputs its onepager lists."""
+    schritt_id: str; titel: str; phase: str; ebene: str; design_thinking: str
+    vorbedingung: str; inputs: tuple[str, ...]; nur_vertieft: bool
+    @property
+    def group(self) -> str: """Fahrplan group: the level in Design, else the phase (Build, Run)."""
+
+@dataclass(frozen=True)
+class InputQuestion:
+    """One distinct input; `key` is shared by every step that lists the same input."""
+    key: str; text: str; step: MethodStep
+
+def load_method_steps(path: Path = INPUTS_PATH) -> list[MethodStep]: """Raises ValueError naming the broken step."""
+def in_depth_only_ids(steps: list[MethodStep]) -> set[str]: """nur_vertieft plus the Fahrplan's in-depth-only steps."""
+def questions_for(steps, variant, in_depth_only) -> list[InputQuestion]: """Flatten, drop repeats and steps outside the variant."""
+def steckbrief(questions, answers, variant) -> str: """Answered inputs grouped by step, as prompt text for Pythia."""
+def render_fragebogen_page() -> None: """Wizard page, or the summary once every question was shown."""
+```
+
+Session (`app/session.py`): page `FRAGEBOGEN`; `fragebogen_index` (position; `len(questions)` =
+summary), `fragebogen_answers` (key -> text), `fragebogen_variant`.
+
+## Decisions
+
+- **Empty = skipped.** «Weiter» is never disabled; an empty or whitespace answer is removed, so the
+  summary and the Steckbrief list only what the SME knows. Rejected: required fields (the brief says the
+  SME may not know everything; blocking would end the survey).
+- **Answers travel as prompt text.** The runtime contract (`docs/schnittstellen.md`) has no field for
+  them and `agents/` is not ours; the conversation already sends the first message as Steckbrief.
+  Rejected: a new payload field (needs a runtime change before the freeze).
+- **Roadmap as two rows of pills** (Fahrplan groups, steps of the shown group), clickable (follow-up 1);
+  one CSS rule in `fhnw.css` keeps the selected pill dark text on yellow. Rejected: a drawn metro map
+  (visual polish after the freeze).
+
+## Follow-ups (asked by Jessey on 25.10., done in the same PR)
+
+1. **Jump back.** Pills for the Fahrplan groups and the steps of the shown group (`st.pills`) save the
+   shown answer and jump to the first question there; an expander lists the step's answers with
+   «Bearbeiten». Rejected: `st.button` per step (15 columns on Aufgabenebene, unusable on mobile).
+2. **Progress in a database** (`app/answer_store.py`). Item `{fall_id, updated_at, progress}` in DynamoDB
+   `pythia-fragebogen` (on-demand, created by `app/deploy_aws.py`, instance role gets GetItem/PutItem on
+   this table only); locally a JSON file per Fall in `app/.fragebogen/` (git- and docker-ignored). The
+   Fall ID is a random 32-hex token in the URL (`?fall=`), validated before any store call; no personal
+   data in the URL. Saved after every move and variant switch. A failing store logs and keeps the
+   answers in the session; the page says so. The table name is an `ENV` in `app/Dockerfile`, not in the
+   boot script, so the deploy still reboots the instance instead of replacing it.
+   Rejected: the table `pythia-sessions` of #36 (not created yet, owned by the runtime, keyed by
+   session_id which changes on every reload).

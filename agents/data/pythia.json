@@ -44,8 +44,7 @@
    "pythia_rolle": "Moderator:in",
    "pythia_aufgabe": "moderator_ausgangslage",
    "liefert": [
-    "Ausgangslage",
-    "Reifegrad"
+    "Ausgangslage"
    ]
   },
   {
@@ -969,7 +968,6 @@
    "pythia_rolle": "Manager:in",
    "pythia_aufgabe": "managerin_entscheid",
    "liefert": [
-    "Praxischeck",
     "BusinessCase"
    ]
   },
@@ -1142,6 +1140,12 @@
    "schritt": "",
    "beschreibung": "Eingabe, optional: Antworten 1, 3 oder 5 pro Reifegraddimension",
    "feld": "payload.quickcheck"
+  },
+  {
+   "name": "Teamprotokoll",
+   "schritt": "",
+   "beschreibung": "Vom Code geführt: Ergebnis und Einwände jeder Rolle bis zu diesem Punkt, damit Entscheid und Synthese Widersprüche sehen",
+   "feld": "PythiaTeam.protokoll (ergebnisse, einwaende)"
   },
   {
    "name": "Ausgangslage",
@@ -1500,7 +1504,8 @@
     "Betrieb",
     "MenschKIRollen",
     "Vorgehensmodell",
-    "Praxischeck"
+    "Praxischeck",
+    "Teamprotokoll"
    ],
    "liefert": [
     "BusinessCase"
@@ -1518,7 +1523,8 @@
     "Ausgangslage",
     "Reifegrad",
     "Roadmap",
-    "BusinessCase"
+    "BusinessCase",
+    "Teamprotokoll"
    ],
    "liefert": [
     "KommunikationsblattStrategie",

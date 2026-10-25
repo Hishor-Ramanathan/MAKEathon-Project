@@ -12,13 +12,14 @@ than an LLM orchestrator and keeps numbers and step IDs consistent.
 Request:  {"prompt": "<Steckbrief des KMU>", "session_id": "...", "quickcheck": {optional},
            "pipeline": "team" (default) | "klassisch"}
 Response: Pythia standard output (schema.py); the team adds `team` and `fahrplan`
+With PYTHIA_SESSIONS_TABLE set, the team keeps its Arbeitsstand under session_id in DynamoDB (issue #58).
 
 Local:  python pythia.py "Steckbrief ..."
 Deploy: agentcore deploy (config in .bedrock_agentcore.yaml)
 """
 import json
-import queue
 import logging
+import queue
 import sys
 import threading
 import time
@@ -190,13 +191,13 @@ class Pipeline:
 
 
 def beraten(eingabe: str, quickcheck: dict | None = None, pipeline: str = "team",
-            melden=None) -> PythiaOutput:
+            session_id: str | None = None, melden=None) -> PythiaOutput:
     if pipeline == "klassisch":
         return Pipeline().run(eingabe, quickcheck)
-    return PythiaTeam(melden=melden).run(eingabe, quickcheck)
+    return PythiaTeam(melden=melden).run(eingabe, quickcheck, session_id)
 
 
-def _stream(eingabe: str, quickcheck: dict | None, pipeline: str):
+def _stream(eingabe: str, quickcheck: dict | None, pipeline: str, session_id: str | None):
     """Server-sent events for the frontend: which agent works on what, then the result.
     The run happens in a thread; a ping every 15 s keeps the connection and the read timeout alive."""
     ereignisse: queue.Queue = queue.Queue()
@@ -204,7 +205,8 @@ def _stream(eingabe: str, quickcheck: dict | None, pipeline: str):
     def arbeit():
         try:
             ereignisse.put({"typ": "ergebnis",
-                            "antwort": beraten(eingabe, quickcheck, pipeline, melden=ereignisse.put).model_dump()})
+                            "antwort": beraten(eingabe, quickcheck, pipeline, session_id,
+                                               melden=ereignisse.put).model_dump()})
         except Exception as e:  # noqa: BLE001 - reported as event instead of a broken stream
             logging.exception("Pythia-Lauf fehlgeschlagen")
             ereignisse.put({"typ": "fehler",
@@ -236,8 +238,8 @@ def invoke(payload: dict) -> dict:
             return {"error": f"Guardrail: {sperre}"}
         pipeline = payload.get("pipeline") or "team"
         if payload.get("stream"):
-            return _stream(eingabe, payload.get("quickcheck"), pipeline)
-        return beraten(eingabe, payload.get("quickcheck"), pipeline).model_dump()
+            return _stream(eingabe, payload.get("quickcheck"), pipeline, payload.get("session_id"))
+        return beraten(eingabe, payload.get("quickcheck"), pipeline, payload.get("session_id")).model_dump()
     except Exception as e:  # noqa: BLE001 - the app shows the message instead of a bare HTTP 500
         logging.exception("Pythia-Lauf fehlgeschlagen")
         return {"error": f"Pythia konnte die Anfrage nicht abschliessen ({type(e).__name__}: {e})"}

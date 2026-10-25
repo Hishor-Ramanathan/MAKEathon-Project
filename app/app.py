@@ -9,6 +9,7 @@ from dotenv import load_dotenv
 import style
 from conversation import render_conversation_page
 from demo_case import QUICKCHECK_ANSWERS, STECKBRIEF
+from fragebogen import render_fragebogen_page, restore_fall
 from quickcheck import (
     Question,
     answers_from_payload,
@@ -16,7 +17,7 @@ from quickcheck import (
     load_questions,
     render_quickcheck_page,
 )
-from session import CONVERSATION, QUICKCHECK, go_to, init_session
+from session import CONVERSATION, FRAGEBOGEN, QUICKCHECK, go_to, init_session
 
 APP_DIR = Path(__file__).resolve().parent
 load_dotenv(APP_DIR / ".env")
@@ -44,6 +45,7 @@ def main() -> None:
     st.set_page_config(page_title="Pythia – KI-Adoptions-Copilot für KMU", page_icon=str(PAGE_ICON), layout="wide")
     style.inject_css()
     init_session()
+    restore_fall()
     render_app_header()
 
     try:
@@ -57,6 +59,8 @@ def main() -> None:
         render_quickcheck_page(questions)
     elif page == CONVERSATION:
         render_conversation_page(questions)
+    elif page == FRAGEBOGEN:
+        render_fragebogen_page()
     else:
         render_start_page(questions)
     style.footer()
@@ -85,8 +89,9 @@ def render_start_page(questions: list[Question]) -> None:
 
 def render_entry_paths(questions: list[Question]) -> None:
     """The ways into a consultation; voice input or a document upload would join here later (prompt 3.2)."""
-    start_column, demo_column, _ = st.columns([1.1, 1.4, 1.5])
+    start_column, survey_column, demo_column, _ = st.columns([1.1, 1.4, 1.4, 0.6])
     start_column.button("Quick-Check starten", type="primary", on_click=go_to, args=(QUICKCHECK,), width="stretch")
+    survey_column.button("Methoden-Fragebogen starten", on_click=go_to, args=(FRAGEBOGEN,), width="stretch")
     demo_column.button("Beispiel GA Weissenstein laden", on_click=_load_demo_case, args=(questions,), width="stretch")
 
 

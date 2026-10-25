@@ -1,4 +1,5 @@
 """Pythia-Team offline (issue #44): a fake model answers every task, the code around it is real."""
+import re
 import threading
 
 import pytest
@@ -6,6 +7,7 @@ import pytest
 from schema import PythiaOutput
 from team import ausgaben as a
 from team.ablauf import PythiaTeam
+from team.arbeitsstand import datenfluss
 from team.rollen import rollen
 
 GAW_QUICKCHECK = {"Strategie": [3, 1], "Daten": [3, 3], "Prozesse": [3, 1], "Technologie": [3, 3], "Skills": [1, 3],
@@ -60,11 +62,12 @@ ANTWORTEN = {
 class FakeLLM:
     def __init__(self, roi=(20, 0.4, 80, 15000, 3000), entscheid="Go"):
         self.roi, self.entscheid = roi, entscheid
-        self.aufrufe, self.lock = [], threading.Lock()
+        self.aufrufe, self.tasks, self.lock = [], {}, threading.Lock()
 
     def __call__(self, system, task, out, tools, fast, max_tokens):
         with self.lock:
             self.aufrufe.append((out.__name__, system, fast))
+            self.tasks[out.__name__] = task
         if out is a.Entscheid:
             roi_tool = next(t for t in tools if getattr(t, "tool_name", "") == "roi_calc")
             roi_tool(**dict(zip(["stunden_pro_woche", "zeitersparnis", "stundensatz", "einmalkosten",
@@ -99,6 +102,30 @@ def test_twelve_tasks_and_every_prompt_names_its_role(lauf):
         assert "im Pythia-Team" in system and "Das machst du nicht" in system
     sonnet = [name for name, _, fast in rollen_aufrufe if not fast]
     assert sonnet == ["Optionen"]  # only the KI-Expert:in's options run on Sonnet 5
+
+
+AUFGABE_VON = {"Ausgangslage": "moderator_ausgangslage", "Problemverstaendnis": "fachexpertin_problem",
+               "ITLandschaft": "it_leiterin_landschaft", "Reifegradeinschaetzung": "ki_expertin_reifegrad",
+               "Optionen": "ki_expertin_optionen", "Priorisierung": "managerin_prioritaet",
+               "Systemkontext": "it_leiterin_systemkontext", "MenschKI": "hcd_expertin_mensch_ki",
+               "Umsetzung": "softwareentwicklerin_umsetzung", "Praxischeck": "fachexpertin_praxis",
+               "Entscheid": "managerin_entscheid", "Synthese": "moderator_synthese"}
+
+
+def test_every_task_gets_exactly_the_artefacts_the_ontology_lists(lauf):
+    _, llm = lauf()
+    aufgaben = datenfluss()["aufgaben"]
+    rollen_tasks = {name: task for name, task in llm.tasks.items() if name != "BlattGruppe"}  # sheets: no task
+    assert set(rollen_tasks) == set(AUFGABE_VON)
+    for out_name, task in rollen_tasks.items():
+        bekommen = re.findall(r"^## (\w+) \(", task, flags=re.MULTILINE)
+        assert bekommen == aufgaben[AUFGABE_VON[out_name]]["braucht"], out_name  # quick check given in this run
+
+
+def test_it_gets_no_portfolio_and_synthesis_sees_the_objections(lauf):
+    _, llm = lauf()
+    assert "Internet" not in llm.tasks["ITLandschaft"]  # product of the Portfolio, not needed for the IT landscape
+    assert "ERP-Anbindung offen" in llm.tasks["Synthese"]  # objection of the IT-Leiter:in via the Teamprotokoll
 
 
 def test_quick_check_decides_the_maturity_not_the_model(lauf):

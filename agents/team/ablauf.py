@@ -23,6 +23,7 @@ import logging
 import os
 import threading
 import time
+import uuid
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor, wait
 from dataclasses import dataclass, field
@@ -31,6 +32,7 @@ from pathlib import Path
 from pydantic import BaseModel
 from strands import Agent, tool
 
+from methodenblatt import GRUPPEN, Methodenblatt, accept_group, load_vorlagen, sheet_task
 from models import knowledge_tools, model
 from schema import (
     BusinessCase,
@@ -43,6 +45,7 @@ from schema import (
     RoadmapEintrag,
     TeamBeitrag,
 )
+from team.arbeitsstand import Arbeitsstand
 from team.ausgaben import (
     Ausgangslage,
     Entscheid,
@@ -53,17 +56,18 @@ from team.ausgaben import (
     Priorisierung,
     Problemverstaendnis,
     Reifegradeinschaetzung,
+    RollenErgebnis,
     Synthese,
     Systemkontext,
     Umsetzung,
 )
-from methodenblatt import GRUPPEN, Methodenblatt, accept_group, load_vorlagen, sheet_task
 from team.rollen import rollen, rollenkarte
 from tools_stub import DIMENSIONEN, _ontologie, _stufe, kg_query, maturity_score_logic, prioritize_logic, roi_calc_logic
 
 PROMPTS = Path(__file__).resolve().parent.parent / "prompts" / "team"
 MODELLNAME = {True: "Claude Haiku 4.5", False: "Claude Sonnet 5"}
 EIGENE_SCHRITTE_MODERATION = {"1.1.2", "1.1.3", "1.1.4"}  # the only steps the Moderator:in may skip
+ROLLENFELDER = set(RollenErgebnis.model_fields)  # ergebnis, einwaende, offene_fragen: go to the Teamprotokoll
 METHODENBLATT_PROMPT = Path(__file__).resolve().parent.parent / "prompts" / "methodenblatt.md"
 # Readable label per task for the live view in the frontend (which agent is working on what)
 AUFGABEN_TITEL = {
@@ -79,6 +83,7 @@ AUFGABEN_TITEL = {
 
 class BlattGruppe(BaseModel):
     blaetter: list[Methodenblatt]
+
 
 # One LLM call: (system prompt, task, output model, tools, fast, max_tokens) -> (structured output or None, tokens)
 LLM = Callable[[str, str, type[BaseModel], list, bool, int | None], tuple[BaseModel | None, int]]
@@ -161,27 +166,40 @@ def _einordnung(reife_gesamt: dict) -> str:
     return ""
 
 
+def _gueltiger_quickcheck(quickcheck: dict | None) -> dict:
+    """Only answers 1, 3 or 5 for known dimensions count (issue #23)."""
+    return {d: v for d, v in (quickcheck or {}).items()
+            if d in DIMENSIONEN and isinstance(v, list) and v and all(w in (1, 3, 5) for w in v)}
+
+
 def _ohne_doppel(texte: list[str]) -> list[str]:
     return list(dict.fromkeys(t.strip() for t in texte if t and t.strip()))
 
 
 class PythiaTeam:
-    def __init__(self, llm: LLM = strands_llm, melden: Callable[[dict], None] | None = None):
+    def __init__(self, llm: LLM = strands_llm, tabelle: str | None = None,
+                 melden: Callable[[dict], None] | None = None):
+        """tabelle: DynamoDB table of the Arbeitsstand; default PYTHIA_SESSIONS_TABLE, unset = in memory.
+        melden: live events for the frontend (stream); never allowed to break a run."""
         self.llm = llm
-        self.melden = melden  # live events for the frontend (stream); never allowed to break a run
+        self.tabelle = tabelle or os.getenv("PYTHIA_SESSIONS_TABLE") or None
+        self.stand: Arbeitsstand | None = None
+        self.melden = melden
         self.blatt_tokens = 0
         self.rollen = rollen()
         self.protokoll = {name: Rollenprotokoll() for name in self.rollen}
         self._lock = threading.Lock()
 
     # One task of one role ------------------------------------------------------------------------------------
-    def aufgabe(self, rolle: str, name: str, task: str, out: type[BaseModel], tools: list | None = None,
+    def aufgabe(self, rolle: str, name: str, out: type[BaseModel], tools: list | None = None,
                 schnell: bool | None = None, pruefen: Callable[[BaseModel], str | None] | None = None) -> BaseModel:
-        """Runs one task with the role card plus the task prompt. One retry with a larger token budget when the
-        model returns no structured output or `pruefen` rejects it (issue #23: None from assessment, MaxTokens)."""
+        """Runs one task with the role card plus the task prompt; its input is only what the task needs according
+        to the ontology (Arbeitsstand, issue #58). One retry with a larger token budget when the model returns no
+        structured output or `pruefen` rejects it (issue #23: None from assessment, MaxTokens)."""
         r = self.rollen[rolle]
         self._melde(rolle, r.kuerzel, name, "laeuft")
         system = rollenkarte(r) + (PROMPTS / f"{name}.md").read_text(encoding="utf-8").strip()
+        task = self.stand.kontext(name)
         schnell = r.schnell if schnell is None else schnell
         start, tokens, fehler = time.perf_counter(), 0, None
         for max_tokens in (None, 16000):
@@ -254,74 +272,97 @@ class PythiaTeam:
             p.offene_fragen.extend(getattr(ergebnis, "offene_fragen", []))
 
     # The Fahrplan -------------------------------------------------------------------------------------------
-    def run(self, eingabe: str, quickcheck: dict | None = None) -> PythiaOutput:
+    def run(self, eingabe: str, quickcheck: dict | None = None, session_id: str | None = None) -> PythiaOutput:
+        """The Fahrplan. Each task reads its artefacts from the Arbeitsstand and stores what it delivers there;
+        which artefacts these are is set in the ontology (datenfluss.json), how they are cut from the outputs here."""
         start = time.perf_counter()
-        kmu = f"Beschreibung des KMU:\n{eingabe}"
+        stand = self.stand = Arbeitsstand(session_id or f"lokal-{uuid.uuid4().hex[:12]}", self.tabelle)
+        qc = _gueltiger_quickcheck(quickcheck)
+        stand.eingabe("Steckbrief", eingabe)
+        if qc:
+            stand.eingabe("QuickCheck", qc)
 
         # Stage 1: Moderator:in
-        lage: Ausgangslage = self.aufgabe("Moderator:in", "moderator_ausgangslage", kmu, Ausgangslage)
-        profil = _json(lage.firmenprofil)
+        lage: Ausgangslage = self.aufgabe("Moderator:in", "moderator_ausgangslage", Ausgangslage)
+        profil = lage.firmenprofil
+        stand.ablegen("moderator_ausgangslage", {
+            "Ausgangslage": profil.model_dump(include={"branche", "groesse", "pain_points", "ziele_und_erwartungen",
+                                                       "ki_erfahrung"}),
+            "Portfolio": profil.produkte,
+            "BMM4AI": profil.model_dump(include={"ai_vision", "influencer"}),
+            "CapabilityMap": profil.faehigkeiten})
 
         # Stage 2: Fachexpert:in, IT-Leiter:in, KI-Expert:in in parallel
         with ThreadPoolExecutor(max_workers=3) as pool:
-            f_problem = pool.submit(self.aufgabe, "Fachexpert:in", "fachexpertin_problem",
-                                    f"{kmu}\n\nFirmenprofil der Moderator:in:\n{profil}", Problemverstaendnis)
-            f_it = pool.submit(self.aufgabe, "IT-Leiter:in", "it_leiterin_landschaft",
-                               f"{kmu}\n\nFirmenprofil der Moderator:in:\n{profil}", ITLandschaft)
-            f_reife = pool.submit(self._reifegrad, profil, quickcheck)
+            f_problem = pool.submit(self.aufgabe, "Fachexpert:in", "fachexpertin_problem", Problemverstaendnis)
+            f_it = pool.submit(self.aufgabe, "IT-Leiter:in", "it_leiterin_landschaft", ITLandschaft)
+            f_reife = pool.submit(self._reifegrad, qc)
         problem: Problemverstaendnis = f_problem.result()
         it: ITLandschaft = f_it.result()
         reifegrad, reife_gesamt = f_reife.result()
-        reife = _json({"dimensionen": reifegrad.model_dump(), **reife_gesamt})
+        stand.ablegen("fachexpertin_problem", {
+            "Wissensaufgaben": problem.model_dump(include={"wissensaufgaben", "pain_points_belegt"}),
+            "Problemstellung": problem.problemstellung})
+        stand.ablegen("it_leiterin_landschaft", {"ITLandschaft": it.model_dump(exclude=ROLLENFELDER)})
+        stand.ablegen("ki_expertin_reifegrad", {"Reifegrad": {"dimensionen": reifegrad.model_dump(), **reife_gesamt}})
 
         # Stage 3: KI-Expert:in
-        optionen: Optionen = self.aufgabe(
-            "KI-Expert:in", "ki_expertin_optionen",
-            f"Firmenprofil:\n{profil}\n\nProblemverständnis der Fachexpert:in:\n{_json(problem)}\n\n"
-            f"IT-Landschaft der IT-Leiter:in:\n{_json(it)}\n\nReifegrad:\n{reife}",
-            Optionen, tools=[kg_query, *knowledge_tools()], pruefen=self._optionen_ok)
+        optionen: Optionen = self.aufgabe("KI-Expert:in", "ki_expertin_optionen", Optionen,
+                                          tools=[kg_query, *knowledge_tools()], pruefen=self._optionen_ok)
+        stand.ablegen("ki_expertin_optionen", {
+            "Anwendungsoptionen": [o.model_dump(include={"name", "beschreibung", "umsetzungstyp", "schritt_id",
+                                                         "begruendung"}) for o in optionen.optionen],
+            "Bewertung": [o.model_dump(include={"name", "kriterien", "machbarkeit"}) for o in optionen.optionen],
+            "MakeOrBuy": [o.model_dump(include={"name", "make_or_buy"}) for o in optionen.optionen]})
 
         # Stage 4: Manager:in, then prioritize in code
         namen = {_name(o.name): o.name for o in optionen.optionen}
-        prio: Priorisierung = self.aufgabe(
-            "Manager:in", "managerin_prioritaet",
-            f"Firmenprofil:\n{profil}\n\nOptionen der KI-Expert:in:\n{_json(optionen.optionen)}",
-            Priorisierung,
-            pruefen=lambda p: self._auswirkung_fehlt(namen, p))
+        prio: Priorisierung = self.aufgabe("Manager:in", "managerin_prioritaet", Priorisierung,
+                                           pruefen=lambda p: self._auswirkung_fehlt(namen, p))
         roadmap = self._roadmap(optionen, prio)
         beste = roadmap[0]
         beste_option = next(o for o in optionen.optionen if o.name == beste.name)
-        fall = ("Gewählte KI-Option (Rang 1):\n"
-                + _json({**beste_option.model_dump(), "quadrant": beste.quadrant, "auswirkung": beste.auswirkung,
-                         "machbarkeit_gesamt": beste.machbarkeit}))
+        gewaehlt = {**beste_option.model_dump(), "quadrant": beste.quadrant, "auswirkung": beste.auswirkung,
+                    "machbarkeit_gesamt": beste.machbarkeit}
+        stand.ablegen("managerin_prioritaet", {
+            "Potenziale": prio.auswirkungen, "ZieleKPIs": prio.ziele_kpis, "Roadmap": roadmap,
+            "GewaehlteOption": gewaehlt})
 
         # Stage 5: four checks of the best option in parallel
         with ThreadPoolExecutor(max_workers=4) as pool:
-            f_kontext = pool.submit(self.aufgabe, "IT-Leiter:in", "it_leiterin_systemkontext",
-                                    f"{fall}\n\nIT-Landschaft:\n{_json(it)}", Systemkontext)
-            f_mensch = pool.submit(self.aufgabe, "HCD-Expert:in", "hcd_expertin_mensch_ki",
-                                   f"{fall}\n\nFirmenprofil:\n{profil}\n\nProblemverständnis:\n{_json(problem)}",
-                                   MenschKI)
+            f_kontext = pool.submit(self.aufgabe, "IT-Leiter:in", "it_leiterin_systemkontext", Systemkontext)
+            f_mensch = pool.submit(self.aufgabe, "HCD-Expert:in", "hcd_expertin_mensch_ki", MenschKI)
             f_umsetzung = pool.submit(self.aufgabe, "Softwareentwickler:in", "softwareentwicklerin_umsetzung",
-                                      f"{fall}\n\nIT-Landschaft:\n{_json(it)}\n\nReifegrad:\n{reife}", Umsetzung)
-            f_praxis = pool.submit(self.aufgabe, "Fachexpert:in", "fachexpertin_praxis",
-                                   f"{fall}\n\n{kmu}\n\nProblemverständnis:\n{_json(problem)}", Praxischeck)
+                                      Umsetzung)
+            f_praxis = pool.submit(self.aufgabe, "Fachexpert:in", "fachexpertin_praxis", Praxischeck)
         kontext, mensch, umsetzung, praxis = (f.result() for f in (f_kontext, f_mensch, f_umsetzung, f_praxis))
-        pruefungen = {"IT-Leiter:in": kontext, "HCD-Expert:in": mensch, "Softwareentwickler:in": umsetzung,
-                      "Fachexpert:in": praxis}
+        stand.ablegen("it_leiterin_systemkontext", {
+            "Systemkontext": kontext.model_dump(include={"anbindung", "integrierbar"}),
+            "Betrieb": kontext.model_dump(include={"datenschutz_massnahmen", "betrieb"})})
+        stand.ablegen("hcd_expertin_mensch_ki", {
+            "Persona": mensch.persona,
+            "MenschKIRollen": mensch.model_dump(include={"aufgaben_mensch", "aufgaben_ki", "muster",
+                                                         "akzeptanzrisiken"})})
+        stand.ablegen("softwareentwicklerin_umsetzung", {
+            "Zielprozess": umsetzung.zielprozess, "Softwarekomponenten": umsetzung.komponenten,
+            "Vorgehensmodell": umsetzung.model_dump(include={"vorgehen", "testhypothese"})})
+        stand.ablegen("fachexpertin_praxis", {"Praxischeck": praxis.model_dump(exclude=ROLLENFELDER)})
 
         # Stage 6: Manager:in decides, numbers only from roi_calc
-        bc = self._entscheid(profil, fall, prio, pruefungen)
+        stand.eingabe("Teamprotokoll", self._kurzbeitraege())
+        bc = self._entscheid()
+        stand.ablegen("managerin_entscheid", {"BusinessCase": bc})
 
         # Stage 7: Moderator:in, method sheets in parallel (they need only profile, roadmap and business case)
+        stand.eingabe("Teamprotokoll", self._kurzbeitraege())
         with ThreadPoolExecutor(max_workers=1) as pool:
-            f_blaetter = pool.submit(self._methodenblaetter, profil, roadmap, fall, prio.ziele_kpis, bc)
-            synthese: Synthese = self.aufgabe(
-                "Moderator:in", "moderator_synthese",
-                f"Firmenprofil:\n{profil}\n\nReifegrad:\n{reife}\n\nRoadmap:\n{_json([e.model_dump() for e in roadmap])}"
-                f"\n\nBusiness Case:\n{_json(bc)}\n\nBeiträge der Rollen:\n{_json(self._kurzbeitraege())}",
-                Synthese)
+            f_blaetter = pool.submit(self._methodenblaetter, _json(profil), roadmap, _json(gewaehlt),
+                                     prio.ziele_kpis, bc)
+            synthese: Synthese = self.aufgabe("Moderator:in", "moderator_synthese", Synthese)
             methodenblaetter = f_blaetter.result()
+        stand.ablegen("moderator_synthese", {
+            "KommunikationsblattStrategie": synthese.model_dump(include={"ergebnis", "begruendung"}),
+            "KommunikationsblattIdee": synthese.model_dump(include={"naechste_schritte", "widersprueche"})})
 
         out = PythiaOutput(
             ergebnis=_einordnung(reife_gesamt) + synthese.ergebnis, begruendung=synthese.begruendung, quellen=optionen.quellen,
@@ -333,7 +374,9 @@ class PythiaTeam:
             kosten=Kosten(tokens=sum(p.tokens for p in self.protokoll.values()) + self.blatt_tokens,
                           latenz_s=round(time.perf_counter() - start, 1)))
         # Swiss spelling in every field (models sometimes write ß).
-        return PythiaOutput.model_validate_json(out.model_dump_json().replace("ß", "ss"))
+        out = PythiaOutput.model_validate_json(out.model_dump_json().replace("ß", "ss"))
+        stand.ergebnis(out)
+        return out
 
     # Stages with code around the model ------------------------------------------------------------------------
     @staticmethod
@@ -350,16 +393,11 @@ class PythiaTeam:
             return "die Namen der Optionen müssen eindeutig sein"
         return None
 
-    def _reifegrad(self, profil: str, quickcheck: dict | None) -> tuple[Reifegrad, dict]:
+    def _reifegrad(self, qc: dict) -> tuple[Reifegrad, dict]:
         """Quick-check answers go straight into maturity_score; the KI-Expert:in rates only missing dimensions
         and writes the reasons, so stages are deterministic (issue #23)."""
-        qc = {d: v for d, v in (quickcheck or {}).items()
-              if d in DIMENSIONEN and isinstance(v, list) and v and all(w in (1, 3, 5) for w in v)}
-        task = f"Firmenprofil:\n{profil}"
-        if qc:
-            task += f"\n\nQuick-Check-Antworten (verbindlich, nicht ändern, nur begründen):\n{_json(qc)}"
-        out: Reifegradeinschaetzung = self.aufgabe("KI-Expert:in", "ki_expertin_reifegrad", task,
-                                                   Reifegradeinschaetzung, schnell=True)
+        out: Reifegradeinschaetzung = self.aufgabe("KI-Expert:in", "ki_expertin_reifegrad", Reifegradeinschaetzung,
+                                                   schnell=True)
         antworten = {d: qc.get(d) or [w for w in getattr(out, d).werte if w in (1, 3, 5)] or [1] for d in DIMENSIONEN}
         score = maturity_score_logic(antworten)
         reifegrad = Reifegrad(**{d: Dimension(score=score["dimensionen"][d]["score"],
@@ -383,16 +421,10 @@ class PythiaTeam:
         eintraege.sort(key=lambda e: (e.umsetzungstyp == "Massnahme", rang[e.name]["rang"]))
         return eintraege
 
-    def _entscheid(self, profil: str, fall: str, prio: Priorisierung, pruefungen: dict) -> BusinessCase:
+    def _entscheid(self) -> BusinessCase:
         roi = RoiProtokoll()
-        befunde = {rolle: {"ergebnis": p.ergebnis, "einwaende": p.einwaende,
-                           "risiken": getattr(p, "praxisrisiken", None) or getattr(p, "akzeptanzrisiken", None) or []}
-                   for rolle, p in pruefungen.items()}
-        e: Entscheid = self.aufgabe(
-            "Manager:in", "managerin_entscheid",
-            f"Firmenprofil:\n{profil}\n\n{fall}\n\nZiele und KPIs:\n{_json(prio.ziele_kpis)}\n\n"
-            f"Prüfungen der anderen Rollen:\n{_json(befunde)}", Entscheid, tools=[roi.tool()],
-            pruefen=lambda _: None if roi.ergebnis else "roi_calc wurde nicht aufgerufen")
+        e: Entscheid = self.aufgabe("Manager:in", "managerin_entscheid", Entscheid, tools=[roi.tool()],
+                                    pruefen=lambda _: None if roi.ergebnis else "roi_calc wurde nicht aufgerufen")
         zahlen = roi.ergebnis
         entscheid = e.entscheid
         if entscheid == "Go" and zahlen["netto_jahr"] <= 0:
@@ -456,5 +488,5 @@ class PythiaTeam:
         return Fahrplan(schritte=schritte)
 
 
-def beraten_im_team(eingabe: str, quickcheck: dict | None = None) -> PythiaOutput:
-    return PythiaTeam().run(eingabe, quickcheck)
+def beraten_im_team(eingabe: str, quickcheck: dict | None = None, session_id: str | None = None) -> PythiaOutput:
+    return PythiaTeam().run(eingabe, quickcheck, session_id)
