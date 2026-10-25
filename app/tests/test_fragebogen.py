@@ -95,3 +95,20 @@ def test_summary_hands_the_answers_to_pythia(survey):
     assert not survey.exception
     first_message = survey.session_state.messages[0]["content"]
     assert "Unternehmensinformationen: Bergbahn mit Hotel" in first_message
+
+
+def test_roadmap_jumps_back_to_a_step_and_shows_its_answers(survey):
+    survey.text_area[0].input("Bergbahn mit Hotel")
+    survey = click(survey, "Weiter")
+    survey.button_group[1].set_value("1.1.2").run()  # second picker: steps of the shown group
+    assert survey.subheader[0].value == "1.1.2 Portfolio-Matrix"
+    survey.button_group[1].set_value("1.1.1").run()
+    assert survey.text_area[0].value == "Bergbahn mit Hotel"
+    assert any("Bergbahn mit Hotel" in item.value for item in survey.markdown)
+
+
+def test_roadmap_jumps_to_a_group_and_keeps_the_typed_answer(survey):
+    survey.text_area[0].input("Bergbahn mit Hotel")
+    survey.button_group[0].set_value("Build").run()
+    assert survey.subheader[0].value == "2.1 Zielprozessmodellierung"
+    assert survey.session_state.fragebogen_answers  # the answer typed before the jump is saved

@@ -14,6 +14,7 @@ from session import CONVERSATION, START, go_to
 
 INPUTS_PATH = Path(__file__).resolve().parent.parent / "content" / "methodenkatalog_inputs.json"
 ANSWER_HELP = "Stichworte genügen. Wissen Sie es nicht, lassen Sie das Feld leer und klicken Sie auf «Weiter»."
+GROUP_PICKER, STEP_PICKER = "fragebogen_group_picker", "fragebogen_step_picker"
 INTRO = ("Pythia fragt die Angaben ab, die der KI-4-KMU-Methodenkatalog pro Methodenschritt braucht, "
          "in der Reihenfolge des Fahrplans. Jede Frage dürfen Sie leer lassen.")
 
@@ -136,8 +137,8 @@ def _render_question(questions: list[InputQuestion], index: int) -> None:
     answers = st.session_state.fragebogen_answers
     if index == 0:
         st.caption(INTRO)
-    st.markdown(_roadmap_markup(questions, step)
-                + f'<p class="fhnw-progress-text">{escape(progress_label(index, questions, answers))}</p>',
+    _render_roadmap(questions, question)
+    st.markdown(f'<p class="fhnw-progress-text">{escape(progress_label(index, questions, answers))}</p>',
                 unsafe_allow_html=True)
     st.markdown(style.eyebrow(step.context), unsafe_allow_html=True)
     st.subheader(f"{step.schritt_id} {step.titel}", anchor=False)
@@ -152,11 +153,13 @@ def _render_question(questions: list[InputQuestion], index: int) -> None:
     is_last = index == len(questions) - 1
     next_column.button("Zur Übersicht" if is_last else "Weiter", type="primary", on_click=_move,
                        args=(question, index + 1), width="stretch")
+    _render_step_answers(questions, question)
 
 
 def _render_summary(questions: list[InputQuestion]) -> None:
     answers = st.session_state.fragebogen_answers
     answered = [question for question in questions if answers.get(question.key)]
+    _render_roadmap(questions, None)
     st.subheader("Ihre Angaben", anchor=False)
     st.markdown(f"{len(answered)} von {len(questions)} Fragen beantwortet, "
                 f"{len(questions) - len(answered)} leer gelassen.")
@@ -173,12 +176,35 @@ def _render_summary(questions: list[InputQuestion]) -> None:
                        args=(questions,), width="stretch")
 
 
-def _roadmap_markup(questions: list[InputQuestion], current: MethodStep) -> str:
-    """The Fahrplan groups, then the steps of the current group, with the current one highlighted."""
-    groups = groups_in_order(questions)
-    group_steps = list(dict.fromkeys(question.step for question in questions if question.step.group == current.group))
-    return (style.step_segments(groups, groups.index(current.group))
-            + style.step_segments([step.schritt_id for step in group_steps], group_steps.index(current)))
+def _render_roadmap(questions: list[InputQuestion], shown: InputQuestion | None) -> None:
+    """The Fahrplan groups and the steps of the shown group; a click jumps to the first question there.
+    The summary (shown = None) offers the groups only."""
+    st.session_state[GROUP_PICKER] = shown.step.group if shown else None
+    st.pills("Fahrplan", groups_in_order(questions), key=GROUP_PICKER, on_change=_jump,
+             args=(questions, shown, GROUP_PICKER))
+    if shown is None:
+        return
+    titles = {question.step.schritt_id: question.step.titel for question in questions}
+    group_step_ids = list(dict.fromkeys(question.step.schritt_id for question in questions
+                                        if question.step.group == shown.step.group))
+    st.session_state[STEP_PICKER] = shown.step.schritt_id
+    st.pills("Methodenschritt", group_step_ids, key=STEP_PICKER, on_change=_jump,
+             args=(questions, shown, STEP_PICKER), help=" · ".join(f"{i} {titles[i]}" for i in group_step_ids))
+
+
+def _render_step_answers(questions: list[InputQuestion], shown: InputQuestion) -> None:
+    """Every question of the shown step with its answer, so a jump back shows at a glance what was entered."""
+    answers = st.session_state.fragebogen_answers
+    step_questions = [question for question in questions if question.step is shown.step]
+    count = sum(1 for question in step_questions if answers.get(question.key))
+    title = f"Ihre Angaben in Schritt {shown.step.schritt_id} · {count} von {len(step_questions)} beantwortet"
+    with st.expander(title):
+        for question in step_questions:
+            column_text, column_button = st.columns([5, 1], vertical_alignment="center")
+            marker = "**→** " if question is shown else ""
+            column_text.markdown(f"{marker}{question.text}: {answers.get(question.key) or '_leer gelassen_'}")
+            column_button.button("Bearbeiten", key=f"fragebogen_edit_{question.key}", disabled=question is shown,
+                                 on_click=_move, args=(shown, questions.index(question)), width="stretch")
 
 
 def _current_questions(steps: list[MethodStep]) -> list[InputQuestion]:
@@ -198,6 +224,15 @@ def _move(question: InputQuestion | None, target: int) -> None:
         go_to(START)
     else:
         st.session_state.fragebogen_index = target
+
+
+def _jump(questions: list[InputQuestion], shown: InputQuestion | None, picker: str) -> None:
+    """Saves the shown answer and goes to the first question of the picked group or step; a deselect does nothing."""
+    picked = st.session_state[picker]
+    target = next((position for position, question in enumerate(questions)
+                   if picked in (question.step.group, question.step.schritt_id)), None)
+    if target is not None:
+        _move(shown, target)
 
 
 def _save(question: InputQuestion, text: str) -> None:
