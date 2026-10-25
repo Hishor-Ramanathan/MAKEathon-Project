@@ -207,7 +207,7 @@ def team_markup(stand: dict) -> str:
             zustand, rahmen, text = "wartet", "opacity:.35;", ""
         figures.append(f'<div style="display:flex;flex-direction:column;align-items:center;width:84px;'
                        f'text-align:center;font-size:12px;line-height:1.25" title="{escape(rolle)}: {zustand}">'
-                       f'<div style="{rahmen}">{style.role_avatar(rolle)}</div>'
+                       f'<div style="border-radius:50%;{rahmen}">{style.role_avatar(rolle, 56)}</div>'
                        f'<div style="margin-top:4px;font-weight:600">{escape(rolle)}</div>'
                        f'<div style="color:{GRAU_TEXT}">{escape(text)}</div></div>')
     aktiv = ", ".join(f"{r} {t}" for r, t in stand["laeuft"].items())
