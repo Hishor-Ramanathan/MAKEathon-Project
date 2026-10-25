@@ -168,7 +168,7 @@ def detail(step_id: str, path: Path = ONTOLOGY_STEPS) -> str:
 
 def test_a_workshop_step_has_no_agent_task():
     text = detail("1.3.1.2")
-    assert "nur im Workshop" in text
+    assert "selbst in einem Workshop" in text
     assert "Agent-Aufgabe" not in text
 
 

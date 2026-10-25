@@ -95,9 +95,9 @@ def summary_sections(antwort: dict) -> list[tuple[str, str]]:
     next_steps = antwort.get("naechste_schritte", [])[:SUMMARY_STEPS]
     return [
         ("Ergebnis", antwort.get("ergebnis") or STILL_OPEN),
-        ("Reifegrad (Tool maturity_score)", maturity or STILL_OPEN),
+        ("Reifegrad (berechnet)", maturity or STILL_OPEN),
         ("Roadmap, Quick Wins zuerst", "\n".join(roadmap) or STILL_OPEN),
-        ("Business Case (Tool roi_calc)", f"{_value_summary(business_case)}."),
+        ("Business Case (berechnet)", f"{_value_summary(business_case)}."),
         ("Entscheid", business_case.get("entscheid") or STILL_OPEN),
         ("Nächste Schritte", "\n".join(f"{i}. {step}" for i, step in enumerate(next_steps, 1)) or STILL_OPEN),
     ]
@@ -191,7 +191,7 @@ class CommunicationSheets(FPDF):
         self.cell(0, 6, "Pythia", align="R", new_x="LMARGIN", new_y="NEXT")
         self._color("text_secondary")
         self.set_font(self.typeface, "", 8)
-        self.cell(0, 4, self.clean("KI-Adoptions-Copilot für KMU"), align="R", new_x="LMARGIN", new_y="NEXT")
+        self.cell(0, 4, self.clean("KI-Berater für KMU"), align="R", new_x="LMARGIN", new_y="NEXT")
         self.set_y(top + LOGO_HEIGHT_MM + 1.5)
         self._draw("line")
         self.line(self.l_margin, self.get_y(), self.w - self.r_margin, self.get_y())

@@ -37,7 +37,7 @@ def header() -> None:
         '<a class="fhnw-tools-header__brand" href="https://www.fhnw.ch" target="_blank" rel="noopener">'
         f'<img src="{LOGO_URL}" alt="FHNW – Fachhochschule Nordwestschweiz" width="173" height="40"></a>'
         '<span class="fhnw-tools-header__title">Pythia</span>'
-        '<span class="fhnw-tools-header__subtitle">KI-Adoptions-Copilot für KMU</span></header>',
+        '<span class="fhnw-tools-header__subtitle">KI-Berater für KMU</span></header>',
         unsafe_allow_html=True,
     )
 
@@ -48,8 +48,7 @@ def footer() -> None:
     st.markdown(
         '<footer class="fhnw-tools-footer">'
         '<a href="https://www.fhnw.ch" target="_blank" rel="noopener">www.fhnw.ch</a>'
-        f"{separator}<span>MAKEathon HS26 · Team Pythia</span>"
-        f"{separator}<span>Ihre Angaben bleiben in dieser Sitzung</span></footer>",
+        f"{separator}<span>MAKEathon HS26 · Team Pythia</span></footer>",
         unsafe_allow_html=True,
     )
 

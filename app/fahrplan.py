@@ -27,7 +27,7 @@ VARIANT_SENTENCES = {
 }
 DESIGN_THINKING_PHASES = ("Empathize", "Define", "Ideate", "Prototype", "Test")
 ROLE_ORDER = tuple(tokens.ROLE_STYLES)  # catalogue order, p. 4
-WORKSHOP_ONLY = "Kein Pythia-Agent zuständig, nur im Workshop: diesen Schritt bearbeitet das KMU selbst."
+WORKSHOP_ONLY = "Diesen Schritt erarbeitet Ihr Team selbst in einem Workshop. Pythia liefert dafür kein Ergebnis."
 ROLES_NOTE = ("Rollen laut KI-4-KMU-Methodenkatalog (Entwurf 08.05.2026). Pythia übernimmt in der vereinfachten "
               "Variante die Moderation, die Rollen zeigen, welche Perspektiven ein Schritt verlangt.")
 MISSING_DATA_NOTE = ("Der Fahrplan braucht die Rollen pro Methodenschritt aus M52 (PR #43). Sie sind in diesem "
@@ -98,6 +98,8 @@ class AgentTask:
     name: str
     braucht: tuple[str, ...]
     stufe: int
+    rolle: str = ""
+    liefert: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -128,7 +130,8 @@ def load_roles(path: Path | None = None) -> dict[str, Role]:
 
 def load_data_flow(path: Path | None = None) -> DataFlow:
     raw = json.loads((path or STEPS_PATH).read_text(encoding="utf-8"))
-    tasks = {item["name"]: AgentTask(item["name"], tuple(item.get("braucht") or ()), int(item.get("stufe") or 0))
+    tasks = {item["name"]: AgentTask(item["name"], tuple(item.get("braucht") or ()), int(item.get("stufe") or 0),
+                                     item.get("rolle", ""), tuple(item.get("liefert") or ()))
              for item in raw.get("aufgaben") or [] if item.get("name")}
     artefacts = {item["name"]: Artefact(item["name"], item.get("schritt", ""), item.get("beschreibung", ""))
                  for item in raw.get("artefakte") or [] if item.get("name")}
@@ -249,7 +252,8 @@ def step_markup(step: Step, recommended: set[str], variant: str, antwort: dict, 
 
 
 def data_flow_markup(step: Step, flow: DataFlow) -> str:
-    """Agent task, Stufe, «bekommt» and «liefert» of the step; empty for workshop steps and older data."""
+    """Agent task, Stufe, «bekommt» and «liefert» of the step, folded away as technical background (it shows how
+    the pipeline works, not what the KMU has to do); empty for workshop steps and older data."""
     task = flow.tasks.get(step.pythia_aufgabe)
     if not task:
         return ""
@@ -258,10 +262,11 @@ def data_flow_markup(step: Step, flow: DataFlow) -> str:
         items = "".join(_artefact_item(name, flow.artefacts.get(name), step.schritt_id) for name in names)
         return f'<ul class="fhnw-list fhnw-fahrplan__artefacts">{items}</ul>'
 
-    return (f'<div class="fhnw-fahrplan__flow"><p class="fhnw-list-title">{style.icon("route")}Agent-Aufgabe</p>'
-            f'<p class="fhnw-card__text"><strong>{escape(task.name)}</strong> · Stufe {task.stufe} von '
+    return (f'<details class="fhnw-fahrplan__flow fhnw-role__details"><summary>Technischer Hintergrund: so '
+            f'bearbeitet Pythia diesen Schritt</summary><p class="fhnw-list-title">{style.icon("route")}Agent-Aufgabe'
+            f'</p><p class="fhnw-card__text"><strong>{escape(task.name)}</strong> · Stufe {task.stufe} von '
             f'{flow.stufen}</p><p class="fhnw-fahrplan__flow-label">bekommt</p>{artefact_list(task.braucht)}'
-            f'<p class="fhnw-fahrplan__flow-label">liefert</p>{artefact_list(step.liefert)}</div>')
+            f'<p class="fhnw-fahrplan__flow-label">liefert</p>{artefact_list(step.liefert)}</details>')
 
 
 def roles_markup(step: Step, roles: dict[str, Role], variant: str) -> str:

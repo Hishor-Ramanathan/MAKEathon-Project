@@ -69,8 +69,8 @@ def assistant_reply(antwort: dict) -> str:
 
 
 def failure_reply(error: str) -> str:
-    return (f"Die Live-Runtime hat nicht geantwortet ({error}). "
-            "Angezeigt wird deshalb die Beispielantwort GA Weissenstein.")
+    return (f"Die KI-Analyse hat nicht geantwortet ({error}). "
+            "Angezeigt wird deshalb die Beispielberatung GA Weissenstein.")
 
 
 def steckbrief(messages: list[dict]) -> str:
