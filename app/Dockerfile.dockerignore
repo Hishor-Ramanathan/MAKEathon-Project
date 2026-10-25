@@ -2,6 +2,7 @@
 **
 !app
 !content
+!ontology
 app/.env*
 !app/.env.example
 app/.streamlit/secrets.toml
