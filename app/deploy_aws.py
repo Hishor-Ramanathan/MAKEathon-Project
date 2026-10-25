@@ -3,9 +3,11 @@
     python app/deploy_aws.py
 
 Run from a checkout of main. Needs Docker, the workshop AWS credentials in the shell and PYTHIA_RUNTIME_ARN.
-Also creates the DynamoDB table for the Methoden-Fragebogen progress (app/answer_store.py) if it is missing.
+Also creates the DynamoDB table for the Methoden-Fragebogen progress (app/answer_store.py) and the Cognito user
+pool for the company accounts (app/auth.py) if they are missing.
 A re-run pushes a new image and reboots the instance, which pulls the image on every boot, so the URL stays.
-The instance is replaced only when its settings (runtime ARN, start mode) change; CloudFront then follows it.
+The instance is replaced only when its settings (runtime ARN, start mode, user pool) change; CloudFront then
+follows it.
 """
 import base64
 import json
@@ -26,6 +28,10 @@ AMI_PARAMETER = "/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-
 INSTANCE_TYPE = "t3.small"
 # Progress of the Methoden-Fragebogen; app/Dockerfile passes the same name as PYTHIA_FRAGEBOGEN_TABLE.
 TABLE_NAME = "pythia-fragebogen"
+# Company accounts: sign-in with email and a password of 8 characters or more; the company name is a custom
+# attribute. No email code: the app confirms new accounts itself (app/auth.py).
+PASSWORD_POLICY = {"MinimumLength": 8, "RequireUppercase": False, "RequireLowercase": False, "RequireNumbers": False,
+                   "RequireSymbols": False}
 LIVE_STATES = ["pending", "running"]
 # AWS managed CloudFront policies: no caching (a live app), and all viewer headers incl. Host, because Streamlit
 # rejects a WebSocket whose Origin does not match Host.
@@ -44,9 +50,10 @@ def main() -> None:
         raise SystemExit("PYTHIA_RUNTIME_ARN is missing: export it (value in app/.env)")
     image, repository_arn = push_image(boto3.client("ecr", region_name=REGION))
     table_arn = ensure_table(boto3.client("dynamodb", region_name=REGION))
-    ensure_instance_profile(boto3.client("iam"), instance_policy(repository_arn, runtime_arn, table_arn))
+    pool_id, pool_arn, client_id = ensure_user_pool(boto3.client("cognito-idp", region_name=REGION))
+    ensure_instance_profile(boto3.client("iam"), instance_policy(repository_arn, runtime_arn, table_arn, pool_arn))
     ec2 = boto3.client("ec2", region_name=REGION)
-    origin = deploy_instance(ec2, ensure_security_group(ec2), user_data(image, runtime_arn))
+    origin = deploy_instance(ec2, ensure_security_group(ec2), user_data(image, runtime_arn, pool_id, client_id))
     url = ensure_distribution(boto3.client("cloudfront"), origin.removeprefix("http://"))
     if not _wait_for_health(url, healthy=True, timeout_s=900):
         raise SystemExit(f"{url} not healthy after 15 min (origin {origin} is)")
@@ -85,9 +92,32 @@ def ensure_table(dynamodb) -> str:
     return dynamodb.describe_table(TableName=TABLE_NAME)["Table"]["TableArn"]
 
 
-def instance_policy(repository_arn: str, runtime_arn: str, table_arn: str) -> dict:
-    """The instance may pull its image, call the Pythia runtime, transcribe dictation and read and write
-    Fragebogen progress, nothing else."""
+def ensure_user_pool(cognito) -> tuple[str, str, str]:
+    """User pool and app client named pythia-frontend; returns pool ID, pool ARN and client ID. The app client
+    has no secret and allows password sign-in."""
+    pools = cognito.get_paginator("list_user_pools").paginate(MaxResults=60)
+    pool_id = next((pool["Id"] for page in pools for pool in page["UserPools"] if pool["Name"] == NAME), None)
+    if pool_id is None:
+        pool_id = cognito.create_user_pool(
+            PoolName=NAME, UsernameAttributes=["email"],
+            Policies={"PasswordPolicy": PASSWORD_POLICY}, UserPoolTags={tag["Key"]: tag["Value"] for tag in TAGS},
+            Schema=[{"Name": "company", "AttributeDataType": "String", "Mutable": True,
+                     "StringAttributeConstraints": {"MinLength": "1", "MaxLength": "200"}}],
+        )["UserPool"]["Id"]
+    clients = cognito.get_paginator("list_user_pool_clients").paginate(UserPoolId=pool_id, MaxResults=60)
+    client_id = next((c["ClientId"] for page in clients for c in page["UserPoolClients"] if c["ClientName"] == NAME),
+                     None)
+    if client_id is None:
+        client_id = cognito.create_user_pool_client(
+            UserPoolId=pool_id, ClientName=NAME, GenerateSecret=False, PreventUserExistenceErrors="ENABLED",
+            ExplicitAuthFlows=["ALLOW_USER_PASSWORD_AUTH", "ALLOW_REFRESH_TOKEN_AUTH"],
+        )["UserPoolClient"]["ClientId"]
+    return pool_id, cognito.describe_user_pool(UserPoolId=pool_id)["UserPool"]["Arn"], client_id
+
+
+def instance_policy(repository_arn: str, runtime_arn: str, table_arn: str, pool_arn: str) -> dict:
+    """The instance may pull its image, call the Pythia runtime, transcribe dictation, read and write
+    Fragebogen progress and confirm new company accounts, nothing else."""
     return {
         "Version": "2012-10-17",
         "Statement": [
@@ -99,6 +129,7 @@ def instance_policy(repository_arn: str, runtime_arn: str, table_arn: str) -> di
             # Dictation in the chat (issue #50); Transcribe streaming has no resource-level permissions.
             {"Effect": "Allow", "Action": "transcribe:StartStreamTranscription", "Resource": "*"},
             {"Effect": "Allow", "Action": ["dynamodb:GetItem", "dynamodb:PutItem"], "Resource": table_arn},
+            {"Effect": "Allow", "Action": "cognito-idp:AdminConfirmSignUp", "Resource": pool_arn},
         ],
     }
 
@@ -130,7 +161,7 @@ def ensure_security_group(ec2) -> str:
     return group
 
 
-def user_data(image: str, runtime_arn: str) -> str:
+def user_data(image: str, runtime_arn: str, pool_id: str, client_id: str) -> str:
     """Boot script: a systemd unit that logs in to ECR and pulls the latest image on every start."""
     registry = image.split("/")[0]
     use_mock = os.environ.get("PYTHIA_USE_MOCK", "1")  # start value of the header switch, 1 = demo mode
@@ -148,7 +179,7 @@ ExecStartPre=/bin/sh -c 'aws ecr get-login-password --region {REGION} | docker l
 ExecStartPre=/usr/bin/docker pull {image}
 ExecStartPre=-/usr/bin/docker rm -f {NAME}
 ExecStart=/usr/bin/docker run --name {NAME} -p 80:8501 -e AWS_REGION={REGION} -e PYTHIA_RUNTIME_ARN={runtime_arn} \\
-  -e PYTHIA_USE_MOCK={use_mock} {image}
+  -e PYTHIA_USE_MOCK={use_mock} -e PYTHIA_USER_POOL_ID={pool_id} -e PYTHIA_USER_POOL_CLIENT_ID={client_id} {image}
 Restart=always
 RestartSec=5
 TimeoutStartSec=300

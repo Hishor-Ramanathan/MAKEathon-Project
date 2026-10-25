@@ -80,7 +80,8 @@ def render_start_page(questions: list[Question]) -> None:
     st.markdown(f'<p class="fhnw-lead">{escape(LEAD)}</p><div class="fhnw-badges">{badges}</div>',
                 unsafe_allow_html=True)
     render_entry_paths()
-    st.caption("Ihre Angaben bleiben in dieser Sitzung. Kein Login, kein Formular vor dem Ergebnis.")
+    st.caption("Quick-Check ohne Login, kein Formular vor dem Ergebnis. Für die vertiefte Variante melden Sie "
+               "Ihre Firma an, damit Ihre Angaben gespeichert bleiben.")
     st.markdown(style.eyebrow("So geht's") + _steps_grid() + style.eyebrow("Sechs Dimensionen")
                 + _dimensions_grid(questions), unsafe_allow_html=True)
 

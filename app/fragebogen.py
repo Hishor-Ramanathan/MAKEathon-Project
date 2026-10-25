@@ -10,6 +10,7 @@ import streamlit as st
 
 import style
 from answer_store import load_progress, new_fall_id, save_progress
+from auth import Account, cognito_auth, render_login_page
 from metro_map import map_nodes, render_metro_map
 from session import CONVERSATION, FRAGEBOGEN, START, go_to
 
@@ -145,34 +146,40 @@ def first_question_of(questions: list[InputQuestion], step: MethodStep) -> int:
 
 
 def restore_fall() -> None:
-    """Once per session: a ?fall= link reopens the saved progress on the Fragebogen page."""
+    """Once per session: a ?fall= link reopens the saved progress on the Fragebogen page. With login on, the
+    account decides the Fall, so a link opens nothing."""
     if st.session_state.fragebogen_fall_checked:
         return
     st.session_state.fragebogen_fall_checked = True
     fall_id = st.query_params.get(FALL_PARAM)
-    progress = load_progress(fall_id) if fall_id else None
-    if progress is None:
-        return
-    st.session_state.fragebogen_fall_id = fall_id
-    st.session_state.fragebogen_answers = {str(key): str(text) for key, text in progress.get("answers", {}).items()}
-    st.session_state.fragebogen_index = max(0, int(progress.get("index", 0)))
-    if progress.get("view") in (MAP, QUESTION, SUMMARY):
-        st.session_state.fragebogen_view = progress["view"]
-    go_to(FRAGEBOGEN)
+    progress = load_progress(fall_id) if fall_id and cognito_auth() is None else None
+    if progress is not None:
+        _open_fall(fall_id, progress)
+        go_to(FRAGEBOGEN)
 
 
 def render_fragebogen_page() -> None:
+    auth = cognito_auth()
+    account = st.session_state.account
+    if auth and account is None:
+        render_login_page(auth)
+        return
     try:
         steps = load_method_steps()
         questions = questions_for(steps, required_keys(steps))
     except (OSError, ValueError, KeyError) as error:
         st.error(f"Die Fragen des Methodenkatalogs konnten nicht geladen werden: {error}")
         return
+    if account and st.session_state.fragebogen_fall_id != account.fall_id:  # just signed in
+        _open_fall(account.fall_id, load_progress(account.fall_id))
     if not st.session_state.fragebogen_fall_id:
         st.session_state.fragebogen_fall_id = new_fall_id()
-    st.query_params[FALL_PARAM] = st.session_state.fragebogen_fall_id
+    if account is None:
+        st.query_params[FALL_PARAM] = st.session_state.fragebogen_fall_id
 
     st.title("Vertiefte Variante", anchor=False)
+    if account:
+        _render_account(account)
     st.caption(SAVED_NOTE if st.session_state.fragebogen_saved else UNSAVED_NOTE)
     view = st.session_state.fragebogen_view
     index = min(st.session_state.fragebogen_index, len(questions) - 1)
@@ -182,6 +189,30 @@ def render_fragebogen_page() -> None:
         _render_summary(questions)
     else:
         _render_map(steps, questions, index)
+
+
+def _open_fall(fall_id: str | None, progress: dict | None) -> None:
+    """Puts the saved answers, position and view of a Fall into the session; no progress = an empty Fall on
+    the map."""
+    progress = progress or {}
+    st.session_state.fragebogen_fall_id = fall_id
+    st.session_state.fragebogen_answers = {str(key): str(text) for key, text in progress.get("answers", {}).items()}
+    st.session_state.fragebogen_index = max(0, int(progress.get("index", 0)))
+    st.session_state.fragebogen_view = progress["view"] if progress.get("view") in (MAP, QUESTION, SUMMARY) else MAP
+    st.session_state.fragebogen_missing = None
+
+
+def _render_account(account: Account) -> None:
+    text_column, button_column = st.columns([5, 1], vertical_alignment="center")
+    text_column.caption(f"Angemeldet: {account.company} · {account.email}")
+    button_column.button("Abmelden", on_click=_sign_out, width="stretch")
+
+
+def _sign_out() -> None:
+    """Drops the account and its answers from the session, so the next company on this device sees none."""
+    st.session_state.account = None
+    _open_fall(None, None)
+    go_to(START)
 
 
 def progress_label(index: int, questions: list[InputQuestion], answers: dict[str, str]) -> str:
