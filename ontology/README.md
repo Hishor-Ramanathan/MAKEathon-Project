@@ -28,7 +28,7 @@ Rollen pro Schritt (Issue #42): aus den Rollen-Symbolen oben auf jedem Onepager.
 
 Ein Agent soll nicht alles wissen, sondern nur, was seine Aufgabe braucht. `datenfluss.json` legt das fest:
 
-- **Artefakt**: Ergebnis eines Methodenschritts, z. B. `CapabilityMap` (1.1.4) oder `ZieleKPIs` (1.2.3). `feld` zeigt, wo es im Code liegt (`agents/team/ausgaben.py`, Issue #44). Artefakte ohne Schritt sind Eingaben (`Steckbrief`, `QuickCheck`).
+- **Artefakt**: Ergebnis eines Methodenschritts, z. B. `CapabilityMap` (1.1.4) oder `ZieleKPIs` (1.2.3). `feld` zeigt, wo es im Code liegt (`agents/team/ausgaben.py`, Issue #44). Artefakte ohne Schritt liefert keine Aufgabe: die Eingaben (`Steckbrief`, `QuickCheck`) und das `Teamprotokoll`, das der Code führt (Ergebnis und Einwände jeder Rolle; nur Entscheid und Synthese brauchen es).
 - **Aufgabe**: ein Agent-Aufruf einer Rolle, z. B. `ki_expertin_optionen` bearbeitet 1.1.5, 1.1.6 und 1.3.2.3. `braucht` = die einzigen Artefakte, die der Agent bekommt; `liefert` = was er ablegt.
 - **Stufe**: berechnet `build.py` aus `braucht`. Aufgaben derselben Stufe brauchen nichts voneinander und laufen parallel. Ergebnis: 7 Stufen, gleich wie die Stages in `agents/team/ablauf.py`.
 

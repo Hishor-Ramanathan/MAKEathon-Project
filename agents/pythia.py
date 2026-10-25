@@ -12,6 +12,7 @@ than an LLM orchestrator and keeps numbers and step IDs consistent.
 Request:  {"prompt": "<Steckbrief des KMU>", "session_id": "...", "quickcheck": {optional},
            "pipeline": "team" (default) | "klassisch"}
 Response: Pythia standard output (schema.py); the team adds `team` and `fahrplan`
+With PYTHIA_SESSIONS_TABLE set, the team keeps its Arbeitsstand under session_id in DynamoDB (issue #58).
 
 Local:  python pythia.py "Steckbrief ..."
 Deploy: agentcore deploy (config in .bedrock_agentcore.yaml)
@@ -187,10 +188,11 @@ class Pipeline:
         return PythiaOutput.model_validate_json(out.model_dump_json().replace("ß", "ss"))
 
 
-def beraten(eingabe: str, quickcheck: dict | None = None, pipeline: str = "team") -> PythiaOutput:
+def beraten(eingabe: str, quickcheck: dict | None = None, pipeline: str = "team",
+            session_id: str | None = None) -> PythiaOutput:
     if pipeline == "klassisch":
         return Pipeline().run(eingabe, quickcheck)
-    return PythiaTeam().run(eingabe, quickcheck)
+    return PythiaTeam().run(eingabe, quickcheck, session_id)
 
 
 @app.entrypoint
@@ -202,7 +204,8 @@ def invoke(payload: dict) -> dict:
         sperre = check_input(eingabe)
         if sperre:
             return {"error": f"Guardrail: {sperre}"}
-        return beraten(eingabe, payload.get("quickcheck"), payload.get("pipeline") or "team").model_dump()
+        return beraten(eingabe, payload.get("quickcheck"), payload.get("pipeline") or "team",
+                       payload.get("session_id")).model_dump()
     except Exception as e:  # noqa: BLE001 - the app shows the message instead of a bare HTTP 500
         logging.exception("Pythia-Lauf fehlgeschlagen")
         return {"error": f"Pythia konnte die Anfrage nicht abschliessen ({type(e).__name__}: {e})"}

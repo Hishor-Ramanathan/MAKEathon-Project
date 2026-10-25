@@ -21,7 +21,7 @@ flowchart LR
         judge["Bedrock: Sonnet 5 baseline, Opus 5 judge"]
         guard["Bedrock Guardrail (planned)"]
         kb["Bedrock Knowledge Base pythia-kb: AI4SMEs PDFs (planned)"]
-        ddb["DynamoDB pythia-sessions (optional, planned)"]
+        ddb["DynamoDB pythia-sessions: Arbeitsstand, one item per artefact"]
 
         gw["AgentCore Gateway pythia-gateway (MCP, Cognito client credentials)"]
         l1["Lambda pythia-maturity-score"]
@@ -76,7 +76,7 @@ which computes the same calculations in-process (`kg_query`: `schritt_id` lookup
 | Quick-check, maturity grid, ROI assumptions, test cases | – | `content/`, `eval/testcases.csv` | Mikail | merged |
 | Knowledge Base `pythia-kb` (AI4SMEs PDFs) | Bedrock Knowledge Bases | – (`KNOWLEDGE_BASE_ID`) | Jessey | planned |
 | Guardrail | Bedrock Guardrails | – (`PYTHIA_GUARDRAIL_ID`, read in `agents/models.py`) | Jack | planned |
-| Sessions `pythia-sessions` | DynamoDB | – | tbd | optional, planned |
+| Arbeitsstand `pythia-sessions` (one item per artefact and session) | DynamoDB | [`tools/create_sessions_table.py`](../tools/create_sessions_table.py), `agents/team/arbeitsstand.py` | Hishor | live once `PYTHIA_SESSIONS_TABLE` is set (#58) |
 | Observability | CloudWatch Transaction Search, AgentCore Observability | `agents/.bedrock_agentcore.yaml`, `tools/README.md` | Hishor | live |
 | Evaluation | AgentCore Runtime + Bedrock Converse (Sonnet 5 baseline, Opus 5 judge) | `eval/run_eval.py` | Mikail, Hishor | live |
 

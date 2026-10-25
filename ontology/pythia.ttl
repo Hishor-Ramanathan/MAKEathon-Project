@@ -101,6 +101,7 @@ p:Aufgabe_managerin_entscheid a p:Aufgabe ;
         p:Artefakt_MenschKIRollen,
         p:Artefakt_Praxischeck,
         p:Artefakt_Systemkontext,
+        p:Artefakt_Teamprotokoll,
         p:Artefakt_Vorgehensmodell,
         p:Artefakt_ZieleKPIs ;
     p:liefert p:Artefakt_BusinessCase ;
@@ -145,7 +146,8 @@ p:Aufgabe_moderator_synthese a p:Aufgabe ;
     p:braucht p:Artefakt_Ausgangslage,
         p:Artefakt_BusinessCase,
         p:Artefakt_Reifegrad,
-        p:Artefakt_Roadmap ;
+        p:Artefakt_Roadmap,
+        p:Artefakt_Teamprotokoll ;
     p:liefert p:Artefakt_KommunikationsblattIdee,
         p:Artefakt_KommunikationsblattStrategie ;
     p:stufe 7 ;
@@ -564,6 +566,11 @@ p:Artefakt_Systemkontext a p:Artefakt ;
     rdfs:comment "Anbindung der gewählten Option an die Systeme, integrierbar ja, mit Aufwand, nein"@de ;
     p:ausSchritt schritt:s1_3_4_2 ;
     p:feld "Systemkontext (anbindung, integrierbar)" .
+
+p:Artefakt_Teamprotokoll a p:Artefakt ;
+    rdfs:label "Teamprotokoll" ;
+    rdfs:comment "Vom Code geführt: Ergebnis und Einwände jeder Rolle bis zu diesem Punkt, damit Entscheid und Synthese Widersprüche sehen"@de ;
+    p:feld "PythiaTeam.protokoll (ergebnisse, einwaende)" .
 
 p:Artefakt_Vorgehensmodell a p:Artefakt ;
     rdfs:label "Vorgehensmodell" ;
