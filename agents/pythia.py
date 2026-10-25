@@ -92,7 +92,9 @@ class Pipeline:
     def _assessment(self, profil: str, quickcheck: dict | None) -> tuple[Reifegrad, dict]:
         """Quick-check answers go straight into maturity_score (code). The LLM rates only missing
         dimensions and writes the reasons, so stages are deterministic (issue #23)."""
-        qc = {d: v for d, v in (quickcheck or {}).items() if d in DIMENSIONEN and v}
+        # Client input: a dimension with anything but a list of 1/3/5 is rated by the LLM instead.
+        qc = {d: v for d, v in (quickcheck or {}).items()
+              if d in DIMENSIONEN and isinstance(v, list) and v and all(w in (1, 3, 5) for w in v)}
         task = f"Firmenprofil:\n{profil}"
         if qc:
             task += ("\n\nQuick-Check-Antworten (verbindlich, nicht ändern, nur begründen):\n"
