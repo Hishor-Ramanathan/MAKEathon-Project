@@ -7,7 +7,7 @@ import streamlit as st
 
 import style
 from demo_case import QUICKCHECK_ANSWERS, STECKBRIEF
-from session import CONVERSATION, START, go_to
+from session import CONVERSATION, QUICKCHECK_RUN, START, go_to, start_run
 
 QUICKCHECK_PATH = Path(__file__).resolve().parent.parent / "content" / "quickcheck.json"
 DEMO_LABEL = "Demo: GA Weissenstein ausfüllen"
@@ -110,6 +110,7 @@ def _step_forward() -> None:
 
 
 def _finish() -> None:
+    start_run(QUICKCHECK_RUN)
     go_to(CONVERSATION)
 
 

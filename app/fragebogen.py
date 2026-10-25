@@ -10,9 +10,9 @@ import streamlit as st
 
 import style
 from answer_store import load_progress, new_fall_id, save_progress
-from auth import Account, cognito_auth, render_login_page
+from auth import cognito_auth, render_login_page
 from metro_map import map_nodes, render_metro_map
-from session import CONVERSATION, FRAGEBOGEN, START, go_to
+from session import CONVERSATION, FRAGEBOGEN, IN_DEPTH_RUN, START, go_to, start_run
 
 CONTENT_DIR = Path(__file__).resolve().parent.parent / "content"
 INPUTS_PATH = CONTENT_DIR / "methodenkatalog_inputs.json"
@@ -178,8 +178,6 @@ def render_fragebogen_page() -> None:
         st.query_params[FALL_PARAM] = st.session_state.fragebogen_fall_id
 
     st.title("Vertiefte Variante", anchor=False)
-    if account:
-        _render_account(account)
     st.caption(SAVED_NOTE if st.session_state.fragebogen_saved else UNSAVED_NOTE)
     view = st.session_state.fragebogen_view
     index = min(st.session_state.fragebogen_index, len(questions) - 1)
@@ -200,19 +198,6 @@ def _open_fall(fall_id: str | None, progress: dict | None) -> None:
     st.session_state.fragebogen_index = max(0, int(progress.get("index", 0)))
     st.session_state.fragebogen_view = progress["view"] if progress.get("view") in (MAP, QUESTION, SUMMARY) else MAP
     st.session_state.fragebogen_missing = None
-
-
-def _render_account(account: Account) -> None:
-    text_column, button_column = st.columns([5, 1], vertical_alignment="center")
-    text_column.caption(f"Angemeldet: {account.company} · {account.email}")
-    button_column.button("Abmelden", on_click=_sign_out, width="stretch")
-
-
-def _sign_out() -> None:
-    """Drops the account and its answers from the session, so the next company on this device sees none."""
-    st.session_state.account = None
-    _open_fall(None, None)
-    go_to(START)
 
 
 def progress_label(index: int, questions: list[InputQuestion], answers: dict[str, str]) -> str:
@@ -394,6 +379,7 @@ def _hand_over(questions: list[InputQuestion]) -> None:
     st.session_state.messages = []
     st.session_state.result = None
     st.session_state.pending_prompt = steckbrief(questions, st.session_state.fragebogen_answers)
+    start_run(IN_DEPTH_RUN)
     go_to(CONVERSATION)
 
 

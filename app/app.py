@@ -7,7 +7,9 @@ import streamlit as st
 from dotenv import load_dotenv
 
 import style
+from auth import cognito_auth, render_login_page
 from conversation import render_conversation_page
+from durchgaenge import render_sidebar
 from fragebogen import MAP, render_fragebogen_page, restore_fall
 from quickcheck import (
     Question,
@@ -15,7 +17,7 @@ from quickcheck import (
     load_questions,
     render_quickcheck_page,
 )
-from session import CONVERSATION, FRAGEBOGEN, QUICKCHECK, go_to, init_session
+from session import CONVERSATION, FRAGEBOGEN, LOGIN, QUICKCHECK, go_to, init_session
 
 APP_DIR = Path(__file__).resolve().parent
 load_dotenv(APP_DIR / ".env")
@@ -53,7 +55,14 @@ def main() -> None:
         return
 
     page = st.session_state.page
-    if page == QUICKCHECK:
+    if page == LOGIN and (st.session_state.account or cognito_auth() is None):  # signed in, back to the check
+        page = st.session_state.login_return
+        go_to(page)
+    if page in (QUICKCHECK, CONVERSATION, FRAGEBOGEN):
+        render_sidebar()
+    if page == LOGIN:
+        render_login_page(cognito_auth())
+    elif page == QUICKCHECK:
         render_quickcheck_page(questions)
     elif page == CONVERSATION:
         render_conversation_page(questions)
@@ -81,7 +90,7 @@ def render_start_page(questions: list[Question]) -> None:
                 unsafe_allow_html=True)
     render_entry_paths()
     st.caption("Quick-Check ohne Login, kein Formular vor dem Ergebnis. Für die vertiefte Variante melden Sie "
-               "Ihre Firma an, damit Ihre Angaben gespeichert bleiben.")
+               "Ihre Firma an, damit Ihre Angaben und früheren Durchgänge gespeichert bleiben.")
     st.markdown(style.eyebrow("So geht's") + _steps_grid() + style.eyebrow("Sechs Dimensionen")
                 + _dimensions_grid(questions), unsafe_allow_html=True)
 
