@@ -70,6 +70,22 @@ DECISION_STYLES = {
     "No-Go": Swatch(RED[500], GRAY[0], "block"),
 }
 UNKNOWN_STYLE = Swatch(GRAY[200], GRAY[800], "question-mark")
+# Portfolio-Matrix (step 1.1.2): categories like the roadmap quadrants, yellow only for Star.
+PORTFOLIO_STYLES = {
+    "Star": Swatch(YELLOW[500], GRAY[800], "flying-rocket"),
+    "Question Mark": Swatch(GRAY[300], GRAY[800], "question-mark"),
+    "Cash Cow": Swatch(GRAY[800], GRAY[0], "cow"),
+    "Poor Dog": Swatch(GRAY[100], GRAY[800], "dog", border=GRAY[500]),
+}
+# (fill, text) per node group of a graph sheet, in the Vorlage's gruppen order; the cluster label names
+# the group, so colour never stands alone. Soft tints, no yellow: that is the accent.
+GRAPH_GROUP_COLORS = (
+    (BLUE[100], GRAY[800]),
+    (GREEN[100], GRAY[800]),
+    (ORANGE[100], GRAY[800]),
+    (GRAY[200], GRAY[800]),
+    (BLUE[200], GRAY[800]),
+)
 
 
 @dataclass(frozen=True)
@@ -109,6 +125,8 @@ ICONS = {
     "check": Icon("essentials", "e909"),
     "chevron-right": Icon("essentials", "e90c"),
     "clipboard-checklist": Icon("additional", "ea21"),
+    "cow": Icon("additional", "ea6f"),
+    "dog": Icon("additional", "eacf"),
     "flying-rocket": Icon("additional", "eb3d"),
     "grow-money": Icon("additional", "eb90"),
     "info": Icon("additional", "ebe6"),

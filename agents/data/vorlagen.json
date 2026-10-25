@@ -1,0 +1,218 @@
+{
+  "1.1.1": {
+    "typ": "raster",
+    "titel": "Situation und Erwartung",
+    "quelle": "Methodenkatalog S. 7",
+    "gruppe": "unternehmen",
+    "anweisung": "Fülle das Business Model Canvas des KMU aus dem Steckbrief: pro Feld zwei bis vier kurze Einträge zu Partnern, Aktivitäten, Ressourcen, Wertangebot, Kundenbeziehungen, Kanälen, Kundensegmenten, Kosten und Einnahmen. Was der Steckbrief nicht nennt, leitest du aus Branche und Grösse ab und trägst es als Annahme ein.",
+    "felder": ["Schlüsselpartner", "Schlüsselaktivitäten", "Schlüsselressourcen", "Wertangebote", "Kundenbeziehungen", "Kanäle", "Kundensegmente", "Kostenstruktur", "Einnahmequellen"]
+  },
+  "1.1.2": {
+    "typ": "matrix",
+    "titel": "Portfolio-Matrix",
+    "quelle": "Methodenkatalog S. 8",
+    "gruppe": "unternehmen",
+    "anweisung": "Setze drei bis sechs Produkte oder Dienstleistungen des KMU aus dem Steckbrief in die Portfolio-Matrix. Bewerte je von 1 bis 5 den relativen Marktanteil (x), das Marktwachstum (y) und das KI-Potenzial (groesse) und begründe in einem Satz. Den Quadranten (Star, Cash Cow, Question Mark, Poor Dog) berechnet der Code, nenne ihn nicht.",
+    "achsen": {"x": "Relativer Marktanteil", "y": "Marktwachstum", "groesse": "KI-Potenzial"},
+    "quadranten": {"oben_rechts": "Star", "oben_links": "Question Mark", "unten_rechts": "Cash Cow", "unten_links": "Poor Dog"},
+    "schwelle": 3
+  },
+  "1.1.3": {
+    "typ": "graph",
+    "titel": "Business Motivation Model for AI (BMM4AI)",
+    "quelle": "Methodenkatalog S. 9",
+    "gruppe": "unternehmen",
+    "anweisung": "Baue das BMM4AI für das strategisch wichtigste Produkt aus dem Steckbrief: interne und externe Influencer, deren Assessment (Label beginnt mit O, T, S oder W für Opportunity, Threat, Strength, Weakness), daraus ein Goal, messbare Objectives und eine KI-Strategie. Verbinde die Knoten in dieser Reihenfolge mit Kanten.",
+    "gruppen": ["Influencer", "Assessment", "Goal", "Objective", "Strategie"]
+  },
+  "1.1.4": {
+    "typ": "graph",
+    "titel": "Capability Map",
+    "quelle": "Methodenkatalog S. 10",
+    "gruppe": "unternehmen",
+    "anweisung": "Erstelle die Capability Map des KMU aus Steckbrief und Reifegrad: je drei bis sechs Fähigkeiten pro Gruppe. Das Label endet mit «(Stärke)» oder «(Schwäche)», abgeleitet aus dem Reifegrad. Kanten nur, wenn eine Fähigkeit direkt von einer anderen abhängt.",
+    "gruppen": ["Kernfähigkeiten", "Unterstützungsfähigkeiten", "Managementfähigkeiten"]
+  },
+  "1.1.5": {
+    "typ": "tabelle",
+    "titel": "Priorisierung strategischer KI-Ziele",
+    "quelle": "Methodenkatalog S. 11",
+    "gruppe": "unternehmen",
+    "anweisung": "Liste die KI-Anwendungsoptionen aus der Roadmap auf, eine Zeile pro Option: welche Capability sie stärkt, welchen Nutzen sie dem KMU bringt und ihr Potenzial (hoch, mittel, tief) gemäss Auswirkung in der Roadmap. Erfinde keine Optionen, die nicht in der Roadmap stehen.",
+    "spalten": ["Option", "Capability", "Nutzen", "Potenzial"]
+  },
+  "1.1.6": {
+    "typ": "roadmap",
+    "titel": "Bewertung strategischer KI-Ziele",
+    "quelle": "Methodenkatalog S. 12"
+  },
+  "1.2.1": {
+    "typ": "tabelle",
+    "titel": "Identifizierung von Wissensaufgaben",
+    "quelle": "Methodenkatalog S. 14",
+    "gruppe": "prozess",
+    "anweisung": "Nenne für den Prozess der wichtigsten Roadmap-Option drei bis sechs Wissensaufgaben, also Aufgaben, die viel Erfahrung oder Fachwissen brauchen: Prozess, Aufgabe, benötigtes Wissen und welche Rolle sie heute erledigt. Rollen nur aus dem Steckbrief, sonst als Annahme.",
+    "spalten": ["Prozess", "Aufgabe", "benötigtes Wissen", "Rolle"]
+  },
+  "1.2.2": {
+    "typ": "raster",
+    "titel": "Balanced Scorecard – KI Potenziale",
+    "quelle": "Methodenkatalog S. 15",
+    "gruppe": "prozess",
+    "anweisung": "Ordne die KI-Potenziale der Roadmap den vier Perspektiven der Balanced Scorecard zu: je ein bis drei Einträge, was KI in dieser Perspektive für das KMU verbessern kann. Stütze dich auf Roadmap und Business Case.",
+    "felder": ["Finanzen", "Kunden", "Prozesse", "Lernen & Entwicklung"]
+  },
+  "1.2.3": {
+    "typ": "tabelle",
+    "titel": "Balanced Scorecard – Ziele & KPIs",
+    "quelle": "Methodenkatalog S. 16",
+    "gruppe": "prozess",
+    "anweisung": "Leite aus den KPIs des Business Case pro Perspektive der Balanced Scorecard (Finanzen, Kunden, Prozesse, Lernen & Entwicklung) ein Ziel mit messbarem KPI und Zielwert ab. Zielwerte nur aus dem Business Case übernehmen; fehlt einer, schreibe «offen».",
+    "spalten": ["Perspektive", "Ziel", "KPI", "Zielwert"]
+  },
+  "1.2.4": {
+    "typ": "raster",
+    "titel": "Kommunikationsblatt für KI-Strategie",
+    "quelle": "Methodenkatalog S. 17",
+    "gruppe": "prozess",
+    "anweisung": "Fasse die KI-Strategie für die Geschäftsleitung zusammen: Ziele, Umfang, KI-Potenziale aus der Roadmap, KPIs aus dem Business Case, Massnahmen, Ursache-Wirkung und Entscheid mit nächstem Schritt. Je ein bis drei kurze Einträge pro Feld, keine neuen Zahlen.",
+    "felder": ["Strategic Objectives", "Scope", "AI Potentials", "KPIs & Success Measures", "Strategic Measures", "Cause-Effect", "Decision / Next Steps"]
+  },
+  "1.3.1.1": {
+    "typ": "graph",
+    "titel": "IT-Landschaft",
+    "quelle": "Methodenkatalog S. 21",
+    "gruppe": "aufgabe",
+    "anweisung": "Zeichne die IT-Landschaft rund um die wichtigste Roadmap-Option: Systeme, Datenquellen und externe Partner aus dem Steckbrief, verbunden mit Kanten für den Datenfluss (Label: was fliesst). Fehlen Angaben, nimm typische Systeme für Branche und Grösse und trage sie als Annahme ein.",
+    "gruppen": ["Systeme", "Datenquellen", "Partner"]
+  },
+  "1.3.1.2": {
+    "typ": "workshop",
+    "titel": "Storyboarding",
+    "quelle": "Methodenkatalog S. 22"
+  },
+  "1.3.1.3": {
+    "typ": "raster",
+    "titel": "Persona",
+    "quelle": "Methodenkatalog S. 23",
+    "gruppe": "aufgabe",
+    "anweisung": "Beschreibe die Person, die mit der wichtigsten Roadmap-Option arbeiten wird: Rolle, Ziele, typische Aufgaben, Pain Points im Arbeitsalltag und Erwartungen an KI. Stütze dich auf den Steckbrief; alles Weitere ist eine Annahme.",
+    "felder": ["Rolle", "Ziele", "Aufgaben", "Pain Points", "Erwartungen an KI"]
+  },
+  "1.3.1.4": {
+    "typ": "workshop",
+    "titel": "Analyse wissensintensive Aufgabe",
+    "quelle": "Methodenkatalog S. 24"
+  },
+  "1.3.2.1": {
+    "typ": "abfolge",
+    "titel": "Prozessmodellierung",
+    "quelle": "Methodenkatalog S. 25",
+    "gruppe": "aufgabe",
+    "anweisung": "Modelliere den heutigen Prozess (Ist) der wichtigsten Roadmap-Option als Abfolge von vier bis acht Schritten. Jede Karte ist ein Schritt mit kurzem Text; spalte ist die Rolle, die ihn ausführt. Markiere Medienbrüche und Wartezeiten im Text.",
+    "spalten": []
+  },
+  "1.3.2.2": {
+    "typ": "raster",
+    "titel": "Problemstellung",
+    "quelle": "Methodenkatalog S. 26",
+    "gruppe": "aufgabe",
+    "anweisung": "Formuliere das Problem Statement «[User] needs [Need], because [Reason]» für die wichtigste Roadmap-Option: wer das Problem hat, was die Person braucht und warum, gestützt auf Persona und Steckbrief. Je ein Eintrag pro Feld.",
+    "felder": ["User", "Need", "Reason"]
+  },
+  "1.3.2.3": {
+    "typ": "tabelle",
+    "titel": "Bestehende Lösungen",
+    "quelle": "Methodenkatalog S. 27",
+    "gruppe": "aufgabe",
+    "anweisung": "Nenne zwei bis vier bestehende Lösungsarten für die wichtigste Roadmap-Option (Make or Buy): Lösung, Anbieter-Typ (z. B. Standardsoftware, Branchenlösung, Eigenentwicklung), warum sie passt und wo ihre Grenze liegt. Keine Produktnamen erfinden; nenne Kategorien.",
+    "spalten": ["Lösung", "Anbieter-Typ", "passt weil", "Grenze"]
+  },
+  "1.3.3.1": {
+    "typ": "workshop",
+    "titel": "«Wie könnten wir»-Fragen",
+    "quelle": "Methodenkatalog S. 28"
+  },
+  "1.3.3.2": {
+    "typ": "workshop",
+    "titel": "Crazy 8 für KI",
+    "quelle": "Methodenkatalog S. 29"
+  },
+  "1.3.3.3": {
+    "typ": "workshop",
+    "titel": "Mensch-KI-Rollenwerkstatt",
+    "quelle": "Methodenkatalog S. 30"
+  },
+  "1.3.3.4": {
+    "typ": "workshop",
+    "titel": "Wert–Aufwand-Matrix",
+    "quelle": "Methodenkatalog S. 31"
+  },
+  "1.3.3.5": {
+    "typ": "workshop",
+    "titel": "Punktabstimmungstechnik",
+    "quelle": "Methodenkatalog S. 32"
+  },
+  "1.3.3.6": {
+    "typ": "raster",
+    "titel": "Kommunikationsblatt für KI-Ideen",
+    "quelle": "Methodenkatalog S. 33",
+    "gruppe": "aufgabe",
+    "anweisung": "Fasse die wichtigste KI-Idee aus der Roadmap auf einem Blatt zusammen: Problem, Zusammenspiel Mensch und KI, benötigte Daten und benötigtes Wissen (aus dem Reifegrad), Nutzen aus dem Business Case, Risiken und Massnahmen dagegen. Je ein bis drei kurze Einträge, keine neuen Zahlen.",
+    "felder": ["Problem", "Human-AI-Pattern", "Data", "Knowledge", "Benefit / Value", "Risks", "Mitigation"]
+  },
+  "1.3.4.1": {
+    "typ": "workshop",
+    "titel": "KI-Storyboarding",
+    "quelle": "Methodenkatalog S. 34"
+  },
+  "1.3.4.2": {
+    "typ": "graph",
+    "titel": "Systemkontext",
+    "quelle": "Methodenkatalog S. 35",
+    "gruppe": "aufgabe",
+    "anweisung": "Zeichne den Systemkontext (C4 Level 1) der wichtigsten Roadmap-Option: die Personen, die sie nutzen, das KI-System selbst und die externen Systeme, mit denen es Daten austauscht. Kanten mit Label beschreiben, was ausgetauscht wird. Systeme aus dem Steckbrief, sonst als Annahme.",
+    "gruppen": ["Person", "KI-System", "externe Systeme"]
+  },
+  "1.3.4.3": {
+    "typ": "abfolge",
+    "titel": "Rollen – User Storymap",
+    "quelle": "Methodenkatalog S. 36",
+    "gruppe": "aufgabe",
+    "anweisung": "Erstelle die User Storymap für den künftigen Prozess der wichtigsten Roadmap-Option: vier bis acht Karten in Prozessreihenfolge, jede mit spalte «Mensch» oder «KI», je nachdem wer den Schritt übernimmt. Entscheidungen bleiben beim Menschen.",
+    "spalten": ["Mensch", "KI"]
+  },
+  "1.3.4.4": {
+    "typ": "workshop",
+    "titel": "Kollaboration – Mockup",
+    "quelle": "Methodenkatalog S. 37"
+  },
+  "1.3.5.1": {
+    "typ": "workshop",
+    "titel": "Testblatt",
+    "quelle": "Methodenkatalog S. 38"
+  },
+  "2.1": {
+    "typ": "workshop",
+    "titel": "Zielprozessmodellierung",
+    "quelle": "Methodenkatalog S. 40"
+  },
+  "2.2": {
+    "typ": "workshop",
+    "titel": "Softwarekomponenten",
+    "quelle": "Methodenkatalog S. 41"
+  },
+  "2.3": {
+    "typ": "workshop",
+    "titel": "Vorgehensmodell",
+    "quelle": "Methodenkatalog S. 42"
+  },
+  "3.1": {
+    "typ": "raster",
+    "titel": "Rahmenwerk für operative Steuerung",
+    "quelle": "Methodenkatalog S. 44",
+    "gruppe": "run",
+    "anweisung": "Lege fest, wie das KMU die wichtigste KI-Lösung im Betrieb steuert: Organisation (Verantwortung, Rollen, Schulung), Technik (Betrieb, Monitoring, Datenqualität) und Recht (Datenschutz nach revDSG, EU AI Act, Verträge). Je zwei bis vier Einträge, gestützt auf Reifegrad Governance und Business Case.",
+    "felder": ["Organisation", "Technik", "Recht"]
+  }
+}
