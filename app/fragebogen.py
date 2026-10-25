@@ -178,11 +178,11 @@ def render_fragebogen_page() -> None:
         st.query_params[FALL_PARAM] = st.session_state.fragebogen_fall_id
 
     st.title("Vertiefte Variante", anchor=False)
-    if account:
-        _render_account(account)
-    st.caption(SAVED_NOTE if st.session_state.fragebogen_saved else UNSAVED_NOTE)
     view = st.session_state.fragebogen_view
     index = min(st.session_state.fragebogen_index, len(questions) - 1)
+    if account:
+        _render_account(account, questions[index] if view == QUESTION else None)
+    st.caption(SAVED_NOTE if st.session_state.fragebogen_saved else UNSAVED_NOTE)
     if view == QUESTION:
         _render_question(questions, index)
     elif view == SUMMARY:
@@ -202,14 +202,18 @@ def _open_fall(fall_id: str | None, progress: dict | None) -> None:
     st.session_state.fragebogen_missing = None
 
 
-def _render_account(account: Account) -> None:
+def _render_account(account: Account, shown: InputQuestion | None) -> None:
     text_column, button_column = st.columns([5, 1], vertical_alignment="center")
     text_column.caption(f"Angemeldet: {account.company} · {account.email}")
-    button_column.button("Abmelden", on_click=_sign_out, width="stretch")
+    button_column.button("Abmelden", on_click=_sign_out, args=(shown,), width="stretch")
 
 
-def _sign_out() -> None:
-    """Drops the account and its answers from the session, so the next company on this device sees none."""
+def _sign_out(shown: InputQuestion | None) -> None:
+    """Saves the answer on screen, then drops the account and its answers from the session, so the next company
+    on this device sees none."""
+    if shown is not None:
+        _save(shown, st.session_state.get(_widget_key(shown), ""))
+        _persist()
     st.session_state.account = None
     _open_fall(None, None)
     go_to(START)
@@ -347,10 +351,12 @@ def _show(view: str) -> None:
 
 
 def _persist() -> None:
-    """Writes answers, position and view of this Fall to the answer store."""
+    """Writes answers, position and view of this Fall to the answer store, with the signed-in company as owner."""
     progress = {"answers": st.session_state.fragebogen_answers, "index": st.session_state.fragebogen_index,
                 "view": st.session_state.fragebogen_view}
-    st.session_state.fragebogen_saved = save_progress(st.session_state.fragebogen_fall_id, progress)
+    account = st.session_state.account
+    owner = {"email": account.email, "company": account.company} if account else {}
+    st.session_state.fragebogen_saved = save_progress(st.session_state.fragebogen_fall_id, progress, owner)
 
 
 def _save(question: InputQuestion, text: str) -> None:

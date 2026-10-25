@@ -120,10 +120,12 @@ def test_the_survey_asks_for_a_login_first_and_saves_under_the_account(login_on)
     again = sign_in(start_survey())  # next session, same company: back on the question it left
     assert again.text_area[0].label == "Unternehmensstrategie, Vision und Mission"
 
+    again.text_area[0].input("Wachstum im Winter")  # typed, then signed out without «Weiter»
     next(button for button in again.button if button.label == "Abmelden").click()
     again.run()
     assert again.session_state.fragebogen_view == MAP
     assert again.session_state.fragebogen_answers == {}
+    assert "Wachstum im Winter" in answer_store.load_progress(SUB.replace("-", ""))["answers"].values()
 
 
 def test_with_login_on_a_fall_link_opens_nothing(login_on):
