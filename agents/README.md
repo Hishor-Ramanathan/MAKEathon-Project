@@ -47,6 +47,8 @@ source ~/.venvs/strands/bin/activate     # oder: pip install -r requirements.txt
 # AWS CLI credentials aus dem Workshop-Dashboard exportieren
 python test_local.py                     # offline, 3/3 ok
 python test_local.py --live              # GAW gegen Bedrock, ca. 2 Minuten
+python team_live.py                      # Pythia-Team mit GAW und Quick-Check R1: Beitrag jeder Rolle, Zeit, Tokens; ganzer Output in /tmp/pythia_team_lauf.json
+python -m pytest tests -q               # Pythia-Team offline mit Fake-Modell
 python pythia.py "Steckbrief ..."
 ```
 
