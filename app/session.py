@@ -2,7 +2,6 @@
 import streamlit as st
 
 from backend import mock_by_default, new_session_id
-from fahrplan import SIMPLIFIED
 
 START, QUICKCHECK, CONVERSATION, FRAGEBOGEN = "start", "quickcheck", "conversation", "fragebogen"
 
@@ -17,9 +16,9 @@ def init_session() -> None:
         "messages": [],  # [{"role": "user" | "assistant", "content": str}]
         "pending_prompt": None,  # a message to send without typing, e.g. the demo Steckbrief
         "result": None,  # backend.PythiaResult of the latest call
-        "fragebogen_index": 0,  # position in the Methoden-Fragebogen; past the last question = summary
+        "fragebogen_view": "karte",  # fragebogen.MAP, QUESTION or SUMMARY
+        "fragebogen_index": 0,  # position of the shown (or last shown) question in the Methoden-Fragebogen
         "fragebogen_answers": {},  # fragebogen.InputQuestion.key -> text; skipped inputs are absent
-        "fragebogen_variant": SIMPLIFIED,
         "fragebogen_fall_id": None,  # answer_store key, also in the URL as ?fall=
         "fragebogen_fall_checked": False,  # the ?fall= link was looked up once in this session
         "fragebogen_saved": True,  # False after a failed save; the page says the answers live in the session only

@@ -34,8 +34,10 @@ def capture_pythia(page: Page, out: Path) -> None:
     page.wait_for_timeout(STREAMLIT_IDLE_MS)
     screenshot_whole_app(page, out / "pythia-2-first-question.png")
 
-    page.goto(PYTHIA_URL)  # a fresh session, then the demo case straight to the result
-    page.get_by_role("button", name=re.compile("Beispiel GA Weissenstein")).click()
+    page.goto(PYTHIA_URL)  # a fresh session, then the demo case: Quick-Check, demo answers, result
+    page.get_by_role("button", name=re.compile("Check starten")).click()
+    page.get_by_role("button", name=re.compile("Demo: GA Weissenstein")).click()
+    page.get_by_role("button", name=re.compile("Auswertung starten")).click()
     page.get_by_role("tab", name=re.compile("Reifegrad")).first.wait_for(timeout=30_000)
     page.wait_for_timeout(STREAMLIT_IDLE_MS)
     screenshot_whole_app(page, out / "pythia-4-result.png")

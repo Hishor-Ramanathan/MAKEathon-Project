@@ -23,6 +23,7 @@ from fahrplan import (
     team_contribution,
     workshop_roles,
 )
+from tests.demo_flow import load_gaw_demo
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
 STEPS_FIXTURE = FIXTURES / "pythia_roles.json"
@@ -103,8 +104,7 @@ def result_app(monkeypatch) -> AppTest:
     monkeypatch.setattr(fahrplan, "STEPS_PATH", STEPS_FIXTURE)
     monkeypatch.setattr(fahrplan, "ROLES_PATH", ROLES_FIXTURE)
     app = AppTest.from_file(APP, default_timeout=TIMEOUT_S).run()
-    next(button for button in app.button if button.label == "Beispiel GA Weissenstein laden").click()
-    return app.run()
+    return load_gaw_demo(app)
 
 
 def page_text(app: AppTest) -> str:
@@ -147,7 +147,6 @@ def test_tab_explains_missing_role_data(monkeypatch, tmp_path):
     monkeypatch.setenv("PYTHIA_USE_MOCK", "1")
     monkeypatch.setattr(fahrplan, "STEPS_PATH", old)
     app = AppTest.from_file(APP, default_timeout=TIMEOUT_S).run()
-    next(button for button in app.button if button.label == "Beispiel GA Weissenstein laden").click()
-    app.run()
+    load_gaw_demo(app)
     assert not app.exception
     assert any(info.value == fahrplan.MISSING_DATA_NOTE for info in app.info)

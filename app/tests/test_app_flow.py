@@ -4,6 +4,7 @@ from streamlit.testing.v1 import AppTest
 
 from demo_case import QUICKCHECK_ANSWERS
 from quickcheck import load_questions, quickcheck_payload
+from tests.demo_flow import load_gaw_demo
 
 APP = "../app.py"  # relative to this file, as AppTest.from_file expects
 TIMEOUT_S = 30
@@ -33,7 +34,7 @@ def click(app: AppTest, label: str) -> AppTest:
 def test_start_page_offers_check_and_demo(app):
     assert not app.exception
     assert app.title[0].value == "Ihr Navi für die KI-Einführung"
-    assert {"Quick-Check starten", "Beispiel GA Weissenstein laden"} <= {button.label for button in app.button}
+    assert [button.label for button in app.button] == ["Quick-Check starten", "Vertiefte Variante starten"]
     start_button = next(button for button in app.button if button.label == "Quick-Check starten")
     assert start_button.proto.type == "primary"
 
@@ -65,7 +66,7 @@ def test_next_is_disabled_until_the_dimension_is_answered(app):
 
 
 def test_demo_case_fills_chat_and_results(app):
-    click(app, "Beispiel GA Weissenstein laden")
+    load_gaw_demo(app)
     assert not app.exception
     assert app.session_state.messages[0]["content"].startswith("GA Weissenstein GmbH")
     assert quickcheck_payload(load_questions(), app.session_state.answers) == QUICKCHECK_ANSWERS
@@ -79,14 +80,14 @@ def test_demo_case_fills_chat_and_results(app):
 
 
 def test_chat_message_is_answered(app):
-    click(app, "Beispiel GA Weissenstein laden")
+    load_gaw_demo(app)
     app.chat_input[0].set_value("Was kostet der Pilot?").run()
     assert not app.exception
     assert [m["role"] for m in app.session_state.messages] == ["user", "assistant", "user", "assistant"]
 
 
 def test_failed_live_call_shows_the_cause_and_still_a_result(live_app_without_runtime):
-    app = click(live_app_without_runtime, "Beispiel GA Weissenstein laden")
+    app = load_gaw_demo(live_app_without_runtime)
     assert not app.exception
     assert "PYTHIA_RUNTIME_ARN ist nicht gesetzt" in app.error[0].value
     assert app.session_state.messages[-1]["content"].startswith("Die Live-Runtime hat nicht geantwortet")

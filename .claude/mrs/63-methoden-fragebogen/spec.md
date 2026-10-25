@@ -64,3 +64,21 @@ summary), `fragebogen_answers` (key -> text), `fragebogen_variant`.
    boot script, so the deploy still reboots the instance instead of replacing it.
    Rejected: the table `pythia-sessions` of #36 (not created yet, owned by the runtime, keyed by
    session_id which changes on every reload).
+
+## Redesign after Jessey's review (25.10., 13:00)
+
+- **Start page: two entries.** «Quick-Check starten» (12 maturity questions) and «Vertiefte Variante
+  starten» (this Fragebogen, all 32 steps). The variant switch and the GAW start button are gone.
+- **Metro map as overview** (`app/metro_map.py`), shaped like the catalogue's Fahrplan overview: snake rows,
+  a hub per level and design-thinking phase, a station per step. Lines in FHNW colours
+  (`tokens.METRO_LINES`), yellow only for the station last worked on; answered stations are filled.
+  A click on a station or hub opens its first own question (`fragebogen.py::first_question_of`).
+  The click comes back through `st.components.v2` (Streamlit 1.66), so no page reload and no lost state.
+  Rejected: SVG links with `?schritt=` (full reload, live switch resets) and the pills of follow-up 1
+  (did not show the Fahrplan).
+- **Demo button in both modes.** Quick-Check: the R1 answers of GAW, then the last dimension, so
+  «Auswertung starten» still yields the Sollwert 2,2. Vertiefte Variante: `content/fragebogen_demo_gaw.json`,
+  only facts from the GAW Steckbrief (`demo_case.py`, `eval/testcases.csv` R1); every other input stays
+  empty. Rejected: invented answers for all 114 inputs.
+- The simplified-variant branch on the right of the catalogue's overview is left out: the Quick-Check is
+  the short path now.
