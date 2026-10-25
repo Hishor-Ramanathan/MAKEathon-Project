@@ -2,8 +2,10 @@
 .env.*
 !.env.example
 .claude/settings.local.json
+*.pem
 
 # Python / AgentCore build artefacts
+.venv/
 __pycache__/
 .pytest_cache/
 agents/.bedrock_agentcore/
