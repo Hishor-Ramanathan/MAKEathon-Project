@@ -21,6 +21,24 @@ For the real runtime set `PYTHIA_RUNTIME_ARN` in `.env`, export the AWS credenti
 dashboard in the same shell (`aws sts get-caller-identity` must show the workshop account) and switch on
 «Echte KI-Analyse» in the header. One consultation takes about 110 s with the guardrail.
 
+## Local run with a Google API key (no AWS)
+
+The workshop AWS account is gone, and the AgentCore runtime with it. With a [Google AI Studio](https://aistudio.google.com/)
+key the app runs the same Pythia-Team in its own process on Gemini:
+
+```bash
+pip install -r app/requirements.txt -r agents/requirements.txt   # from the repo root
+cd app && cp .env.example .env                                    # then set GOOGLE_API_KEY and PYTHIA_USE_MOCK=0
+streamlit run app.py
+```
+
+With `GOOGLE_API_KEY` set and `PYTHIA_RUNTIME_ARN` empty, `backend.py` calls `agents/pythia.py::invoke` directly
+and `agents/models.py` builds Gemini models (`PYTHIA_GEMINI_MODEL_ID`, default `gemini-3.8-flash`;
+`PYTHIA_GEMINI_FAST_MODEL_ID`, default `gemini-3.5-flash-lite`). One consultation takes about 100 s. The tools
+compute locally; there is no Knowledge Base (fewer cited sources), no guardrail, no dictation and no company
+login (Fragebogen answers stay in `app/.fragebogen/`). When the Flash models answer 503 «high demand», set both
+IDs to a Flash-Lite model. The prompts were written for Claude on Bedrock; output quality on Gemini is less tested.
+
 ## Dictation (issue #50)
 
 With «Echte KI-Analyse» on, the chat input has a microphone (`st.chat_input(accept_audio=True)`, 16 kHz WAV).
@@ -105,7 +123,7 @@ the traceback goes to the log.
 | File | Holds |
 |---|---|
 | `app.py` | entry point, header with the switch «Echte KI-Analyse», start page, page routing |
-| `quickcheck.py` | questions from `content/quickcheck.json`, one page per dimension |
+| `quickcheck.py` | questions from `content/quickcheck.json`, one per dimension, all on one page |
 | `conversation.py` | chat, payload for the runtime, progress display |
 | `backend.py` | `call_pythia(payload, use_mock)`: calls the Pythia runtime, with the demo fallback |
 | `voice.py` | `transcribe(wav)`: dictation with Amazon Transcribe |
@@ -113,7 +131,7 @@ the traceback goes to the log.
 | `durchgaenge.py` | earlier runs of a signed-in company: save, list and reopen them in the left column |
 | `results.py` | key figures, tabs Reifegrad · Roadmap · Business Case · Entscheid, sources |
 | `blatt_view.py` | Methodenblätter (tab «Bericht»): matrix, raster, tabelle, graph, abfolge drawn from `content/vorlagen.json`; how agents fill them: `agents/README.md` «Methodenblätter» |
-| `pdf_export.py` | summary page, communication sheets (Methodenkatalog 1.2.4 and 1.3.3.6) |
+| `pdf_export.py` | summary page, chart page (radar, matrix), communication sheets (Methodenkatalog 1.2.4 and 1.3.3.6), Methodenblätter; charts as PNG via kaleido (needs Chrome) |
 | `style.py` | tools header and footer, icons, badges, progress segments, spinner, tiles, Plotly theme, WCAG helper |
 | `theme/tokens.py` | the only place with colour values (FHNW palettes, roles, quadrant and decision styles, icons) |
 | `theme/fhnw.css` | FHNW components mapped onto Streamlit selectors, colours only via `var(--fhnw-…)` |

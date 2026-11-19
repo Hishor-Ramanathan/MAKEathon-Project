@@ -127,10 +127,15 @@ def local_store(monkeypatch, tmp_path):
 
 
 @pytest.fixture
-def survey(monkeypatch) -> AppTest:
+def core(monkeypatch) -> AppTest:
     monkeypatch.setenv("PYTHIA_USE_MOCK", "1")
     app = AppTest.from_file(APP, default_timeout=TIMEOUT_S).run()
     return click(app, "Vertiefte Variante starten")
+
+
+@pytest.fixture
+def survey(core) -> AppTest:
+    return core
 
 
 def click(app: AppTest, label: str) -> AppTest:
@@ -145,16 +150,31 @@ def open_question(app: AppTest, index: int) -> AppTest:
     return app.run()
 
 
-def test_in_depth_variant_opens_on_the_map(survey):
-    assert not survey.exception
-    assert survey.title[0].value == "Vertiefte Variante"
-    assert not survey.text_area
-    assert {fragebogen.DEMO_LABEL, "Übersicht an Pythia übergeben"} <= {button.label for button in survey.button}
+def test_in_depth_variant_opens_on_13_core_questions_with_the_required_ones(core):
+    assert not core.exception
+    assert core.title[0].value == "Vertiefte Variante"
+    assert len(core.text_area) == 13
+    assert sum(area.label.endswith("(Pflicht)") for area in core.text_area) == 6
+    assert next(button for button in core.button if button.label == "An Pythia übergeben").disabled
 
 
-def test_the_map_leads_back_to_the_start_page(survey):
-    survey = click(survey, "Zur Startseite")
-    assert survey.title[0].value == "Ihr KI-Berater für KMU"
+def test_core_questions_are_saved_and_the_demo_hands_over_at_once(core):
+    core.text_area[0].input("Bergbahn mit Hotel")
+    core = core.run()
+    assert answer_store.load_progress(core.session_state.fragebogen_fall_id)["answers"]
+    core = click(core, fragebogen.DEMO_LABEL)
+    assert core.text_area[0].value.startswith("GA Weissenstein GmbH")
+    core = click(core, "An Pythia übergeben")
+    assert not core.exception
+    assert "Unternehmensinformationen: GA Weissenstein GmbH" in core.session_state.messages[0]["content"]
+
+
+def test_the_map_and_the_core_questions_share_one_page(survey):
+    assert {fragebogen.DEMO_LABEL, "Alle Angaben ansehen", "An Pythia übergeben"} <= {b.label for b in survey.button}
+    survey = open_question(survey, 1)
+    assert len(survey.text_area) == 1
+    survey = click(survey, "Zur Karte")
+    assert len(survey.text_area) == 13
 
 
 def test_an_optional_question_may_stay_empty(survey):
@@ -193,7 +213,7 @@ def test_answers_survive_going_back_and_to_the_map(survey):
     survey.text_area[0].input("Bergbahn mit Hotel")
     survey = click(survey, "Weiter")
     survey = click(survey, "Zur Karte")
-    assert not survey.text_area
+    assert survey.text_area[0].value == "Bergbahn mit Hotel"  # the same answer in its Kernfrage field
     survey = open_question(survey, 0)
     assert survey.text_area[0].value == "Bergbahn mit Hotel"
     assert any("Bergbahn mit Hotel" in item.value for item in survey.markdown)  # the step's answer list
@@ -212,7 +232,7 @@ def test_summary_waits_for_the_required_answers_then_hands_over(survey):
     survey.text_area[0].input("Bergbahn mit Hotel")
     survey = click(survey, "Weiter")
     survey = click(survey, "Zur Karte")
-    survey = click(survey, "Übersicht an Pythia übergeben")
+    survey = click(survey, "Alle Angaben ansehen")
     assert survey.session_state.fragebogen_view == SUMMARY
     assert any(item.value.startswith("1 von") for item in survey.markdown)
     assert next(button for button in survey.button if button.label == "An Pythia übergeben").disabled
@@ -220,7 +240,7 @@ def test_summary_waits_for_the_required_answers_then_hands_over(survey):
 
     survey = click(survey, "Zur Karte")
     survey = click(survey, fragebogen.DEMO_LABEL)
-    survey = click(survey, "Übersicht an Pythia übergeben")
+    survey = click(survey, "Alle Angaben ansehen")
     survey = click(survey, "An Pythia übergeben")
     assert not survey.exception
     assert "Unternehmensinformationen: GA Weissenstein GmbH" in survey.session_state.messages[0]["content"]

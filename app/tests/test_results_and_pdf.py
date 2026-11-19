@@ -95,15 +95,22 @@ def test_first_quick_win_is_the_next_step(antwort):
     assert first_quick_win([]) is None
 
 
-def test_pdf_has_summary_and_two_sheets_in_inter(antwort):
+def test_pdf_has_summary_charts_and_two_sheets_in_inter(antwort):
     pdf_bytes = communication_sheets_pdf(antwort, STECKBRIEF)
     assert pdf_bytes.startswith(b"%PDF")
-    assert len(re.findall(rb"/Type /Page(?!s)", pdf_bytes)) == 3
+    assert len(re.findall(rb"/Type /Page(?!s)", pdf_bytes)) == 4
+    assert len(re.findall(rb"/Subtype /Image", pdf_bytes)) == 1  # radar and matrix: the same stub PNG, stored once
     assert re.search(rb"/BaseFont /[A-Z]{6}\+Inter", pdf_bytes)
 
 
+def test_pdf_names_a_chart_it_could_not_export(antwort, monkeypatch, without_inter):
+    monkeypatch.setattr(pdf_export, "figure_png", lambda figure: None)  # no Chrome on this machine
+    raw_streams = re.findall(rb"stream\r?\n(.*?)\r?\nendstream", communication_sheets_pdf(antwort, STECKBRIEF), re.S)
+    assert any(b"Grafik nicht verf" in _inflate(stream) for stream in raw_streams)
+
+
 def test_pdf_survives_the_latin1_fallback(antwort, without_inter):
-    assert len(re.findall(rb"/Type /Page(?!s)", communication_sheets_pdf(antwort, STECKBRIEF))) == 3
+    assert len(re.findall(rb"/Type /Page(?!s)", communication_sheets_pdf(antwort, STECKBRIEF))) == 4
 
 
 def test_each_pdf_sheet_names_its_own_template(antwort, without_inter):

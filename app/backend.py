@@ -2,6 +2,7 @@
 import json
 import logging
 import os
+import sys
 import uuid
 from dataclasses import dataclass
 from pathlib import Path
@@ -12,6 +13,7 @@ from botocore.exceptions import NoCredentialsError, ReadTimeoutError
 
 REGION = os.environ.get("AWS_REGION", "us-east-1")
 MOCK_PATH = Path(__file__).resolve().parent / "mock_output.json"
+AGENTS_DIR = Path(__file__).resolve().parents[1] / "agents"
 # Without these the results panel has nothing to draw; anything else in the output is optional.
 REQUIRED_FIELDS = ("ergebnis", "reifegrad", "roadmap", "business_case")
 # With the guardrail one run takes about 110 s (review 24.10.); 300 s leaves room for a slow run.
@@ -37,8 +39,9 @@ def new_session_id() -> str:
 
 
 def mock_by_default() -> bool:
-    """Start value of the header switch: PYTHIA_USE_MOCK=1 or no runtime ARN means demo mode."""
-    return os.environ.get("PYTHIA_USE_MOCK") == "1" or not os.environ.get("PYTHIA_RUNTIME_ARN")
+    """Start value of the header switch: PYTHIA_USE_MOCK=1, or neither runtime ARN nor Google key, means demo mode."""
+    return os.environ.get("PYTHIA_USE_MOCK") == "1" or not (
+        os.environ.get("PYTHIA_RUNTIME_ARN") or os.environ.get("GOOGLE_API_KEY"))
 
 
 def timeout_s() -> int:
@@ -63,6 +66,8 @@ def demo_result(error: str = "") -> PythiaResult:
 
 def _invoke_runtime(payload: dict, on_event=None) -> dict:
     runtime_arn = os.environ.get("PYTHIA_RUNTIME_ARN")
+    if not runtime_arn and os.environ.get("GOOGLE_API_KEY"):
+        return _check(_invoke_local(payload, on_event))
     if not runtime_arn:
         raise RuntimeFailure("PYTHIA_RUNTIME_ARN ist nicht gesetzt")
     # A retry would double the 2-minute wait; one attempt, then the demo answer.
@@ -79,6 +84,19 @@ def _invoke_runtime(payload: dict, on_event=None) -> dict:
         antwort = _read_stream(response["response"], on_event)
     else:
         antwort = json.loads(response["response"].read())
+    return _check(antwort)
+
+
+def _invoke_local(payload: dict, on_event=None) -> dict:
+    """Runs agents/pythia.py in this process (Gemini via GOOGLE_API_KEY), with the same events as the runtime."""
+    if str(AGENTS_DIR) not in sys.path:
+        sys.path.insert(0, str(AGENTS_DIR))  # the agents import each other flat (from models import ...)
+    import pythia
+    antwort = pythia.invoke({**payload, "stream": True})
+    return antwort if isinstance(antwort, dict) else _read_events(antwort, on_event)
+
+
+def _check(antwort: dict) -> dict:
     if "error" in antwort:
         raise RuntimeFailure(f"Die Runtime meldet: {antwort['error']}")
     missing = [field for field in REQUIRED_FIELDS if field not in antwort]
@@ -89,14 +107,21 @@ def _invoke_runtime(payload: dict, on_event=None) -> dict:
 
 def _read_stream(body, on_event) -> dict:
     """Reads the server-sent events; agent events go to on_event, the last event carries the answer."""
+    return _read_events(_sse_events(body), on_event)
+
+
+def _sse_events(body):
     # chunk_size=1: botocore buffers 1024 bytes by default, an event (~200 bytes) would wait for the next ones
     for raw in body.iter_lines(chunk_size=1):
         line = raw.decode("utf-8").strip() if isinstance(raw, bytes) else str(raw).strip()
         if not line.startswith("data:"):
             continue
         event = json.loads(line[5:].strip())
-        if isinstance(event, str):  # the SDK may wrap the dict as a JSON string
-            event = json.loads(event)
+        yield json.loads(event) if isinstance(event, str) else event  # the SDK may wrap the dict as a JSON string
+
+
+def _read_events(events, on_event) -> dict:
+    for event in events:
         if event.get("typ") == "ergebnis":
             return event["antwort"]
         if event.get("typ") == "fehler" or "error" in event:

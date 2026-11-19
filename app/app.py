@@ -8,11 +8,11 @@ from dotenv import load_dotenv
 
 import style
 from auth import cognito_auth, render_login_page
-from conversation import render_conversation_page
+from conversation import render_conversation_page, show_demo_result
 from durchgaenge import render_sidebar
-from fragebogen import MAP, render_fragebogen_page, restore_fall
+from fragebogen import CORE, render_fragebogen_page, restore_fall
 from quickcheck import Question, load_questions, render_quickcheck_page
-from session import CONVERSATION, FRAGEBOGEN, LOGIN, QUICKCHECK, go_to, init_session
+from session import CONVERSATION, FRAGEBOGEN, LOGIN, QUICKCHECK, START, go_to, init_session
 from wissensgraph import render_wissensgraph
 
 APP_DIR = Path(__file__).resolve().parent
@@ -23,8 +23,11 @@ PAGE_ICON = APP_DIR / "static" / "img" / "avatar-pythia.svg"
 LIVE_SWITCH = "Echte KI-Analyse"
 DEMO_NOTICE = ("**Beispielmodus:** Sie sehen die fertige Beratung der Beispielfirma GA Weissenstein GmbH. "
                f"Für eine Analyse Ihres eigenen Unternehmens oben «{LIVE_SWITCH}» einschalten.")
-SWITCH_HELP = ("Ein: Pythia analysiert Ihre Angaben, das dauert rund 4 Minuten. "
+SWITCH_HELP = ("Ein: Pythia analysiert Ihre Angaben, das dauert rund 2 Minuten. "
                "Aus: Beispielmodus mit der fertigen Beratung von GA Weissenstein.")
+# The same three buttons on every page; «Ergebnis» opens once there is a consultation to show.
+NAV = ((START, "Startseite"), (QUICKCHECK, "Quick-Check"), (CONVERSATION, "Ergebnis"))
+DEMO_RESULT_LABEL = "Demo-Ergebnis ansehen"
 START_TABS = ("Beratung", "So funktioniert Pythia")
 LEAD = ("Pythia arbeitet wie ein Beratungsteam: Sieben KI-Agenten in den Rollen der FHNW-Methode KI-4-KMU gehen "
         "für Ihr Unternehmen den Fahrplan der Methode durch, vom KI-Reifegrad über passende KI-Anwendungen bis zum "
@@ -32,15 +35,16 @@ LEAD = ("Pythia arbeitet wie ein Beratungsteam: Sieben KI-Agenten in den Rollen 
 BENEFITS = ("Methode KI-4-KMU der FHNW", "7 KI-Agenten im Team", "Zahlen gerechnet, nicht geschätzt")
 # One line under each start button, so the two ways in can be told apart before the click.
 ENTRY_HINTS = (
-    "Schneller Einstieg: 12 Fragen zum Anklicken, ohne Login. Pythia wertet direkt danach aus.",
-    "Ausführlich: alle Angaben der FHNW-Methode entlang des Fahrplans. Mit Firmenkonto, damit Ihre Angaben und "
-    "früheren Durchgänge gespeichert bleiben.",
+    "Schneller Einstieg: 6 Fragen zum Anklicken, ohne Login. Pythia wertet direkt danach aus.",
+    "Ausführlicher: 13 Fragen in eigenen Worten, auf Wunsch alle Schritte der FHNW-Methode. Mit Firmenkonto, "
+    "damit Ihre Angaben und früheren Durchgänge gespeichert bleiben.",
+    "Sofort: die fertige Beratung der Beispielfirma GA Weissenstein, ohne Wartezeit und ohne KI-Aufruf.",
 )
 HOW_IT_WORKS = (
     ("clipboard-checklist", "Sie beschreiben Ihren Betrieb",
      "Quick-Check oder vertiefte Variante, dann im Chat: wie Sie heute arbeiten und wo der Schuh drückt."),
     ("route", "Das Pythia-Team arbeitet",
-     "Sieben Agenten bearbeiten die Schritte des Fahrplans, jede Rolle ihre eigenen. Das dauert rund 4 Minuten."),
+     "Sieben Agenten bearbeiten die Schritte des Fahrplans, jede Rolle ihre eigenen. Das dauert rund 2 Minuten."),
     ("check", "Sie entscheiden",
      "Mit Reifegrad, Roadmap, Business Case und der Empfehlung Go, Iterate oder No-Go. Rückfragen im Chat."),
 )
@@ -91,6 +95,8 @@ def main() -> None:
     if page == LOGIN and (st.session_state.account or cognito_auth() is None):  # signed in, back to the check
         page = st.session_state.login_return
         go_to(page)
+    if page != LOGIN:
+        render_nav(page)
     if page in (QUICKCHECK, CONVERSATION, FRAGEBOGEN):
         render_sidebar()
     if page == LOGIN:
@@ -113,6 +119,14 @@ def render_app_header() -> None:
         st.toggle(LIVE_SWITCH, key="live_runtime", help=SWITCH_HELP)
     if not st.session_state.live_runtime:
         st.info(DEMO_NOTICE)
+
+
+def render_nav(page: str) -> None:
+    """Start, Quick-Check and Ergebnis from every page; the page shown is the disabled one."""
+    has_result = bool(st.session_state.result or st.session_state.messages)
+    for column, (target, label) in zip(st.columns(len(NAV)), NAV):
+        column.button(label, key=f"nav_{target}", on_click=go_to, args=(target,), width="stretch",
+                      disabled=target == page or (target == CONVERSATION and not has_result))
 
 
 def render_start_page(questions: list[Question]) -> None:
@@ -139,10 +153,11 @@ def _render_consultation() -> None:
 
 def render_entry_paths() -> None:
     """The ways into a consultation; voice input or a document upload would join here later (prompt 3.2)."""
-    start_column, in_depth_column = st.columns(2)
+    start_column, in_depth_column, demo_column = st.columns(3)
     start_column.button("Quick-Check starten", type="primary", on_click=go_to, args=(QUICKCHECK,), width="stretch")
     in_depth_column.button("Vertiefte Variante starten", on_click=_start_in_depth, width="stretch")
-    for column, hint in zip((start_column, in_depth_column), ENTRY_HINTS):
+    demo_column.button(DEMO_RESULT_LABEL, on_click=show_demo_result, width="stretch")
+    for column, hint in zip((start_column, in_depth_column, demo_column), ENTRY_HINTS):
         column.caption(hint)
 
 
@@ -165,8 +180,8 @@ def _team_grid() -> str:
 
 
 def _start_in_depth() -> None:
-    """The Methoden-Fragebogen opens on its Fahrplan map."""
-    st.session_state.fragebogen_view = MAP
+    """The Methoden-Fragebogen opens on its 13 Kernfragen."""
+    st.session_state.fragebogen_view = CORE
     go_to(FRAGEBOGEN)
 
 

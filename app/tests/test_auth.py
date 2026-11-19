@@ -7,7 +7,7 @@ from streamlit.testing.v1 import AppTest
 import answer_store
 import auth
 from auth import Account, AuthError, CognitoAuth
-from fragebogen import MAP, QUESTION
+from fragebogen import CORE, QUESTION
 
 APP = "../app.py"
 TIMEOUT_S = 30
@@ -109,7 +109,7 @@ def test_the_survey_asks_for_a_login_first_and_saves_under_the_account(login_on)
     assert not app.exception
     assert not app.text_area  # no question before the login
     app = sign_in(app)
-    assert app.session_state.fragebogen_view == MAP
+    assert app.session_state.fragebogen_view == CORE
     app.session_state.fragebogen_view = QUESTION  # what a click on station 1.1.1 does
     app.run()
     app.text_area[0].input("Bergbahn mit Hotel")
@@ -123,7 +123,7 @@ def test_the_survey_asks_for_a_login_first_and_saves_under_the_account(login_on)
     again.text_area[0].input("Wachstum im Winter")  # typed, then signed out without «Weiter»
     next(button for button in again.sidebar.button if button.label == "Abmelden").click()
     again.run()
-    assert again.session_state.fragebogen_view == MAP
+    assert again.session_state.fragebogen_view == CORE
     assert again.session_state.fragebogen_answers == {}
     assert "Wachstum im Winter" in answer_store.load_progress(SUB.replace("-", ""))["answers"].values()
 

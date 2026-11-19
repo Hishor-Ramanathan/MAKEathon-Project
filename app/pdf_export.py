@@ -1,12 +1,19 @@
 """Result as PDF: a one-page summary, the communication sheets KI-Strategie (method step 1.2.4) and
 KI-Ideen (1.3.3.6), then one page per Methodenblatt in Fahrplan order (templates in content/vorlagen.json).
-Same tokens as the app: Inter, FHNW logo, yellow rule under the title."""
+Same tokens as the app: Inter, FHNW logo, yellow rule under the title. The app's Plotly charts (Reifegrad radar,
+Auswirkung x Machbarkeit, Methodenblatt matrices) go in as PNG via kaleido, which needs Chrome."""
+import io
 import json
 import logging
+import warnings
+from contextlib import contextmanager
 from pathlib import Path
 
+import plotly.graph_objects as go
 from fpdf import FPDF
 
+import blatt_view  # plain module imports: both import results, which imports this module
+import results
 import style
 from formatting import chf, company_name, months, roi_percent
 from theme import tokens
@@ -31,19 +38,65 @@ LOGO_HEIGHT_MM = 8
 SUMMARY_SOURCE = "Zusammenfassung"
 SUMMARY_STEPS = 3
 
+CHART_PX = (1000, 540)  # width, height of an exported chart, printed at text width: two fit on one page
+CHART_MISSING = "Grafik nicht verfügbar: der Export braucht Google Chrome (siehe README)."
 logging.getLogger("fpdf.svg").setLevel(logging.ERROR)  # the logo's <desc> tag is harmless but logged
+logger = logging.getLogger(__name__)
 
 
 def communication_sheets_pdf(antwort: dict, steckbrief: str) -> bytes:
     company = company_name(steckbrief)
     pdf = CommunicationSheets()
-    pdf.sheet("Zusammenfassung", SUMMARY_SOURCE, company, summary_sections(antwort))
+    with _chart_browser():
+        pdf.sheet("Zusammenfassung", SUMMARY_SOURCE, company, summary_sections(antwort))
+        if charts := chart_sections(antwort):
+            pdf.sheet("Reifegrad und Prioritäten", SUMMARY_SOURCE, company, charts)
+        _sheets_after_summary(pdf, antwort, steckbrief, company)
+    return bytes(pdf.output())
+
+
+def _sheets_after_summary(pdf: "CommunicationSheets", antwort: dict, steckbrief: str, company: str) -> None:
     pdf.sheet("Kommunikationsblatt KI-Strategie", "Methodenkatalog S. 17 (1.2.4)", company,
               strategy_sections(antwort, steckbrief))
     pdf.sheet("Kommunikationsblatt KI-Ideen", "Methodenkatalog S. 33 (1.3.3.6)", company, idea_sections(antwort))
     for schritt_id, vorlage, blatt in blatt_pages(antwort):
         pdf.sheet(vorlage["titel"], f"{vorlage['quelle']} ({schritt_id})", company, blatt_sections(blatt, vorlage))
-    return bytes(pdf.output())
+
+
+def chart_sections(antwort: dict) -> list[tuple[str, go.Figure]]:
+    """The two charts of the result page, where the answer has their data."""
+    sections = []
+    if antwort.get("reifegrad"):
+        sections.append(("Reifegrad je Dimension", results.maturity_radar(antwort["reifegrad"])))
+    if antwort.get("roadmap"):
+        sections.append(("Auswirkung × Machbarkeit", results.priority_matrix(antwort["roadmap"])))
+    return sections
+
+
+def figure_png(figure: go.Figure) -> bytes | None:
+    """PNG of a Plotly chart; None when kaleido or Chrome is missing, the page then says so in one line."""
+    try:
+        with warnings.catch_warnings():  # plotly warns that the shared Chrome ignores its per-call options
+            warnings.simplefilter("ignore", UserWarning)
+            return figure.to_image(format="png", width=CHART_PX[0], height=CHART_PX[1], scale=2)
+    except Exception:  # kaleido raises its own errors for a missing Chrome; the PDF must still download
+        logger.warning("chart export failed, PDF without chart", exc_info=True)
+        return None
+
+
+@contextmanager
+def _chart_browser():
+    """One Chrome for every chart of the PDF instead of one start per chart (about 5 s each)."""
+    try:
+        import kaleido
+        kaleido.start_sync_server(silence_warnings=True)
+    except Exception:  # no kaleido: figure_png fails per chart and the PDF stays text only
+        yield
+        return
+    try:
+        yield
+    finally:
+        kaleido.stop_sync_server(silence_warnings=True)
 
 
 def blatt_pages(antwort: dict) -> list[tuple[str, dict, dict]]:
@@ -57,9 +110,8 @@ def blatt_pages(antwort: dict) -> list[tuple[str, dict, dict]]:
 
 
 def blatt_sections(blatt: dict, vorlage: dict) -> list[tuple[str, str]]:
-    """Every template type as text sections.
-    ponytail: matrix, graph and abfolge print as text; chart images in fpdf2 need kaleido, add if the poster needs them.
-    """
+    """Every template type as text sections; a matrix also as its chart.
+    ponytail: graph and abfolge print as text (the app draws them with Graphviz and HTML, not Plotly)."""
     inhalt = blatt["inhalt"]
     match inhalt["typ"]:
         case "raster":
@@ -71,7 +123,8 @@ def blatt_sections(blatt: dict, vorlage: dict) -> list[tuple[str, str]]:
                          " · ".join(f"{spalte}: {wert}" for spalte, wert in zip(weitere, zeile[1:]) if wert)
                          or STILL_OPEN) for zeile in inhalt["zeilen"]]
         case "matrix":
-            sections = [(punkt["name"], _matrix_values(punkt, vorlage["achsen"])) for punkt in inhalt["punkte"]]
+            sections = [("Matrix", blatt_view.matrix_figure(blatt, vorlage))]
+            sections += [(punkt["name"], _matrix_values(punkt, vorlage["achsen"])) for punkt in inhalt["punkte"]]
         case "graph":
             labels = {knoten["id"]: knoten["label"] for knoten in inhalt["knoten"]}
             sections = [(gruppe, _bullets([k["label"] for k in inhalt["knoten"] if k["gruppe"] == gruppe]))
@@ -164,7 +217,8 @@ class CommunicationSheets(FPDF):
         self.title_typeface = self._register_title_font()
         self.template_source = ""
 
-    def sheet(self, title: str, template_source: str, company: str, sections: list[tuple[str, str]]) -> None:
+    def sheet(self, title: str, template_source: str, company: str,
+              sections: list[tuple[str, str | go.Figure]]) -> None:
         self.add_page()  # draws the previous page's footer, so the new source is set only afterwards
         self.template_source = template_source
         self._color("text")
@@ -212,12 +266,20 @@ class CommunicationSheets(FPDF):
             text = text.replace(character, replacement)
         return text.encode("latin-1", errors="replace").decode("latin-1")
 
-    def _section(self, heading: str, body: str) -> None:
+    def _section(self, heading: str, body: str | go.Figure) -> None:
+        png = figure_png(body) if isinstance(body, go.Figure) else None
+        height = self.epw * CHART_PX[1] / CHART_PX[0]
+        if png and self.get_y() + 6 + height > self.page_break_trigger:
+            self.add_page()  # heading and chart on one page
         self._color("text")
         self.set_font(self.typeface, "B", 10.5)
         self.cell(0, 6, self.clean(heading), new_x="LMARGIN", new_y="NEXT")
         self.set_font(self.typeface, "", 9.5)
-        self.multi_cell(0, LINE_HEIGHT_MM, self.clean(body), align="L", new_x="LMARGIN", new_y="NEXT")
+        if png:
+            self.image(io.BytesIO(png), x=self.l_margin, w=self.epw, h=height)
+        else:
+            text = CHART_MISSING if isinstance(body, go.Figure) else body
+            self.multi_cell(0, LINE_HEIGHT_MM, self.clean(text), align="L", new_x="LMARGIN", new_y="NEXT")
         self._draw("line")
         self.line(self.l_margin, self.get_y() + 2, self.w - self.r_margin, self.get_y() + 2)
         self.ln(4)

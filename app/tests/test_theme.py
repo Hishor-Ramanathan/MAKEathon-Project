@@ -59,6 +59,7 @@ def test_corners_are_square():
 def test_every_icon_the_app_uses_is_an_fhnw_icon():
     code = "\n".join(path.read_text(encoding="utf-8") for path in APP_DIR.glob("*.py"))
     used = set(re.findall(r'icon\("([a-z0-9-]+)"', code)) | set(re.findall(r'\("([a-z0-9-]+)", "[A-Z]', code))
+    used = {name for name in used if not name.startswith("wg-")}  # section anchors in wissensgraph.py, not icons
     swatch_icons = {swatch.icon for swatch in [*tokens.QUADRANT_STYLES.values(), *tokens.DECISION_STYLES.values()]}
     assert used | swatch_icons <= set(tokens.ICONS)
     assert ":material/" not in code

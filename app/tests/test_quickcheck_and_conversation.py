@@ -20,11 +20,11 @@ from demo_case import QUICKCHECK_ANSWERS
 from quickcheck import answers_from_payload, dimensions_in_order, load_questions, quickcheck_payload
 
 
-def test_content_file_has_two_questions_for_each_of_six_dimensions():
+def test_content_file_has_one_question_for_each_of_six_dimensions():
     questions = load_questions()
     dimensions = dimensions_in_order(questions)
     assert dimensions == ["Strategie", "Daten", "Prozesse", "Technologie", "Skills", "Governance"]
-    assert all(sum(q.dimension == d for q in questions) == 2 for d in dimensions)
+    assert len(questions) == len(dimensions)
     assert all({option.wert for option in q.antworten} == {1, 3, 5} for q in questions)
 
 
@@ -32,7 +32,7 @@ def test_quickcheck_payload_groups_values_per_dimension_like_maturity_score():
     questions = load_questions()
     answers = {question.id: 3 for question in questions}
     payload = quickcheck_payload(questions, answers)
-    assert payload == {d: [3, 3] for d in dimensions_in_order(questions)}
+    assert payload == {d: [3] for d in dimensions_in_order(questions)}
 
 
 def test_quickcheck_payload_is_none_until_every_question_is_answered():
@@ -114,13 +114,14 @@ def test_answers_from_payload_is_the_inverse_of_the_payload():
 
 
 def test_answers_from_payload_names_a_dimension_with_the_wrong_count():
-    with pytest.raises(ValueError, match="Governance: 1 values for 2 questions"):
-        answers_from_payload(load_questions(), {**QUICKCHECK_ANSWERS, "Governance": [1]})
+    with pytest.raises(ValueError, match="Governance: 2 values for 1 questions"):
+        answers_from_payload(load_questions(), {**QUICKCHECK_ANSWERS, "Governance": [1, 1]})
 
 
 def test_demo_answers_are_those_of_eval_case_r1():
-    """Same answers as the eval, so the demo can be compared with the Sollwert of R1."""
+    """Each demo answer is one of R1's two answers in that dimension (the Quick-Check kept one question each)."""
     path = Path(__file__).resolve().parents[2] / "eval" / "testcases.csv"
     rows = csv.DictReader(path.read_text(encoding="utf-8-sig").splitlines())
     r1 = next(row for row in rows if row["id"] == "R1")
-    assert json.loads(r1["quickcheck_annahme"]) == QUICKCHECK_ANSWERS
+    r1_answers = json.loads(r1["quickcheck_annahme"])
+    assert all(value in r1_answers[dimension] for dimension, (value,) in QUICKCHECK_ANSWERS.items())

@@ -1,6 +1,6 @@
-"""Methoden-Fragebogen (vertiefte Variante): the Fahrplan as a metro map, a click on a station opens the inputs
-of that Methodenschritt, one question per page (data in content/methodenkatalog_inputs.json, decisions in
-.claude/mrs/63-methoden-fragebogen/spec.md)."""
+"""Methoden-Fragebogen (vertiefte Variante): the Fahrplan as a metro map with the 13 Kernfragen below it
+(content/fragebogen_kern.json); a click on a station opens the inputs of that Methodenschritt, one question per
+page (data in content/methodenkatalog_inputs.json, decisions in .claude/mrs/63-methoden-fragebogen/spec.md)."""
 import json
 from dataclasses import dataclass
 from html import escape
@@ -12,14 +12,17 @@ import style
 from answer_store import load_progress, new_fall_id, save_progress
 from auth import cognito_auth, render_login_page
 from metro_map import map_nodes, render_metro_map
-from session import CONVERSATION, FRAGEBOGEN, IN_DEPTH_RUN, START, go_to, start_run
+from session import CONVERSATION, FRAGEBOGEN, IN_DEPTH_RUN, go_to, start_run
 
 CONTENT_DIR = Path(__file__).resolve().parent.parent / "content"
 INPUTS_PATH = CONTENT_DIR / "methodenkatalog_inputs.json"
 DEMO_PATH = CONTENT_DIR / "fragebogen_demo_gaw.json"
 REQUIRED_PATH = CONTENT_DIR / "fragebogen_pflicht.json"
 SENTENCES_PATH = CONTENT_DIR / "fragebogen_fragen.json"
-MAP, QUESTION, SUMMARY = "karte", "frage", "uebersicht"
+CORE_PATH = CONTENT_DIR / "fragebogen_kern.json"
+CORE, QUESTION, SUMMARY = "kern", "frage", "uebersicht"  # CORE: Fahrplan map with the Kernfragen below
+CORE_INTRO = ("Diese 13 Fragen reichen Pythia für eine gute Beratung. Stichworte genügen; Pflicht sind nur die "
+              "Angaben, die jedes Unternehmen hat.")
 DEMO_LABEL = "Demo: GA Weissenstein ausfüllen"
 RESET_LABEL = "Von vorne beginnen"
 ANSWER_HELP = "Stichworte genügen. Wissen Sie es nicht, lassen Sie das Feld leer und klicken Sie auf «Weiter»."
@@ -29,8 +32,7 @@ FALL_PARAM = "fall"  # ?fall=<id> reopens a saved Fall
 SAVED_NOTE = "Ihre Angaben werden laufend gespeichert. Mit dem Link in der Adresszeile machen Sie später weiter."
 UNSAVED_NOTE = "Speichern ist gerade nicht möglich. Ihre Angaben bleiben erhalten, solange dieses Fenster offen ist."
 INTRO = ("Der Fahrplan der KI-4-KMU-Methode: Jede Station ist ein Methodenschritt. Klicken Sie auf eine Station, "
-         "um ihre Fragen zu beantworten. Pflicht sind nur die Angaben, die jedes Unternehmen hat; "
-         "alle anderen dürfen Sie leer lassen.")
+         "um alle ihre Fragen zu beantworten, oder füllen Sie unten nur die 13 Kernfragen aus.")
 LEGEND = "Leere Station: noch offen · gefüllte Station: beantwortet · gelbe Station: zuletzt bearbeitet"
 
 
@@ -106,7 +108,16 @@ def question_sentences(steps: list[MethodStep], path: Path = SENTENCES_PATH) -> 
 
 def required_keys(steps: list[MethodStep], path: Path = REQUIRED_PATH) -> frozenset[str]:
     """Keys of the Pflicht inputs; raises ValueError for a name the catalogue does not list."""
-    keys = frozenset(input_key(text) for text in json.loads(path.read_text(encoding="utf-8"))["pflicht"])
+    return _catalogue_keys(steps, path, "pflicht")
+
+
+def core_keys(steps: list[MethodStep], path: Path = CORE_PATH) -> frozenset[str]:
+    """Keys of the 13 Kernfragen shown first; raises ValueError for a name the catalogue does not list."""
+    return _catalogue_keys(steps, path, "kern")
+
+
+def _catalogue_keys(steps: list[MethodStep], path: Path, field: str) -> frozenset[str]:
+    keys = frozenset(input_key(text) for text in json.loads(path.read_text(encoding="utf-8"))[field])
     unknown = keys - {input_key(text) for step in steps for text in step.inputs}
     if unknown:
         raise ValueError(f"{path}: no input {sorted(unknown)}")
@@ -186,6 +197,7 @@ def render_fragebogen_page() -> None:
     try:
         steps = load_method_steps()
         questions = questions_for(steps, required_keys(steps), question_sentences(steps))
+        core = core_keys(steps)
     except (OSError, ValueError, KeyError) as error:
         st.error(f"Die Fragen des Methodenkatalogs konnten nicht geladen werden: {error}")
         return
@@ -205,7 +217,7 @@ def render_fragebogen_page() -> None:
     elif view == SUMMARY:
         _render_summary(questions)
     else:
-        _render_map(steps, questions, index)
+        _render_overview(steps, questions, core, index)
 
 
 def _open_fall(fall_id: str | None, progress: dict | None) -> None:
@@ -215,7 +227,7 @@ def _open_fall(fall_id: str | None, progress: dict | None) -> None:
     st.session_state.fragebogen_fall_id = fall_id
     st.session_state.fragebogen_answers = {str(key): str(text) for key, text in progress.get("answers", {}).items()}
     st.session_state.fragebogen_index = max(0, int(progress.get("index", 0)))
-    st.session_state.fragebogen_view = progress["view"] if progress.get("view") in (MAP, QUESTION, SUMMARY) else MAP
+    st.session_state.fragebogen_view = progress["view"] if progress.get("view") in (QUESTION, SUMMARY) else CORE
     st.session_state.fragebogen_missing = None
 
 
@@ -238,19 +250,16 @@ def progress_label(index: int, questions: list[InputQuestion], answers: dict[str
     return f"Frage {index + 1} von {len(questions)} · {answered} beantwortet"
 
 
-def _render_map(steps: list[MethodStep], questions: list[InputQuestion], index: int) -> None:
+def _render_overview(steps: list[MethodStep], questions: list[InputQuestion], core: frozenset[str],
+                     index: int) -> None:
+    """One page: the Fahrplan map to click through every Methodenschritt, below it the 13 Kernfragen that are
+    enough for Pythia. Every Kernfrage answer is saved as soon as the field loses focus."""
     answers = st.session_state.fragebogen_answers
-    st.button("Zur Startseite", on_click=go_to, args=(START,))
     st.markdown(style.eyebrow("Fahrplan") + f'<p class="fhnw-lead">{escape(INTRO)}</p>', unsafe_allow_html=True)
-    demo_column, summary_column, reset_column, _ = st.columns([1.3, 1.4, 1.1, 0.6])
+    demo_column, summary_column, reset_column = st.columns([1.4, 1, 1])  # the demo label is longest
     demo_column.button(DEMO_LABEL, on_click=_fill_demo, args=(questions,), width="stretch")
-    summary_column.button("Übersicht an Pythia übergeben", type="primary", on_click=_show, args=(SUMMARY,),
-                          width="stretch")
+    summary_column.button("Alle Angaben ansehen", on_click=_show, args=(SUMMARY,), width="stretch")
     reset_column.button(RESET_LABEL, on_click=_confirm_reset, width="stretch")
-    missing = missing_required(questions, answers)
-    if missing:
-        step_ids = ", ".join(dict.fromkeys(question.step.schritt_id for question in missing))
-        st.caption(f"Noch offen: {len(missing)} Pflichtfragen in {step_ids}.")
     current = questions[index].step.schritt_id if answers or index else None
     clicked = render_metro_map(map_nodes(steps, answered_step_ids(questions, answers), current), key="fahrplan_map")
     st.caption(LEGEND)
@@ -260,12 +269,35 @@ def _render_map(steps: list[MethodStep], questions: list[InputQuestion], index: 
         _show(QUESTION)
         st.rerun()
 
+    st.subheader("Die 13 Kernfragen", anchor=False)
+    st.markdown(f'<p class="fhnw-lead">{escape(CORE_INTRO)}</p>', unsafe_allow_html=True)
+    core_questions = [question for question in questions if question.key in core]
+    for question in core_questions:
+        key = _widget_key(question)
+        st.session_state.setdefault(key, answers.get(question.key, ""))
+        st.text_area(f"{question.label} (Pflicht)" if question.pflicht else question.label, key=key,
+                     on_change=_save_typed, args=(question,),
+                     help=REQUIRED_HELP if question.pflicht else ANSWER_HELP,
+                     placeholder="Ihre Angaben" if question.pflicht else "Ihre Angaben (optional)")
+    answered = sum(1 for question in core_questions if answers.get(question.key))
+    missing = missing_required(questions, answers)
+    note = f" · noch {len(missing)} Pflichtfragen offen" if missing else ""
+    st.markdown(f'<p class="fhnw-progress-text">{answered} von {len(core_questions)} beantwortet{note}</p>',
+                unsafe_allow_html=True)
+    st.button("An Pythia übergeben", type="primary", disabled=bool(missing), on_click=_hand_over,
+              args=(questions,), width="stretch", key="core_send")
+
+
+def _save_typed(question: InputQuestion) -> None:
+    _save(question, st.session_state.get(_widget_key(question), ""))
+    _persist()
+
 
 def _render_question(questions: list[InputQuestion], index: int) -> None:
     question = questions[index]
     step = question.step
     answers = st.session_state.fragebogen_answers
-    st.button("Zur Karte", on_click=_move, args=(question, index, MAP))
+    st.button("Zur Karte", on_click=_move, args=(question, index, CORE))
     st.markdown(f'<p class="fhnw-progress-text">{escape(progress_label(index, questions, answers))}</p>',
                 unsafe_allow_html=True)
     st.markdown(style.eyebrow(step.context), unsafe_allow_html=True)
@@ -281,7 +313,7 @@ def _render_question(questions: list[InputQuestion], index: int) -> None:
 
     back_column, skip_column, next_column = st.columns(3)
     if index == 0:
-        back_column.button("Zurück", on_click=_move, args=(question, index, MAP), width="stretch")
+        back_column.button("Zurück", on_click=_move, args=(question, index, CORE), width="stretch")
     else:
         back_column.button("Zurück", on_click=_move, args=(question, index - 1), width="stretch")
     is_last = index == len(questions) - 1
@@ -316,7 +348,7 @@ def _render_summary(questions: list[InputQuestion]) -> None:
                                   f"{answers.get(question.key) or '_leer gelassen_'}" for question in group_questions))
 
     back_column, send_column = st.columns(2)
-    back_column.button("Zur Karte", on_click=_show, args=(MAP,), width="stretch")
+    back_column.button("Zur Karte", on_click=_show, args=(CORE,), width="stretch")
     send_column.button("An Pythia übergeben", type="primary", disabled=bool(missing) or not answered,
                        on_click=_hand_over, args=(questions,), width="stretch")
 
@@ -393,18 +425,22 @@ def _confirm_reset() -> None:
 
 
 def _reset() -> None:
-    """Empties every answer of this Fall, here and in the store, and shows the map again."""
+    """Empties every answer of this Fall, here and in the store, and shows the Kernfragen again."""
     for key in [key for key in st.session_state if str(key).startswith("fragebogen_input_")]:
         del st.session_state[key]
     st.session_state.fragebogen_answers = {}
     st.session_state.fragebogen_missing = None
     st.session_state.fragebogen_index = 0
-    _show(MAP)
+    _show(CORE)
 
 
 def _fill_demo(questions: list[InputQuestion]) -> None:
     """Fills in what the demo case GA Weissenstein says; the map then shows which stations it covers."""
-    st.session_state.fragebogen_answers.update(demo_answers(questions))
+    demo = demo_answers(questions)
+    st.session_state.fragebogen_answers.update(demo)
+    for question in questions:  # shown fields take the demo text on the next run
+        if question.key in demo:
+            st.session_state.pop(_widget_key(question), None)
     _persist()
 
 

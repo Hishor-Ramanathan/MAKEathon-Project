@@ -4,9 +4,9 @@ Die KI-4-KMU-Methode enthält kein Reifegradmodell. Pythia verankert den Reifegr
 Schritt 1.1.1 «Überblick über den aktuellen KI-Reifegrad» (Methodenkatalog S. 7) und kennzeichnet ihn
 als eigene Erweiterung.
 
-Score pro Dimension = Mittelwert der zwei Quick-Check-Antworten (Werte 1, 3, 5; Fragen in
-`content/quickcheck.json`). Stufen 2 und 4 entstehen, wenn die zwei Antworten auseinanderliegen
-(z. B. 1 + 3 = 2.0). Stufenname kommt aus dem Tool `maturity_score`:
+Score pro Dimension = Mittelwert der Quick-Check-Antworten dieser Dimension (Werte 1, 3, 5; Fragen in
+`content/quickcheck.json`, seit 18.11.2026 eine pro Dimension). Stufen 2 und 4 entstehen erst, wenn eine
+Dimension wieder mehrere Antworten hat (z. B. 1 + 3 = 2.0) oder der Methoden-Fragebogen genauer misst. Stufenname kommt aus dem Tool `maturity_score`:
 unter 2.0 **Einsteiger** · unter 3.0 **Entdecker** · unter 4.0 **Anwender** · ab 4.0 **Experte**.
 
 | Dimension | Stufe 1 | Stufe 2 | Stufe 3 | Stufe 4 | Stufe 5 |

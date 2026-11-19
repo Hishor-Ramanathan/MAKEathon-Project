@@ -34,7 +34,9 @@ def click(app: AppTest, label: str) -> AppTest:
 def test_start_page_offers_check_and_demo(app):
     assert not app.exception
     assert app.title[0].value == "Ihr KI-Berater für KMU"
-    assert [button.label for button in app.button] == ["Quick-Check starten", "Vertiefte Variante starten"]
+    assert [button.label for button in app.button] == ["Startseite", "Quick-Check", "Ergebnis", "Quick-Check starten",
+                                                       "Vertiefte Variante starten", "Demo-Ergebnis ansehen"]
+    assert next(button for button in app.button if button.label == "Ergebnis").disabled  # nothing to show yet
     start_button = next(button for button in app.button if button.label == "Quick-Check starten")
     assert start_button.proto.type == "primary"
 
@@ -47,14 +49,15 @@ def test_demo_mode_is_announced_until_the_switch_goes_live(app):
     assert not app.info
 
 
-def test_quickcheck_walks_through_six_dimensions_to_the_conversation(app):
+def test_quickcheck_asks_six_questions_on_one_page_and_goes_to_the_conversation(app):
     click(app, "Quick-Check starten")
-    for step in range(1, 7):
-        assert any(f"Dimension {step} von 6" in markdown.value for markdown in app.markdown)
-        for radio in app.radio:
-            radio.set_value(radio.options[1])
-        app.run()
-        click(app, "Auswertung starten" if step == 6 else "Weiter")
+    assert len(app.radio) == 6
+    assert next(button for button in app.button if button.label == "Auswertung starten").disabled
+    for radio in app.radio:
+        radio.set_value(radio.options[1])
+    app.run()
+    assert any("6 von 6 Fragen beantwortet" in markdown.value for markdown in app.markdown)
+    click(app, "Auswertung starten")
     assert not app.exception
     assert app.title[0].value == "Ihre KI-Beratung"
     assert app.session_state.answers and all(value == 3 for value in app.session_state.answers.values())
@@ -65,23 +68,28 @@ def test_quickcheck_walks_through_six_dimensions_to_the_conversation(app):
     assert app.session_state.result and app.chat_input  # the chat stays for follow-up questions
 
 
-def test_quickcheck_leads_back_to_the_start_page_and_keeps_the_answers(app):
+def test_navigation_leads_between_pages_and_keeps_the_answers(app):
     click(app, "Quick-Check starten")
-    for radio in app.radio:
-        radio.set_value(radio.options[1])
-    app.run()
-    click(app, "Weiter")
-    click(app, "Zur Startseite")
+    app.radio[0].set_value(app.radio[0].options[1]).run()
+    click(app, "Startseite")
     assert not app.exception
     assert app.title[0].value == "Ihr KI-Berater für KMU"
-    assert len(app.session_state.answers) == 2
-    click(app, "Quick-Check starten")
-    assert any("Dimension 2 von 6" in markdown.value for markdown in app.markdown)
+    assert len(app.session_state.answers) == 1
+    click(app, "Quick-Check")
+    assert app.title[0].value == "Quick-Check"
+    click(app, "Zurück")
+    assert app.title[0].value == "Ihr KI-Berater für KMU"
 
 
-def test_next_is_disabled_until_the_dimension_is_answered(app):
-    click(app, "Quick-Check starten")
-    assert next(button for button in app.button if button.label == "Weiter").disabled
+def test_demo_result_button_shows_the_finished_consultation_at_once(app):
+    click(app, "Demo-Ergebnis ansehen")
+    assert not app.exception
+    assert app.title[0].value == "Ihre KI-Beratung"
+    assert app.session_state.result.is_demo
+    assert [message["role"] for message in app.session_state.messages] == ["user", "assistant"]
+    assert app.header[0].value == "GA Weissenstein GmbH, Solothurn"
+    click(app, "Startseite")
+    assert not next(button for button in app.button if button.label == "Ergebnis").disabled
 
 
 def test_demo_case_fills_chat_and_results(app):

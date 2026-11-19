@@ -30,7 +30,7 @@ def capture_pythia(page: Page, out: Path) -> None:
     screenshot_whole_app(page, out / "pythia-1-start.png")
 
     page.get_by_role("button", name=re.compile("Check starten")).click()
-    page.get_by_text(re.compile("Dimension 1 von 6")).first.wait_for()
+    page.get_by_text(re.compile("von 6 Fragen beantwortet")).first.wait_for()
     page.wait_for_timeout(STREAMLIT_IDLE_MS)
     screenshot_whole_app(page, out / "pythia-2-first-question.png")
 

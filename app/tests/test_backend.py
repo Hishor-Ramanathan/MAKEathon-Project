@@ -119,3 +119,25 @@ def test_switch_starts_on_demo_with_use_mock_or_without_arn(monkeypatch, use_moc
 
 def test_session_id_is_long_enough_for_agentcore():
     assert len(backend.new_session_id()) >= 33
+
+
+def test_google_key_without_arn_runs_the_agents_locally_and_streams_their_events(monkeypatch):
+    seen = []
+
+    def fake_invoke(payload):
+        assert payload["stream"] is True
+        yield {"typ": "start"}
+        yield {"typ": "rolle", "rolle": "Analyst"}
+        yield {"typ": "ergebnis", "antwort": mock_answer()}
+
+    monkeypatch.delenv("PYTHIA_RUNTIME_ARN", raising=False)
+    monkeypatch.delenv("PYTHIA_USE_MOCK", raising=False)
+    monkeypatch.setenv("GOOGLE_API_KEY", "test-key")
+    monkeypatch.setitem(sys.modules, "pythia", type(sys)("pythia"))
+    sys.modules["pythia"].invoke = fake_invoke
+
+    assert backend.mock_by_default() is False
+    result = backend.call_pythia({"prompt": "x", "session_id": "s"}, use_mock=False, on_event=seen.append)
+
+    assert result.is_demo is False and result.error == ""
+    assert seen == [{"typ": "rolle", "rolle": "Analyst"}]

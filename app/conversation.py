@@ -8,10 +8,12 @@ from pathlib import Path
 import streamlit as st
 
 import style
-from backend import PythiaResult, call_pythia
+from backend import PythiaResult, call_pythia, demo_result
+from demo_case import QUICKCHECK_ANSWERS, STECKBRIEF
 from durchgaenge import save_result
-from quickcheck import Question, quickcheck_payload
+from quickcheck import Question, answers_from_payload, load_questions, quickcheck_payload
 from results import render_results
+from session import CONVERSATION, QUICKCHECK_RUN, go_to, start_run
 from theme import tokens
 from voice import VoiceError, dictation_enabled, transcribe
 
@@ -23,7 +25,7 @@ AVATARS = {"user": str(AVATAR_DIR / "avatar-kmu.svg"), "assistant": str(AVATAR_D
 # The runtime reports no progress; these offsets (seconds) only mirror its typical run of about
 # 110 s with the guardrail (review 24.10.).
 PROGRESS_STEPS = (("Intake", 0), ("Reifegrad", 20), ("Empfehlung", 50), ("Business Case", 85))
-WAITING_LABEL = "Pythia analysiert Ihr Unternehmen … rund 4 Minuten"
+WAITING_LABEL = "Pythia analysiert Ihr Unternehmen … rund 2 Minuten"
 # Short line under the chat while the live view of the Pythia-Team runs in the result column.
 CHAT_STATUS_LABEL = "Pythia arbeitet … das Team sehen Sie unter «Ergebnis»"
 TEAM_HEADING = "Pythia-Team bei der Arbeit"
@@ -43,6 +45,18 @@ def render_conversation_page(questions: list[Question]) -> None:
         render_results(st.session_state.result, steckbrief(st.session_state.messages))
     with chat_column:
         _render_chat(questions, live_slot)
+
+
+def show_demo_result() -> None:
+    """The finished consultation of GA Weissenstein, without a run: chat and result as if Pythia had answered."""
+    start_run(QUICKCHECK_RUN)
+    result = demo_result()
+    st.session_state.answers = answers_from_payload(load_questions(), QUICKCHECK_ANSWERS)
+    st.session_state.messages = [{"role": "user", "content": STECKBRIEF},
+                                 {"role": "assistant", "content": assistant_reply(result.antwort)}]
+    st.session_state.result = result
+    st.session_state.pending_prompt = None
+    go_to(CONVERSATION)
 
 
 def conversation_prompt(messages: list[dict]) -> str:

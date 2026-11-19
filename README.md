@@ -1,109 +1,99 @@
-# MAKEathon-Project
+# Pythia – AI adoption advisor for SMEs
 
-Hackathon project for **Challenge 5 — AI Adoption Advisor for SMEs**
-([brief](.claude/docs/challenge.md)). Team Pythia, 5 people. Humans decide *what* and *why*;
-Claude Code writes most of the code from GitHub issues.
+Pythia tells a small or medium-sized company where it stands with AI and what to do first. You answer six
+questions (or describe your company in a few sentences); a team of seven AI agents works through the
+FHNW KI-4-KMU method and returns a maturity score per dimension, a roadmap of quick
+wins and big bets, a business case with savings and payback, a Go / No-Go and a PDF. The app is in German.
 
-> Pythia is an AI adoption advisor on AWS Bedrock AgentCore, built at the MAKEathon
-> (Sat 24 – Sun 25 Oct 2026). How the parts fit: [`docs/architecture.md`](docs/architecture.md).
+Built by Team Pythia at the MAKEathon (24–25 Oct 2026, Challenge 5 «AI Adoption Advisor for SMEs»).
 
-## 0. Team, planning and links
+![Result page for the demo company GA Weissenstein](docs/img/result.png)
 
-| | |
-|---|---|
-| Team, roles, dates | [`.claude/docs/team.md`](.claude/docs/team.md) |
-| Planning sheet (tasks `M00`…, work log, meetings, prompts) | [MAKEathon HS26 · Team Pythia · Projektplanung & Log](https://docs.google.com/spreadsheets/d/1qAXli7WYAo0oeMKXh0W0G7WC2py9XbMVPvP2IVibEXc/edit) |
-| Drive (docs, slides, poster, videos) | [Projektarbeit, folders 01–13](https://drive.google.com/drive/folders/1RQdct6yGTj0DGN9it8d4esz96z7cIVkz) |
+## Try it (10 minutes)
 
-Code tasks are GitHub issues **and** carry their sheet task ID (`Sheet task: M14`).
-Orga, pitch and poster tasks live only in the sheet. After a merged PR, log one
-line in the sheet (tell Claude `Log MAKEathon`; prompts in the tab «Anleitung»).
+You need Python 3.11 or newer and git. A live analysis needs a free Google AI Studio key; the demo works
+without any key.
 
-## 1. Set up your machine (once)
-
-1. Install [Claude Code](https://code.claude.com/docs/en/setup) and sign in.
-2. Clone and open the repo:
-   ```bash
-   gh repo clone Hishor-Ramanathan/MAKEathon-Project
-   cd MAKEathon-Project
-   claude
-   ```
-3. **Trust the folder** when asked. That unlocks the team plugins declared in
-   [`.claude/settings.json`](.claude/settings.json) — accept the install prompts:
-
-   | Plugin | Gives us |
-   |---|---|
-   | superpowers | process skills: brainstorming, plans, TDD, debugging, code review |
-   | mattpocock-skills | `/grill-with-docs`, `/prototype`, `/tdd`, `/domain-modeling` — the planning backbone |
-   | context7 | current library docs, so the agent doesn't code against 2023 APIs |
-   | playwright | agent can click through the frontend and read console errors |
-
-4. Check with `/plugin` — all four enabled.
-
-## 2. How we work
-
-```
-grill → glossary + decisions → spec → GitHub issues → agent implements → PR review → merge
+```bash
+git clone https://github.com/Hishor-Ramanathan/MAKEathon-Project.git
+cd MAKEathon-Project
+pip install -r app/requirements.txt -r agents/requirements.txt
+cd app
+cp .env.example .env        # Windows PowerShell: copy .env.example .env
 ```
 
-| Step | Who | Tool | Output |
-|---|---|---|---|
-| **Grill** | whole team, one screen | `/grill-with-docs` on the brief | `CONTEXT.md` (glossary) + `docs/adr/` (decisions) |
-| **Look & feel** | frontend owner | `/prototype` | throwaway mockup to react to |
-| **Spec** | whoever drove the grill | ask Claude: "write the spec" | `.claude/mrs/<n>-<slug>/spec.md` |
-| **Issues** | team | [Agent task template](.github/ISSUE_TEMPLATE/agent-task.md) | GitHub issues, each `ready-for-agent` |
-| **Build** | Claude, one issue per branch | "implement #12" | branch `12-<slug>` + PR `Closes #12` |
-| **Review** | a human who didn't write the issue | GitHub PR | merge to `main` |
+Open `app/.env` in an editor and set:
 
-Rules that keep five people + agents from colliding:
+```
+PYTHIA_USE_MOCK=0
+GOOGLE_API_KEY=<your key from https://aistudio.google.com/apikey>
+```
 
-- **Data shapes first.** The first issue defines the shared formats every part
-  uses. Once merged, everyone builds in parallel against them.
-- **One issue = one branch = one PR.** Never push to `main`.
-- **Issues are vertical slices.** "User answers 3 questions, sees a score" —
-  not "build the database layer".
-- **Agree words once.** `CONTEXT.md` is the glossary. If two people use different
-  words for the same thing, fix the glossary, not the code.
+Then, still in `app/`:
 
-## 3. Repo map
+```bash
+streamlit run app.py
+```
 
-| Path | What |
-|---|---|
-| [`.claude/CLAUDE.md`](.claude/CLAUDE.md) | instructions every agent session loads |
-| [`.claude/docs/challenge.md`](.claude/docs/challenge.md) | the brief, verbatim |
-| `.claude/docs/ai4smes/` | AI4SMEs method material (added at the hackathon) |
-| `.claude/mrs/` | one folder per bigger change: spec, plan, diagrams |
-| [`.claude/reference/`](.claude/reference/) | code standard + agent skill config |
-| [`.claude/skills/`](.claude/skills/) | project skills shared via git (`eval-harness`, `security-review` from ECC) |
-| [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/) | the agent-ready issue format |
-| [`agents/`](agents/README.md) | Pythia runtime `pythia_agent`: pipeline of five agents, prompts, output schema (Tim) |
-| [`tools/`](tools/README.md) | the four tool Lambdas and the gateway `pythia-gateway` (Hishor) |
-| [`ontology/`](ontology/README.md) | AI4SMEs method as an ontology, source of `kg_query` (Tim) |
-| [`content/`](content/) | quick-check questions, maturity grid, ROI assumptions (Mikail) |
-| [`eval/`](eval/run_eval.py) | Pythia vs. Sonnet 5 baseline on the test SMEs, Opus 5 as judge |
-| [`docs/`](docs/) | [architecture](docs/architecture.md) and [data contracts](docs/schnittstellen.md) |
+The browser opens http://localhost:8501. Your key stays in `app/.env` on your machine (git ignores the file).
 
-## 4. Run Pythia
+## What to click
 
-Python 3.12 locally (Lambdas 3.12, AgentCore runtime 3.11), AWS credentials from Workshop Studio exported in the shell (they expire).
-Env vars: copy [`.env.example`](.env.example) (root: gateway, runtime, eval) and
-[`agents/.env.example`](agents/.env.example) (models, Knowledge Base, Guardrail) to `.env` and export the values in your shell
-(nothing loads `.env` automatically); never commit them. All commands: «Stack notes» in [`.claude/CLAUDE.md`](.claude/CLAUDE.md).
-
-| Part | Setup and commands | Quick start (repo root) |
+| Button | What happens | Time |
 |---|---|---|
-| Agents | [`agents/README.md`](agents/README.md) | `pip install -r agents/requirements.txt`, then `(cd agents && python test_local.py)` |
-| Tools + gateway | [`tools/README.md`](tools/README.md) | `pip install -r requirements-dev.txt`, then `python tools/deploy.py && python tools/smoke_gateway.py` (needs `.env.gateway` from `python tools/create_gateway.py` or handed over) |
-| Ontology | [`ontology/README.md`](ontology/README.md) | `pip install rdflib`, then `(cd ontology && python build.py)` |
-| Eval | [`eval/run_eval.py`](eval/run_eval.py) (docstring) | `python eval/run_eval.py`, needs `PYTHIA_RUNTIME_ARN` |
-| Tests, lint | [`requirements-dev.txt`](requirements-dev.txt), [`ruff.toml`](ruff.toml) | `python -m pytest tools eval -q`, `ruff check tools eval` |
+| **Demo-Ergebnis ansehen** | the finished consultation of the sample company GA Weissenstein, no AI call | instant |
+| **Quick-Check starten** | six questions, one per dimension; «Demo: GA Weissenstein ausfüllen» fills them in | ~1.5 min |
+| **Vertiefte Variante starten** | the Fahrplan map of the FHNW method to click through (all 114 inputs), below it the 13 core questions that are enough (6 required) | ~5 min + 1.5 min |
 
-Gateway credentials land in `.env.gateway` (git-ignored) and are handed over in person.
+The bar at the top (Startseite · Quick-Check · Ergebnis) moves between pages; your answers stay. After a result
+you can ask follow-up questions in the chat («Und das Budget?»). The switch «Echte KI-Analyse» in the header
+turns the live analysis off; Pythia then answers with the demo case.
 
-## 5. Before the hackathon starts
+## Good to know
 
-- [ ] All 5: section 1 done, `/plugin` shows four plugins (sheet task M21)
-- [ ] Run `/setup-matt-pocock-skills` once (answers in [`.claude/reference/agents/README.md`](.claude/reference/agents/README.md))
-- [x] Decide the stack → fill "Stack notes" in `.claude/CLAUDE.md` (M22; proposal in the sheet: AWS Bedrock AgentCore + Streamlit)
-- [ ] LLM API key: who pays, where it's stored (`.env`, never committed) (M23)
-- [ ] Everyone saved the `Log MAKEathon` prompt from the sheet tab «Anleitung» in Claude
+- **Gemini models:** by default `gemini-3.8-flash`, with `gemini-3.5-flash-lite` for quick steps. When Google
+  answers «503 high demand», add to `app/.env`:
+  `PYTHIA_GEMINI_MODEL_ID=gemini-3.5-flash-lite` and `PYTHIA_GEMINI_FAST_MODEL_ID=gemini-3.1-flash-lite`.
+- **PDF with charts:** «Ergebnis als PDF herunterladen» puts the radar, the impact × feasibility matrix and
+  the sheet matrices in as images. That needs Google Chrome; without it, run
+  `python -c "import kaleido; kaleido.get_chrome_sync()"` once, or the PDF comes without charts.
+- **Gemini busy:** on «503 high demand» each call retries with backoff (up to 6 attempts) before the run
+  falls back to the demo answer.
+- **Cost:** one analysis is a few dozen model calls on your key; check your limits in AI Studio.
+- **Numbers are computed, not guessed:** maturity score, savings, payback and ROI come from fixed formulas
+  (`tools/`), not from the language model.
+- **Missing without AWS:** at the hackathon Pythia ran on AWS Bedrock AgentCore with a knowledge base of the
+  KI-4-KMU PDFs, a guardrail, company logins and dictation. Locally there are fewer cited sources, no input
+  guardrail, no login (questionnaire answers stay in `app/.fragebogen/`) and no dictation.
+- **Quality:** the prompts were written for Claude on Bedrock; on Gemini the results are good but less tested.
+
+## How it works
+
+`app/` is a Streamlit frontend. Without AWS it calls `agents/pythia.py` in the same process: a moderator,
+domain expert, IT lead, AI expert, manager, HCD expert and software developer work through 12 tasks of the
+method, then four sheet agents fill the Methodenblätter. Details: [`docs/architecture.md`](docs/architecture.md),
+data shapes [`docs/schnittstellen.md`](docs/schnittstellen.md), agents [`agents/README.md`](agents/README.md),
+frontend [`app/README.md`](app/README.md).
+
+| Folder | What |
+|---|---|
+| `app/` | Streamlit frontend (FHNW design system), PDF export |
+| `agents/` | the Pythia-Team: roles, prompts, output schema, model choice (`models.py`) |
+| `tools/` | maturity score, ROI, prioritisation and knowledge-graph tools |
+| `content/` | quick-check questions, maturity grid, ROI assumptions |
+| `ontology/` | the KI-4-KMU method as an ontology |
+| `eval/` | Pythia against a plain-model baseline on test companies |
+
+## Tests
+
+```bash
+python -m pytest app -q
+python -m pytest agents -q
+```
+
+The tests never call Gemini (`app/tests/conftest.py` blanks the key).
+
+## The team and the hackathon
+
+How five people and Claude Code built this in a weekend (issues, specs, review rules):
+[`docs/working-model.md`](docs/working-model.md).

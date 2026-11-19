@@ -6,11 +6,11 @@ import plotly.graph_objects as go
 import streamlit as st
 
 import blatt_view  # plain module import: blatt_view imports results for step 1.1.6
+import pdf_export  # plain module import: pdf_export draws this module's charts
 import style
 from backend import PythiaResult
 from fahrplan import render_fahrplan
 from formatting import chf, company_name, months, roi_percent, source
-from pdf_export import communication_sheets_pdf
 from theme import tokens
 
 SCALE = (1, 5)
@@ -73,7 +73,9 @@ def render_results(result: PythiaResult | None, steckbrief: str) -> None:
     with st.expander("Quellen dieser Analyse"):
         quellen = antwort.get("quellen", [])
         st.markdown("\n".join(f"- {source(quelle)}" for quelle in quellen) or "Keine Quellen angegeben.")
-    st.download_button("Ergebnis als PDF herunterladen", data=communication_sheets_pdf(antwort, steckbrief),
+    # a callable: the PDF (with its chart images, a few seconds) is built only when the button is clicked
+    st.download_button("Ergebnis als PDF herunterladen",
+                       data=lambda: pdf_export.communication_sheets_pdf(antwort, steckbrief),
                        file_name="pythia-ergebnis.pdf", mime="application/pdf", type="primary")
 
 

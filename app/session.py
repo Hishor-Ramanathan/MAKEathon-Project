@@ -18,13 +18,12 @@ def _defaults() -> dict:
         "page": START,
         "session_id": new_session_id(),
         "live_runtime": not mock_by_default(),  # the header switch; False = demo mode (mock)
-        "quickcheck_step": 0,
         "answers": {},  # question id -> 1, 3 or 5
         "messages": [],  # [{"role": "user" | "assistant", "content": str}]
         "pending_prompt": None,  # a message to send without typing, e.g. the demo Steckbrief
         "dictation_draft": None,  # transcribed dictation waiting for the user's check (issue #50)
         "result": None,  # backend.PythiaResult of the latest call
-        "fragebogen_view": "karte",  # fragebogen.MAP, QUESTION or SUMMARY
+        "fragebogen_view": "kern",  # fragebogen.CORE, QUESTION or SUMMARY
         "fragebogen_index": 0,  # position of the shown (or last shown) question in the Methoden-Fragebogen
         "fragebogen_answers": {},  # fragebogen.InputQuestion.key -> text; skipped inputs are absent
         "fragebogen_missing": None,  # key of the Pflicht question just left empty with «Weiter»

@@ -27,5 +27,12 @@ def source(quelle: dict) -> str:
 
 
 def company_name(steckbrief: str) -> str:
-    """The Steckbrief opens with "<Firma>, <Ort>." by convention (demo case, eval/testcases.csv)."""
-    return steckbrief.split(". ")[0][:90] if steckbrief else ""
+    """The Steckbrief opens with "<Firma>, <Ort>." by convention (demo case, eval/testcases.csv); the Fragebogen
+    names the company in its line «- Unternehmensinformationen: …». A Quick-Check names none: empty, so the page
+    says «Ihr Unternehmen»."""
+    if not steckbrief or steckbrief.startswith("Ich habe den Quick-Check"):
+        return ""
+    if steckbrief.startswith("Angaben aus dem Methoden-Fragebogen"):
+        line = next((line for line in steckbrief.splitlines() if line.startswith("- Unternehmensinformationen: ")), "")
+        steckbrief = line.removeprefix("- Unternehmensinformationen: ")
+    return steckbrief.split(". ")[0][:90]
