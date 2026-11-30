@@ -8,6 +8,7 @@ from pydantic import BaseModel, Field
 
 KIArt = Literal["datenbasiert", "wissensbasiert", "hybrid"]
 Perspektive = Literal["Finanzen", "Kunden", "Prozesse", "Potenzial"]
+BCG = Literal["Star", "Cash Cow", "Question Mark", "Poor Dog", "offen"]
 
 
 class Belegt(BaseModel):
@@ -18,8 +19,8 @@ class Belegt(BaseModel):
 # Unternehmensebene (S. 29–32) -------------------------------------------------------------------------------
 class Produkt(BaseModel):
     name: str
-    ist: Literal["Star", "Cash Cow", "Question Mark", "Poor Dog", "offen"] = Field(description="BCG-Quadrant heute")
-    soll: Literal["Star", "Cash Cow", "Question Mark", "Poor Dog", "offen"] = Field(description="BCG-Quadrant angestrebt")
+    ist: BCG = Field(description="BCG-Quadrant heute")
+    soll: BCG = Field(description="BCG-Quadrant angestrebt")
     ki_frage: str = Field(description="Leitfrage S. 29, z. B. «Kann KI aus dem Question Mark einen Star machen?»")
 
 
@@ -33,7 +34,8 @@ class Faehigkeit(BaseModel):
 
 class Unternehmensebene(BaseModel):
     situation: str = Field(description="Was verändert sich im Markt, welche Pain Points, 2–3 Sätze")
-    ki_verstaendnis: str = Field(description="Was das KMU unter KI versteht und schon umgesetzt hat; 'offen' wenn unbekannt")
+    ki_verstaendnis: str = Field(description="Was das KMU unter KI versteht und schon umgesetzt hat; "
+                                                 "'offen' wenn unbekannt")
     produkte: list[Produkt] = Field(description="Die wichtigsten Produkte/Dienstleistungen (BCG-Matrix, S. 29)")
     faehigkeiten: list[Faehigkeit] = Field(description="Capability Map nur für diese Produkte (S. 30)")
     ziel_klar: bool = Field(description="true nur wenn der Steckbrief ein konkretes Problem oder Ziel nennt, an dem KI "
@@ -47,14 +49,15 @@ class Wissensaufgabe(BaseModel):
     typ: Literal["WIA", "DIA"] = Field(description="WIA = wissensintensiv (Erfahrung, Urteil, Kreativität); "
                                                    "DIA = datenintensiv (viele Daten sammeln, bereinigen, analysieren)")
     begruendung: str = Field(description="Welches Kriterium von S. 32 bzw. S. 39 zutrifft")
-    ki_art: KIArt = Field(description="S. 27: datenbasiert bei vielen historischen Daten, wissensbasiert bei Regeln und "
-                                      "Erklärbarkeit, hybrid wenn beides")
+    ki_art: KIArt = Field(description="S. 27: datenbasiert bei vielen historischen Daten, wissensbasiert "
+                                      "bei Regeln und Erklärbarkeit, hybrid wenn beides")
     zitat: str = Field(description="Wörtliches, kurzes Zitat aus dem Steckbrief")
 
 
 class Prozessebene(BaseModel):
     prozess: str = Field(description="Der betroffene Prozess in einem Satz")
-    schritte: list[str] = Field(description="Vereinfachte Prozessvisualisierung (S. 32): 3–7 Schritte «Wer: macht was → Ergebnis»")
+    schritte: list[str] = Field(description="Vereinfachte Prozessvisualisierung (S. 32): 3–7 Schritte "
+                                            "«Wer: macht was → Ergebnis»")
     wissensaufgaben: list[Wissensaufgabe]
 
 
@@ -99,7 +102,8 @@ class Ziel(BaseModel):
     herkunft: Literal["extern", "intern", "neu"]
     kpi: str = Field(description="Konkrete Messgrösse")
     zielwert: str = Field(description="z. B. «< 2 Tage», «85 %»; als Vorschlag")
-    wirkt_auf: list[str] = Field(default_factory=list, description="IDs der Ziele, zu denen es beiträgt (Ursache-Wirkung)")
+    wirkt_auf: list[str] = Field(default_factory=list,
+                                 description="IDs der Ziele, zu denen es beiträgt (Ursache-Wirkung)")
 
 
 class Ziele(BaseModel):
