@@ -23,7 +23,6 @@ from fahrplan import (
     step_markup,
     step_status,
     team_contribution,
-    workshop_roles,
 )
 from tests.demo_flow import load_gaw_demo
 
@@ -82,11 +81,6 @@ def test_roles_depend_on_the_variant(steps):
     assert not steps["1.3.1.4"].in_variant(SIMPLIFIED)
 
 
-def test_workshop_roles_join_the_steps_of_a_phase_in_catalogue_order(steps):
-    assert workshop_roles(list(steps.values())) == {
-        "Empathize": ["Moderator:in", "KI-Expert:in", "HCD-Expert:in", "Fachexpert:in", "IT-Leiter:in"]}
-
-
 def test_a_role_agent_contributes_only_with_the_team_field():
     assert team_contribution({}, "IT-Leiter:in") == ""
     antwort = {"team": [{"rolle": "IT-Leiter:in", "ergebnis": "ERP mit Schnittstelle zum Ticketing"}]}
@@ -125,28 +119,18 @@ def page_text(app: AppTest) -> str:
     return "\n".join(markdown.value for markdown in app.markdown)
 
 
-def test_tab_is_there_and_starts_simplified(result_app):
+def test_tab_is_short_no_variant_switch_no_role_cards(result_app):
     assert not result_app.exception
     assert "Fahrplan & Rollen" in [tab.label for tab in result_app.tabs]
-    assert result_app.radio(key="fahrplan_variant").value == SIMPLIFIED
-    text = page_text(result_app)
-    assert "schnell, pragmatisch und hypothesengetrieben" in text
-    assert "Rollen laut KI-4-KMU-Methodenkatalog (Entwurf 08.05.2026)" in text
-    assert "Wen braucht Ihr KMU in den Workshops?" not in text
+    assert not result_app.radio
+    assert "Rollen in der vereinfachten Variante" not in page_text(result_app)
 
 
-def test_switch_shows_the_roles_of_1_1_6_and_the_workshop_roles(ontology_app):
+def test_selectbox_offers_the_unternehmensebene_and_names_the_owner(ontology_app):
     assert list(ontology_app.selectbox(key="fahrplan_step").options) == [
         f"{sid} · {title}" for sid, title in UNTERNEHMENSEBENE.items()]
     ontology_app.selectbox(key="fahrplan_step").set_value("1.1.6").run()
-    text = page_text(ontology_app)
-    assert "Rollen in der vereinfachten Variante (4)" in text
-    assert "zuständig im Pythia-Team: <strong>Manager:in</strong>" in text
-
-    ontology_app.radio(key="fahrplan_variant").set_value(IN_DEPTH).run()
-    text = page_text(ontology_app)
-    assert "Rollen in der vertieften Variante (4)" in text
-    assert "Wen braucht Ihr KMU in den Workshops?" in text
+    assert "zuständig im Pythia-Team: <strong>Manager:in</strong>" in page_text(ontology_app)
 
 
 def test_only_the_unternehmensebene_is_listed_the_rest_as_one_line_per_level(ontology_app):

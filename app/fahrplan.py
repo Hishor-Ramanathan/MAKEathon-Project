@@ -11,7 +11,6 @@ from pathlib import Path
 import streamlit as st
 
 import style
-from theme import tokens
 
 ONTOLOGY_DIR = Path(__file__).resolve().parent.parent / "ontology"
 STEPS_PATH = ONTOLOGY_DIR / "pythia.json"
@@ -19,18 +18,8 @@ ROLES_PATH = ONTOLOGY_DIR / "rollen.json"
 ROLE_FIELDS = {"rollen_vereinfacht", "rollen_vertieft", "pythia_rolle"}
 
 SIMPLIFIED, IN_DEPTH = "vereinfacht", "vertieft"
-VARIANT_LABELS = {SIMPLIFIED: "Vereinfachte Variante", IN_DEPTH: "Vertiefte Variante (Workshops)"}
-ROLE_TITLES = {SIMPLIFIED: "Rollen in der vereinfachten Variante", IN_DEPTH: "Rollen in der vertieften Variante"}
-VARIANT_SENTENCES = {
-    SIMPLIFIED: ("schnell, pragmatisch und hypothesengetrieben, im kleinen Team oder als einzelne Person",
-                 "Methodenkatalog S. 19–20"),
-    IN_DEPTH: ("pro Phase mindestens ein Workshop mit den relevanten Rollen", "Methodenkatalog S. 20"),
-}
 DESIGN_THINKING_PHASES = ("Empathize", "Define", "Ideate", "Prototype", "Test")
-ROLE_ORDER = tuple(tokens.ROLE_STYLES)  # catalogue order, p. 4
 WORKSHOP_ONLY = "Diesen Schritt erarbeitet Ihr Team selbst in einem Workshop. Pythia liefert dafür kein Ergebnis."
-ROLES_NOTE = ("Rollen laut KI-4-KMU-Methodenkatalog (Entwurf 08.05.2026). Pythia übernimmt in der vereinfachten "
-              "Variante die Moderation, die Rollen zeigen, welche Perspektiven ein Schritt verlangt.")
 MISSING_DATA_NOTE = ("Der Fahrplan braucht die Rollen pro Methodenschritt aus M52 (PR #43). Sie sind in diesem "
                      "Stand noch nicht enthalten.")
 
@@ -180,16 +169,6 @@ def step_status(step: Step, recommended: set[str], variant: str) -> list[str]:
     return status or [NOT_COVERED]
 
 
-def workshop_roles(steps: list[Step]) -> dict[str, list[str]]:
-    """In-depth variant: per design-thinking phase every role that at least one step asks for, in catalogue order."""
-    needed = {}
-    for phase in DESIGN_THINKING_PHASES:
-        roles = {role for step in steps if step.design_thinking == phase for role in step.rollen_vertieft}
-        if roles:
-            needed[phase] = [role for role in ROLE_ORDER if role in roles] + sorted(roles - set(ROLE_ORDER))
-    return needed
-
-
 def team_contribution(antwort: dict, role: str) -> str:
     """The role agent's own result once the runtime returns the output field team (M56, #44); empty before.
 
@@ -202,16 +181,11 @@ def team_contribution(antwort: dict, role: str) -> str:
 
 def render_fahrplan(antwort: dict) -> None:
     try:
-        steps, roles, flow = load_steps(), load_roles(), load_data_flow()
+        steps, flow = load_steps(), load_data_flow()
     except (OSError, KeyError, ValueError, MethodDataMissing):
         st.info(MISSING_DATA_NOTE)
         return
-    variant = st.radio("Variante der Methode", list(VARIANT_LABELS), format_func=VARIANT_LABELS.get, horizontal=True,
-                       key="fahrplan_variant", label_visibility="collapsed")
-    sentence, source = VARIANT_SENTENCES[variant]
-    st.markdown(f'<p class="fhnw-fahrplan__variant">«{escape(sentence)}» ({escape(source)})</p>'
-                f'<p class="fhnw-fahrplan__note">{style.pythia_avatar()}<span>{escape(ROLES_NOTE)}</span></p>',
-                unsafe_allow_html=True)
+    variant = SIMPLIFIED  # Unternehmensebene: same roles in both variants, so no switch
     recommended = recommended_ids(antwort)
     own = [step for step in steps if step.ebene == PYTHIA_LEVEL]
     st.markdown(fahrplan_markup(own, recommended, variant) + later_markup(steps), unsafe_allow_html=True)
@@ -222,10 +196,6 @@ def render_fahrplan(antwort: dict) -> None:
                           format_func=lambda step_id: f"{step_id} · {by_id[step_id].titel}")
     step = by_id[chosen]
     st.markdown(step_markup(step, recommended, variant, antwort, flow), unsafe_allow_html=True)
-    st.markdown(roles_markup(step, roles, variant), unsafe_allow_html=True)
-    if variant == IN_DEPTH:
-        st.markdown(style.eyebrow("Wen braucht Ihr KMU in den Workshops?")
-                    + workshop_markup(workshop_roles(steps)), unsafe_allow_html=True)
 
 
 def fahrplan_markup(steps: list[Step], recommended: set[str], variant: str) -> str:
@@ -293,26 +263,6 @@ def data_flow_markup(step: Step, flow: DataFlow) -> str:
             f'<p class="fhnw-fahrplan__flow-label">liefert</p>{artefact_list(step.liefert)}</details>')
 
 
-def roles_markup(step: Step, roles: dict[str, Role], variant: str) -> str:
-    names = step.roles(variant)
-    title = f"{ROLE_TITLES[variant]} ({len(names)})"
-    if not names:
-        return (f'{style.eyebrow(title)}<p class="fhnw-small">Diesen Schritt gibt es nur in der vertieften Variante, '
-                "mit einem Workshop.</p>")
-    figures = "".join(_role_figure(name, roles.get(name)) for name in names)
-    return f'{style.eyebrow(title)}<div class="fhnw-roles">{figures}</div>'
-
-
-def workshop_markup(needed: dict[str, list[str]]) -> str:
-    def row(phase: str, names: list[str]) -> str:
-        figures = "".join(f'<span class="fhnw-workshop__role">{style.role_avatar(name)}{escape(name)}</span>'
-                          for name in names)
-        return (f'<div class="fhnw-workshop"><p class="fhnw-workshop__phase">{escape(phase)}</p>'
-                f'<div class="fhnw-workshop__roles">{figures}</div></div>')
-
-    return f'<div class="fhnw-workshops">{"".join(row(phase, names) for phase, names in needed.items())}</div>'
-
-
 def _status_markup(status: list[str]) -> str:
     return "".join(f'<span class="fhnw-fahrplan__status">{style.icon(STATUS_ICONS[label])}{escape(label)}</span>'
                    for label in status)
@@ -323,14 +273,6 @@ def _artefact_item(name: str, artefact: Artefact | None, current_step: str) -> s
     source_html = f" aus Schritt {escape(source)}" if source and source != current_step else ""
     description = f": {escape(artefact.beschreibung)}" if artefact and artefact.beschreibung else ""
     return f"<li><strong>{escape(name)}</strong>{source_html}{description}</li>"
-
-
-def _role_figure(name: str, role: Role | None) -> str:
-    duties = "".join(f"<li>{escape(duty)}</li>" for duty in role.verantwortlichkeiten) if role else ""
-    details = (f'<details class="fhnw-role__details"><summary>Verantwortlichkeiten</summary><ul class="fhnw-list">'
-               f"{duties}</ul></details>" if duties else "")
-    return (f'<div class="fhnw-role">{style.role_avatar(name)}<div><p class="fhnw-role__name">{escape(name)}</p>'
-            f'<p class="fhnw-role__text">{escape(role.kurz if role else "")}</p>{details}</div></div>')
 
 
 def _step(item: dict) -> Step:
