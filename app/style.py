@@ -37,8 +37,7 @@ def header() -> None:
         '<header class="fhnw-tools-header">'
         '<a class="fhnw-tools-header__brand" href="https://www.fhnw.ch" target="_blank" rel="noopener">'
         f'<img src="{LOGO_URL}" alt="FHNW – Fachhochschule Nordwestschweiz" width="173" height="40"></a>'
-        '<span class="fhnw-tools-header__title">Pythia</span>'
-        '<span class="fhnw-tools-header__subtitle">KI-Berater für KMU</span></header>',
+        '<span class="fhnw-tools-header__title">Pythia</span></header>',
         unsafe_allow_html=True,
     )
 

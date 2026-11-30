@@ -126,10 +126,11 @@ def render_app_header() -> None:
 
 
 def render_nav(page: str) -> None:
-    """Start, Quick-Check and Ergebnis from every page; the page shown is the disabled one."""
+    """The one navbar, in the header bar; the page shown is the disabled one."""
     has_result = bool(st.session_state.result or st.session_state.messages)
-    for column, (target, label) in zip(st.columns(len(NAV)), NAV):
-        column.button(label, key=f"nav_{target}", on_click=go_to, args=(target,), width="stretch",
+    with st.container(key="nav", horizontal=True):  # placed in the header bar by the theme
+        for target, label in NAV:
+            st.button(label, key=f"nav_{target}", on_click=go_to, args=(target,), width="content",
                       disabled=target == page or (target == CONVERSATION and not has_result))
 
 
