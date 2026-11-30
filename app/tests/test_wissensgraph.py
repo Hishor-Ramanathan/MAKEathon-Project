@@ -94,12 +94,17 @@ def test_limits_count_the_steps_without_agent(ontology):
     assert f"{sum(1 for step in steps if not step.pythia_rolle)} Schritte ohne Agent" in limits_list(steps)
 
 
-def test_start_page_explains_pythia_in_its_second_tab(monkeypatch):
+def test_start_page_explains_the_level_and_how_pythia_works(monkeypatch):
     monkeypatch.setenv("PYTHIA_USE_MOCK", "1")
     app = AppTest.from_file(APP, default_timeout=30).run()
     assert not app.exception
-    assert [tab.label for tab in app.tabs] == ["Beratung", "So funktioniert Pythia"]
-    assert app.tabs[1].header[0].value == "Die Methode als Wissensgraph"
+    assert [tab.label for tab in app.tabs] == ["Beratung", "Unternehmensebene", "So funktioniert Pythia"]
+    assert app.tabs[1].header[0].value == "Die Unternehmensebene"
+    level = " ".join(markdown.value for markdown in app.tabs[1].markdown)
+    for part in ("Situation und Erwartungen", "Portfolio", "Fähigkeiten", "Priorisierung"):
+        assert part in level
+    assert "18 Schritte" in level and "4 Schritte" in level  # Aufgaben- and Prozessebene, from the ontology
+    assert app.tabs[2].header[0].value == "Die Methode als Wissensgraph"
 
 
 def test_tab_explains_missing_data(monkeypatch, tmp_path):
@@ -109,7 +114,7 @@ def test_tab_explains_missing_data(monkeypatch, tmp_path):
     monkeypatch.setattr(fahrplan, "STEPS_PATH", old)
     app = AppTest.from_file(APP, default_timeout=30).run()
     assert not app.exception
-    assert [info.value for info in app.tabs[1].info] == [fahrplan.MISSING_DATA_NOTE]
+    assert [info.value for info in app.tabs[2].info] == [fahrplan.MISSING_DATA_NOTE]
 
 
 def test_section_nav_links_to_every_section_anchor():

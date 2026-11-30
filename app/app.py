@@ -13,6 +13,7 @@ from durchgaenge import render_sidebar
 from fragebogen import CORE, render_fragebogen_page, restore_fall
 from quickcheck import Question, load_questions, render_quickcheck_page
 from session import CONVERSATION, FRAGEBOGEN, LOGIN, QUICKCHECK, START, go_to, init_session
+from unternehmensebene import render_unternehmensebene
 from wissensgraph import render_wissensgraph
 
 APP_DIR = Path(__file__).resolve().parent
@@ -28,7 +29,7 @@ SWITCH_HELP = ("Ein: Pythia analysiert Ihre Angaben, das dauert rund 2 Minuten. 
 # The same three buttons on every page; «Ergebnis» opens once there is a consultation to show.
 NAV = ((START, "Startseite"), (QUICKCHECK, "Quick-Check"), (CONVERSATION, "Ergebnis"))
 DEMO_RESULT_LABEL = "Demo-Ergebnis ansehen"
-START_TABS = ("Beratung", "So funktioniert Pythia")
+START_TABS = ("Beratung", "Unternehmensebene", "So funktioniert Pythia")
 LEAD = ("Pythia arbeitet wie ein Beratungsteam, bevor der Workshop beginnt: Drei KI-Agenten in den Rollen der "
         "FHNW-Methode KI-4-KMU gehen mit Ihnen die Unternehmensebene durch, von Portfolio und Fähigkeiten bis zu den "
         "KI-Anwendungen, in die sich eine Investition lohnt, und den Fragen für den nächsten Workshop.")
@@ -129,10 +130,13 @@ def render_nav(page: str) -> None:
 
 
 def render_start_page(questions: list[Question]) -> None:
-    """Two tabs: the consultation for the KMU, and how Pythia works for anyone who asks (jury, IT)."""
-    consultation_tab, method_tab = st.tabs(list(START_TABS))
+    """Three tabs: the consultation for the KMU, the Unternehmensebene it prepares, and how Pythia works for
+    anyone who asks (jury, IT)."""
+    consultation_tab, level_tab, method_tab = st.tabs(list(START_TABS))
     with consultation_tab:
         _render_consultation()
+    with level_tab:
+        render_unternehmensebene()
     with method_tab:
         render_wissensgraph()
 
