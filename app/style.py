@@ -23,6 +23,7 @@ class Tile:
     icon: str
     note: str = ""
     is_key: bool = False
+    is_text: bool = False  # a name, not a number: wraps in a smaller size instead of running out of the tile
 
 
 def inject_css() -> None:
@@ -136,7 +137,8 @@ def kpi_tiles(tiles: list[Tile]) -> str:
     cells = []
     for tile in tiles:
         note = f'<div class="fhnw-tile__note">{escape(tile.note)}</div>' if tile.note else ""
-        cells.append(f'<div class="fhnw-tile{" fhnw-tile--key" if tile.is_key else ""}">'
+        modifiers = (" fhnw-tile--key" if tile.is_key else "") + (" fhnw-tile--text" if tile.is_text else "")
+        cells.append(f'<div class="fhnw-tile{modifiers}">'
                      f'<div class="fhnw-tile__label">{icon(tile.icon)}{escape(tile.label)}</div>'
                      f'<div class="fhnw-tile__value"><span>{escape(tile.value)}</span></div>{note}</div>')
     return f'<div class="fhnw-tiles">{"".join(cells)}</div>'

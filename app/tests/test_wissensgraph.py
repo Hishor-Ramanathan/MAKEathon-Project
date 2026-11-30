@@ -98,13 +98,17 @@ def test_start_page_explains_the_level_and_how_pythia_works(monkeypatch):
     monkeypatch.setenv("PYTHIA_USE_MOCK", "1")
     app = AppTest.from_file(APP, default_timeout=30).run()
     assert not app.exception
-    assert [tab.label for tab in app.tabs] == ["Beratung", "Unternehmensebene", "So funktioniert Pythia"]
-    assert app.tabs[1].header[0].value == "Die Unternehmensebene"
-    level = " ".join(markdown.value for markdown in app.tabs[1].markdown)
+    assert not app.tabs  # one navbar, no second row of tabs
+    assert [b.label for b in app.button if b.key and b.key.startswith("nav_")] == [
+        "Startseite", "Unternehmensebene", "So funktioniert Pythia", "Quick-Check", "Ergebnis"]
+    app.button(key="nav_unternehmensebene").click().run()
+    assert app.header[0].value == "Die Unternehmensebene"
+    level = " ".join(markdown.value for markdown in app.markdown)
     for part in ("Situation und Erwartungen", "Portfolio", "Fähigkeiten", "Priorisierung"):
         assert part in level
     assert "18 Schritte" in level and "4 Schritte" in level  # Aufgaben- and Prozessebene, from the ontology
-    assert app.tabs[2].header[0].value == "Die Methode als Wissensgraph"
+    app.button(key="nav_methode").click().run()
+    assert app.header[0].value == "Die Methode als Wissensgraph"
 
 
 def test_tab_explains_missing_data(monkeypatch, tmp_path):
@@ -114,7 +118,8 @@ def test_tab_explains_missing_data(monkeypatch, tmp_path):
     monkeypatch.setattr(fahrplan, "STEPS_PATH", old)
     app = AppTest.from_file(APP, default_timeout=30).run()
     assert not app.exception
-    assert [info.value for info in app.tabs[2].info] == [fahrplan.MISSING_DATA_NOTE]
+    app.button(key="nav_methode").click().run()
+    assert fahrplan.MISSING_DATA_NOTE in [info.value for info in app.info]
 
 
 def test_section_nav_links_to_every_section_anchor():

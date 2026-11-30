@@ -1,12 +1,14 @@
 """Methoden-Fragebogen (vertiefte Variante): data, question order, the map page and the questions in demo mode
 (AppTest, no AWS). AppTest cannot click inside the map component, so tests open a station through the session."""
 import json
+from types import SimpleNamespace
 
 import pytest
 from streamlit.testing.v1 import AppTest
 
 import answer_store
 import fragebogen
+import voice
 from fragebogen import (
     QUESTION,
     SUMMARY,
@@ -305,3 +307,26 @@ def test_a_failing_store_keeps_the_survey_going(survey, monkeypatch):
     assert not survey.exception
     assert survey.text_area[0].label == "Wie digital arbeiten Sie heute im Alltag?"
     assert survey.caption[0].value == fragebogen.UNSAVED_NOTE
+
+
+def test_every_core_question_has_a_microphone_with_an_own_whisper(monkeypatch):
+    monkeypatch.setattr(voice, "STT_URL", "http://127.0.0.1:2022")
+    monkeypatch.setenv("PYTHIA_USE_MOCK", "1")
+    core = click(AppTest.from_file(APP, default_timeout=TIMEOUT_S).run(), "Vertiefte Variante starten")
+    assert not core.exception
+    assert len(core.get("audio_input")) == len(core.text_area) == 10
+
+
+class _State(dict):
+    __getattr__ = dict.__getitem__
+
+
+def test_dictation_is_added_to_what_is_typed(monkeypatch, questions):
+    question = questions[0]
+    state = _State({fragebogen._widget_key(question): "Bergbahn", "fragebogen_answers": {},
+                    f"diktat_{question.key}": SimpleNamespace(getvalue=lambda: b"wav")})
+    monkeypatch.setattr(fragebogen.st, "session_state", state)
+    monkeypatch.setattr(fragebogen, "transcribe", lambda wav: "mit Hotel")
+    monkeypatch.setattr(fragebogen, "_persist", lambda: None)
+    fragebogen._dictate_into(question)
+    assert state[fragebogen._widget_key(question)] == state["fragebogen_answers"][question.key] == "Bergbahn mit Hotel"

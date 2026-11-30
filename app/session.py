@@ -4,6 +4,7 @@ import streamlit as st
 from backend import mock_by_default, new_session_id
 
 START, QUICKCHECK, CONVERSATION, FRAGEBOGEN, LOGIN = "start", "quickcheck", "conversation", "fragebogen", "login"
+LEVEL, METHOD = "unternehmensebene", "methode"  # explainer pages in the navbar
 QUICKCHECK_RUN, IN_DEPTH_RUN = "Quick-Check", "Vertiefte Variante"  # the two kinds of Durchgang
 KEPT_ON_SIGN_OUT = ("live_runtime", "fragebogen_fall_checked")  # device settings, not company data
 

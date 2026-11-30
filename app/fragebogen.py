@@ -13,6 +13,7 @@ from answer_store import load_progress, new_fall_id, save_progress
 from auth import cognito_auth, render_login_page
 from metro_map import map_nodes, render_metro_map
 from session import CONVERSATION, FRAGEBOGEN, IN_DEPTH_RUN, go_to, start_run
+from voice import VoiceError, dictation_enabled, transcribe
 
 CONTENT_DIR = Path(__file__).resolve().parent.parent / "content"
 INPUTS_PATH = CONTENT_DIR / "methodenkatalog_inputs.json"
@@ -28,6 +29,7 @@ DEMO_LABEL = "Demo: GA Weissenstein ausfüllen"
 RESET_LABEL = "Von vorne beginnen"
 ANSWER_HELP = "Stichworte genügen. Wissen Sie es nicht, lassen Sie das Feld leer und klicken Sie auf «Weiter»."
 REQUIRED_HELP = "Pflichtfrage: Diese Angabe hat jedes Unternehmen. Stichworte genügen."
+DICTATION_LABEL = "Antwort diktieren"
 REQUIRED_ERROR = "Diese Frage ist Pflicht. Bitte füllen Sie sie aus, Stichworte genügen."
 FALL_PARAM = "fall"  # ?fall=<id> reopens a saved Fall
 SAVED_NOTE = "Ihre Angaben werden laufend gespeichert. Mit dem Link in der Adresszeile machen Sie später weiter."
@@ -283,6 +285,7 @@ def _render_overview(steps: list[MethodStep], questions: list[InputQuestion], co
                      on_change=_save_typed, args=(question,),
                      help=REQUIRED_HELP if question.pflicht else ANSWER_HELP,
                      placeholder="Ihre Angaben" if question.pflicht else "Ihre Angaben (optional)")
+        _render_dictation(question)
     answered = sum(1 for question in core_questions if answers.get(question.key))
     missing = missing_required(questions, answers)
     note = f" · noch {len(missing)} Pflichtfragen offen" if missing else ""
@@ -290,6 +293,33 @@ def _render_overview(steps: list[MethodStep], questions: list[InputQuestion], co
                 unsafe_allow_html=True)
     st.button("An Pythia übergeben", type="primary", disabled=bool(missing), on_click=_hand_over,
               args=(questions,), width="stretch", key="core_send")
+
+
+def _render_dictation(question: InputQuestion) -> None:
+    """Microphone under an answer: the transcript is added to what is typed there, so it can be checked and
+    corrected before it is handed over (as in the chat, issue #50)."""
+    if not dictation_enabled(st.session_state.live_runtime):
+        return
+    st.audio_input(DICTATION_LABEL, key=f"diktat_{question.key}", on_change=_dictate_into, args=(question,),
+                   label_visibility="collapsed")
+    if error := st.session_state.pop(f"diktat_fehler_{question.key}", None):
+        st.warning(error)
+
+
+def _dictate_into(question: InputQuestion) -> None:
+    recording = st.session_state.get(f"diktat_{question.key}")
+    if recording is None:  # recording deleted
+        return
+    try:
+        dictated = transcribe(recording.getvalue())
+    except VoiceError as error:
+        st.session_state[f"diktat_fehler_{question.key}"] = str(error)
+        return
+    key = _widget_key(question)
+    text = f"{(st.session_state.get(key) or '').strip()} {dictated}".strip()
+    st.session_state[key] = text
+    _save(question, text)
+    _persist()
 
 
 def _save_typed(question: InputQuestion) -> None:
@@ -309,9 +339,11 @@ def _render_question(questions: list[InputQuestion], index: int) -> None:
     if step.vorbedingung:
         st.caption(f"Vorbedingung laut Methodenkatalog: {step.vorbedingung}")
     label = f"{question.label} (Pflicht)" if question.pflicht else question.label
-    st.text_area(label, value=answers.get(question.key, ""), key=_widget_key(question),
+    st.session_state.setdefault(_widget_key(question), answers.get(question.key, ""))
+    st.text_area(label, key=_widget_key(question),
                  help=f"{REQUIRED_HELP if question.pflicht else ANSWER_HELP} Im Methodenkatalog: «{question.text}».",
                  placeholder="Ihre Angaben" if question.pflicht else "Ihre Angaben (optional)")
+    _render_dictation(question)
     if st.session_state.fragebogen_missing == question.key:
         st.error(REQUIRED_ERROR)
 

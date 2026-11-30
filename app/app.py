@@ -12,7 +12,7 @@ from conversation import render_conversation_page, show_demo_result
 from durchgaenge import render_sidebar
 from fragebogen import CORE, render_fragebogen_page, restore_fall
 from quickcheck import Question, load_questions, render_quickcheck_page
-from session import CONVERSATION, FRAGEBOGEN, LOGIN, QUICKCHECK, START, go_to, init_session
+from session import CONVERSATION, FRAGEBOGEN, LEVEL, LOGIN, METHOD, QUICKCHECK, START, go_to, init_session
 from unternehmensebene import render_unternehmensebene
 from wissensgraph import render_wissensgraph
 
@@ -26,10 +26,10 @@ DEMO_NOTICE = ("**Beispielmodus:** Sie sehen die fertige Beratung der Beispielfi
                f"Für eine Analyse Ihres eigenen Unternehmens oben «{LIVE_SWITCH}» einschalten.")
 SWITCH_HELP = ("Ein: Pythia analysiert Ihre Angaben, das dauert rund 2 Minuten. "
                "Aus: Beispielmodus mit der fertigen Beratung von GA Weissenstein.")
-# The same three buttons on every page; «Ergebnis» opens once there is a consultation to show.
-NAV = ((START, "Startseite"), (QUICKCHECK, "Quick-Check"), (CONVERSATION, "Ergebnis"))
+# The one navbar, the same on every page; «Ergebnis» opens once there is a consultation to show.
+NAV = ((START, "Startseite"), (LEVEL, "Unternehmensebene"), (METHOD, "So funktioniert Pythia"),
+       (QUICKCHECK, "Quick-Check"), (CONVERSATION, "Ergebnis"))
 DEMO_RESULT_LABEL = "Demo-Ergebnis ansehen"
-START_TABS = ("Beratung", "Unternehmensebene", "So funktioniert Pythia")
 LEAD = ("Pythia arbeitet wie ein Beratungsteam, bevor der Workshop beginnt: Drei KI-Agenten in den Rollen der "
         "FHNW-Methode KI-4-KMU gehen mit Ihnen die Unternehmensebene durch, von Portfolio und Fähigkeiten bis zu den "
         "KI-Anwendungen, in die sich eine Investition lohnt, und den Fragen für den nächsten Workshop.")
@@ -107,6 +107,10 @@ def main() -> None:
         render_conversation_page(questions)
     elif page == FRAGEBOGEN:
         render_fragebogen_page()
+    elif page == LEVEL:
+        render_unternehmensebene()
+    elif page == METHOD:
+        render_wissensgraph()
     else:
         render_start_page(questions)
     style.footer()
@@ -130,15 +134,8 @@ def render_nav(page: str) -> None:
 
 
 def render_start_page(questions: list[Question]) -> None:
-    """Three tabs: the consultation for the KMU, the Unternehmensebene it prepares, and how Pythia works for
-    anyone who asks (jury, IT)."""
-    consultation_tab, level_tab, method_tab = st.tabs(list(START_TABS))
-    with consultation_tab:
-        _render_consultation()
-    with level_tab:
-        render_unternehmensebene()
-    with method_tab:
-        render_wissensgraph()
+    """The consultation for the KMU; the Unternehmensebene and how Pythia works are pages of the navbar."""
+    _render_consultation()
 
 
 def _render_consultation() -> None:

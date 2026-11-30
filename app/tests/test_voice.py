@@ -32,9 +32,12 @@ def test_unusable_recordings_are_refused_with_a_readable_message(wav, message):
         voice.pcm_from_wav(wav)
 
 
-def test_dictation_only_with_the_live_runtime(monkeypatch):
+def test_dictation_with_the_live_runtime_or_an_own_whisper(monkeypatch):
     monkeypatch.delenv("PYTHIA_DICTATION", raising=False)
+    monkeypatch.setattr(voice, "STT_URL", "")
     assert voice.dictation_enabled(True) and not voice.dictation_enabled(False)
+    monkeypatch.setattr(voice, "STT_URL", "http://127.0.0.1:2022")
+    assert voice.dictation_enabled(False)  # own server, no AWS call: also in demo mode
     monkeypatch.setenv("PYTHIA_DICTATION", "0")
     assert not voice.dictation_enabled(True)
 

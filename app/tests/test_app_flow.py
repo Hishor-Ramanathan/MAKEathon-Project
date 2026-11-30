@@ -34,7 +34,8 @@ def click(app: AppTest, label: str) -> AppTest:
 def test_start_page_offers_check_and_demo(app):
     assert not app.exception
     assert app.title[0].value == "Ihr KI-Berater für KMU"
-    assert [button.label for button in app.button] == ["Startseite", "Quick-Check", "Ergebnis", "Quick-Check starten",
+    assert [button.label for button in app.button] == ["Startseite", "Unternehmensebene", "So funktioniert Pythia",
+                                                       "Quick-Check", "Ergebnis", "Quick-Check starten",
                                                        "Vertiefte Variante starten", "Demo-Ergebnis ansehen"]
     assert next(button for button in app.button if button.label == "Ergebnis").disabled  # nothing to show yet
     start_button = next(button for button in app.button if button.label == "Quick-Check starten")

@@ -205,6 +205,7 @@
     font-variant-numeric: tabular-nums; color: var(--fhnw-text); white-space: nowrap;
 }
 .stApp .fhnw-tile--key .fhnw-tile__value span { background: var(--fhnw-accent); padding: 0 0.25rem; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.stApp .fhnw-tile--text .fhnw-tile__value { font-size: 1.125rem; line-height: 1.35; white-space: normal; overflow-wrap: anywhere; }
 .stApp .fhnw-tile__note { font-size: 0.8125rem; color: var(--fhnw-text-secondary); margin-top: 0.25rem; }
 .stApp .fhnw-computed { display: flex; gap: 0.5rem; align-items: baseline; font-size: 0.8125rem; color: var(--fhnw-text-secondary); margin: 0 0 1.5rem; }
 

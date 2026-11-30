@@ -99,7 +99,8 @@ def key_figures(antwort: dict) -> str:
     if not business_case:  # Unternehmensebene: rank 1 instead of money, the amounts come from the Prozessebene
         roadmap = antwort.get("roadmap", [])
         if roadmap:
-            tiles.append(style.Tile("Rang 1", roadmap[0]["name"], "target", is_key=True, note=roadmap[0]["quadrant"]))
+            tiles.append(style.Tile("Rang 1", roadmap[0]["name"], "target", is_key=True, is_text=True,
+                                    note=roadmap[0]["quadrant"]))
         computed = (f'<p class="fhnw-computed">{style.icon("check")}Berechnet, nicht geschätzt: Reifegrad, Quadrant '
                     "und Rang rechnet Pythia mit festen Formeln, nicht das Sprachmodell.</p>")
         return style.kpi_tiles(tiles) + computed

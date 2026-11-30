@@ -31,8 +31,9 @@ class VoiceError(Exception):
 
 
 def dictation_enabled(live_runtime: bool) -> bool:
-    """On with the live runtime unless PYTHIA_DICTATION=0; never in demo mode, which makes no AWS calls."""
-    return live_runtime and os.environ.get("PYTHIA_DICTATION", "1") != "0"
+    """On unless PYTHIA_DICTATION=0: with the live runtime, or with an own Whisper server (PYTHIA_STT_URL), which
+    is no AWS call and so fine in demo mode too."""
+    return os.environ.get("PYTHIA_DICTATION", "1") != "0" and (live_runtime or bool(STT_URL))
 
 
 def pcm_from_wav(wav: bytes) -> tuple[bytes, int]:
