@@ -40,3 +40,16 @@ def test_empty_answer_is_an_error(monkeypatch):
     monkeypatch.setattr(llm_proxy.urllib.request, "urlopen", lambda anfrage, timeout: _antwort(""))
     with pytest.raises(llm_proxy.LLMError, match="leere Antwort"):
         llm_proxy.LiteLLM(base_url="http://p", api_key="k")("s", "t", Auswirkung, [], True, None)
+
+
+def test_union_schema_goes_out_without_discriminator(monkeypatch):
+    from team.ablauf import BlattGruppe
+    gesendet = []
+
+    def urlopen(anfrage, timeout):
+        gesendet.append(anfrage.data.decode())
+        return _antwort('{"blaetter": []}')
+    monkeypatch.setattr(llm_proxy.urllib.request, "urlopen", urlopen)
+    llm_proxy.LiteLLM(base_url="http://p", api_key="k")("s", "t", BlattGruppe, [], True, None)
+    assert "discriminator" in json.dumps(BlattGruppe.model_json_schema())  # the case this guards
+    assert "discriminator" not in gesendet[0] and '"oneOf"' not in gesendet[0]

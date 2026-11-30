@@ -62,7 +62,8 @@ class LiteLLM:
     def _chat(self, messages: list[dict], schema: type[BaseModel], max_tokens: int) -> tuple[str, int]:
         body = {"model": self.modell, "max_tokens": max_tokens, "messages": messages,
                 "response_format": {"type": "json_schema",
-                                    "json_schema": {"name": schema.__name__, "schema": schema.model_json_schema()}}}
+                                    "json_schema": {"name": schema.__name__,
+                                                    "schema": _ohne_discriminator(schema.model_json_schema())}}}
         anfrage = urllib.request.Request(
             f"{self.base_url}/v1/chat/completions", data=json.dumps(body).encode(),
             headers={"Authorization": f"Bearer {self._api_key}", "Content-Type": "application/json"})
@@ -79,6 +80,16 @@ class LiteLLM:
         if not text:
             raise LLMError("leere Antwort (max_tokens vom Denken aufgebraucht?)")
         return text, int(daten.get("usage", {}).get("total_tokens", 0))
+
+
+def _ohne_discriminator(knoten):
+    """Claude on Azure rejects 'discriminator' (and oneOf) in the output schema; pydantic still validates the
+    answer against the full model, so the union is only described more loosely to the model."""
+    if isinstance(knoten, list):
+        return [_ohne_discriminator(x) for x in knoten]
+    if not isinstance(knoten, dict):
+        return knoten
+    return {("anyOf" if k == "oneOf" else k): _ohne_discriminator(v) for k, v in knoten.items() if k != "discriminator"}
 
 
 def _json_teil(text: str) -> str:
