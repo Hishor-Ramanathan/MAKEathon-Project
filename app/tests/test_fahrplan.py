@@ -32,6 +32,9 @@ STEPS_FIXTURE = FIXTURES / "pythia_roles.json"
 ROLES_FIXTURE = FIXTURES / "rollen.json"
 ONTOLOGY_STEPS = fahrplan.STEPS_PATH  # the real file with the data flow of #57
 INPUTS_OF_1_1_5 = {"Ausgangslage": "1.1.1", "Portfolio": "1.1.2", "CapabilityMap": "1.1.4"}  # plus the Steckbrief
+UNTERNEHMENSEBENE = {"1.1.1": "Situation und Erwartung", "1.1.2": "Portfolio-Matrix",
+                     "1.1.3": "Business Motivation Model for AI (BMM4AI)", "1.1.4": "Capability Map",
+                     "1.1.5": "Priorisierung strategischer KI-Ziele", "1.1.6": "Bewertung strategischer KI-Ziele"}
 APP = "../app.py"
 TIMEOUT_S = 30
 
@@ -111,6 +114,13 @@ def result_app(monkeypatch) -> AppTest:
     return load_gaw_demo(app)
 
 
+@pytest.fixture
+def ontology_app(monkeypatch) -> AppTest:
+    """The demo result with the real ontology (all 32 steps), not the small role fixture."""
+    monkeypatch.setenv("PYTHIA_USE_MOCK", "1")
+    return load_gaw_demo(AppTest.from_file(APP, default_timeout=TIMEOUT_S).run())
+
+
 def page_text(app: AppTest) -> str:
     return "\n".join(markdown.value for markdown in app.markdown)
 
@@ -125,24 +135,27 @@ def test_tab_is_there_and_starts_simplified(result_app):
     assert "Wen braucht Ihr KMU in den Workshops?" not in text
 
 
-def test_switch_changes_the_roles_of_1_3_1_1(result_app):
-    result_app.selectbox(key="fahrplan_step").set_value("1.3.1.1").run()
-    text = page_text(result_app)
-    assert "Rollen in der vereinfachten Variante (3)" in text
-    assert "zuständig im Pythia-Team: <strong>IT-Leiter:in</strong>" in text
+def test_switch_shows_the_roles_of_1_1_6_and_the_workshop_roles(ontology_app):
+    assert list(ontology_app.selectbox(key="fahrplan_step").options) == [
+        f"{sid} · {title}" for sid, title in UNTERNEHMENSEBENE.items()]
+    ontology_app.selectbox(key="fahrplan_step").set_value("1.1.6").run()
+    text = page_text(ontology_app)
+    assert "Rollen in der vereinfachten Variante (4)" in text
+    assert "zuständig im Pythia-Team: <strong>Manager:in</strong>" in text
 
-    result_app.radio(key="fahrplan_variant").set_value(IN_DEPTH).run()
-    text = page_text(result_app)
+    ontology_app.radio(key="fahrplan_variant").set_value(IN_DEPTH).run()
+    text = page_text(ontology_app)
     assert "Rollen in der vertieften Variante (4)" in text
-    assert all(f'<p class="fhnw-role__name">{name}</p>' in text
-               for name in ("Moderator:in", "KI-Expert:in", "Fachexpert:in", "IT-Leiter:in"))
     assert "Wen braucht Ihr KMU in den Workshops?" in text
 
 
-def test_1_3_1_4_is_marked_in_depth_only_in_the_simplified_variant(result_app):
-    text = page_text(result_app)
-    card = text.split('<span class="fhnw-fahrplan__id">1.3.1.4</span>')[1].split("</li>")[0]
-    assert "nur vertieft" in card and "Empfehlung" in card
+def test_only_the_unternehmensebene_is_listed_the_rest_as_one_line_per_level(ontology_app):
+    text = page_text(ontology_app)
+    assert '<span class="fhnw-fahrplan__id">1.1.6</span>' in text
+    assert '<span class="fhnw-fahrplan__id">1.3.1.4</span>' not in text
+    assert "Danach im Workshop mit Ihrem Team" in text
+    for level, n in (("Design · Prozessebene", 4), ("Design · Aufgabenebene", 18), ("Build", 3), ("Run", 1)):
+        assert f'{level}</span><span class="fhnw-fahrplan__id">{n} Schritte</span>' in text
 
 
 def test_tab_explains_missing_role_data(monkeypatch, tmp_path):

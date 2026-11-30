@@ -3,6 +3,7 @@ roles the catalogue asks for per step (data from #42: ontology/pythia.json and o
 the agent task of the Pythia-Team with the artefacts it gets and delivers (data flow from #57)."""
 import json
 import re
+from collections import Counter
 from dataclasses import dataclass
 from html import escape
 from pathlib import Path
@@ -36,6 +37,8 @@ MISSING_DATA_NOTE = ("Der Fahrplan braucht die Rollen pro Methodenschritt aus M5
 COVERED, RECOMMENDED, IN_DEPTH_ONLY, NOT_COVERED = (
     "von Pythia bearbeitet", "Empfehlung", "nur vertieft", "nicht bearbeitet")
 STATUS_ICONS = {COVERED: "check", RECOMMENDED: "target", IN_DEPTH_ONLY: "block", NOT_COVERED: "chevron-right"}
+PYTHIA_LEVEL = "Unternehmensebene"  # the only level Pythia works through before the workshop
+LATER_NOTE = "Danach im Workshop mit Ihrem Team"
 STEP_ID_IN_SOURCE = re.compile(r"\((\d+(?:\.\d+)+)\)")  # "12 (1.1.6)" -> 1.1.6
 
 
@@ -210,10 +213,11 @@ def render_fahrplan(antwort: dict) -> None:
                 f'<p class="fhnw-fahrplan__note">{style.pythia_avatar()}<span>{escape(ROLES_NOTE)}</span></p>',
                 unsafe_allow_html=True)
     recommended = recommended_ids(antwort)
-    st.markdown(fahrplan_markup(steps, recommended, variant), unsafe_allow_html=True)
+    own = [step for step in steps if step.ebene == PYTHIA_LEVEL]
+    st.markdown(fahrplan_markup(own, recommended, variant) + later_markup(steps), unsafe_allow_html=True)
 
-    by_id = {step.schritt_id: step for step in steps}
-    default = next((i for i, step in enumerate(steps) if step.schritt_id in recommended), 0)
+    by_id = {step.schritt_id: step for step in own}
+    default = next((i for i, step in enumerate(own) if step.schritt_id in recommended), 0)
     chosen = st.selectbox("Schritt auswählen", list(by_id), index=default, key="fahrplan_step",
                           format_func=lambda step_id: f"{step_id} · {by_id[step_id].titel}")
     step = by_id[chosen]
@@ -236,6 +240,16 @@ def fahrplan_markup(steps: list[Step], recommended: set[str], variant: str) -> s
                        f'</p><ol class="fhnw-fahrplan__steps">{"".join(cards)}</ol></section>'
                        for name, cards in groups.items())
     return f'<div class="fhnw-fahrplan">{sections}</div>'
+
+
+def later_markup(steps: list[Step]) -> str:
+    """The levels after the Unternehmensebene, one line per group instead of every step."""
+    counts = Counter(" · ".join(part for part in (step.phase, step.ebene) if part)
+                     for step in steps if step.ebene != PYTHIA_LEVEL)
+    rows = "".join(f'<li class="fhnw-fahrplan__step is-muted"><span class="fhnw-fahrplan__title">{escape(name)}</span>'
+                   f'<span class="fhnw-fahrplan__id">{n} Schritte</span></li>' for name, n in counts.items())
+    return (f'<div class="fhnw-fahrplan"><section class="fhnw-fahrplan__group"><p class="fhnw-fahrplan__group-title">'
+            f'{LATER_NOTE}</p><ol class="fhnw-fahrplan__steps">{rows}</ol></section></div>')
 
 
 def step_markup(step: Step, recommended: set[str], variant: str, antwort: dict, flow: DataFlow) -> str:
