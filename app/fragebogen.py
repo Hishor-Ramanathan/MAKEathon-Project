@@ -1,4 +1,4 @@
-"""Methoden-Fragebogen (vertiefte Variante): the Fahrplan as a metro map with the 13 Kernfragen below it
+"""Methoden-Fragebogen (vertiefte Variante): the Unternehmensebene as a metro map, the Kernfragen below it
 (content/fragebogen_kern.json); a click on a station opens the inputs of that Methodenschritt, one question per
 page (data in content/methodenkatalog_inputs.json, decisions in .claude/mrs/63-methoden-fragebogen/spec.md)."""
 import json
@@ -21,7 +21,8 @@ REQUIRED_PATH = CONTENT_DIR / "fragebogen_pflicht.json"
 SENTENCES_PATH = CONTENT_DIR / "fragebogen_fragen.json"
 CORE_PATH = CONTENT_DIR / "fragebogen_kern.json"
 CORE, QUESTION, SUMMARY = "kern", "frage", "uebersicht"  # CORE: Fahrplan map with the Kernfragen below
-CORE_INTRO = ("Diese 13 Fragen reichen Pythia für eine gute Beratung. Stichworte genügen; Pflicht sind nur die "
+PYTHIA_LEVEL = "Unternehmensebene"  # Pythia prepares only this level; the later ones are workshops
+CORE_INTRO = ("Diese Fragen reichen Pythia für eine gute Beratung. Stichworte genügen; Pflicht sind nur die "
               "Angaben, die jedes Unternehmen hat.")
 DEMO_LABEL = "Demo: GA Weissenstein ausfüllen"
 RESET_LABEL = "Von vorne beginnen"
@@ -31,8 +32,9 @@ REQUIRED_ERROR = "Diese Frage ist Pflicht. Bitte füllen Sie sie aus, Stichworte
 FALL_PARAM = "fall"  # ?fall=<id> reopens a saved Fall
 SAVED_NOTE = "Ihre Angaben werden laufend gespeichert. Mit dem Link in der Adresszeile machen Sie später weiter."
 UNSAVED_NOTE = "Speichern ist gerade nicht möglich. Ihre Angaben bleiben erhalten, solange dieses Fenster offen ist."
-INTRO = ("Der Fahrplan der KI-4-KMU-Methode: Jede Station ist ein Methodenschritt. Klicken Sie auf eine Station, "
-         "um alle ihre Fragen zu beantworten, oder füllen Sie unten nur die 13 Kernfragen aus.")
+INTRO = ("Die Unternehmensebene der KI-4-KMU-Methode: Jede Station ist ein Methodenschritt. Klicken Sie auf eine "
+         "Station, um alle ihre Fragen zu beantworten, oder füllen Sie unten nur die Kernfragen aus. Prozess- und "
+         "Aufgabenebene folgen im Workshop.")
 LEGEND = "Leere Station: noch offen · gefüllte Station: beantwortet · gelbe Station: zuletzt bearbeitet"
 
 
@@ -81,6 +83,13 @@ def load_method_steps(path: Path = INPUTS_PATH) -> list[MethodStep]:
     return [_method_step(path, position, item) for position, item in enumerate(raw, 1)]
 
 
+def method_questions() -> tuple[list[MethodStep], list[InputQuestion], frozenset[str]]:
+    """Steps, questions and Kernfragen of the Unternehmensebene; the content files are checked against all steps."""
+    steps = load_method_steps()
+    own = [step for step in steps if step.ebene == PYTHIA_LEVEL]
+    return own, questions_for(own, required_keys(steps), question_sentences(steps)), core_keys(steps)
+
+
 def questions_for(steps: list[MethodStep], required: frozenset[str] = frozenset(),
                   sentences: dict[str, str] | None = None) -> list[InputQuestion]:
     """One question per distinct input, at the first step that lists it; keys in `required` are Pflicht,
@@ -112,7 +121,7 @@ def required_keys(steps: list[MethodStep], path: Path = REQUIRED_PATH) -> frozen
 
 
 def core_keys(steps: list[MethodStep], path: Path = CORE_PATH) -> frozenset[str]:
-    """Keys of the 13 Kernfragen shown first; raises ValueError for a name the catalogue does not list."""
+    """Keys of the Kernfragen shown first; raises ValueError for a name the catalogue does not list."""
     return _catalogue_keys(steps, path, "kern")
 
 
@@ -137,13 +146,11 @@ def groups_in_order(questions: list[InputQuestion]) -> list[str]:
 
 
 def demo_answers(questions: list[InputQuestion], path: Path = DEMO_PATH) -> dict[str, str]:
-    """The GA Weissenstein answers of the demo file, keyed like the questions; unknown inputs raise ValueError."""
+    """The GA Weissenstein answers of the demo file that the shown questions ask for, keyed like them; the file
+    also answers the later levels, which the Unternehmensebene leaves to the workshop."""
     raw = json.loads(path.read_text(encoding="utf-8"))["antworten"]
-    answers = {input_key(text): answer for text, answer in raw.items()}
-    unknown = set(answers) - {question.key for question in questions}
-    if unknown:
-        raise ValueError(f"{path}: no question for {sorted(unknown)}")
-    return answers
+    keys = {question.key for question in questions}
+    return {input_key(text): answer for text, answer in raw.items() if input_key(text) in keys}
 
 
 def steckbrief(questions: list[InputQuestion], answers: dict[str, str]) -> str:
@@ -195,9 +202,7 @@ def render_fragebogen_page() -> None:
         render_login_page(auth)
         return
     try:
-        steps = load_method_steps()
-        questions = questions_for(steps, required_keys(steps), question_sentences(steps))
-        core = core_keys(steps)
+        steps, questions, core = method_questions()
     except (OSError, ValueError, KeyError) as error:
         st.error(f"Die Fragen des Methodenkatalogs konnten nicht geladen werden: {error}")
         return
@@ -237,8 +242,7 @@ def save_shown_answer() -> None:
     state = st.session_state
     if state.page != FRAGEBOGEN or state.fragebogen_view != QUESTION or state.account is None:
         return
-    steps = load_method_steps()
-    questions = questions_for(steps, required_keys(steps), question_sentences(steps))
+    _, questions, _ = method_questions()
     shown = questions[min(state.fragebogen_index, len(questions) - 1)]
     _save(shown, state.get(_widget_key(shown), ""))
     _persist()
@@ -252,7 +256,7 @@ def progress_label(index: int, questions: list[InputQuestion], answers: dict[str
 
 def _render_overview(steps: list[MethodStep], questions: list[InputQuestion], core: frozenset[str],
                      index: int) -> None:
-    """One page: the Fahrplan map to click through every Methodenschritt, below it the 13 Kernfragen that are
+    """One page: the Fahrplan map to click through every Methodenschritt, below it the Kernfragen that are
     enough for Pythia. Every Kernfrage answer is saved as soon as the field loses focus."""
     answers = st.session_state.fragebogen_answers
     st.markdown(style.eyebrow("Fahrplan") + f'<p class="fhnw-lead">{escape(INTRO)}</p>', unsafe_allow_html=True)
@@ -269,9 +273,9 @@ def _render_overview(steps: list[MethodStep], questions: list[InputQuestion], co
         _show(QUESTION)
         st.rerun()
 
-    st.subheader("Die 13 Kernfragen", anchor=False)
-    st.markdown(f'<p class="fhnw-lead">{escape(CORE_INTRO)}</p>', unsafe_allow_html=True)
     core_questions = [question for question in questions if question.key in core]
+    st.subheader(f"Die {len(core_questions)} Kernfragen", anchor=False)
+    st.markdown(f'<p class="fhnw-lead">{escape(CORE_INTRO)}</p>', unsafe_allow_html=True)
     for question in core_questions:
         key = _widget_key(question)
         st.session_state.setdefault(key, answers.get(question.key, ""))

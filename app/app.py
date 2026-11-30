@@ -36,7 +36,8 @@ BENEFITS = ("Methode KI-4-KMU der FHNW", "3 KI-Agenten im Team", "Zahlen gerechn
 # One line under each start button, so the two ways in can be told apart before the click.
 ENTRY_HINTS = (
     "Schneller Einstieg: 6 Fragen zum Anklicken, ohne Login. Pythia wertet direkt danach aus.",
-    "Ausführlicher: 13 Fragen in eigenen Worten, auf Wunsch alle Schritte der FHNW-Methode. Mit Firmenkonto, "
+    "Ausführlicher: 10 Kernfragen in eigenen Worten, auf Wunsch alle Schritte der Unternehmensebene. "
+    "Mit Firmenkonto, "
     "damit Ihre Angaben und früheren Durchgänge gespeichert bleiben.",
     "Sofort: die fertige Beratung der Beispielfirma GA Weissenstein, ohne Wartezeit und ohne KI-Aufruf.",
 )
@@ -178,7 +179,7 @@ def _team_grid() -> str:
 
 
 def _start_in_depth() -> None:
-    """The Methoden-Fragebogen opens on its 13 Kernfragen."""
+    """The Methoden-Fragebogen opens on its Kernfragen."""
     st.session_state.fragebogen_view = CORE
     go_to(FRAGEBOGEN)
 

@@ -150,11 +150,11 @@ def open_question(app: AppTest, index: int) -> AppTest:
     return app.run()
 
 
-def test_in_depth_variant_opens_on_13_core_questions_with_the_required_ones(core):
+def test_in_depth_variant_opens_on_the_core_questions_of_the_unternehmensebene(core):
     assert not core.exception
     assert core.title[0].value == "Vertiefte Variante"
-    assert len(core.text_area) == 13
-    assert sum(area.label.endswith("(Pflicht)") for area in core.text_area) == 6
+    assert len(core.text_area) == 10  # the 3 Kernfragen of the Aufgabenebene wait for the workshop
+    assert sum(area.label.endswith("(Pflicht)") for area in core.text_area) == 5
     assert next(button for button in core.button if button.label == "An Pythia übergeben").disabled
 
 
@@ -174,7 +174,7 @@ def test_the_map_and_the_core_questions_share_one_page(survey):
     survey = open_question(survey, 1)
     assert len(survey.text_area) == 1
     survey = click(survey, "Zur Karte")
-    assert len(survey.text_area) == 13
+    assert len(survey.text_area) == 10
 
 
 def test_an_optional_question_may_stay_empty(survey):
@@ -236,7 +236,7 @@ def test_summary_waits_for_the_required_answers_then_hands_over(survey):
     assert survey.session_state.fragebogen_view == SUMMARY
     assert any(item.value.startswith("1 von") for item in survey.markdown)
     assert next(button for button in survey.button if button.label == "An Pythia übergeben").disabled
-    assert survey.warning[0].value.startswith("Bevor Pythia übernimmt, fehlen noch 5 Pflichtfragen")
+    assert survey.warning[0].value.startswith("Bevor Pythia übernimmt, fehlen noch 4 Pflichtfragen")
 
     survey = click(survey, "Zur Karte")
     survey = click(survey, fragebogen.DEMO_LABEL)
