@@ -29,6 +29,7 @@ from pathlib import Path
 from pydantic import BaseModel
 from strands import Agent
 
+import llm_proxy
 from methodenblatt import Methodenblatt, accept_group, load_vorlagen, sheet_task
 from models import knowledge_tools, model
 from schema import (
@@ -76,6 +77,11 @@ class BlattGruppe(BaseModel):
 
 # One LLM call: (system prompt, task, output model, tools, fast, max_tokens) -> (structured output or None, tokens)
 LLM = Callable[[str, str, type[BaseModel], list, bool, int | None], tuple[BaseModel | None, int]]
+
+
+def standard_llm() -> LLM:
+    """LiteLLM proxy when LITELLM_BASE_URL and LITELLM_API_KEY are set, else Strands (Gemini or Bedrock)."""
+    return llm_proxy.LiteLLM() if llm_proxy.konfiguriert() else strands_llm
 
 
 def strands_llm(system: str, task: str, out: type[BaseModel], tools: list, fast: bool,
@@ -144,11 +150,11 @@ def _workshop_grund(sid: str, k: dict) -> str:
 
 
 class PythiaTeam:
-    def __init__(self, llm: LLM = strands_llm, tabelle: str | None = None,
+    def __init__(self, llm: LLM | None = None, tabelle: str | None = None,
                  melden: Callable[[dict], None] | None = None):
         """tabelle: DynamoDB table of the Arbeitsstand; default PYTHIA_SESSIONS_TABLE, unset = in memory.
         melden: live events for the frontend (stream); never allowed to break a run."""
-        self.llm = llm
+        self.llm = llm or standard_llm()
         self.tabelle = tabelle or os.getenv("PYTHIA_SESSIONS_TABLE") or None
         self.stand: Arbeitsstand | None = None
         self.melden = melden
@@ -178,7 +184,8 @@ class PythiaTeam:
             tokens += verbraucht
             problem = "kein strukturiertes Ergebnis" if ergebnis is None else (pruefen(ergebnis) if pruefen else None)
             if problem is None:
-                self._buchen(rolle, name, ergebnis, time.perf_counter() - start, tokens, MODELLNAME[schnell])
+                modell = getattr(self.llm, "modell", None) or MODELLNAME[schnell]
+                self._buchen(rolle, name, ergebnis, time.perf_counter() - start, tokens, modell)
                 self._melde(rolle, r.kuerzel, name, "fertig")
                 return ergebnis
             fehler = RuntimeError(f"{rolle} ({name}): {problem}")
