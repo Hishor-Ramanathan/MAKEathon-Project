@@ -1,6 +1,7 @@
 import json
 import re
 import zlib
+from pathlib import Path
 
 import pytest
 
@@ -21,11 +22,14 @@ from results import (
 )
 from theme import tokens
 
+MIT_BUSINESS_CASE = Path(__file__).resolve().parent / "fixtures" / "antwort_mit_business_case.json"
+
 
 @pytest.fixture
 def antwort() -> dict:
-    """The demo answer without its Methodenblätter; their PDF pages are tested in test_blatt_demo.py."""
-    answer = json.loads(MOCK_PATH.read_text(encoding="utf-8"))
+    """A full run with business case (pipeline «klassisch»), without its Methodenblätter; their PDF pages are
+    tested in test_blatt_demo.py. The demo of the Unternehmensebene is tested at the end of this file."""
+    answer = json.loads(MIT_BUSINESS_CASE.read_text(encoding="utf-8"))
     answer.pop("methodenblaetter")
     return answer
 
@@ -165,10 +169,34 @@ def _inflate(stream: bytes) -> bytes:
         return b""
 
 
-def test_unternehmensebene_without_business_case_shows_rank_1_and_says_why(antwort):
-    antwort["business_case"] = None
-    tiles = key_figures(antwort)
-    assert "Rang 1" in tiles and antwort["roadmap"][0]["name"] in tiles and "Ersparnis" not in tiles
-    summary = dict(pdf_export.summary_sections(antwort))
-    assert "Prozessebene" in summary["Business Case (berechnet)"]
-    assert communication_sheets_pdf(antwort, STECKBRIEF).startswith(b"%PDF")
+@pytest.fixture
+def demo() -> dict:
+    return json.loads(MOCK_PATH.read_text(encoding="utf-8"))
+
+
+def test_unternehmensebene_without_business_case_shows_rank_1(demo):
+    tiles = key_figures(demo)
+    assert "Rang 1" in tiles and demo["roadmap"][0]["name"] in tiles and "Ersparnis" not in tiles
+
+
+def test_unternehmensebene_pdf_follows_the_canvas(demo):
+    pages = pdf_export.unternehmensebene_pages(demo)
+    assert [title for title, _, _ in pages] == ["Zusammenfassung", "1.1 Situation und Erwartungen", "1.2 Portfolio",
+                                                "1.3 Fähigkeiten", "1.4 Priorisierung", "KI-Reifegrad"]
+    summary = dict(pages[0][2])
+    assert summary["Empfehlung: Rang 1"].startswith(demo["roadmap"][0]["name"])
+    assert "Prozessebene" in summary["Was dieses Dokument nicht enthält"]
+    situation = dict(pages[1][2])
+    belege = situation["Herausforderungen, belegt mit Ihren eigenen Worten"]
+    assert "«anspruchsvolle Kundschaft im Kundenservice»" in belege
+    assert "Einstiegsgespräch" in situation["Ziele und Erwartungen"]  # the demo names no goals: said, not invented
+    assert "Pythia rät hier nicht" in dict(pages[2][2])["Hinweis"]
+    prio = dict(pages[4][2])
+    assert "Machbarkeit: Daten" in prio[f"1. {demo['roadmap'][0]['name']}"]
+
+
+def test_unternehmensebene_pdf_is_the_canvas_pages_then_the_sheets(demo):
+    pdf = communication_sheets_pdf(demo, STECKBRIEF)
+    assert pdf.startswith(b"%PDF")
+    pages = len(re.findall(rb"/Type /Page\b", pdf))
+    assert pages >= 6 + len(demo["methodenblaetter"])  # long parts and charts may wrap to a further page

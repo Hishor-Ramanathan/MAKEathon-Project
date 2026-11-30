@@ -6,7 +6,6 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 import fahrplan
-from backend import MOCK_PATH
 from fahrplan import (
     COVERED,
     IN_DEPTH,
@@ -45,7 +44,8 @@ def steps() -> dict[str, Step]:
 
 @pytest.fixture
 def antwort() -> dict:
-    return json.loads(MOCK_PATH.read_text(encoding="utf-8"))
+    """An answer whose sources name step IDs (the old full run); the demo of the Unternehmensebene has none."""
+    return json.loads((FIXTURES / "antwort_mit_business_case.json").read_text(encoding="utf-8"))
 
 
 def chain_step(step_id: str, before: str, after: str) -> Step:

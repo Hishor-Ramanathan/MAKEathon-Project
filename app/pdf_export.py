@@ -1,5 +1,7 @@
-"""Result as PDF: a one-page summary, the communication sheets KI-Strategie (method step 1.2.4) and
-KI-Ideen (1.3.3.6), then one page per Methodenblatt in Fahrplan order (templates in content/vorlagen.json).
+"""Result as PDF. A run of the Unternehmensebene (no business case): a summary, one page per part of the
+workshop canvas (Kapitel und Canvas S. 30: 1.1 Situation, 1.2 Portfolio, 1.3 Fähigkeiten, 1.4 Priorisierung),
+the Reifegrad, and the Methodenblätter as appendix. A run with a business case (pipeline «klassisch»): summary,
+communication sheets KI-Strategie (1.2.4) and KI-Ideen (1.3.3.6), then the Methodenblätter.
 Same tokens as the app: Inter, FHNW logo, yellow rule under the title. The app's Plotly charts (Reifegrad radar,
 Auswirkung x Machbarkeit, Methodenblatt matrices) go in as PNG via kaleido, which needs Chrome."""
 import io
@@ -37,6 +39,15 @@ LINE_HEIGHT_MM = 5
 LOGO_HEIGHT_MM = 8
 SUMMARY_SOURCE = "Zusammenfassung"
 SUMMARY_STEPS = 3
+CANVAS_SOURCE = "Workshop-Canvas Unternehmensebene, Kapitel und Canvas S. 30"
+# The 8 criteria of canvas part 1.4, short; the options name them by number.
+CANVAS_KRITERIEN = {1: "verbessert eine heute schwache Fähigkeit", 2: "Beitrag zum Marktpotenzial",
+                    3: "braucht hohe Kompetenz oder Erfahrung", 4: "nutzt oder erzeugt Daten",
+                    5: "viele Systembrüche", 6: "langwierig, zeitkritisch, fehleranfällig oder teuer",
+                    7: "viele Beteiligte", 8: "wird häufig ausgeführt"}
+NO_GOALS = "In der Beschreibung nicht genannt: Thema für das Einstiegsgespräch mit der Geschäftsleitung (1.1.1)."
+OPEN_QUADRANT = ("«offen» heisst: Marktanteil und Wachstum stehen nicht in der Beschreibung. Pythia rät hier nicht, "
+                 "das klärt der Workshop.")
 
 CHART_PX = (1000, 540)  # width, height of an exported chart, printed at text width: two fit on one page
 CHART_MISSING = "Grafik nicht verfügbar: der Export braucht Google Chrome (siehe README)."
@@ -48,11 +59,123 @@ def communication_sheets_pdf(antwort: dict, steckbrief: str) -> bytes:
     company = company_name(steckbrief)
     pdf = CommunicationSheets()
     with _chart_browser():
-        pdf.sheet("Zusammenfassung", SUMMARY_SOURCE, company, summary_sections(antwort))
-        if charts := chart_sections(antwort):
-            pdf.sheet("Reifegrad und Prioritäten", SUMMARY_SOURCE, company, charts)
-        _sheets_after_summary(pdf, antwort, steckbrief, company)
+        if antwort.get("business_case"):
+            pdf.sheet("Zusammenfassung", SUMMARY_SOURCE, company, summary_sections(antwort))
+            if charts := chart_sections(antwort):
+                pdf.sheet("Reifegrad und Prioritäten", SUMMARY_SOURCE, company, charts)
+            _sheets_after_summary(pdf, antwort, steckbrief, company)
+        else:
+            for title, source, sections in unternehmensebene_pages(antwort):
+                pdf.sheet(title, source, company, sections)
+            for schritt_id, vorlage, blatt in blatt_pages(antwort):
+                pdf.sheet(f"Anhang: {vorlage['titel']}", f"{vorlage['quelle']} ({schritt_id})", company,
+                          blatt_sections(blatt, vorlage))
     return bytes(pdf.output())
+
+
+def unternehmensebene_pages(antwort: dict) -> list[tuple[str, str, list]]:
+    """(title, source, sections) per page, in the order of the canvas; empty parts are said, not left out."""
+    profil = _details(antwort, "moderator_ausgangslage").get("firmenprofil", {})
+    return [
+        ("Zusammenfassung", SUMMARY_SOURCE, unternehmensebene_summary(antwort)),
+        ("1.1 Situation und Erwartungen", f"{CANVAS_SOURCE} (1.1.1)", situation_sections(profil)),
+        ("1.2 Portfolio", f"{CANVAS_SOURCE} (1.1.2)", portfolio_sections(profil)),
+        ("1.3 Fähigkeiten", f"{CANVAS_SOURCE} (1.1.4)", capability_sections(profil)),
+        ("1.4 Priorisierung", f"{CANVAS_SOURCE} (1.1.5, 1.1.6)", priority_sections(antwort)),
+        ("KI-Reifegrad", "Pythia-Erweiterung, Scores aus dem Tool maturity_score", maturity_sections(antwort)),
+    ]
+
+
+def unternehmensebene_summary(antwort: dict) -> list[tuple[str, str]]:
+    beste = best_ai_option(antwort.get("roadmap", []))
+    empfehlung = STILL_OPEN
+    if beste:
+        empfehlung = (f"{beste['name']}\n{beste['quadrant']} · {beste['umsetzungstyp']} · Auswirkung "
+                      f"{beste['auswirkung']:g} · Machbarkeit {beste['machbarkeit']:g} (je 1 bis 5)")
+    fragen = antwort.get("naechste_schritte", [])
+    return [
+        ("Ergebnis", antwort.get("ergebnis") or STILL_OPEN),
+        ("Empfehlung: Rang 1", empfehlung),
+        ("KI-Reifegrad", _maturity_line(antwort.get("reifegrad", {}))),
+        ("Fragen für den nächsten Workshop (Prozessebene)",
+         "\n".join(f"{i}. {frage}" for i, frage in enumerate(fragen, 1)) or STILL_OPEN),
+        ("Offen beim KMU", _bullets(antwort.get("offene_fragen", []))),
+        ("Was dieses Dokument nicht enthält",
+         f"{NO_BUSINESS_CASE}. Einen Entscheid Go/No-Go gibt es erst nach Prozess- und Aufgabenebene."),
+    ]
+
+
+def situation_sections(profil: dict) -> list[tuple[str, str]]:
+    belege = [f"- {b['aussage']}: «{b['zitat']}»" for b in profil.get("pain_points_belegt", [])]
+    ziele = profil.get("ziele_und_erwartungen", [])
+    return [
+        ("Unternehmen", ", ".join(x for x in (profil.get("branche"), profil.get("groesse")) if x) or STILL_OPEN),
+        ("Bisherige Erfahrung mit KI", profil.get("ki_erfahrung") or STILL_OPEN),
+        ("Herausforderungen, belegt mit Ihren eigenen Worten", "\n".join(belege) or STILL_OPEN),
+        ("Ziele und Erwartungen", _bullets(ziele) if ziele else NO_GOALS),
+    ]
+
+
+def portfolio_sections(profil: dict) -> list[tuple[str, str]]:
+    produkte = profil.get("produkte", [])
+    sections = [(p["name"], f"Heute: {p.get('bcg_quadrant', 'offen')} · Ziel: {p.get('soll_quadrant', 'offen')}\n"
+                            f"Leitfrage: {p.get('ki_frage') or STILL_OPEN}") for p in produkte]
+    if any("offen" in (p.get("bcg_quadrant"), p.get("soll_quadrant")) for p in produkte):
+        sections.append(("Hinweis", OPEN_QUADRANT))
+    return sections or [("Produkte", STILL_OPEN)]
+
+
+def capability_sections(profil: dict) -> list[tuple[str, str]]:
+    return [(f["name"], f["einschaetzung"] + (f"\nEngpass: {f['engpass']}" if f.get("engpass") else ""))
+            for f in profil.get("faehigkeiten", [])] or [("Fähigkeiten", STILL_OPEN)]
+
+
+def priority_sections(antwort: dict) -> list[tuple[str, str | go.Figure]]:
+    roadmap = antwort.get("roadmap", [])
+    optionen = {o["name"]: o for o in _details(antwort, "ki_expertin_optionen").get("optionen", [])}
+    auswirkungen = {a["name"].strip().casefold(): a
+                    for a in _details(antwort, "managerin_prioritaet").get("auswirkungen", [])}
+    sections: list[tuple[str, str | go.Figure]] = []
+    if roadmap:
+        sections.append(("Auswirkung × Machbarkeit", results.priority_matrix(roadmap)))
+    for rang, eintrag in enumerate(roadmap, 1):
+        option = optionen.get(eintrag["name"], {})
+        auswirkung = auswirkungen.get(eintrag["name"].strip().casefold(), {})
+        m = option.get("machbarkeit", {})
+        zeilen = [f"{eintrag['quadrant']} · {eintrag['umsetzungstyp']} · Auswirkung {eintrag['auswirkung']:g} · "
+                  f"Machbarkeit {eintrag['machbarkeit']:g}"]
+        if option.get("beschreibung"):
+            zeilen.append(option["beschreibung"])
+        if auswirkung.get("begruendung"):
+            zeilen.append(f"Auswirkung: {auswirkung['begruendung']}")
+        if m:
+            zeilen.append(f"Machbarkeit: Daten {m['daten']}, Ressourcen {m['ressourcen']}, Aufwand {m['aufwand']}, "
+                          f"Risiko {m['risiko']}. {option.get('machbarkeit_begruendung', '')}".strip())
+        if option.get("kriterien"):
+            zeilen.append("Kriterien: " + ", ".join(CANVAS_KRITERIEN.get(k, str(k)) for k in option["kriterien"]))
+        sections.append((f"{rang}. {eintrag['name']}", "\n".join(zeilen)))
+    return sections or [("Optionen", STILL_OPEN)]
+
+
+def maturity_sections(antwort: dict) -> list[tuple[str, str | go.Figure]]:
+    reifegrad = antwort.get("reifegrad", {})
+    if not reifegrad:
+        return [("Reifegrad", STILL_OPEN)]
+    return [("Gesamt", _maturity_line(reifegrad)), ("Reifegrad je Dimension", results.maturity_radar(reifegrad)),
+            *[(d, f"{v['score']:.1f} ({v['stufe']}): {v.get('begruendung', '')}") for d, v in reifegrad.items()]]
+
+
+def _maturity_line(reifegrad: dict) -> str:
+    if not reifegrad:
+        return STILL_OPEN
+    scores = {d: v["score"] for d, v in reifegrad.items()}
+    blocker = min(reversed(list(scores)), key=scores.get)  # ties: the later dimension, like maturity_score
+    return f"Ø {sum(scores.values()) / len(scores):.1f} von 5 · schwächste Dimension {blocker} {scores[blocker]:.1f}"
+
+
+def _details(antwort: dict, aufgabe: str) -> dict:
+    """The structured output of one team task, as the team card stores it."""
+    return next((t["details"][aufgabe] for t in antwort.get("team", []) if aufgabe in t.get("details", {})), {})
 
 
 def _sheets_after_summary(pdf: "CommunicationSheets", antwort: dict, steckbrief: str, company: str) -> None:

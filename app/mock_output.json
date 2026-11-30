@@ -1,270 +1,891 @@
 {
-  "ergebnis": "GA Weissenstein steht bei der KI-Adoption auf Stufe Entdecker (gesamt 2.2), der Blocker ist die Governance. Als Quick Win empfiehlt Pythia einen Kundenservice-Chatbot für FAQ, technische Probleme und Installation; parallel schaffen Schulung und eine KI-Richtlinie die Grundlage.",
-  "begruendung": "Der Kundenservice ist der grösste Schmerzpunkt und hat mit Website-FAQ, Mails und gespeicherten Telefonaten genügend Material für einen ersten Chatbot. Der Knowledge-Chatbot für ERP und Archiv hätte mehr Wirkung, scheitert heute aber an unstrukturierten Installationsrapporten und fehlenden Regeln. Der Business Case des Kundenservice-Chatbots amortisiert sich in 6.8 Monaten.",
-  "quellen": [
-    {"dokument": "Praxisleitfaden", "seite": "356–358"},
-    {"dokument": "Methodenkatalog", "seite": "12 (1.1.6)"},
-    {"dokument": "Methodenkatalog", "seite": "24 (1.3.1.4)"},
-    {"dokument": "Methodenkatalog", "seite": "44 (3.1)"}
-  ],
-  "confidence": 0.8,
-  "reifegrad": {
-    "Strategie": {"score": 2.0, "stufe": "Entdecker", "begruendung": "Erste Ideen für KI im Kundenservice und im Marketing, aber keine festgehaltenen KI-Ziele und kein Budget."},
-    "Daten": {"score": 3.0, "stufe": "Anwender", "begruendung": "Kerndaten im ERP, Telefonate als Audiodateien gespeichert; Installationsrapporte sind teils unstrukturiert und enthalten Bilder."},
-    "Prozesse": {"score": 2.0, "stufe": "Entdecker", "begruendung": "Kundenservice über Telefon, Mail, Website-FAQ und Shops; Engpässe sind spürbar, aber weder dokumentiert noch gemessen."},
-    "Technologie": {"score": 3.0, "stufe": "Anwender", "begruendung": "ERP vorhanden, Produkte und Plattform von Quickline; KI bisher nur im WLAN-Produkt."},
-    "Skills": {"score": 2.0, "stufe": "Entdecker", "begruendung": "Einzelne probieren KI aus, es gibt weder Schulungen noch eine feste Ansprechperson."},
-    "Governance": {"score": 1.0, "stufe": "Einsteiger", "begruendung": "Keine schriftlichen Regeln für den KI-Einsatz; Datenschutz für Kundendaten und Audiodateien ist nicht geprüft."}
+ "ergebnis": "Mit der Option «Automatische Zuordnung erfasster Rapportdaten zum ERP» auf Rang 1 lohnt sich der Einstieg, weil sie die Fähigkeit «Installationsrapporte erfassen und ablegen» verbessert, die als einzige verbesserungsfähig eingeschätzt wurde. Die Ablage ist heute teils im ERP und teils nicht, und genau diesen Systembruch verringert die Zuordnung. Ob die Option zu einem Produkt im Portfolio passt, ist noch nicht belegt.",
+ "begruendung": "Das Portfolio ist noch offen, daher ist der Produktbezug der Option nicht belegt. In der Capability Map ist nur die Fähigkeit «Installationsrapporte erfassen und ablegen» verbesserungsfähig, und die Option hat im Quadranten Quick Win mit Auswirkung 3.0 und Machbarkeit 3.2 den Rang 1. Pythia-Erweiterung: Der Reifegrad liegt bei 2.0 (Stufe Entdecker), der Blocker ist Governance, was vor einer Umsetzung geklärt sein muss.",
+ "quellen": [],
+ "confidence": 0.4,
+ "reifegrad": {
+  "Strategie": {
+   "score": 3.0,
+   "stufe": "Anwender",
+   "begruendung": "Quick-Check-Antwort übernommen: KI-Ziele sind für das WLAN-Produkt vorhanden, aber keine übergreifende Vision mit Budget und Kennzahlen."
   },
-  "roadmap": [
-    {"name": "Kundenservice-Chatbot für FAQ, technische Probleme und Installation", "quadrant": "Quick Win", "schritt_id": "1.1.6", "umsetzungstyp": "Pilot", "auswirkung": 4, "machbarkeit": 3.8},
-    {"name": "Productivity Push: KI-Schulung und Richtlinie für Mitarbeitende", "quadrant": "Quick Win", "schritt_id": "3.1", "umsetzungstyp": "Massnahme", "auswirkung": 3, "machbarkeit": 4.5},
-    {"name": "Knowledge-Chatbot für ERP und Archiv", "quadrant": "Big Bet", "schritt_id": "1.3.1.4", "umsetzungstyp": "PoC", "auswirkung": 4, "machbarkeit": 2.3}
-  ],
-  "business_case": {
-    "ersparnis_jahr": 29440,
-    "amortisation_monate": 6.8,
-    "roi_3j": 4.288,
-    "kpis": [
-      "Anteil automatisch beantworteter Kundenanfragen: 40 % nach 6 Monaten",
-      "Bearbeitungszeit pro Anfrage im Kundenservice: minus 30 %",
-      "Kundenzufriedenheit im Kundenservice: mindestens 4.5 von 5"
-    ],
-    "risiken": [
-      "Falsche Antworten bei technischen Problemen",
-      "Datenschutz bei Kundendaten und gespeicherten Telefonaten",
-      "Geringe Akzeptanz bei anspruchsvoller Kundschaft"
-    ],
-    "mitigation": [
-      "Übergabe an Mitarbeitende, sobald der Chatbot unsicher ist (Human-in-the-Loop)",
-      "Datenschutzprüfung und KI-Richtlinie vor dem Start",
-      "Pilot zuerst auf der Website-FAQ, Ausbau erst nach Auswertung der KPIs"
-    ],
-    "entscheid": "Go"
+  "Daten": {
+   "score": 3.0,
+   "stufe": "Anwender",
+   "begruendung": "Quick-Check-Antwort übernommen: Kerndaten liegen teils im ERP, Installationsrapporte sind jedoch unstrukturiert mit Bildern."
   },
-  "naechste_schritte": [
-    "KI-Richtlinie für Mitarbeitende verabschieden und Verantwortung für KI festlegen",
-    "Die häufigsten Kundenanfragen aus Mail und Website-FAQ auswerten",
-    "Pilot des Kundenservice-Chatbots auf der Website starten",
-    "Installationsrapporte strukturiert im ERP ablegen, als Grundlage für den Knowledge-Chatbot"
-  ],
-  "offene_fragen": [
-    "Welches Budget steht für einen Pilot zur Verfügung?",
-    "Dürfen die gespeicherten Telefonate für die Auswertung verwendet werden?"
-  ],
-  "methodenblaetter": {
-    "1.1.1": {"schritt_id": "1.1.1", "inhalt": {"typ": "raster", "felder": [
-      {"titel": "Schlüsselpartner", "eintraege": ["Quickline (Produkte und Plattform)", "Externer IT-Partner", "Gemeinden im Versorgungsgebiet"]},
-      {"titel": "Schlüsselaktivitäten", "eintraege": ["Glasfasernetz in 32 Gemeinden betreiben", "Installationen bei der Kundschaft", "Kundenservice per Telefon, Mail und in den Shops"]},
-      {"titel": "Schlüsselressourcen", "eintraege": ["Eigenes Glasfasernetz", "ERP mit Kunden und Aufträgen", "Rund 45 Mitarbeitende mit Netz- und Kundenwissen"]},
-      {"titel": "Wertangebote", "eintraege": ["Internet, TV, Mobil und Festnetz aus einer Hand", "Regionaler Anbieter mit Shops vor Ort"]},
-      {"titel": "Kundenbeziehungen", "eintraege": ["Persönliche Beratung im Shop", "Support per Telefon und Mail"]},
-      {"titel": "Kanäle", "eintraege": ["Shops", "Telefon", "Mail", "Website mit FAQ"]},
-      {"titel": "Kundensegmente", "eintraege": ["Privathaushalte in 32 Gemeinden", "Kleine Firmen in der Region"]},
-      {"titel": "Kostenstruktur", "eintraege": ["Netzbetrieb und Unterhalt", "Personal", "Plattform und Produkte von Quickline"]},
-      {"titel": "Einnahmequellen", "eintraege": ["Monatliche Abos für Internet, TV, Mobil und Festnetz", "Installationen"]}
-    ]}, "annahmen": [
-      "Gemeinden als Partner angenommen",
-      "Kleine Firmen als Kundensegment angenommen, GAW nennt keine Segmente",
-      "Kosten- und Einnahmequellen aus der Branche abgeleitet, keine Zahlen von GAW"
-    ]},
-    "1.1.2": {"schritt_id": "1.1.2", "inhalt": {"typ": "matrix", "punkte": [
-      {"name": "Internet", "x": 4, "y": 3.5, "groesse": 4, "begruendung": "Kernprodukt über das eigene Glasfasernetz, der Bedarf an Bandbreite wächst; viele Supportanfragen, also viel KI-Potenzial im Kundenservice."},
-      {"name": "TV", "x": 4, "y": 1.5, "groesse": 2, "begruendung": "Breite Kundenbasis aus dem Kabelgeschäft, der Markt stagniert wegen Streaming."},
-      {"name": "Mobil", "x": 1.5, "y": 4, "groesse": 3, "begruendung": "Kleiner Anteil gegen die grossen Anbieter, Kombi-Abos mit Internet wachsen."},
-      {"name": "Festnetz", "x": 2, "y": 1, "groesse": 1, "begruendung": "Nutzung geht zurück, wenige Anfragen, die sich automatisieren lassen."}
-    ]}, "annahmen": [
-      "Marktanteile und Marktwachstum geschätzt, keine Zahlen von GAW",
-      "KI-Potenzial aus den Kundenanfragen pro Produkt abgeleitet, Verteilung nicht gemessen"
-    ]},
-    "1.1.3": {"schritt_id": "1.1.3", "inhalt": {"typ": "graph", "knoten": [
-      {"id": "i1", "label": "Viele gleiche Anfragen per Telefon, Mail und im Shop", "gruppe": "Influencer"},
-      {"id": "i2", "label": "Grosse Anbieter mit digitalem Self-Service", "gruppe": "Influencer"},
-      {"id": "i3", "label": "Regionale Verankerung in 32 Gemeinden", "gruppe": "Influencer"},
-      {"id": "a1", "label": "W: Aufwand im Kundenservice nicht gemessen", "gruppe": "Assessment"},
-      {"id": "a2", "label": "O: Website-FAQ, Mails und Telefonate als Material für einen Chatbot", "gruppe": "Assessment"},
-      {"id": "a3", "label": "T: Kundschaft wandert zu Anbietern mit Self-Service ab", "gruppe": "Assessment"},
-      {"id": "a4", "label": "S: Persönliche Nähe durch die Shops", "gruppe": "Assessment"},
-      {"id": "g1", "label": "Kundenservice entlasten, ohne die persönliche Nähe zu verlieren", "gruppe": "Goal"},
-      {"id": "o1", "label": "40 % der Anfragen automatisch beantwortet nach 6 Monaten", "gruppe": "Objective"},
-      {"id": "o2", "label": "Bearbeitungszeit pro Anfrage minus 30 %", "gruppe": "Objective"},
-      {"id": "o3", "label": "Kundenzufriedenheit mindestens 4.5 von 5", "gruppe": "Objective"},
-      {"id": "s1", "label": "Kundenservice-Chatbot als Pilot auf der Website, Übergabe an Mitarbeitende", "gruppe": "Strategie"}
-    ], "kanten": [
-      {"von": "i1", "nach": "a1"}, {"von": "i1", "nach": "a2"}, {"von": "i2", "nach": "a3"}, {"von": "i3", "nach": "a4"},
-      {"von": "a1", "nach": "g1"}, {"von": "a2", "nach": "g1"}, {"von": "a3", "nach": "g1"}, {"von": "a4", "nach": "g1"},
-      {"von": "g1", "nach": "o1"}, {"von": "g1", "nach": "o2"}, {"von": "g1", "nach": "o3"},
-      {"von": "o1", "nach": "s1"}, {"von": "o2", "nach": "s1"}, {"von": "o3", "nach": "s1"}
-    ]}, "annahmen": [
-      "Druck durch grosse Anbieter mit Self-Service angenommen, nicht von GAW genannt",
-      "Kundenservice als strategisch wichtigstes Feld gewählt, weil er der grösste Schmerzpunkt ist"
-    ]},
-    "1.1.4": {"schritt_id": "1.1.4", "inhalt": {"typ": "graph", "knoten": [
-      {"id": "k1", "label": "Glasfasernetz betreiben (Stärke)", "gruppe": "Kernfähigkeiten"},
-      {"id": "k2", "label": "Installationen beim Kunden (Stärke)", "gruppe": "Kernfähigkeiten"},
-      {"id": "k3", "label": "Kundenservice über alle Kanäle (Schwäche)", "gruppe": "Kernfähigkeiten"},
-      {"id": "k4", "label": "Produkte von Quickline vermarkten (Stärke)", "gruppe": "Kernfähigkeiten"},
-      {"id": "u1", "label": "Kunden- und Auftragsdaten im ERP (Stärke)", "gruppe": "Unterstützungsfähigkeiten"},
-      {"id": "u2", "label": "Installationsrapporte dokumentieren (Schwäche)", "gruppe": "Unterstützungsfähigkeiten"},
-      {"id": "u3", "label": "IT-Betrieb mit externem Partner (Stärke)", "gruppe": "Unterstützungsfähigkeiten"},
-      {"id": "u4", "label": "KI-Kompetenz der Mitarbeitenden (Schwäche)", "gruppe": "Unterstützungsfähigkeiten"},
-      {"id": "m1", "label": "Ziele und Budget für KI (Schwäche)", "gruppe": "Managementfähigkeiten"},
-      {"id": "m2", "label": "Regeln für Daten in KI-Tools (Schwäche)", "gruppe": "Managementfähigkeiten"},
-      {"id": "m3", "label": "Aufwand in Prozessen messen (Schwäche)", "gruppe": "Managementfähigkeiten"}
-    ], "kanten": [
-      {"von": "k3", "nach": "u1", "label": "braucht Kundendaten"},
-      {"von": "k2", "nach": "u2", "label": "braucht Rapporte"},
-      {"von": "k3", "nach": "m3", "label": "Engpässe sichtbar machen"}
-    ]}, "annahmen": [
-      "Stärken und Schwächen aus Reifegrad und Steckbrief abgeleitet, nicht mit GAW besprochen",
-      "Vermarktung der Quickline-Produkte als Stärke angenommen"
-    ]},
-    "1.1.5": {"schritt_id": "1.1.5", "inhalt": {"typ": "tabelle", "zeilen": [
-      ["Kundenservice-Chatbot für FAQ, technische Probleme und Installation", "Kundenservice über alle Kanäle", "Entlastet das Team bei wiederkehrenden Anfragen, Kundschaft erhält schneller Antwort", "hoch"],
-      ["Productivity Push: KI-Schulung und Richtlinie für Mitarbeitende", "KI-Kompetenz und Regeln für Daten", "Sicherer Umgang mit KI-Tools, Grundlage für alle weiteren Ideen", "mittel"],
-      ["Knowledge-Chatbot für ERP und Archiv", "Kunden- und Auftragsdaten im ERP", "Wissen aus ERP und Installationsrapporten schneller finden", "hoch"]
-    ]}, "annahmen": [
-      "Nutzen pro Option abgeleitet, nicht von GAW beziffert"
-    ]},
-    "1.2.1": {"schritt_id": "1.2.1", "inhalt": {"typ": "tabelle", "zeilen": [
-      ["Kundenservice", "Technische Störung am Telefon eingrenzen", "Netz, Router und häufige Fehlerbilder", "Kundenservice"],
-      ["Kundenservice", "Fragen zu Abos und Rechnungen beantworten", "Produkte von Quickline, Kundendaten im ERP", "Kundenservice"],
-      ["Kundenservice", "Ablauf und Termin der Installation erklären", "Ablauf der Installation, Installationsrapporte", "Kundenservice mit Technik"],
-      ["Beratung im Shop", "Passendes Kombi-Abo empfehlen", "Produkte und Verfügbarkeit pro Gemeinde", "Shop-Mitarbeitende"]
-    ]}, "annahmen": [
-      "Rollen Kundenservice, Technik und Shop angenommen, kein Organigramm von GAW",
-      "Aufgaben aus den häufigen Anfragen abgeleitet, Häufigkeiten nicht gemessen"
-    ]},
-    "1.2.2": {"schritt_id": "1.2.2", "inhalt": {"typ": "raster", "felder": [
-      {"titel": "Finanzen", "eintraege": ["Ersparnis 29'440 CHF pro Jahr durch den Kundenservice-Chatbot", "Amortisation in 6.8 Monaten"]},
-      {"titel": "Kunden", "eintraege": ["Schnellere Antworten auf der Website, auch ausserhalb der Öffnungszeiten", "Kundenzufriedenheit mindestens 4.5 von 5"]},
-      {"titel": "Prozesse", "eintraege": ["40 % der Anfragen automatisch beantwortet", "Bearbeitungszeit pro Anfrage minus 30 %"]},
-      {"titel": "Lernen & Entwicklung", "eintraege": ["KI-Schulung für alle Mitarbeitenden", "Installationsrapporte strukturiert erfassen, als Grundlage für den Knowledge-Chatbot"]}
-    ]}, "annahmen": [
-      "Antworten ausserhalb der Öffnungszeiten angenommen, Öffnungszeiten von GAW unbekannt"
-    ]},
-    "1.2.3": {"schritt_id": "1.2.3", "inhalt": {"typ": "tabelle", "zeilen": [
-      ["Finanzen", "Kundenservice-Chatbot amortisiert sich rasch", "Amortisationsdauer", "6.8 Monate"],
-      ["Kunden", "Zufriedene Kundschaft im Kundenservice", "Kundenzufriedenheit", "mindestens 4.5 von 5"],
-      ["Prozesse", "Wiederkehrende Anfragen automatisieren", "Anteil automatisch beantworteter Anfragen", "40 % nach 6 Monaten"],
-      ["Prozesse", "Anfragen schneller erledigen", "Bearbeitungszeit pro Anfrage", "minus 30 %"],
-      ["Lernen & Entwicklung", "Mitarbeitende nutzen KI sicher", "Anteil geschulter Mitarbeitender", "offen"]
-    ]}, "annahmen": [
-      "KPI für Lernen & Entwicklung vorgeschlagen, Zielwert offen"
-    ]},
-    "1.2.4": {"schritt_id": "1.2.4", "inhalt": {"typ": "raster", "felder": [
-      {"titel": "Strategic Objectives", "eintraege": ["Kundenservice entlasten und schneller antworten", "Grundlage für einen sicheren KI-Einsatz schaffen"]},
-      {"titel": "Scope", "eintraege": ["GA Weissenstein GmbH, rund 45 Mitarbeitende, 32 Gemeinden", "Zuerst Kundenservice, danach Wissen aus ERP und Archiv"]},
-      {"titel": "AI Potentials", "eintraege": ["Kundenservice-Chatbot (Quick Win)", "KI-Schulung und Richtlinie (Quick Win)", "Knowledge-Chatbot für ERP und Archiv (Big Bet)"]},
-      {"titel": "KPIs & Success Measures", "eintraege": ["40 % der Anfragen automatisch beantwortet nach 6 Monaten", "Bearbeitungszeit pro Anfrage minus 30 %", "Kundenzufriedenheit mindestens 4.5 von 5"]},
-      {"titel": "Strategic Measures", "eintraege": ["KI-Richtlinie verabschieden und Verantwortung festlegen", "Häufigste Anfragen aus Mail und Website-FAQ auswerten", "Pilot des Chatbots auf der Website"]},
-      {"titel": "Cause-Effect", "eintraege": ["Schulung und Richtlinie → sichere Nutzung → Chatbot-Pilot → weniger Last im Kundenservice"]},
-      {"titel": "Decision / Next Steps", "eintraege": ["Go für den Kundenservice-Chatbot: Ersparnis 29'440 CHF pro Jahr, Amortisation 6.8 Monate", "Nächster Schritt: KI-Richtlinie verabschieden"]}
-    ]}, "annahmen": []},
-    "1.3.1.1": {"schritt_id": "1.3.1.1", "inhalt": {"typ": "graph", "knoten": [
-      {"id": "erp", "label": "ERP (Kunden, Aufträge)", "gruppe": "Systeme"},
-      {"id": "web", "label": "Website mit FAQ", "gruppe": "Systeme"},
-      {"id": "tel", "label": "Telefonanlage", "gruppe": "Systeme"},
-      {"id": "excel", "label": "Excel für Auswertungen", "gruppe": "Systeme"},
-      {"id": "mails", "label": "Kundenanfragen per Mail", "gruppe": "Datenquellen"},
-      {"id": "audio", "label": "Gespeicherte Telefonate (Audio)", "gruppe": "Datenquellen"},
-      {"id": "rapporte", "label": "Installationsrapporte mit Fotos", "gruppe": "Datenquellen"},
-      {"id": "it", "label": "Externer IT-Partner", "gruppe": "Partner"},
-      {"id": "ql", "label": "Quickline (Produkte und Plattform)", "gruppe": "Partner"}
-    ], "kanten": [
-      {"von": "erp", "nach": "excel", "label": "Exporte für Auswertungen"},
-      {"von": "rapporte", "nach": "erp", "label": "teils unstrukturiert"},
-      {"von": "tel", "nach": "audio", "label": "Aufnahmen"},
-      {"von": "mails", "nach": "erp", "label": "Aufträge von Hand erfasst"},
-      {"von": "it", "nach": "erp", "label": "Betrieb und Anbindungen"},
-      {"von": "ql", "nach": "erp", "label": "Produktdaten"}
-    ]}, "annahmen": [
-      "Telefonanlage als eigenes System angenommen",
-      "Aufträge aus Mails werden von Hand ins ERP übertragen (angenommen)",
-      "Datenfluss von Quickline ins ERP angenommen"
-    ]},
-    "1.3.1.3": {"schritt_id": "1.3.1.3", "inhalt": {"typ": "raster", "felder": [
-      {"titel": "Rolle", "eintraege": ["Mitarbeitende im Kundenservice (Telefon, Mail, Shop)"]},
-      {"titel": "Ziele", "eintraege": ["Anfragen beim ersten Kontakt lösen", "Zeit für schwierige Fälle haben"]},
-      {"titel": "Aufgaben", "eintraege": ["Fragen zu Abos, Störungen und Installation beantworten", "Aufträge im ERP erfassen"]},
-      {"titel": "Pain Points", "eintraege": ["Viele gleiche Anfragen auf allen Kanälen", "Wissen zu Installationen steckt in Rapporten und Fotos"]},
-      {"titel": "Erwartungen an KI", "eintraege": ["Beantwortet Standardfragen selbständig", "Übergibt unsichere Fälle mit Zusammenfassung", "Klare Regeln, welche Kundendaten sie sehen darf"]}
-    ]}, "annahmen": [
-      "Persona aus dem Steckbrief abgeleitet, keine Interviews mit Mitarbeitenden",
-      "Ziele und Erwartungen an KI angenommen"
-    ]},
-    "1.3.2.1": {"schritt_id": "1.3.2.1", "inhalt": {"typ": "abfolge", "karten": [
-      {"titel": "Anfrage stellen", "text": "Per Telefon, Mail oder im Shop, oft dieselbe Frage.", "spalte": "Kundschaft"},
-      {"titel": "Anfrage annehmen", "text": "Wartezeit am Telefon, wenn viele gleichzeitig anrufen.", "spalte": "Kundenservice"},
-      {"titel": "Kunde im ERP suchen", "text": "Medienbruch: Telefon und Mail sind nicht mit dem ERP verbunden.", "spalte": "Kundenservice"},
-      {"titel": "Antwort suchen", "text": "In FAQ, eigener Erfahrung oder im Installationsrapport mit Fotos.", "spalte": "Kundenservice"},
-      {"titel": "Technik fragen", "text": "Bei Störungen; Wartezeit, bis jemand Zeit hat.", "spalte": "Technik"},
-      {"titel": "Antworten und notieren", "text": "Notiz teils im ERP, teils nur in der Mail.", "spalte": "Kundenservice"}
-    ]}, "annahmen": [
-      "Ablauf aus der Prozessbeschreibung abgeleitet, Zeiten pro Schritt unbekannt",
-      "Medienbruch zwischen Telefon, Mail und ERP angenommen, weil nur wenige Systeme verbunden sind"
-    ]},
-    "1.3.2.2": {"schritt_id": "1.3.2.2", "inhalt": {"typ": "raster", "felder": [
-      {"titel": "User", "eintraege": ["Mitarbeitende im Kundenservice von GA Weissenstein"]},
-      {"titel": "Need", "eintraege": ["brauchen schnelle, verlässliche Antworten auf wiederkehrende Kundenfragen"]},
-      {"titel": "Reason", "eintraege": ["weil viele gleiche Anfragen per Telefon, Mail und im Shop eingehen und die Zeit für schwierige Fälle fehlt"]}
-    ]}, "annahmen": [
-      "Fehlende Zeit für schwierige Fälle angenommen, Aufwand nicht gemessen"
-    ]},
-    "1.3.2.3": {"schritt_id": "1.3.2.3", "inhalt": {"typ": "tabelle", "zeilen": [
-      ["FAQ-Chatbot für die Website", "Standardsoftware (SaaS)", "Schnell startklar, nutzt die bestehende Website-FAQ", "Kennt keine Kundendaten aus dem ERP"],
-      ["Kundenservice-Chatbot für Telekom-Anbieter", "Branchenlösung", "Kennt typische Produkte, Störungen und Abos", "Anbindung ans ERP durch den IT-Partner nötig"],
-      ["Angebot über Quickline", "Partnerlösung", "Passt zu Produkten und Plattform", "Ob es ein Angebot gibt, ist offen"],
-      ["Eigener Chatbot auf einer KI-Plattform", "Eigenentwicklung mit IT-Partner", "Volle Kontrolle über Daten und Antworten", "Braucht KI-Know-how und Betrieb, das heute fehlt"]
-    ]}, "annahmen": [
-      "Lösungskategorien ohne Marktabklärung, Preise unbekannt",
-      "Ob Quickline eine Lösung anbietet, ist nicht bekannt"
-    ]},
-    "1.3.3.6": {"schritt_id": "1.3.3.6", "inhalt": {"typ": "raster", "felder": [
-      {"titel": "Problem", "eintraege": ["Viele gleiche Anfragen per Telefon, Mail und im Shop binden den Kundenservice"]},
-      {"titel": "Human-AI-Pattern", "eintraege": ["KI beantwortet Standardfragen, Mitarbeitende übernehmen unsichere Fälle (Human-in-the-Loop)"]},
-      {"titel": "Data", "eintraege": ["Website-FAQ, Mails und gespeicherte Telefonate", "Kundendaten im ERP erst nach der Datenschutzprüfung"]},
-      {"titel": "Knowledge", "eintraege": ["Wissen des Teams zu Produkten, Störungen und Installation", "Kaum KI-Erfahrung, Schulung nötig"]},
-      {"titel": "Benefit / Value", "eintraege": ["Ersparnis 29'440 CHF pro Jahr, Amortisation 6.8 Monate", "40 % der Anfragen automatisch beantwortet nach 6 Monaten"]},
-      {"titel": "Risks", "eintraege": ["Falsche Antworten bei technischen Problemen", "Datenschutz bei Kundendaten und gespeicherten Telefonaten", "Geringe Akzeptanz bei anspruchsvoller Kundschaft"]},
-      {"titel": "Mitigation", "eintraege": ["Übergabe an Mitarbeitende, sobald der Chatbot unsicher ist", "Datenschutzprüfung und KI-Richtlinie vor dem Start", "Pilot zuerst auf der Website-FAQ"]}
-    ]}, "annahmen": []},
-    "1.3.4.2": {"schritt_id": "1.3.4.2", "inhalt": {"typ": "graph", "knoten": [
-      {"id": "kunde", "label": "Kundschaft", "gruppe": "Person"},
-      {"id": "team", "label": "Mitarbeitende im Kundenservice", "gruppe": "Person"},
-      {"id": "bot", "label": "Kundenservice-Chatbot", "gruppe": "KI-System"},
-      {"id": "web", "label": "Website mit FAQ", "gruppe": "externe Systeme"},
-      {"id": "mail", "label": "Mail-Postfach Kundenservice", "gruppe": "externe Systeme"},
-      {"id": "erp", "label": "ERP (Kunden, Aufträge)", "gruppe": "externe Systeme"}
-    ], "kanten": [
-      {"von": "kunde", "nach": "bot", "label": "Fragen"},
-      {"von": "bot", "nach": "kunde", "label": "Antworten mit Quelle"},
-      {"von": "bot", "nach": "team", "label": "Übergabe unsicherer Fälle"},
-      {"von": "web", "nach": "bot", "label": "FAQ-Inhalte"},
-      {"von": "mail", "nach": "bot", "label": "Beispiele häufiger Anfragen"},
-      {"von": "erp", "nach": "bot", "label": "Auftragsstatus, erst nach Datenschutzprüfung"}
-    ]}, "annahmen": [
-      "ERP-Anbindung erst in einer zweiten Phase angenommen",
-      "Mail-Postfach als Quelle für Beispiele angenommen"
-    ]},
-    "1.3.4.3": {"schritt_id": "1.3.4.3", "inhalt": {"typ": "abfolge", "karten": [
-      {"titel": "Frage stellen", "text": "Kundin oder Kunde fragt auf der Website.", "spalte": "Mensch"},
-      {"titel": "Frage einordnen", "text": "Chatbot erkennt: FAQ, Störung oder Installation.", "spalte": "KI"},
-      {"titel": "Antwort geben", "text": "Antwort aus FAQ und freigegebenen Inhalten, mit Quelle.", "spalte": "KI"},
-      {"titel": "Unsicherheit melden", "text": "Bei unsicherer Antwort Übergabe mit Zusammenfassung.", "spalte": "KI"},
-      {"titel": "Fall übernehmen", "text": "Kundenservice löst den Fall und entscheidet.", "spalte": "Mensch"},
-      {"titel": "Inhalte freigeben", "text": "Team prüft neue FAQ-Antworten, bevor der Chatbot sie nutzt.", "spalte": "Mensch"}
-    ]}, "annahmen": [
-      "Freigabe neuer Inhalte durch das Team angenommen, Rollen noch nicht verteilt"
-    ]},
-    "3.1": {"schritt_id": "3.1", "inhalt": {"typ": "raster", "felder": [
-      {"titel": "Organisation", "eintraege": ["Verantwortung für KI in der Geschäftsleitung festlegen", "KI-Schulung für alle Mitarbeitenden", "Kundenservice pflegt die Inhalte des Chatbots"]},
-      {"titel": "Technik", "eintraege": ["Betrieb mit dem externen IT-Partner vereinbaren", "KPIs monatlich auswerten: automatische Antworten, Bearbeitungszeit", "Falsche Antworten melden und FAQ nachführen"]},
-      {"titel": "Recht", "eintraege": ["KI-Richtlinie: welche Daten in KI-Tools dürfen", "Datenschutzprüfung nach revDSG für Kundendaten und Telefonate", "Kundschaft sieht, dass ein Chatbot antwortet (Transparenz, vgl. EU AI Act)", "Vertrag zur Auftragsbearbeitung mit dem Anbieter"]}
-    ]}, "annahmen": [
-      "Monatliche Auswertung der KPIs angenommen",
-      "Ob der EU AI Act für GAW gilt, ist nicht geprüft"
-    ]}
+  "Prozesse": {
+   "score": 1.0,
+   "stufe": "Einsteiger",
+   "begruendung": "Quick-Check-Antwort übernommen: Prozesse sind laut Angaben nicht dokumentiert, die Rapporterfassung ist unstrukturiert."
   },
-  "kosten": {"tokens": 58000, "latenz_s": 126.0}
+  "Technologie": {
+   "score": 3.0,
+   "stufe": "Anwender",
+   "begruendung": "Quick-Check-Antwort übernommen: ERP ist vorhanden und Cloud-Nutzung wird angenommen, eine integrierte KI-Plattform fehlt."
+  },
+  "Skills": {
+   "score": 1.0,
+   "stufe": "Einsteiger",
+   "begruendung": "Quick-Check-Antwort übernommen: Ausserhalb des WLAN-Produkts sind keine KI-Kenntnisse im Unternehmen belegt."
+  },
+  "Governance": {
+   "score": 1.0,
+   "stufe": "Einsteiger",
+   "begruendung": "Quick-Check-Antwort übernommen: Es sind keine KI-Regeln oder Datenschutzprüfungen für KI belegt."
+  }
+ },
+ "roadmap": [
+  {
+   "name": "Automatische Zuordnung erfasster Rapportdaten zum ERP",
+   "quadrant": "Quick Win",
+   "schritt_id": "1.1.5",
+   "umsetzungstyp": "Pilot",
+   "auswirkung": 3.0,
+   "machbarkeit": 3.2
+  },
+  {
+   "name": "Strukturierte Auslese von Installationsrapporten aus Text und Bildern",
+   "quadrant": "Quick Win",
+   "schritt_id": "1.1.5",
+   "umsetzungstyp": "PoC",
+   "auswirkung": 3.0,
+   "machbarkeit": 3.0
+  },
+  {
+   "name": "Einheitliche digitale Ablage der Installationsrapporte",
+   "quadrant": "Maybe",
+   "schritt_id": "1.1.5",
+   "umsetzungstyp": "Massnahme",
+   "auswirkung": 2.0,
+   "machbarkeit": 4.0
+  }
+ ],
+ "business_case": null,
+ "naechste_schritte": [
+  "1.1.1: Einstiegsgespräch mit der Geschäftsleitung führen, um Ziele, Erwartungen und Marktposition zu erfassen, weil diese in der Beschreibung fehlen.",
+  "1.2.1: Prozess der Installationsrapporterfassung mit den Monteuren und der Administration visualisieren und die Ablageschritte bis ins ERP festhalten.",
+  "1.2.3: Wie viele Installationsrapporte fallen pro Woche an und wie lange dauert die manuelle Ablage pro Rapport? Daraus Ziele und KPIs setzen.",
+  "1.2.4: Regeln für die Verarbeitung von Rapportdaten und Bildern (Datenschutz, Zugriff, Verantwortung) klären, da Governance als Blocker gilt."
+ ],
+ "offene_fragen": [
+  "Welche Ziele und Erwartungen hat die Geschäftsleitung an KI, und welche Kennzahl soll sich verbessern?",
+  "Welche Produkte im Portfolio sind von den Installationsrapporten betroffen?",
+  "Welche ERP-Schnittstellen und welche Kompetenzen stehen für die Zuordnung zur Verfügung?"
+ ],
+ "team": [
+  {
+   "rolle": "Moderator:in",
+   "kuerzel": "MO",
+   "auftrag": "Führt durch die Unternehmensebene: erfasst Situation und Erwartungen, Portfolio und Fähigkeiten des KMU und fasst am Schluss für die Geschäftsleitung zusammen, mit den Fragen für den nächsten Workshop.",
+   "schritt_ids": [
+    "1.1.1",
+    "1.1.2",
+    "1.1.4"
+   ],
+   "ergebnis": "Die GA Weissenstein GmbH ist ein regionaler Kabelnetzbetreiber mit vier Produktbereichen und hat bisher nur im WLAN-Produkt KI eingesetzt. Ziele, Marktposition und Umsätze fehlen in der Beschreibung, deshalb sind die BCG-Quadranten und Soll-Quadranten offen. Der Engpass liegt bei den Installationsrapporten, die teils unstrukturiert und nicht vollständig im ERP abgelegt sind. Mit der Option «Automatische Zuordnung erfasster Rapportdaten zum ERP» auf Rang 1 lohnt sich der Einstieg, weil sie die Fähigkeit «Installationsrapporte erfassen und ablegen» verbessert, die als einzige verbesserungsfähig eingeschätzt wurde. Die Ablage ist heute teils im ERP und teils nicht, und genau diesen Systembruch verringert die Zuordnung. Ob die Option zu einem Produkt im Portfolio passt, ist noch nicht belegt.",
+   "punkte": [
+    "Telekommunikation, regionaler Kabelnetzbetreiber, ca. 45 Mitarbeitende",
+    "Anspruchsvolle Kundschaft im Kundenservice",
+    "Preissensible junge Zielgruppe"
+   ],
+   "einwaende": [],
+   "offene_fragen": [
+    "Wie entwickeln sich Umsatz und Marktanteil der Produkte Internet, digitales TV, Mobilfunk und Festnetz?",
+    "Welche Ziele verfolgt die Geschäftsleitung mit KI, und was soll sich im Markt oder im Unternehmen verändern?",
+    "Wie gross ist der Spielraum bei Preisen und Sortiment, da Quickline-Produkte verkauft werden?",
+    "Welche Ziele und Erwartungen hat die Geschäftsleitung an KI, und welche Kennzahl soll sich verbessern?",
+    "Welche Produkte im Portfolio sind von den Installationsrapporten betroffen?",
+    "Welche ERP-Schnittstellen und welche Kompetenzen stehen für die Zuordnung zur Verfügung?"
+   ],
+   "details": {
+    "moderator_ausgangslage": {
+     "ergebnis": "Die GA Weissenstein GmbH ist ein regionaler Kabelnetzbetreiber mit vier Produktbereichen und hat bisher nur im WLAN-Produkt KI eingesetzt. Ziele, Marktposition und Umsätze fehlen in der Beschreibung, deshalb sind die BCG-Quadranten und Soll-Quadranten offen. Der Engpass liegt bei den Installationsrapporten, die teils unstrukturiert und nicht vollständig im ERP abgelegt sind.",
+     "einwaende": [],
+     "offene_fragen": [
+      "Wie entwickeln sich Umsatz und Marktanteil der Produkte Internet, digitales TV, Mobilfunk und Festnetz?",
+      "Welche Ziele verfolgt die Geschäftsleitung mit KI, und was soll sich im Markt oder im Unternehmen verändern?",
+      "Wie gross ist der Spielraum bei Preisen und Sortiment, da Quickline-Produkte verkauft werden?"
+     ],
+     "firmenprofil": {
+      "branche": "Telekommunikation, regionaler Kabelnetzbetreiber",
+      "groesse": "ca. 45 Mitarbeitende",
+      "produkte": [
+       {
+        "name": "Internet",
+        "bcg_quadrant": "offen",
+        "soll_quadrant": "offen",
+        "ki_frage": "Wie bedroht ist dieses Produkt durch die preissensible junge Zielgruppe?"
+       },
+       {
+        "name": "Digitales TV",
+        "bcg_quadrant": "offen",
+        "soll_quadrant": "offen",
+        "ki_frage": "Wie bedroht ist dieses Produkt durch die preissensible junge Zielgruppe?"
+       },
+       {
+        "name": "Mobilfunk",
+        "bcg_quadrant": "offen",
+        "soll_quadrant": "offen",
+        "ki_frage": "Besteht die Möglichkeit, ein neues KI-unterstütztes Produkt auf den Markt zu bringen?"
+       },
+       {
+        "name": "Festnetz über Glasfaser",
+        "bcg_quadrant": "offen",
+        "soll_quadrant": "offen",
+        "ki_frage": "Kann KI dazu beitragen, dass aus einem Question Mark ein Star wird?"
+       }
+      ],
+      "pain_points": [
+       "Anspruchsvolle Kundschaft im Kundenservice",
+       "Preissensible junge Zielgruppe",
+       "Differenzierung als lokale Marke"
+      ],
+      "pain_points_belegt": [
+       {
+        "aussage": "Anspruchsvolle Kundschaft im Kundenservice",
+        "zitat": "anspruchsvolle Kundschaft im Kundenservice"
+       },
+       {
+        "aussage": "Preissensible junge Zielgruppe",
+        "zitat": "preissensible junge Zielgruppe"
+       },
+       {
+        "aussage": "Differenzierung als lokale Marke",
+        "zitat": "Differenzierung als lokale Marke"
+       }
+      ],
+      "ziele_und_erwartungen": [],
+      "faehigkeiten": [
+       {
+        "name": "Anfragen beantworten",
+        "einschaetzung": "offen",
+        "engpass": ""
+       },
+       {
+        "name": "Installationsrapporte erfassen und ablegen",
+        "einschaetzung": "verbesserungsfähig",
+        "engpass": "Rapporte sind teils unstrukturiert mit Bildern, Ablage teils im ERP"
+       },
+       {
+        "name": "Produkte über lokale Shops verkaufen",
+        "einschaetzung": "offen",
+        "engpass": ""
+       }
+      ],
+      "ki_erfahrung": "KI bisher nur im WLAN-Produkt umgesetzt."
+     },
+     "uebersprungen": []
+    },
+    "moderator_synthese": {
+     "ergebnis": "Mit der Option «Automatische Zuordnung erfasster Rapportdaten zum ERP» auf Rang 1 lohnt sich der Einstieg, weil sie die Fähigkeit «Installationsrapporte erfassen und ablegen» verbessert, die als einzige verbesserungsfähig eingeschätzt wurde. Die Ablage ist heute teils im ERP und teils nicht, und genau diesen Systembruch verringert die Zuordnung. Ob die Option zu einem Produkt im Portfolio passt, ist noch nicht belegt.",
+     "einwaende": [],
+     "offene_fragen": [
+      "Welche Ziele und Erwartungen hat die Geschäftsleitung an KI, und welche Kennzahl soll sich verbessern?",
+      "Welche Produkte im Portfolio sind von den Installationsrapporten betroffen?",
+      "Welche ERP-Schnittstellen und welche Kompetenzen stehen für die Zuordnung zur Verfügung?"
+     ],
+     "begruendung": "Das Portfolio ist noch offen, daher ist der Produktbezug der Option nicht belegt. In der Capability Map ist nur die Fähigkeit «Installationsrapporte erfassen und ablegen» verbesserungsfähig, und die Option hat im Quadranten Quick Win mit Auswirkung 3.0 und Machbarkeit 3.2 den Rang 1. Pythia-Erweiterung: Der Reifegrad liegt bei 2.0 (Stufe Entdecker), der Blocker ist Governance, was vor einer Umsetzung geklärt sein muss.",
+     "confidence": 0.4,
+     "naechste_schritte": [
+      "1.1.1: Einstiegsgespräch mit der Geschäftsleitung führen, um Ziele, Erwartungen und Marktposition zu erfassen, weil diese in der Beschreibung fehlen.",
+      "1.2.1: Prozess der Installationsrapporterfassung mit den Monteuren und der Administration visualisieren und die Ablageschritte bis ins ERP festhalten.",
+      "1.2.3: Wie viele Installationsrapporte fallen pro Woche an und wie lange dauert die manuelle Ablage pro Rapport? Daraus Ziele und KPIs setzen.",
+      "1.2.4: Regeln für die Verarbeitung von Rapportdaten und Bildern (Datenschutz, Zugriff, Verantwortung) klären, da Governance als Blocker gilt."
+     ],
+     "widersprueche": [
+      "Der Quadrant Quick Win mit Machbarkeit 3.2 steht in Spannung zur Machbarkeitsbegründung, nach der Ressourcen und Aufwand der Anbindung ans ERP nicht beschrieben sind."
+     ]
+    }
+   },
+   "modell": "azure_ai/claude-haiku-5-5",
+   "latenz_s": 20.7,
+   "tokens": 14431
+  },
+  {
+   "rolle": "KI-Expert:in",
+   "kuerzel": "KI",
+   "auftrag": "Schätzt den KI-Reifegrad ein, leitet aus den verbesserungsfähigen Fähigkeiten die KI-Anwendungsoptionen ab und bewertet sie nach den 8 Kriterien und der Machbarkeit.",
+   "schritt_ids": [
+    "1.1.5"
+   ],
+   "ergebnis": "Der Kabelnetzbetreiber mit ca. 45 Mitarbeitenden hat KI bisher nur im WLAN-Produkt eingesetzt, Ziele und Erwartungen fehlen. Die Quick-Check-Antworten werden unverändert übernommen, die Begründungen stützen sich auf die vorliegenden Angaben. Von den drei Fähigkeiten der Capability Map ist nur «Installationsrapporte erfassen und ablegen» verbesserungsfähig, daher stützen sich die Optionen auf diese Fähigkeit. Die Einschätzungen von «Anfragen beantworten» und «Produkte über lokale Shops verkaufen» fehlen noch, weshalb dazu keine Option abgeleitet wird.",
+   "punkte": [
+    "Reifegrad 2.0 (Entdecker), Blocker Governance",
+    "Automatische Zuordnung erfasster Rapportdaten zum ERP: Machbarkeit 3.2",
+    "Strukturierte Auslese von Installationsrapporten aus Text und Bildern: Machbarkeit 3.0",
+    "Einheitliche digitale Ablage der Installationsrapporte: Machbarkeit 4.0"
+   ],
+   "einwaende": [],
+   "offene_fragen": [
+    "Welche konkreten Ziele und Kennzahlen verfolgt das Unternehmen mit KI im Kundenservice oder bei der Produktdifferenzierung?",
+    "Wie strukturiert ist die Ablage der Installationsrapporte im ERP, und gibt es einen API-Zugriff?",
+    "Gibt es eine KI-Richtlinie oder Regeln zur Nutzung von KI-Werkzeugen durch Mitarbeitende?",
+    "Wie werden «Anfragen beantworten» und «Produkte über lokale Shops verkaufen» eingeschätzt, und gibt es dort Engpässe?",
+    "Welche Ziele und Erwartungen hat das KMU an den KI-Einsatz, da diese Angabe leer ist?",
+    "Welche Datenschutzvorgaben gelten für Kundenfotos und Audioaufnahmen in Rapporten und im Kundenservice?"
+   ],
+   "details": {
+    "ki_expertin_reifegrad": {
+     "ergebnis": "Der Kabelnetzbetreiber mit ca. 45 Mitarbeitenden hat KI bisher nur im WLAN-Produkt eingesetzt, Ziele und Erwartungen fehlen. Die Quick-Check-Antworten werden unverändert übernommen, die Begründungen stützen sich auf die vorliegenden Angaben.",
+     "einwaende": [],
+     "offene_fragen": [
+      "Welche konkreten Ziele und Kennzahlen verfolgt das Unternehmen mit KI im Kundenservice oder bei der Produktdifferenzierung?",
+      "Wie strukturiert ist die Ablage der Installationsrapporte im ERP, und gibt es einen API-Zugriff?",
+      "Gibt es eine KI-Richtlinie oder Regeln zur Nutzung von KI-Werkzeugen durch Mitarbeitende?"
+     ],
+     "Strategie": {
+      "werte": [
+       3
+      ],
+      "begruendung": "Quick-Check-Antwort übernommen: KI-Ziele sind für das WLAN-Produkt vorhanden, aber keine übergreifende Vision mit Budget und Kennzahlen."
+     },
+     "Daten": {
+      "werte": [
+       3
+      ],
+      "begruendung": "Quick-Check-Antwort übernommen: Kerndaten liegen teils im ERP, Installationsrapporte sind jedoch unstrukturiert mit Bildern."
+     },
+     "Prozesse": {
+      "werte": [
+       1
+      ],
+      "begruendung": "Quick-Check-Antwort übernommen: Prozesse sind laut Angaben nicht dokumentiert, die Rapporterfassung ist unstrukturiert."
+     },
+     "Technologie": {
+      "werte": [
+       3
+      ],
+      "begruendung": "Quick-Check-Antwort übernommen: ERP ist vorhanden und Cloud-Nutzung wird angenommen, eine integrierte KI-Plattform fehlt."
+     },
+     "Skills": {
+      "werte": [
+       1
+      ],
+      "begruendung": "Quick-Check-Antwort übernommen: Ausserhalb des WLAN-Produkts sind keine KI-Kenntnisse im Unternehmen belegt."
+     },
+     "Governance": {
+      "werte": [
+       1
+      ],
+      "begruendung": "Quick-Check-Antwort übernommen: Es sind keine KI-Regeln oder Datenschutzprüfungen für KI belegt."
+     }
+    },
+    "ki_expertin_optionen": {
+     "ergebnis": "Von den drei Fähigkeiten der Capability Map ist nur «Installationsrapporte erfassen und ablegen» verbesserungsfähig, daher stützen sich die Optionen auf diese Fähigkeit. Die Einschätzungen von «Anfragen beantworten» und «Produkte über lokale Shops verkaufen» fehlen noch, weshalb dazu keine Option abgeleitet wird.",
+     "einwaende": [],
+     "offene_fragen": [
+      "Wie werden «Anfragen beantworten» und «Produkte über lokale Shops verkaufen» eingeschätzt, und gibt es dort Engpässe?",
+      "Welche Ziele und Erwartungen hat das KMU an den KI-Einsatz, da diese Angabe leer ist?",
+      "Welche Datenschutzvorgaben gelten für Kundenfotos und Audioaufnahmen in Rapporten und im Kundenservice?"
+     ],
+     "optionen": [
+      {
+       "name": "Strukturierte Auslese von Installationsrapporten aus Text und Bildern",
+       "beschreibung": "Ein KI-Verfahren liest Angaben aus Rapporttexten und Fotos aus und überträgt sie in feste Datenfelder, damit Rapporte einheitlich vorliegen.",
+       "faehigkeit": "Installationsrapporte erfassen und ablegen",
+       "kriterien": [
+        1,
+        4,
+        5
+       ],
+       "machbarkeit": {
+        "daten": 3,
+        "ressourcen": 3,
+        "aufwand": 3,
+        "risiko": 3
+       },
+       "machbarkeit_begruendung": "Daten: Rapporte sind teils unstrukturiert, die Datenlage ist nur teilweise geklärt. Ressourcen: Kompetenzen für Bildauswertung sind nicht beschrieben. Aufwand: Umfang der Erfassung ist unklar. Risiko: Kundenbilder können personenbezogene Daten enthalten.",
+       "schritt_id": "1.1.5",
+       "umsetzungstyp": "PoC",
+       "begruendung": "Die Fähigkeit ist als verbesserungsfähig eingeschätzt, und der Engpass liegt genau bei unstrukturierten Rapporten mit Bildern."
+      },
+      {
+       "name": "Automatische Zuordnung erfasster Rapportdaten zum ERP",
+       "beschreibung": "Ein KI-Verfahren ordnet die erfassten Rapportdaten Kunden, Anlagen und Gemeinden zu und legt sie im ERP ab, damit die Ablage nicht mehr manuell erfolgt.",
+       "faehigkeit": "Installationsrapporte erfassen und ablegen",
+       "kriterien": [
+        1,
+        4,
+        5
+       ],
+       "machbarkeit": {
+        "daten": 3,
+        "ressourcen": 3,
+        "aufwand": 3,
+        "risiko": 4
+       },
+       "machbarkeit_begruendung": "Daten: Die Ablage im ERP ist nur teilweise vorhanden, daher ist die Zuordnungsbasis unsicher. Ressourcen: ERP-Schnittstellen und Kompetenzen sind nicht beschrieben. Aufwand: Anbindung an das ERP ist nicht eingeschätzt.",
+       "schritt_id": "1.1.5",
+       "umsetzungstyp": "Pilot",
+       "begruendung": "Die Ablage ist teils im ERP und teils nicht, und genau diese Systembrüche lassen sich mit der Zuordnung verringern."
+      },
+      {
+       "name": "Einheitliche digitale Ablage der Installationsrapporte",
+       "beschreibung": "Alle Installationsrapporte werden in einem festen Ablageort mit einheitlicher Struktur geführt, bevor KI-Verfahren eingesetzt werden.",
+       "faehigkeit": "Installationsrapporte erfassen und ablegen",
+       "kriterien": [
+        5
+       ],
+       "machbarkeit": {
+        "daten": 4,
+        "ressourcen": 4,
+        "aufwand": 4,
+        "risiko": 4
+       },
+       "machbarkeit_begruendung": "Die Ablage im ERP besteht bereits teilweise, daher ist der Aufwand für die Vereinheitlichung gering.",
+       "schritt_id": "1.1.5",
+       "umsetzungstyp": "Massnahme",
+       "begruendung": "Eine einheitliche Ablage ist Grundlage für die KI-Optionen und läuft begleitend, steht aber nicht auf Rang 1."
+      }
+     ],
+     "quellen": []
+    }
+   },
+   "modell": "azure_ai/claude-haiku-5-5",
+   "latenz_s": 34.1,
+   "tokens": 13306
+  },
+  {
+   "rolle": "Manager:in",
+   "kuerzel": "MA",
+   "auftrag": "Bewertet die Auswirkung jeder Option auf den Unternehmenserfolg, aus Portfolio und Fähigkeiten; Quadrant und Rang rechnet das Tool prioritize.",
+   "schritt_ids": [
+    "1.1.6"
+   ],
+   "ergebnis": "Alle drei Optionen betreffen die als verbesserungsfähig eingeschätzte Fähigkeit «Installationsrapporte erfassen und ablegen», deshalb ist die Auswirkung auf die Fähigkeit hoch. Die Portfolioanalyse ist noch offen, daher lässt sich der Produktbezug nicht belegen und die Werte bleiben im mittleren Bereich. Die einheitliche Ablage wirkt als vorbereitende Massnahme und erhält den tiefsten Wert.",
+   "punkte": [
+    "Rang 1: Automatische Zuordnung erfasster Rapportdaten zum ERP (Quick Win)",
+    "Strukturierte Auslese von Installationsrapporten aus Text und Bildern: Auswirkung 3",
+    "Einheitliche digitale Ablage der Installationsrapporte: Auswirkung 2"
+   ],
+   "einwaende": [],
+   "offene_fragen": [
+    "Welche Produkte hängen an den Installationsrapporten, und welche BCG-Quadranten Ist und Soll haben diese Produkte?",
+    "Welche Ziele und Erwartungen hat das KMU an die Rapportverarbeitung, da die Liste dazu leer ist?",
+    "Welche Kundendaten und Bilder aus den Rapporten fallen unter den Datenschutz, und wie werden sie heute geschützt?"
+   ],
+   "details": {
+    "managerin_prioritaet": {
+     "ergebnis": "Alle drei Optionen betreffen die als verbesserungsfähig eingeschätzte Fähigkeit «Installationsrapporte erfassen und ablegen», deshalb ist die Auswirkung auf die Fähigkeit hoch. Die Portfolioanalyse ist noch offen, daher lässt sich der Produktbezug nicht belegen und die Werte bleiben im mittleren Bereich. Die einheitliche Ablage wirkt als vorbereitende Massnahme und erhält den tiefsten Wert.",
+     "einwaende": [],
+     "offene_fragen": [
+      "Welche Produkte hängen an den Installationsrapporten, und welche BCG-Quadranten Ist und Soll haben diese Produkte?",
+      "Welche Ziele und Erwartungen hat das KMU an die Rapportverarbeitung, da die Liste dazu leer ist?",
+      "Welche Kundendaten und Bilder aus den Rapporten fallen unter den Datenschutz, und wie werden sie heute geschützt?"
+     ],
+     "auswirkungen": [
+      {
+       "name": "Strukturierte Auslese von Installationsrapporten aus Text und Bildern",
+       "auswirkung": 3,
+       "begruendung": "Die Fähigkeit «Installationsrapporte erfassen und ablegen» ist verbesserungsfähig und der Engpass liegt bei unstrukturierten Rapporten mit Bildern, aber kein Produkt ist im Portfolio quadrant-bewertet, daher bleibt der Produktbezug unbelegt."
+      },
+      {
+       "name": "Automatische Zuordnung erfasster Rapportdaten zum ERP",
+       "auswirkung": 3,
+       "begruendung": "Sie stärkt die verbesserungsfähige Fähigkeit «Installationsrapporte erfassen und ablegen» über den Abbau von Systembrüchen zwischen Ablage und ERP, der Produktbezug fehlt jedoch, da das Portfolio noch offen ist."
+      },
+      {
+       "name": "Einheitliche digitale Ablage der Installationsrapporte",
+       "auswirkung": 2,
+       "begruendung": "Sie ist eine vorbereitende Massnahme für die verbesserungsfähige Fähigkeit «Installationsrapporte erfassen und ablegen» und schafft die Grundlage für die KI-Optionen, hat aber selbst keinen belegten Produktbezug."
+      }
+     ]
+    }
+   },
+   "modell": "azure_ai/claude-haiku-5-5",
+   "latenz_s": 7.4,
+   "tokens": 5827
+  }
+ ],
+ "fahrplan": {
+  "variante": "vereinfacht",
+  "schritte": [
+   {
+    "schritt_id": "1.1.1",
+    "titel": "Situation und Erwartung",
+    "rolle": "Moderator:in",
+    "status": "bearbeitet",
+    "grund": ""
+   },
+   {
+    "schritt_id": "1.1.2",
+    "titel": "Portfolio-Matrix",
+    "rolle": "Moderator:in",
+    "status": "bearbeitet",
+    "grund": ""
+   },
+   {
+    "schritt_id": "1.1.3",
+    "titel": "Business Motivation Model for AI (BMM4AI)",
+    "rolle": "",
+    "status": "workshop",
+    "grund": "Steht im Methodenkatalog, nicht im Workshop-Canvas der Unternehmensebene"
+   },
+   {
+    "schritt_id": "1.1.4",
+    "titel": "Capability Map",
+    "rolle": "Moderator:in",
+    "status": "bearbeitet",
+    "grund": ""
+   },
+   {
+    "schritt_id": "1.1.5",
+    "titel": "Priorisierung strategischer KI-Ziele",
+    "rolle": "KI-Expert:in",
+    "status": "bearbeitet",
+    "grund": ""
+   },
+   {
+    "schritt_id": "1.1.6",
+    "titel": "Bewertung strategischer KI-Ziele",
+    "rolle": "Manager:in",
+    "status": "bearbeitet",
+    "grund": ""
+   },
+   {
+    "schritt_id": "1.2.1",
+    "titel": "Identifizierung von Wissensaufgaben",
+    "rolle": "",
+    "status": "workshop",
+    "grund": "Im nächsten Workshop (Prozessebene) mit den Menschen aus dem KMU"
+   },
+   {
+    "schritt_id": "1.2.2",
+    "titel": "Balanced Scorecard – KI Potenziale",
+    "rolle": "",
+    "status": "workshop",
+    "grund": "Im nächsten Workshop (Prozessebene) mit den Menschen aus dem KMU"
+   },
+   {
+    "schritt_id": "1.2.3",
+    "titel": "Balanced Scorecard – Ziele & KPIs",
+    "rolle": "",
+    "status": "workshop",
+    "grund": "Im nächsten Workshop (Prozessebene) mit den Menschen aus dem KMU"
+   },
+   {
+    "schritt_id": "1.2.4",
+    "titel": "Kommunikationsblatt für KI-Strategie",
+    "rolle": "",
+    "status": "workshop",
+    "grund": "Im nächsten Workshop (Prozessebene) mit den Menschen aus dem KMU"
+   },
+   {
+    "schritt_id": "1.3.1.1",
+    "titel": "IT-Landschaft",
+    "rolle": "",
+    "status": "workshop",
+    "grund": "Im nächsten Workshop (Aufgabenebene) mit den Menschen aus dem KMU"
+   },
+   {
+    "schritt_id": "1.3.1.2",
+    "titel": "Storyboarding",
+    "rolle": "",
+    "status": "workshop",
+    "grund": "Im nächsten Workshop (Aufgabenebene) mit den Menschen aus dem KMU"
+   },
+   {
+    "schritt_id": "1.3.1.3",
+    "titel": "Persona",
+    "rolle": "",
+    "status": "workshop",
+    "grund": "Im nächsten Workshop (Aufgabenebene) mit den Menschen aus dem KMU"
+   },
+   {
+    "schritt_id": "1.3.1.4",
+    "titel": "Analyse wissensintensive Aufgabe",
+    "rolle": "",
+    "status": "workshop",
+    "grund": "Nur in der vertieften Variante"
+   },
+   {
+    "schritt_id": "1.3.2.1",
+    "titel": "Prozessmodellierung",
+    "rolle": "",
+    "status": "workshop",
+    "grund": "Im nächsten Workshop (Aufgabenebene) mit den Menschen aus dem KMU"
+   },
+   {
+    "schritt_id": "1.3.2.2",
+    "titel": "Problemstellung",
+    "rolle": "",
+    "status": "workshop",
+    "grund": "Im nächsten Workshop (Aufgabenebene) mit den Menschen aus dem KMU"
+   },
+   {
+    "schritt_id": "1.3.2.3",
+    "titel": "Bestehende Lösungen",
+    "rolle": "",
+    "status": "workshop",
+    "grund": "Im nächsten Workshop (Aufgabenebene) mit den Menschen aus dem KMU"
+   },
+   {
+    "schritt_id": "1.3.3.1",
+    "titel": "«Wie könnten wir»-Fragen",
+    "rolle": "",
+    "status": "workshop",
+    "grund": "Im nächsten Workshop (Aufgabenebene) mit den Menschen aus dem KMU"
+   },
+   {
+    "schritt_id": "1.3.3.2",
+    "titel": "Crazy 8 für KI",
+    "rolle": "",
+    "status": "workshop",
+    "grund": "Im nächsten Workshop (Aufgabenebene) mit den Menschen aus dem KMU"
+   },
+   {
+    "schritt_id": "1.3.3.3",
+    "titel": "Mensch-KI-Rollenwerkstatt",
+    "rolle": "",
+    "status": "workshop",
+    "grund": "Im nächsten Workshop (Aufgabenebene) mit den Menschen aus dem KMU"
+   },
+   {
+    "schritt_id": "1.3.3.4",
+    "titel": "Wert–Aufwand-Matrix",
+    "rolle": "",
+    "status": "workshop",
+    "grund": "Im nächsten Workshop (Aufgabenebene) mit den Menschen aus dem KMU"
+   },
+   {
+    "schritt_id": "1.3.3.5",
+    "titel": "Punktabstimmungstechnik",
+    "rolle": "",
+    "status": "workshop",
+    "grund": "Im nächsten Workshop (Aufgabenebene) mit den Menschen aus dem KMU"
+   },
+   {
+    "schritt_id": "1.3.3.6",
+    "titel": "Kommunikationsblatt für KI-Ideen",
+    "rolle": "",
+    "status": "workshop",
+    "grund": "Im nächsten Workshop (Aufgabenebene) mit den Menschen aus dem KMU"
+   },
+   {
+    "schritt_id": "1.3.4.1",
+    "titel": "KI-Storyboarding",
+    "rolle": "",
+    "status": "workshop",
+    "grund": "Im nächsten Workshop (Aufgabenebene) mit den Menschen aus dem KMU"
+   },
+   {
+    "schritt_id": "1.3.4.2",
+    "titel": "Systemkontext",
+    "rolle": "",
+    "status": "workshop",
+    "grund": "Im nächsten Workshop (Aufgabenebene) mit den Menschen aus dem KMU"
+   },
+   {
+    "schritt_id": "1.3.4.3",
+    "titel": "Rollen – User Storymap",
+    "rolle": "",
+    "status": "workshop",
+    "grund": "Nur in der vertieften Variante"
+   },
+   {
+    "schritt_id": "1.3.4.4",
+    "titel": "Kollaboration – Mockup",
+    "rolle": "",
+    "status": "workshop",
+    "grund": "Nur in der vertieften Variante"
+   },
+   {
+    "schritt_id": "1.3.5.1",
+    "titel": "Testblatt",
+    "rolle": "",
+    "status": "workshop",
+    "grund": "Im nächsten Workshop (Aufgabenebene) mit den Menschen aus dem KMU"
+   },
+   {
+    "schritt_id": "2.1",
+    "titel": "Zielprozessmodellierung",
+    "rolle": "",
+    "status": "workshop",
+    "grund": "Phase Build: erst nach der Design-Phase"
+   },
+   {
+    "schritt_id": "2.2",
+    "titel": "Softwarekomponenten",
+    "rolle": "",
+    "status": "workshop",
+    "grund": "Phase Build: erst nach der Design-Phase"
+   },
+   {
+    "schritt_id": "2.3",
+    "titel": "Vorgehensmodell",
+    "rolle": "",
+    "status": "workshop",
+    "grund": "Phase Build: erst nach der Design-Phase"
+   },
+   {
+    "schritt_id": "3.1",
+    "titel": "Rahmenwerk für operative Steuerung",
+    "rolle": "",
+    "status": "workshop",
+    "grund": "Phase Run: erst nach der Design-Phase"
+   }
+  ]
+ },
+ "methodenblaetter": {
+  "1.1.1": {
+   "schritt_id": "1.1.1",
+   "inhalt": {
+    "typ": "raster",
+    "felder": [
+     {
+      "titel": "Schlüsselpartner",
+      "eintraege": [
+       "Lieferanten für Kabel- und Glasfaserinfrastruktur",
+       "Installationsfirmen und Subunternehmer",
+       "Lokale Shops als Vertriebspartner"
+      ]
+     },
+     {
+      "titel": "Schlüsselaktivitäten",
+      "eintraege": [
+       "Betrieb und Unterhalt des Kabelnetzes",
+       "Installation beim Kunden und Rapporterfassung",
+       "Kundenservice und Support"
+      ]
+     },
+     {
+      "titel": "Schlüsselressourcen",
+      "eintraege": [
+       "Kabel- und Glasfasernetz",
+       "Technisches Personal (ca. 45 Mitarbeitende)",
+       "ERP-System und Installationsrapporte"
+      ]
+     },
+     {
+      "titel": "Wertangebote",
+      "eintraege": [
+       "Schnelles lokales Internet",
+       "Digitales TV und Mobilfunk aus einer Hand",
+       "Lokale Nähe und persönlicher Service"
+      ]
+     },
+     {
+      "titel": "Kundenbeziehungen",
+      "eintraege": [
+       "Persönliche Betreuung durch den lokalen Service",
+       "Hohe Erwartungen an Reaktionszeit und Qualität"
+      ]
+     },
+     {
+      "titel": "Kanäle",
+      "eintraege": [
+       "Lokale Shops",
+       "Kundenservice per Telefon und E-Mail"
+      ]
+     },
+     {
+      "titel": "Kundensegmente",
+      "eintraege": [
+       "Privathaushalte in der Region",
+       "Preissensible junge Zielgruppe"
+      ]
+     },
+     {
+      "titel": "Kostenstruktur",
+      "eintraege": [
+       "Netzbetrieb und Unterhalt",
+       "Personal und Installationen"
+      ]
+     },
+     {
+      "titel": "Einnahmequellen",
+      "eintraege": [
+       "Abonnements für Internet, TV und Mobilfunk",
+       "Installationsgebühren"
+      ]
+     }
+    ]
+   },
+   "annahmen": [
+    "Partner, Kanäle und Kostenstruktur sind im Steckbrief nicht genannt und aus Branche und Grösse abgeleitet.",
+    "Die Einnahmequellen sind aus dem Geschäftsmodell eines regionalen Kabelnetzbetreibers abgeleitet; es liegen keine Zahlen vor."
+   ],
+   "quellen": [
+    {
+     "dokument": "Firmenprofil",
+     "seite": "produkte"
+    },
+    {
+     "dokument": "Firmenprofil",
+     "seite": "pain_points"
+    }
+   ]
+  },
+  "1.1.2": {
+   "schritt_id": "1.1.2",
+   "inhalt": {
+    "typ": "matrix",
+    "punkte": [
+     {
+      "name": "Internet",
+      "x": 4.0,
+      "y": 3.0,
+      "groesse": 3.0,
+      "begruendung": "Die Verbreitung im Netz ist hoch, das Wachstum flacht ab, und die KI kann im Kundenservice und im Netzbetrieb Nutzen stiften, während die preissensible Zielgruppe Druck erzeugt."
+     },
+     {
+      "name": "Digitales TV",
+      "x": 3.0,
+      "y": 2.0,
+      "groesse": 2.0,
+      "begruendung": "Der Marktanteil ist mittel, das Wachstum gering, und das KI-Potenzial ist eher begrenzt, weil der Angebotskern stabil ist."
+     },
+     {
+      "name": "Mobilfunk",
+      "x": 2.0,
+      "y": 4.0,
+      "groesse": 4.0,
+      "begruendung": "Der Marktanteil ist vermutlich klein, das Wachstum ist solide, und ein neues KI-unterstütztes Produkt hätte hohes Potenzial."
+     },
+     {
+      "name": "Festnetz über Glasfaser",
+      "x": 2.0,
+      "y": 5.0,
+      "groesse": 4.0,
+      "begruendung": "Der Marktanteil ist noch klein, das Wachstum ist stark, und KI kann helfen, die Position in der Region auszubauen."
+     }
+    ]
+   },
+   "annahmen": [
+    "Die Bewertungen von Marktanteil, Marktwachstum und KI-Potenzial sind Schätzungen, weil das Firmenprofil keine Zahlen nennt.",
+    "Der BCG-Quadrant ist im Firmenprofil offen und wird hier nicht vorweggenommen."
+   ],
+   "quellen": [
+    {
+     "dokument": "Firmenprofil",
+     "seite": "produkte"
+    }
+   ]
+  },
+  "1.1.4": {
+   "schritt_id": "1.1.4",
+   "inhalt": {
+    "typ": "graph",
+    "knoten": [
+     {
+      "id": "k1",
+      "label": "Anfragen beantworten (Schwäche)",
+      "gruppe": "Kernfähigkeiten"
+     },
+     {
+      "id": "k2",
+      "label": "Installationsrapporte erfassen und ablegen (Schwäche)",
+      "gruppe": "Kernfähigkeiten"
+     },
+     {
+      "id": "k3",
+      "label": "Produkte über lokale Shops verkaufen (Stärke)",
+      "gruppe": "Kernfähigkeiten"
+     },
+     {
+      "id": "u1",
+      "label": "ERP-Datenpflege (Schwäche)",
+      "gruppe": "Unterstützungsfähigkeiten"
+     },
+     {
+      "id": "u2",
+      "label": "Digitale Ablage von Dokumenten und Bildern (Schwäche)",
+      "gruppe": "Unterstützungsfähigkeiten"
+     },
+     {
+      "id": "u3",
+      "label": "Netzbetrieb und Störungsbehebung (Stärke)",
+      "gruppe": "Unterstützungsfähigkeiten"
+     },
+     {
+      "id": "m1",
+      "label": "KI-Einsatz steuern (Schwäche)",
+      "gruppe": "Managementfähigkeiten"
+     },
+     {
+      "id": "m2",
+      "label": "Lokale Markenführung (Stärke)",
+      "gruppe": "Managementfähigkeiten"
+     },
+     {
+      "id": "m3",
+      "label": "Produktportfolio steuern (Schwäche)",
+      "gruppe": "Managementfähigkeiten"
+     }
+    ],
+    "kanten": [
+     {
+      "von": "k2",
+      "nach": "u1",
+      "label": "Rapporte fliessen ins ERP"
+     },
+     {
+      "von": "k2",
+      "nach": "u2",
+      "label": "Bilder und Ablage"
+     }
+    ]
+   },
+   "annahmen": [
+    "Die Einschätzungen von Anfragen beantworten, Netzbetrieb, lokaler Markenführung, KI-Einsatz und Produktportfolio sind nicht im Reifegrad erfasst und werden aus dem Steckbrief abgeleitet.",
+    "Die Fähigkeiten ERP-Datenpflege und digitale Ablage sind aus dem Engpass bei den Rapporten abgeleitet.",
+    "Die Kanten bilden nur die direkte Abhängigkeit der Rapporterfassung von ERP und Ablage ab."
+   ],
+   "quellen": [
+    {
+     "dokument": "Firmenprofil",
+     "seite": "faehigkeiten"
+    },
+    {
+     "dokument": "Firmenprofil",
+     "seite": "ki_erfahrung"
+    }
+   ]
+  },
+  "1.1.5": {
+   "schritt_id": "1.1.5",
+   "inhalt": {
+    "typ": "tabelle",
+    "zeilen": [
+     [
+      "Automatische Zuordnung erfasster Rapportdaten zum ERP",
+      "Installationsrapporte erfassen und ablegen",
+      "Weniger manuelle Nacharbeit und konsistente ERP-Daten",
+      "hoch"
+     ],
+     [
+      "Strukturierte Auslese von Installationsrapporten aus Text und Bildern",
+      "Installationsrapporte erfassen und ablegen",
+      "Unstrukturierte Rapporte werden auswertbar",
+      "mittel"
+     ],
+     [
+      "Einheitliche digitale Ablage der Installationsrapporte",
+      "Digitale Ablage von Dokumenten und Bildern",
+      "Weniger Suchaufwand und einheitliche Ablage",
+      "mittel"
+     ]
+    ]
+   },
+   "annahmen": [
+    "Die Roadmap nennt keine Auswirkung der Optionen; das Potenzial ist deshalb eine Annahme.",
+    "Der Nutzen der Optionen ist aus dem Engpass bei den Installationsrapporten abgeleitet."
+   ],
+   "quellen": [
+    {
+     "dokument": "Roadmap",
+     "seite": "KI-Anwendungsoptionen"
+    },
+    {
+     "dokument": "Firmenprofil",
+     "seite": "faehigkeiten"
+    }
+   ]
+  }
+ },
+ "kosten": {
+  "tokens": 45249,
+  "latenz_s": 71.7
+ }
 }

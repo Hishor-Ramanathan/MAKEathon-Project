@@ -50,11 +50,12 @@ def test_mock_output_matches_the_pythia_standard_output():
 
 def test_mock_output_has_the_demo_figures():
     answer = mock_answer()
+    # live run of the demo case (Unternehmensebene, LiteLLM, 01.12.2026): its Quick-Check is demo_case's
     assert {d: v["score"] for d, v in answer["reifegrad"].items()} == {
-        "Strategie": 2, "Daten": 3, "Prozesse": 2, "Technologie": 3, "Skills": 2, "Governance": 1}
-    assert answer["business_case"]["ersparnis_jahr"] == 29440
-    assert answer["business_case"]["entscheid"] == "Go"
-    assert [e["quadrant"] for e in answer["roadmap"]] == ["Quick Win", "Quick Win", "Big Bet"]
+        "Strategie": 3, "Daten": 3, "Prozesse": 1, "Technologie": 3, "Skills": 1, "Governance": 1}
+    assert answer["business_case"] is None
+    assert [e["quadrant"] for e in answer["roadmap"]] == ["Quick Win", "Quick Win", "Maybe"]
+    assert [t["rolle"] for t in answer["team"]] == ["Moderator:in", "KI-Expert:in", "Manager:in"]
 
 
 def test_use_mock_skips_aws(monkeypatch):
@@ -62,7 +63,7 @@ def test_use_mock_skips_aws(monkeypatch):
     result = backend.call_pythia({"prompt": "x", "session_id": backend.new_session_id()}, use_mock=True)
     assert result.is_demo
     assert not result.error
-    assert result.antwort["business_case"]["ersparnis_jahr"] == 29440
+    assert result.antwort["roadmap"] and result.antwort["business_case"] is None
 
 
 def test_runtime_answer_is_returned_with_payload_and_session(runtime):
