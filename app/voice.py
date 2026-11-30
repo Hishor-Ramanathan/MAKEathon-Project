@@ -1,4 +1,7 @@
-"""Dictation (issue #50): the chat input records audio, Amazon Transcribe Streaming turns it into text.
+"""Dictation (issue #50): the chat input records audio, a speech-to-text service turns it into text.
+
+With PYTHIA_STT_URL set (Hishor's faster-whisper on server one, OpenAI-compatible, e.g. http://127.0.0.1:2022)
+the WAV goes there; otherwise Amazon Transcribe Streaming.
 
 st.chat_input(accept_audio=True) delivers a 16 kHz mono WAV; Transcribe Streaming takes the raw PCM.
 The app keeps no audio: the bytes live only in this call. The text goes back to the user for review
@@ -6,14 +9,19 @@ before anything is sent to Pythia.
 """
 import asyncio
 import io
+import json
 import logging
 import os
+import urllib.request
+import uuid
 import wave
 
 REGION = os.environ.get("AWS_REGION", "us-east-1")
 LANGUAGE = os.environ.get("PYTHIA_DICTATION_LANGUAGE", "de-CH")  # Swiss German (de-CH), Transcribe streaming
 CHUNK_BYTES = 8000  # 0.25 s of 16 kHz 16-bit mono
 MAX_SECONDS = 90
+STT_URL = os.environ.get("PYTHIA_STT_URL", "").rstrip("/")
+STT_TIMEOUT_S = 60
 
 logger = logging.getLogger(__name__)
 
@@ -46,7 +54,7 @@ def transcribe(wav: bytes, language: str = LANGUAGE) -> str:
     if not pcm:
         raise VoiceError("Die Aufnahme ist leer.")
     try:
-        text = asyncio.run(_transcribe_stream(pcm, rate, language))
+        text = _transcribe_whisper(wav, language) if STT_URL else asyncio.run(_transcribe_stream(pcm, rate, language))
     except VoiceError:
         raise
     except Exception as error:  # noqa: BLE001 - logged with traceback, the user keeps typing
@@ -56,6 +64,20 @@ def transcribe(wav: bytes, language: str = LANGUAGE) -> str:
     if not text.strip():
         raise VoiceError("Ich habe nichts verstanden. Bitte nochmals diktieren oder tippen.")
     return text.strip()
+
+
+def _transcribe_whisper(wav: bytes, language: str) -> str:
+    """POST /v1/audio/transcriptions as multipart form (OpenAI API); whisper wants "de", not "de-CH"."""
+    grenze = uuid.uuid4().hex
+    felder = {"model": os.environ.get("PYTHIA_STT_MODEL", "small"), "language": language.split("-")[0]}
+    teile = [f'--{grenze}\r\nContent-Disposition: form-data; name="{name}"\r\n\r\n{wert}\r\n'.encode()
+             for name, wert in felder.items()]
+    teile.append(f'--{grenze}\r\nContent-Disposition: form-data; name="file"; filename="diktat.wav"\r\n'
+                 "Content-Type: audio/wav\r\n\r\n".encode() + wav + f"\r\n--{grenze}--\r\n".encode())
+    anfrage = urllib.request.Request(f"{STT_URL}/v1/audio/transcriptions", data=b"".join(teile),
+                                     headers={"Content-Type": f"multipart/form-data; boundary={grenze}"})
+    with urllib.request.urlopen(anfrage, timeout=STT_TIMEOUT_S) as antwort:
+        return json.load(antwort).get("text", "")
 
 
 async def _transcribe_stream(pcm: bytes, rate: int, language: str) -> str:

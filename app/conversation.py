@@ -11,6 +11,7 @@ import style
 from backend import PythiaResult, call_pythia, demo_result
 from demo_case import QUICKCHECK_ANSWERS, STECKBRIEF
 from durchgaenge import save_result
+from fahrplan import MethodDataMissing, load_steps
 from quickcheck import Question, answers_from_payload, load_questions, quickcheck_payload
 from results import render_results
 from session import CONVERSATION, QUICKCHECK_RUN, go_to, start_run
@@ -220,8 +221,13 @@ def progress_text(elapsed_s: float) -> str:
 
 GRAU_TEXT = tokens.COLORS["text_secondary"]
 RAHMEN_AKTIV = f"outline:3px solid {tokens.YELLOW[500]};outline-offset:2px;"
-TEAM_ORDER = ("Moderator:in", "Fachexpert:in", "IT-Leiter:in", "KI-Expert:in", "Manager:in", "HCD-Expert:in",
-              "Softwareentwickler:in")
+def team_order() -> tuple[str, ...]:
+    """The roles that act in the Pythia-Team (pythia_rolle in the ontology), in Fahrplan order; only these appear
+    in the live view, not every role of the catalogue."""
+    try:
+        return tuple(dict.fromkeys(step.pythia_rolle for step in load_steps() if step.pythia_rolle))
+    except (OSError, KeyError, ValueError, MethodDataMissing):
+        return ("Moderator:in", "KI-Expert:in", "Manager:in")
 
 
 def chat_status_markup(elapsed_s: float) -> str:
@@ -235,7 +241,7 @@ def team_markup(stand: dict, wide: bool = False) -> str:
     `wide`: the result column has room, so larger figures in a grid that wraps on small screens."""
     breite, groesse, schrift, abstand = (120, 84, 13, 16) if wide else (84, 56, 12, 8)
     figures = []
-    for rolle in TEAM_ORDER:
+    for rolle in team_order():
         if rolle in stand["laeuft"]:
             zustand, rahmen, text = "arbeitet", RAHMEN_AKTIV, stand["laeuft"][rolle]
         elif rolle in stand["fertig"]:

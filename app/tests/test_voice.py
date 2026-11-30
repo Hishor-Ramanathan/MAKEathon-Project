@@ -60,3 +60,17 @@ def test_silence_and_service_errors_become_voice_errors(monkeypatch):
     monkeypatch.setattr(voice, "_transcribe_stream", denied)
     with pytest.raises(voice.VoiceError, match="tippen"):
         voice.transcribe(_wav())
+
+
+def test_whisper_server_gets_the_wav_as_multipart_with_a_two_letter_language(monkeypatch):
+    gesendet = {}
+
+    def urlopen(anfrage, timeout):
+        gesendet.update(url=anfrage.full_url, body=anfrage.data, typ=anfrage.headers["Content-type"])
+        return io.BytesIO(b'{"text": " Wir sind ein Kabelnetzbetreiber. "}')
+    monkeypatch.setattr(voice, "STT_URL", "http://127.0.0.1:2022")
+    monkeypatch.setattr(voice.urllib.request, "urlopen", urlopen)
+    assert voice.transcribe(_wav(0.5), "de-CH") == "Wir sind ein Kabelnetzbetreiber."
+    assert gesendet["url"] == "http://127.0.0.1:2022/v1/audio/transcriptions"
+    assert gesendet["typ"].startswith("multipart/form-data; boundary=")
+    assert b'name="language"\r\n\r\nde\r\n' in gesendet["body"] and b"RIFF" in gesendet["body"]

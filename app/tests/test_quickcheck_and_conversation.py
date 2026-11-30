@@ -125,3 +125,9 @@ def test_demo_answers_are_those_of_eval_case_r1():
     r1 = next(row for row in rows if row["id"] == "R1")
     r1_answers = json.loads(r1["quickcheck_annahme"])
     assert all(value in r1_answers[dimension] for dimension, (value,) in QUICKCHECK_ANSWERS.items())
+
+
+def test_live_view_shows_only_the_roles_of_the_team():
+    markup = team_markup(LIVE_STAND)
+    assert all(f">{rolle}<" in markup for rolle in ("Moderator:in", "KI-Expert:in", "Manager:in"))
+    assert ">IT-Leiter:in<" not in markup and ">Fachexpert:in<" not in markup
