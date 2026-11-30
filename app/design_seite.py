@@ -26,6 +26,20 @@ BEWERTUNGEN = ROOT / "eval" / "bewertungen.csv"
 NEU = "Neuer Lauf"
 URTEILE = ("passt", "teilweise", "falsch")
 SPALTEN = ["zeit", "lauf", "person", "schritt", "urteil", "kommentar"]
+DEMO_LAUF, DEMO_NAME = "baeckerei_1", "Bäckerei"  # a saved eval run, committed in eval/laeufe/
+# (key, title, question, example); the example is the bakery test case, split by question
+FELDER = (
+    ("betrieb", "Betrieb", "Wer seid ihr, was bietet ihr an, wie gross?",
+     "Bäckerei-Konditorei mit 4 Filialen und 35 Mitarbeitenden."),
+    ("ablauf", "Ablauf", "Welcher Arbeitsablauf braucht viel Zeit, Erfahrung oder Wissen? Wer macht was?",
+     "Jeden Abend schätzt die Filialleitung aus Erfahrung, wie viel Brot für den nächsten Tag bestellt wird. "
+     "Allergen- und Deklarationsregeln prüft heute die Produktionsleiterin bei jedem neuen Produkt von Hand."),
+    ("problem", "Wo es hakt", "Was läuft heute schlecht, kostet Geld oder nervt?",
+     "Oft bleibt viel übrig oder es ist am Nachmittag ausverkauft."),
+    ("daten", "Daten und Systeme", "Welche Daten, Listen oder Programme gibt es dazu?",
+     "Die Kassendaten der letzten 3 Jahre pro Artikel und Filiale liegen im Kassensystem."),
+)
+PFLICHT = ("betrieb", "problem")
 ERKLAERUNG = """
 **Was Pythia hier macht:** Es bereitet die *Design-Phase* der FHNW-Methode KI-4-KMU vor (Praxisleitfaden Teil 2,
 S. 24–44): Wo nützt KI diesem KMU, und welche Lösung testen wir als Prototyp? Das Ergebnis ist ein **Entwurf für den
@@ -102,23 +116,49 @@ def speichern(lauf: str, person: str, urteile: dict[str, tuple[str, str]]) -> No
                     for s, (u, k) in urteile.items())
 
 
+def beispiel_einfuegen() -> None:
+    for feld, _, _, text in FELDER:
+        st.session_state[feld] = text
+
+
+def website_lesen(url: str) -> None:
+    try:
+        entwurf = Firmenwebsite(url).steckbrief(LiteLLM())
+    except (UnsichereAdresse, OSError) as fehler:
+        st.session_state.website_meldung = f"Website nicht lesbar: {fehler}"
+        return
+    st.session_state.betrieb = entwurf.hinweis or "\n".join(f"{a.feld}: {a.aussage}" for a in entwurf.angaben)
+    st.session_state.website_meldung = (f"{len(entwurf.angaben)} Angaben übernommen, {len(entwurf.verworfen)} "
+                                        "verworfen (Zitat nicht auf der Seite). Die anderen Felder bitte selbst "
+                                        "ausfüllen: die stehen fast nie auf einer Website.")
+
+
+def steckbrief_text() -> str:
+    return "\n".join(f"{titel}: {st.session_state[feld].strip()}" for feld, titel, _, _ in FELDER
+                     if st.session_state.get(feld, "").strip())
+
+
 def eingabe() -> str | None:
-    """Returns the name of the new run once Pythia is done, else None."""
-    url = st.text_input("Website des KMU (optional)", placeholder="www.beispiel.ch")
-    if st.button("Steckbrief aus Website vorschlagen", disabled=not url):
-        try:
-            with st.spinner("Website wird gelesen …"):
-                entwurf = Firmenwebsite(url).steckbrief(LiteLLM())
-        except (UnsichereAdresse, OSError) as fehler:
-            st.error(f"Website nicht lesbar: {fehler}")
-        else:
-            st.session_state.steckbrief = entwurf.hinweis or entwurf.text
-            if entwurf.verworfen:
-                st.caption(f"{len(entwurf.verworfen)} Angaben verworfen (Zitat nicht auf der Seite gefunden).")
-    steckbrief = st.text_area("Steckbrief", key="steckbrief", height=220, help=(
-        "Wer ist das KMU, was bietet es an, wo hakt es heute? Pain Points zählen am meisten."))
-    if not st.button("Pythia starten (rund 1–2 Minuten)", type="primary", disabled=len(steckbrief.strip()) < 40):
+    """Returns the run to show: the demo, or the new run once Pythia is done; else None."""
+    demo, beispiel = st.columns(2)
+    if demo.button(f"Demo ansehen ({DEMO_NAME}, sofort, ohne KI-Aufruf)", type="primary"):
+        return DEMO_LAUF
+    beispiel.button("Beispiel in die Felder einfügen", on_click=beispiel_einfuegen)
+
+    st.markdown("#### Steckbrief\nVier Fragen, je 1–3 Sätze in eigenen Worten. Pflicht sind **Betrieb** und **Wo es "
+                "hakt**; ohne konkretes Problem bleibt Pythia bei Schritt 1 und gibt Fragen zurück.")
+    url_spalte, knopf = st.columns([3, 1])
+    url = url_spalte.text_input("Website des KMU (optional, füllt «Betrieb» vor)", placeholder="www.beispiel.ch")
+    knopf.button("Website lesen", disabled=not url, on_click=website_lesen, args=(url,))
+    if meldung := st.session_state.pop("website_meldung", None):
+        st.caption(meldung)
+    for feld, titel, frage, text in FELDER:
+        st.text_area(f"{titel}: {frage}", key=feld, height=90, placeholder=f"z. B. {text}")
+
+    bereit = all(st.session_state.get(f, "").strip() for f in PFLICHT)
+    if not st.button("Pythia starten (rund 1–2 Minuten)", disabled=not bereit):
         return None
+    steckbrief = steckbrief_text()
     with st.spinner("Pythia arbeitet die Design-Phase durch …"):
         ergebnis = DesignAdviser(LiteLLM()).beraten(steckbrief)
     name = "app_" + datetime.now().strftime("%Y%m%d-%H%M%S")
