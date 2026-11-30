@@ -116,14 +116,15 @@ def _name(text: str) -> str:
     return " ".join(text.casefold().split())
 
 
-def _einordnung(reife_gesamt: dict) -> str:
+def _einordnung(reife_gesamt: dict, quickcheck: bool = True) -> str:
     """Honest first sentence at the extremes, set in code so no model can bury it (Tim, 25.10.)."""
     gesamt = reife_gesamt["gesamt"]
+    quelle = "Laut Quick-Check" if quickcheck else "Nach Einschätzung der KI-Expert:in"
     if gesamt >= 4:
-        return (f"Laut Quick-Check ist das KMU bereits auf hohem KI-Niveau (Reifegrad {gesamt:.1f} von 5): "
+        return (f"{quelle} ist das KMU bereits auf hohem KI-Niveau (Reifegrad {gesamt:.1f} von 5): "
                 "Grundlagen-Aufbau ist nicht nötig, sinnvoll sind nur noch gezielte Optimierung, Skalierung und Monitoring. ")
     if gesamt < 1.5:
-        return (f"Laut Quick-Check steht das KMU bei KI ganz am Anfang (Reifegrad {gesamt:.1f} von 5): "
+        return (f"{quelle} steht das KMU bei KI ganz am Anfang (Reifegrad {gesamt:.1f} von 5): "
                 "Zuerst braucht es Grundlagen bei Daten, Regeln und Kompetenzen, bevor sich grössere KI-Projekte lohnen. ")
     return ""
 
@@ -297,7 +298,7 @@ class PythiaTeam:
             "Zusammenfassung": synthese.model_dump(include={"ergebnis", "begruendung", "naechste_schritte"})})
 
         out = PythiaOutput(
-            ergebnis=_einordnung(reife_gesamt) + synthese.ergebnis, begruendung=synthese.begruendung,
+            ergebnis=_einordnung(reife_gesamt, bool(qc)) + synthese.ergebnis, begruendung=synthese.begruendung,
             quellen=optionen.quellen, confidence=synthese.confidence, reifegrad=reifegrad, roadmap=roadmap,
             business_case=None, naechste_schritte=synthese.naechste_schritte,
             offene_fragen=_ohne_doppel(synthese.offene_fragen)[:5],

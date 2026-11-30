@@ -193,3 +193,10 @@ def test_live_events_name_every_role_and_never_break_the_run():
     def kaputt(_):
         raise RuntimeError("Frontend weg")
     assert PythiaTeam(llm=FakeLLM(), melden=kaputt).run(STECKBRIEF, GAW_QUICKCHECK)
+
+
+def test_first_sentence_names_where_the_maturity_comes_from():
+    ohne = PythiaTeam(llm=FakeLLM()).run(STECKBRIEF, None)  # the fake rates every dimension 5
+    assert ohne.ergebnis.startswith("Nach Einschätzung der KI-Expert:in ist das KMU bereits auf hohem KI-Niveau")
+    mit = PythiaTeam(llm=FakeLLM()).run(STECKBRIEF, {d: [5] for d in GAW_QUICKCHECK})
+    assert mit.ergebnis.startswith("Laut Quick-Check")
