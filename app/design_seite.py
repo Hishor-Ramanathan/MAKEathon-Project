@@ -40,6 +40,52 @@ FELDER = (
      "Die Kassendaten der letzten 3 Jahre pro Artikel und Filiale liegen im Kassensystem."),
 )
 PFLICHT = ("betrieb", "problem")
+# Per step: what the Praxisleitfaden wants from it (Teil 2) and yes/no questions a non-expert can check against the
+# Steckbrief. «passt» = all yes, «teilweise» = some, «falsch» = the main question is no.
+SOLL = {
+    "1 Unternehmen": (
+        "Das KMU verstehen, bevor man über KI redet: Was bietet es an, was soll wachsen, was kann es gut, wo fehlt es "
+        "(oft an Leuten oder an Wissen, das nur eine Person hat). S. 29–31.",
+        ["Stimmen Produkte und Fähigkeiten mit dem Steckbrief überein, ohne Erfundenes?",
+         "Ist beim Engpass das echte Problem aus dem Steckbrief genannt?",
+         "Würdet ihr die offenen Fragen dem KMU wirklich stellen?"]),
+    "2 Prozess": (
+        "Die Arbeitsschritte finden, bei denen Menschen viel wissen oder viele Daten verarbeiten müssen: dort kann KI "
+        "helfen. WIA = braucht Erfahrung und Urteil, DIA = viele Daten sammeln und auswerten. S. 32, 39.",
+        ["Steht jede Aufgabe so im Steckbrief (das Zitat in Anführungszeichen zeigt die Stelle)?",
+         "Fehlt eine offensichtliche Aufgabe aus dem Steckbrief?",
+         "Passt WIA/DIA: Urteil und Erfahrung → WIA, Daten sammeln/auswerten → DIA?"]),
+    "3 Priorisierung": (
+        "Aus den Aufgaben 3–4 mögliche KI-Anwendungen machen und nach Nutzen (Wirkung) und Umsetzbarkeit "
+        "(Machbarkeit: Daten da? Leute da? Risiko?) ordnen. Quick Win = hoher Nutzen und gut machbar. S. 31–32.",
+        ["Würdet ihr als KMU mit der gewählten Option anfangen?",
+         "Sind die Begründungen nachvollziehbar, z. B. Machbarkeit tief, wenn Daten fehlen?",
+         "Löst die gewählte Option das Problem aus «Wo es hakt»?"]),
+    "4 Ziele": (
+        "Messbar machen, was die KI bringen soll: jedes Ziel mit Kennzahl (KPI) und Zielwert. Marktpotenzial = Nutzen "
+        "für Kundschaft, Optimierung = intern schneller/günstiger. S. 33–34.",
+        ["Kann man jede Kennzahl im Betrieb wirklich messen?",
+         "Ist der Zielwert realistisch und nicht aus der Luft gegriffen?",
+         "Gibt es neben Kostensenkung auch einen Nutzen für Kundschaft oder Mitarbeitende?"]),
+    "5 Nutzer": (
+        "Die Person verstehen, die später mit der KI arbeitet: was sie nervt (Pains), was sie gern macht (Gains, die "
+        "KI darf sie nicht wegnehmen). Kurze Geschichte in 3 Szenen: vorher, Problem, gelöst. S. 36–38.",
+        ["Ist die Persona die Person aus dem Steckbrief, die den Ablauf macht?",
+         "Klingen Pains und Gains nach echtem Arbeitsalltag?",
+         "Sind die Punkte «im Workshop prüfen» echte offene Annahmen?"]),
+    "6 Problemstellung": (
+        "Das Problem in einem Satz auf den Punkt bringen (Point of View) und als Frage öffnen: «Wie können wir …». "
+        "Das ist der Auftrag für die Lösungsideen. S. 38–40.",
+        ["Versteht jemand ohne Vorwissen den Point of View?",
+         "Beschreibt er das Problem, nicht schon eine Lösung oder Technik?"]),
+    "7 Lösung": (
+        "8 verschiedene Ideen sammeln (Crazy 8), die beste nach Machbarkeit und Wirtschaftlichkeit wählen und "
+        "festlegen, "
+        "wie man sie klein testet (Prototyp und Testplan). S. 40–43.",
+        ["Sind die 8 Ideen wirklich verschieden, nicht 8× dasselbe?",
+         "Ist der Prototyp klein genug für einen ersten Test?",
+         "Könnte das KMU den Testplan so durchführen: wer testet, woran sieht man Erfolg?"]),
+}
 ERKLAERUNG = """
 **Was Pythia hier macht:** Es bereitet die *Design-Phase* der FHNW-Methode KI-4-KMU vor (Praxisleitfaden Teil 2,
 S. 24–44): Wo nützt KI diesem KMU, und welche Lösung testen wir als Prototyp? Das Ergebnis ist ein **Entwurf für den
@@ -178,6 +224,9 @@ def bewerten(name: str) -> None:
         urteile = {}
         for schritt, text in schritte(e):
             st.markdown(f"### {schritt}")
+            zweck, fragen = SOLL[schritt]
+            st.markdown(f"**Wozu dieser Schritt:** {zweck}\n\n**Prüft beim Lesen:**\n{liste(fragen)}")
+            st.markdown("**Was Pythia ausgibt:**")
             st.markdown(text)
             links, rechts = st.columns([1, 2])
             urteil = links.radio("Urteil", URTEILE, index=None, horizontal=True, key=f"{name}_{schritt}_u")
