@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT / "agents"))
 
 from design.__main__ import ENV, lade_env  # noqa: E402
 from design.adviser import DesignAdviser, DesignErgebnis  # noqa: E402
+from design.graph import dot  # noqa: E402
 from design.llm import LiteLLM  # noqa: E402
 from design.website import Firmenwebsite, UnsichereAdresse  # noqa: E402
 
@@ -25,6 +26,18 @@ LAEUFE = ROOT / "eval" / "laeufe"
 BEWERTUNGEN = ROOT / "eval" / "bewertungen.csv"
 NEU = "Neuer Lauf"
 URTEILE = ("passt", "teilweise", "falsch")
+URTEIL_HILFE = """
+**Worauf sich ein Urteil bezieht:** auf den einen Schritt darüber, gemessen an den Fragen unter «Prüft beim Lesen».
+Ihr vergleicht mit dem Steckbrief und dem gesunden Menschenverstand, nicht mit Fachwissen.
+
+| Urteil | Heisst | Beispiel Bäckerei, Schritt 3 |
+|---|---|---|
+| **passt** | alle Prüffragen Ja | Bestellprognose gewählt, löst «bleibt viel übrig» |
+| **teilweise** | Richtung stimmt, etwas fehlt | richtige Option, aber Daten als knapp bewertet |
+| **falsch** | Hauptfrage Nein oder erfunden | gewählt wird, was im Steckbrief nicht vorkommt |
+
+Bei «teilweise» und «falsch» ins Feld «Warum?» schreiben, was ihr erwartet hättet. Das ist der wertvollste Teil.
+"""
 SPALTEN = ["zeit", "lauf", "person", "schritt", "urteil", "kommentar"]
 DEMO_LAUF, DEMO_NAME = "baeckerei_1", "Bäckerei"  # a saved eval run, committed in eval/laeufe/
 # (key, title, question, example); the example is the bakery test case, split by question
@@ -220,6 +233,12 @@ def bewerten(name: str) -> None:
     st.caption(f"Status: {e.status} · {e.tokens} Tokens · {e.dauer_s:.0f} s")
     with st.expander("Steckbrief"):
         st.write(e.steckbrief)
+    with st.expander("Wissensgraph: wie dieser Lauf zusammenhängt", expanded=True):
+        st.caption("Von links nach rechts: Zitat aus dem Steckbrief → Wissensaufgabe → Anwendungsoptionen (gelb = "
+                   "gewählt) → Ziele mit KPI → Persona → Problem → gewählte Idee. Jeder Pfeil ist eine Verknüpfung, "
+                   "die im Ergebnis steht. Eine Option ohne Pfeil von links stützt sich auf keine belegte Aufgabe.")
+        st.graphviz_chart(dot(e), width="stretch")
+    st.markdown(URTEIL_HILFE)
     with st.form(f"bewertung_{name}"):
         urteile = {}
         for schritt, text in schritte(e):

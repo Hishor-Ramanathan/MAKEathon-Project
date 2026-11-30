@@ -91,3 +91,16 @@ def test_regeln_finden_toolnamen_und_falsche_ideenzahl():
     fehler = {b.regel: b.detail for b in pruefe(e) if not b.ok}
     assert "Crazy 8: genau 8 Ideen" in fehler
     assert "chatgpt" in fehler["Keine Tool- oder Anbieternamen"]
+
+
+def test_wissensgraph_zeigt_nur_echte_verknuepfungen():
+    from design.graph import dot, kanten
+
+    e = DesignAdviser(AufgezeichnetesLLM(ACME)).beraten(ACME["steckbrief"])
+    k = kanten(e)
+    arten = {t for _, _, t in k}
+    assert {"belegt", "stützt", "Ziel", "für", "Problem", "Idee"} <= arten
+    assert sum(t == "belegt" for _, _, t in k) == len(e.prozess.wissensaufgaben)
+    ids = {z.id for z in e.ziele.ziele}
+    assert all(b[1:] in ids for a, b, t in k if t == "wirkt auf")
+    assert dot(e).startswith("digraph") and dot(e).count("->") == len(k)

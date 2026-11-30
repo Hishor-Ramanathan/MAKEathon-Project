@@ -11,9 +11,18 @@ mit den Menschen im Betrieb vor; Pythia ersetzt den nicht, es liefert die vorber
 
 ## Input und Output
 
-**Input:** ein *Steckbrief* in eigenen Worten, 5–15 Sätze. Wer ist das KMU, was bietet es an, wie arbeitet es heute,
-wo hakt es (Pain Points), welche Daten und Systeme gibt es. Die Website kann einen Entwurf liefern (Branche, Angebot,
-Grösse, Standorte); Pain Points stehen fast nie auf einer Website und müssen ergänzt werden.
+**Input:** ein *Steckbrief* aus vier Fragen, je 1–3 Sätze in eigenen Worten. Pflicht sind *Betrieb* und *Wo es
+hakt*: ohne ein konkretes Problem gibt es nichts zu entwerfen.
+
+| Feld | Frage | Bäckerei-Beispiel |
+|---|---|---|
+| Betrieb | Wer seid ihr, was bietet ihr an, wie gross? | Bäckerei-Konditorei mit 4 Filialen und 35 Mitarbeitenden. |
+| Ablauf | Welcher Ablauf braucht viel Zeit, Erfahrung oder Wissen? Wer macht was? | Jeden Abend schätzt die Filialleitung aus Erfahrung, wie viel Brot bestellt wird. Allergenregeln prüft die Produktionsleiterin von Hand. |
+| Wo es hakt | Was läuft schlecht, kostet Geld oder nervt? | Oft bleibt viel übrig oder es ist am Nachmittag ausverkauft. |
+| Daten und Systeme | Welche Daten, Listen, Programme gibt es? | Kassendaten der letzten 3 Jahre pro Artikel und Filiale im Kassensystem. |
+
+Die Website kann *Betrieb* vorfüllen (Branche, Angebot, Grösse, Standorte). Die anderen drei Felder stehen fast nie
+auf einer Website.
 
 **Output:** sieben Schritte, je nach Leitfaden-Seite:
 
@@ -31,6 +40,80 @@ Zwei Abbrüche sind gewollt:
 - **Kein klares Problem** (z. B. «Wir wollen auch etwas mit KI») → Stopp nach Schritt 1, Status
   `nur_unternehmensebene`, Fragen für den Einstiegs-Workshop. So steht es im Leitfaden.
 - **Keine Wissensaufgabe mit Beleg** → Stopp nach Schritt 2, Status `keine_wissensaufgaben`.
+
+### Beispiel: was für die Bäckerei herauskam (Lauf `eval/laeufe/baeckerei_1.json`)
+
+| # | Schritt | Output (gekürzt) |
+|---|---|---|
+| 1 | Unternehmen | Engpässe: Bestellmenge «aus Erfahrung, subjektiv»; Allergenprüfung «von Hand, Wissen bei der Produktionsleiterin». Kassendaten: Nutzung offen. |
+| 2 | Prozess | 3 Wissensaufgaben mit Zitat: Bestellmenge festlegen (WIA, hybrid), Verkaufsdaten auswerten (DIA, datenbasiert), Allergenregeln prüfen (WIA, wissensbasiert) |
+| 3 | Priorisierung | 1. Bestellprognose aus Verkaufsdaten: Quick Win, Wirkung 5 × Machbarkeit 3.5 · 2. Allergenprüfung: Quick Win, 3 × 3.2 · 3. Konditorei-Bedarf: Time Sink |
+| 4 | Ziele | Z1 Kunden: Brot bis Ladenschluss, KPI Ausverkaufstage < 10 % · Z2 Prozesse: Abweichung Bestellung/Verkauf < 10 % · Z3 Finanzen: Abschreibungen < 5 % vom Umsatz · Z4 Potenzial: bereinigte Daten in 4 von 4 Filialen |
+| 5 | Nutzer | Persona Filialleitung. Pain: «bleibt viel übrig». Gain: entscheidet selbst und behält ihr Urteil. |
+| 6 | Problemstellung | «Die Filialleitungen brauchen eine verlässliche Bestellmenge pro Filiale, weil zu viel oder zu wenig Brot direkt Abschreibungen und verpasste Verkäufe verursacht.» |
+| 7 | Lösung | 8 Ideen (Prognose-Vorschlag im Kassensystem, Ampel für Restmengen-Risiko, Automatische Bestellung ohne Prüfung …). Gewählt: Prognose-Vorschlag im Kassensystem, Low-Fidelity-Prototyp. Testplan: Filialleitung bestellt mit klickbarem Mockup und spricht dabei laut, Kriterium u. a. «in unter zwei Minuten». |
+
+**Fazit, das Pythia daraus macht:** Mit der Bestellprognose starten. Einen Low-Fidelity-Prototyp «Prognose-Vorschlag
+im Kassensystem» bauen und mit den Filialleitungen testen. Persona und Storyboard vorher in der Fokusgruppe prüfen.
+
+### Wissensgraph: wie der Output zusammenhängt
+
+Die sieben Schritte sind keine losen Listen, sie verweisen aufeinander. Die Seite zeigt diesen Graphen für jeden Lauf
+(`agents/design/graph.py`). Jeder Pfeil ist eine Verknüpfung, die im Ergebnis steht. Für die Bäckerei:
+
+```mermaid
+flowchart LR
+  z0["«aus Erfahrung, wie viel Brot für den nächsten Tag»"] -- belegt --> w0["Bestellmenge festlegen<br>WIA · hybrid"]
+  z1["«Kassendaten der letzten 3 Jahre pro Artikel und Filiale»"] -- belegt --> w1["Verkaufsdaten auswerten<br>DIA · datenbasiert"]
+  z2["«Allergen- und Deklarationsregeln müssen … geprüft werden»"] -- belegt --> w2["Allergenregeln prüfen<br>WIA · wissensbasiert"]
+  w0 -- stützt --> o0["Bestellprognose<br>Quick Win 5 × 3.5"]
+  w1 -- stützt --> o0
+  w2 -- stützt --> o1["Allergenprüfung<br>Quick Win 3 × 3.2"]
+  w1 -- stützt --> o2["Konditorei-Bedarf<br>Time Sink 2 × 2.7"]
+  o0 -- Ziel --> Z1["Z1 Kunden: Brot bis Ladenschluss"]
+  o0 -- Ziel --> Z2["Z2 Prozesse: Bestellung nach Daten"]
+  o0 -- Ziel --> Z3["Z3 Finanzen: weniger Abschreibungen"]
+  o0 -- Ziel --> Z4["Z4 Potenzial: Daten nutzbar"]
+  Z4 -- wirkt auf --> Z2
+  Z2 -- wirkt auf --> Z1
+  Z2 -- wirkt auf --> Z3
+  Z1 -- wirkt auf --> Z3
+  o0 -- für --> P["Persona Filialleitung"]
+  P -- Problem --> V["Point of View"]
+  V -- Idee --> I["Prognose-Vorschlag im Kassensystem<br>Prototyp, Low-Fidelity"]
+  style o0 fill:#fde900
+  style I fill:#fde900
+```
+
+So liest man ihn: Jede Option muss von links einen Pfeil haben, also von einer belegten Aufgabe kommen. Eine Option
+ohne Pfeil wäre aus der Luft gegriffen. Die Ziele bilden eine Kette nach der Balanced Scorecard: bessere Daten (Z4)
+führen zu besseren Bestellungen (Z2). Die wiederum bringen mehr Verfügbarkeit (Z1) und weniger Abschreibungen (Z3).
+
+**Warum dann kein Wissensgraph *im* Berater:** Der Graph entsteht *aus* dem Ergebnis, er wird nicht vorher gebraucht.
+Pythia liest nur Steckbrief und vorherige Schritte. Der Graph zeigt euch, ob die Kette lückenlos ist.
+
+## Bewerten: was heisst passt, teilweise, falsch
+
+Ein Urteil gilt immer für **einen Schritt**. Die Messlatte sind die Prüffragen, die auf der Seite bei jedem Schritt
+stehen («Prüft beim Lesen»). Ihr vergleicht mit dem Steckbrief und eurem gesunden Menschenverstand, Methodenwissen
+braucht es dafür nicht.
+
+| Urteil | Heisst | Beispiel Bäckerei, Schritt 3 (Priorisierung) |
+|---|---|---|
+| **passt** | Alle Prüffragen Ja. So würdet ihr es dem KMU zeigen. | Bestellprognose gewählt; sie löst «bleibt viel übrig», Kassendaten sind da. |
+| **teilweise** | Die Richtung stimmt, aber etwas fehlt oder ist schief. | Richtige Option, aber Machbarkeit tief begründet, obwohl 3 Jahre Daten vorliegen. |
+| **falsch** | Die Hauptfrage ist Nein, oder etwas ist erfunden. | Gewählt wird etwas, das im Steckbrief nicht vorkommt, z. B. ein Online-Shop. |
+
+Bei *teilweise* und *falsch* gehört ins Feld «Warum?», was ihr erwartet hättet. Daraus werden neue Kriterien für den
+Richter (`eval/testcases_design.csv`) und Korrekturen an den Prompts. Am wichtigsten ist Schritt 3: Ist die gewählte
+Option falsch, sind die Schritte 4–7 auch wenig wert.
+
+## Zum Vergleich: die alte Version
+
+`docs/beispiel-alte-version-ga-weissenstein.pdf` ist der Bericht, den die alte Version (Branch `main`, 7 Agenten,
+ganzer Fahrplan) für die Beispielfirma GA Weissenstein erzeugt: Zusammenfassung, Reifegrad, KI-Ideen, Business Case und
+Ergebnisblätter je Methodenschritt. Die neue Version geht nur durch die Design-Phase, dafür jeden Schritt des
+Leitfadens einzeln und mit Belegen.
 
 ## Was das Modell macht, was der Code macht
 
@@ -96,6 +179,7 @@ Bewertungen landen in `eval/bewertungen.csv` (Zeit, Lauf, Kürzel, Schritt, Urte
 | `agents/design/prompts/` | Grundregeln (`basis.md`) und ein Prompt je Schritt |
 | `agents/design/pruefung.py` | Regeln im Code |
 | `agents/design/website.py` | Steckbrief-Entwurf aus der Website, mit Schutz gegen interne Adressen |
+| `agents/design/graph.py` | Wissensgraph eines Laufs (Graphviz DOT) |
 | `agents/design/llm.py` | LiteLLM-Aufruf mit festem JSON-Format und einer Korrekturrunde |
 | `app/design_seite.py` | Bewertungsseite |
 | `eval/design_eval.py`, `eval/testcases_design.csv` | Evaluation mit Richter-Modell |
