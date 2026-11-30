@@ -24,6 +24,8 @@ QUADRANT_RULES = {
     "Time Sink": "Auswirkung und Machbarkeit unter 3",
 }
 TABS = ("Reifegrad", "Roadmap", "Business Case", "Entscheid", "Fahrplan & Rollen", "Bericht")
+# A run that stops at the Unternehmensebene has no business case: its summary takes the place of the decision.
+TABS_UNTERNEHMENSEBENE = ("Reifegrad", "Roadmap", "Zusammenfassung", "Fahrplan & Rollen", "Bericht")
 ROADMAP_STEP = "1.1.6"  # drawn from the roadmap, so it is in every report
 RADAR_FILL_OPACITY = 0.45
 # Corner of the matrix (x = Machbarkeit, y = Auswirkung) where each quadrant's label sits.
@@ -55,19 +57,21 @@ def render_results(result: PythiaResult | None, steckbrief: str) -> None:
                    "Angaben)")
     st.markdown(key_figures(antwort), unsafe_allow_html=True)
 
-    maturity_tab, roadmap_tab, business_tab, decision_tab, fahrplan_tab, report_tab = st.tabs(list(TABS))
-    with maturity_tab:
+    labels = TABS if antwort.get("business_case") else TABS_UNTERNEHMENSEBENE
+    tabs = dict(zip(labels, st.tabs(list(labels))))
+    with tabs["Reifegrad"]:
         st.plotly_chart(maturity_radar(antwort["reifegrad"]), config={"displayModeBar": False})
         st.markdown(maturity_table(antwort["reifegrad"]), unsafe_allow_html=True)
-    with roadmap_tab:
+    with tabs["Roadmap"]:
         _render_roadmap(antwort.get("roadmap", []), antwort.get("quellen", []))
-    with business_tab:
-        st.markdown(business_case_section(antwort.get("business_case", {})), unsafe_allow_html=True)
-    with decision_tab:
+    if "Business Case" in tabs:
+        with tabs["Business Case"]:
+            st.markdown(business_case_section(antwort["business_case"]), unsafe_allow_html=True)
+    with tabs.get("Entscheid", tabs.get("Zusammenfassung")):
         _render_decision(antwort)
-    with fahrplan_tab:
+    with tabs["Fahrplan & Rollen"]:
         render_fahrplan(antwort)
-    with report_tab:
+    with tabs["Bericht"]:
         _render_report(antwort)
 
     with st.expander("Quellen dieser Analyse"):
@@ -82,7 +86,7 @@ def render_results(result: PythiaResult | None, steckbrief: str) -> None:
 def key_figures(antwort: dict) -> str:
     """Tiles above the tabs; every number comes from a tool (maturity_score, roi_calc), not from the model."""
     reifegrad = antwort.get("reifegrad", {})
-    business_case = antwort.get("business_case", {})
+    business_case = antwort.get("business_case") or {}
     tiles = []
     if reifegrad:
         # Ties go to the later dimension, like tools/maturity_score.py picks its blocker.
@@ -92,6 +96,13 @@ def key_figures(antwort: dict) -> str:
         note = (f"Blocker: {blocker} {weakest:.1f}" if weakest < BLOCKER_BELOW
                 else f"kein Blocker (alle Dimensionen ab {BLOCKER_BELOW})")
         tiles.append(style.Tile("Reifegrad Ø", f"{average:.1f} von 5", "speedometer", note=note))
+    if not business_case:  # Unternehmensebene: rank 1 instead of money, the amounts come from the Prozessebene
+        roadmap = antwort.get("roadmap", [])
+        if roadmap:
+            tiles.append(style.Tile("Rang 1", roadmap[0]["name"], "target", is_key=True, note=roadmap[0]["quadrant"]))
+        computed = (f'<p class="fhnw-computed">{style.icon("check")}Berechnet, nicht geschätzt: Reifegrad, Quadrant '
+                    "und Rang rechnet Pythia mit festen Formeln, nicht das Sprachmodell.</p>")
+        return style.kpi_tiles(tiles) + computed
     tiles += [
         style.Tile("Ersparnis pro Jahr", chf(business_case.get("ersparnis_jahr")), "grow-money", is_key=True),
         style.Tile("Amortisation", months(business_case.get("amortisation_monate")), "stopwatch"),
@@ -220,8 +231,9 @@ def _render_roadmap(roadmap: list[dict], quellen: list[dict]) -> None:
 
 
 def _render_decision(antwort: dict) -> None:
-    business_case = antwort.get("business_case", {})
-    st.markdown(style.decision_pill(business_case.get("entscheid", "")), unsafe_allow_html=True)
+    business_case = antwort.get("business_case")
+    if business_case:
+        st.markdown(style.decision_pill(business_case.get("entscheid", "")), unsafe_allow_html=True)
     st.markdown(antwort.get("begruendung", ""))
     quick_win = first_quick_win(antwort.get("roadmap", []))
     if quick_win:

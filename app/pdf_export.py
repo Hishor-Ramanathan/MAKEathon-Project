@@ -140,7 +140,7 @@ def blatt_sections(blatt: dict, vorlage: dict) -> list[tuple[str, str]]:
 
 def summary_sections(antwort: dict) -> list[tuple[str, str]]:
     """Page 1: what a manager reads first (prompt 2.10, «eine Seite Zusammenfassung zuerst»)."""
-    business_case = antwort.get("business_case", {})
+    business_case = antwort.get("business_case") or {}
     reifegrad = antwort.get("reifegrad", {})
     maturity = "\n".join(f"{d}: {v['score']:.1f} ({v['stufe']})" for d, v in reifegrad.items())
     roadmap = [f"{rank}. {e['name']} ({e['quadrant']}, Schritt {e['schritt_id']}, {e['umsetzungstyp']})"
@@ -151,13 +151,13 @@ def summary_sections(antwort: dict) -> list[tuple[str, str]]:
         ("Reifegrad (berechnet)", maturity or STILL_OPEN),
         ("Roadmap, Quick Wins zuerst", "\n".join(roadmap) or STILL_OPEN),
         ("Business Case (berechnet)", f"{_value_summary(business_case)}."),
-        ("Entscheid", business_case.get("entscheid") or STILL_OPEN),
+        ("Entscheid", business_case.get("entscheid") or "Erst nach Prozess- und Aufgabenebene"),
         ("Nächste Schritte", "\n".join(f"{i}. {step}" for i, step in enumerate(next_steps, 1)) or STILL_OPEN),
     ]
 
 
 def strategy_sections(antwort: dict, steckbrief: str) -> list[tuple[str, str]]:
-    business_case = antwort.get("business_case", {})
+    business_case = antwort.get("business_case") or {}
     reifegrad = antwort.get("reifegrad", {})
     maturity = " · ".join(f"{d} {v['score']:.1f} ({v['stufe']})" for d, v in reifegrad.items())
     potentials = [f"{e['name']} ({e['quadrant']}, Schritt {e['schritt_id']}, {e['umsetzungstyp']})"
@@ -182,7 +182,7 @@ def strategy_sections(antwort: dict, steckbrief: str) -> list[tuple[str, str]]:
 
 def idea_sections(antwort: dict) -> list[tuple[str, str]]:
     """The output has no field for the human-AI pattern; the sheet names the method step that settles it."""
-    business_case = antwort.get("business_case", {})
+    business_case = antwort.get("business_case") or {}
     reifegrad = antwort.get("reifegrad", {})
     top_idea = best_ai_option(antwort.get("roadmap", []))
     problem = f"{top_idea['name']}: {antwort.get('begruendung', '')}" if top_idea else STILL_OPEN
@@ -326,7 +326,12 @@ def _edge(kante: dict, labels: dict[str, str]) -> str:
     return f"{text} ({kante['label']})" if kante.get("label") else text
 
 
+NO_BUSINESS_CASE = "Noch kein Business Case: die Mengen dafür liefert der Workshop der Prozessebene"
+
+
 def _value_summary(business_case: dict) -> str:
+    if not business_case:  # run stopped at the Unternehmensebene
+        return NO_BUSINESS_CASE
     return (f"Ersparnis {chf(business_case.get('ersparnis_jahr'))} pro Jahr, "
             f"Amortisation {months(business_case.get('amortisation_monate'))}, "
             f"ROI nach 3 Jahren {roi_percent(business_case.get('roi_3j'))}")

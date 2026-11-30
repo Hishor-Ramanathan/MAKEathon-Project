@@ -81,7 +81,7 @@ def test_runtime_answer_is_returned_with_payload_and_session(runtime):
     (FakeRuntime(answer={"error": "Feld 'prompt' fehlt oder ist leer."}),
      "Die Runtime meldet: Feld 'prompt' fehlt oder ist leer."),
     (FakeRuntime(answer={"ergebnis": "only half an answer"}),
-     "Die Antwort ist unvollständig, es fehlt reifegrad, roadmap, business_case"),
+     "Die Antwort ist unvollständig, es fehlt reifegrad, roadmap"),
     (FakeRuntime(error=TimeoutError("read timeout")), "TimeoutError: read timeout"),
 ])
 def test_failures_fall_back_to_the_demo_answer_and_name_the_cause(runtime, monkeypatch, fake, error):

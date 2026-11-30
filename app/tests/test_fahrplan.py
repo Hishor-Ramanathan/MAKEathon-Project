@@ -31,9 +31,7 @@ FIXTURES = Path(__file__).resolve().parent / "fixtures"
 STEPS_FIXTURE = FIXTURES / "pythia_roles.json"
 ROLES_FIXTURE = FIXTURES / "rollen.json"
 ONTOLOGY_STEPS = fahrplan.STEPS_PATH  # the real file with the data flow of #57
-INPUTS_OF_1_1_5 = {"Ausgangslage": "1.1.1", "Portfolio": "1.1.2", "BMM4AI": "1.1.3", "CapabilityMap": "1.1.4",
-                   "Wissensaufgaben": "1.2.1", "Problemstellung": "1.3.2.2", "ITLandschaft": "1.3.1.1",
-                   "Reifegrad": "1.1.1"}
+INPUTS_OF_1_1_5 = {"Ausgangslage": "1.1.1", "Portfolio": "1.1.2", "CapabilityMap": "1.1.4"}  # plus the Steckbrief
 APP = "../app.py"
 TIMEOUT_S = 30
 
@@ -186,9 +184,9 @@ def test_selecting_1_1_5_shows_its_task_inputs_and_output(monkeypatch):
     app.selectbox(key="fahrplan_step").set_value("1.1.5").run()
     assert not app.exception
     text = page_text(app)
-    assert "<strong>ki_expertin_optionen</strong> · Stufe 3 von 7" in text
+    assert "<strong>ki_expertin_optionen</strong> · Stufe 2 von 4" in text
     received, delivered = text.split('<p class="fhnw-fahrplan__flow-label">bekommt</p>')[1].split(
         '<p class="fhnw-fahrplan__flow-label">liefert</p>')
-    assert received.count("<li>") == len(INPUTS_OF_1_1_5)
+    assert received.count("<li>") == len(INPUTS_OF_1_1_5) + 1 and "<strong>Steckbrief</strong>" in received
     assert all(f"<strong>{name}</strong> aus Schritt {source}" in received for name, source in INPUTS_OF_1_1_5.items())
-    assert delivered.split("</ul>")[0].count("<li>") == 1 and "<strong>Anwendungsoptionen</strong>" in delivered
+    assert delivered.split("</ul>")[0].count("<li>") == 2 and "<strong>Anwendungsoptionen</strong>" in delivered

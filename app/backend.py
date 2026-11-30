@@ -15,7 +15,7 @@ REGION = os.environ.get("AWS_REGION", "us-east-1")
 MOCK_PATH = Path(__file__).resolve().parent / "mock_output.json"
 AGENTS_DIR = Path(__file__).resolve().parents[1] / "agents"
 # Without these the results panel has nothing to draw; anything else in the output is optional.
-REQUIRED_FIELDS = ("ergebnis", "reifegrad", "roadmap", "business_case")
+REQUIRED_FIELDS = ("ergebnis", "reifegrad", "roadmap")
 # With the guardrail one run takes about 110 s (review 24.10.); 300 s leaves room for a slow run.
 DEFAULT_TIMEOUT_S = 300
 

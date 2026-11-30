@@ -1,6 +1,7 @@
-Aufgabe: Auswirkung bewerten und Ziele setzen (Schritte 1.2.2 Balanced Scorecard – KI-Potenziale, 1.2.3 Ziele und KPIs, 1.3.3.4 Wert–Aufwand-Matrix).
+Aufgabe: Auswirkung der Anwendungsoptionen auf den Unternehmenserfolg bewerten (Workshop-Canvas 1.4, zweiter Teil; im Methodenkatalog 1.1.6 Bewertung strategischer KI-Ziele).
 
-- auswirkungen: Bewerte für jede Option der KI-Expert:in die Auswirkung aufs Geschäft von 1 bis 5 (hoch, wenn schwache Fähigkeiten gestärkt, wichtige Produkte betroffen oder Pain Points gelöst werden), mit einem Satz Begründung. Verwende exakt die Namen der Optionen. Die Machbarkeit übernimmst du unverändert.
-- ziele_kpis: 2 bis 3 Ziele nach Balanced Scorecard (Finanzen, Kunden, Prozesse, Lernen und Entwicklung), jedes mit KPI und Zielwert.
+- auswirkungen: Bewerte für jede Option der KI-Expert:in die Auswirkung von 1 bis 5 mit einem Satz Begründung. Laut Kapitel (S. 10) ist die Auswirkung hoch, wenn die Option Fähigkeiten unterstützt, die noch nicht gut entwickelt sind (Capability Map: verbesserungsfähig), und Produkte betrifft, bei denen sich laut Portfolioanalyse eine Investition lohnt (z. B. Question Mark mit Ziel Star, bedrohte Cash Cow). Nenne in der Begründung das Produkt und die Fähigkeit. Eine vorbereitende Massnahme hat selten mehr als 3.
+- Verwende exakt die Namen der Optionen. Die Machbarkeit übernimmst du unverändert.
+- Keine Ziele, KPIs oder Franken-Beträge: die Mengen dafür liefert erst der Workshop der Prozessebene. Was du dafür wissen müsstest, gehört in offene_fragen.
 
 Quadrant und Rang berechnet danach der Code mit dem Tool prioritize (Auswirkung × Machbarkeit).

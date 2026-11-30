@@ -113,11 +113,9 @@
     "HCD-Expert:in",
     "Manager:in"
    ],
-   "pythia_rolle": "Moderator:in",
-   "pythia_aufgabe": "moderator_ausgangslage",
-   "liefert": [
-    "BMM4AI"
-   ]
+   "pythia_rolle": "",
+   "pythia_aufgabe": "",
+   "liefert": []
   },
   {
    "schritt_id": "1.1.4",
@@ -187,7 +185,8 @@
    "pythia_rolle": "KI-Expert:in",
    "pythia_aufgabe": "ki_expertin_optionen",
    "liefert": [
-    "Anwendungsoptionen"
+    "Anwendungsoptionen",
+    "Bewertung"
    ]
   },
   {
@@ -220,10 +219,12 @@
     "HCD-Expert:in",
     "Manager:in"
    ],
-   "pythia_rolle": "KI-Expert:in",
-   "pythia_aufgabe": "ki_expertin_optionen",
+   "pythia_rolle": "Manager:in",
+   "pythia_aufgabe": "managerin_prioritaet",
    "liefert": [
-    "Bewertung"
+    "Auswirkung",
+    "Roadmap",
+    "GewaehlteOption"
    ]
   },
   {
@@ -259,11 +260,9 @@
     "Manager:in",
     "Fachexpert:in"
    ],
-   "pythia_rolle": "Fachexpert:in",
-   "pythia_aufgabe": "fachexpertin_problem",
-   "liefert": [
-    "Wissensaufgaben"
-   ]
+   "pythia_rolle": "",
+   "pythia_aufgabe": "",
+   "liefert": []
   },
   {
    "schritt_id": "1.2.2",
@@ -297,11 +296,9 @@
     "Manager:in",
     "Fachexpert:in"
    ],
-   "pythia_rolle": "Manager:in",
-   "pythia_aufgabe": "managerin_prioritaet",
-   "liefert": [
-    "Potenziale"
-   ]
+   "pythia_rolle": "",
+   "pythia_aufgabe": "",
+   "liefert": []
   },
   {
    "schritt_id": "1.2.3",
@@ -335,11 +332,9 @@
     "Manager:in",
     "Fachexpert:in"
    ],
-   "pythia_rolle": "Manager:in",
-   "pythia_aufgabe": "managerin_prioritaet",
-   "liefert": [
-    "ZieleKPIs"
-   ]
+   "pythia_rolle": "",
+   "pythia_aufgabe": "",
+   "liefert": []
   },
   {
    "schritt_id": "1.2.4",
@@ -373,11 +368,9 @@
     "Manager:in",
     "Fachexpert:in"
    ],
-   "pythia_rolle": "Moderator:in",
-   "pythia_aufgabe": "moderator_synthese",
-   "liefert": [
-    "KommunikationsblattStrategie"
-   ]
+   "pythia_rolle": "",
+   "pythia_aufgabe": "",
+   "liefert": []
   },
   {
    "schritt_id": "1.3.1.1",
@@ -408,11 +401,9 @@
     "Fachexpert:in",
     "IT-Leiter:in"
    ],
-   "pythia_rolle": "IT-Leiter:in",
-   "pythia_aufgabe": "it_leiterin_landschaft",
-   "liefert": [
-    "ITLandschaft"
-   ]
+   "pythia_rolle": "",
+   "pythia_aufgabe": "",
+   "liefert": []
   },
   {
    "schritt_id": "1.3.1.2",
@@ -474,11 +465,9 @@
     "Fachexpert:in",
     "HCD-Expert:in"
    ],
-   "pythia_rolle": "HCD-Expert:in",
-   "pythia_aufgabe": "hcd_expertin_mensch_ki",
-   "liefert": [
-    "Persona"
-   ]
+   "pythia_rolle": "",
+   "pythia_aufgabe": "",
+   "liefert": []
   },
   {
    "schritt_id": "1.3.1.4",
@@ -566,11 +555,9 @@
     "Moderator:in",
     "Fachexpert:in"
    ],
-   "pythia_rolle": "Fachexpert:in",
-   "pythia_aufgabe": "fachexpertin_problem",
-   "liefert": [
-    "Problemstellung"
-   ]
+   "pythia_rolle": "",
+   "pythia_aufgabe": "",
+   "liefert": []
   },
   {
    "schritt_id": "1.3.2.3",
@@ -601,11 +588,9 @@
     "Fachexpert:in",
     "HCD-Expert:in"
    ],
-   "pythia_rolle": "KI-Expert:in",
-   "pythia_aufgabe": "ki_expertin_optionen",
-   "liefert": [
-    "MakeOrBuy"
-   ]
+   "pythia_rolle": "",
+   "pythia_aufgabe": "",
+   "liefert": []
   },
   {
    "schritt_id": "1.3.3.1",
@@ -702,11 +687,9 @@
     "HCD-Expert:in",
     "Manager:in"
    ],
-   "pythia_rolle": "HCD-Expert:in",
-   "pythia_aufgabe": "hcd_expertin_mensch_ki",
-   "liefert": [
-    "MenschKIRollen"
-   ]
+   "pythia_rolle": "",
+   "pythia_aufgabe": "",
+   "liefert": []
   },
   {
    "schritt_id": "1.3.3.4",
@@ -737,12 +720,9 @@
     "Fachexpert:in",
     "IT-Leiter:in"
    ],
-   "pythia_rolle": "Manager:in",
-   "pythia_aufgabe": "managerin_prioritaet",
-   "liefert": [
-    "Roadmap",
-    "GewaehlteOption"
-   ]
+   "pythia_rolle": "",
+   "pythia_aufgabe": "",
+   "liefert": []
   },
   {
    "schritt_id": "1.3.3.5",
@@ -808,11 +788,9 @@
     "IT-Leiter:in",
     "HCD-Expert:in"
    ],
-   "pythia_rolle": "Moderator:in",
-   "pythia_aufgabe": "moderator_synthese",
-   "liefert": [
-    "KommunikationsblattIdee"
-   ]
+   "pythia_rolle": "",
+   "pythia_aufgabe": "",
+   "liefert": []
   },
   {
    "schritt_id": "1.3.4.1",
@@ -875,11 +853,9 @@
     "KI-Expert:in",
     "IT-Leiter:in"
    ],
-   "pythia_rolle": "IT-Leiter:in",
-   "pythia_aufgabe": "it_leiterin_systemkontext",
-   "liefert": [
-    "Systemkontext"
-   ]
+   "pythia_rolle": "",
+   "pythia_aufgabe": "",
+   "liefert": []
   },
   {
    "schritt_id": "1.3.4.3",
@@ -965,11 +941,9 @@
     "Fachexpert:in",
     "HCD-Expert:in"
    ],
-   "pythia_rolle": "Manager:in",
-   "pythia_aufgabe": "managerin_entscheid",
-   "liefert": [
-    "BusinessCase"
-   ]
+   "pythia_rolle": "",
+   "pythia_aufgabe": "",
+   "liefert": []
   },
   {
    "schritt_id": "2.1",
@@ -1005,11 +979,9 @@
     "IT-Leiter:in",
     "Softwareentwickler:in"
    ],
-   "pythia_rolle": "Softwareentwickler:in",
-   "pythia_aufgabe": "softwareentwicklerin_umsetzung",
-   "liefert": [
-    "Zielprozess"
-   ]
+   "pythia_rolle": "",
+   "pythia_aufgabe": "",
+   "liefert": []
   },
   {
    "schritt_id": "2.2",
@@ -1043,11 +1015,9 @@
     "IT-Leiter:in",
     "Softwareentwickler:in"
    ],
-   "pythia_rolle": "Softwareentwickler:in",
-   "pythia_aufgabe": "softwareentwicklerin_umsetzung",
-   "liefert": [
-    "Softwarekomponenten"
-   ]
+   "pythia_rolle": "",
+   "pythia_aufgabe": "",
+   "liefert": []
   },
   {
    "schritt_id": "2.3",
@@ -1081,11 +1051,9 @@
     "IT-Leiter:in",
     "Softwareentwickler:in"
    ],
-   "pythia_rolle": "Softwareentwickler:in",
-   "pythia_aufgabe": "softwareentwicklerin_umsetzung",
-   "liefert": [
-    "Vorgehensmodell"
-   ]
+   "pythia_rolle": "",
+   "pythia_aufgabe": "",
+   "liefert": []
   },
   {
    "schritt_id": "3.1",
@@ -1121,11 +1089,9 @@
     "Manager:in",
     "Softwareentwickler:in"
    ],
-   "pythia_rolle": "IT-Leiter:in",
-   "pythia_aufgabe": "it_leiterin_systemkontext",
-   "liefert": [
-    "Betrieb"
-   ]
+   "pythia_rolle": "",
+   "pythia_aufgabe": "",
+   "liefert": []
   }
  ],
  "artefakte": [
@@ -1150,25 +1116,19 @@
   {
    "name": "Ausgangslage",
    "schritt": "1.1.1",
-   "beschreibung": "Branche, Grösse, Pain Points, Ziele und Erwartungen, bisherige KI-Erfahrung",
+   "beschreibung": "Branche, Grösse, Pain Points mit Zitat, Ziele und Erwartungen, bisherige KI-Erfahrung",
    "feld": "Ausgangslage.firmenprofil (branche, groesse, pain_points, ziele_und_erwartungen, ki_erfahrung)"
   },
   {
    "name": "Portfolio",
    "schritt": "1.1.2",
-   "beschreibung": "Produkte und Dienstleistungen mit BCG-Quadrant",
+   "beschreibung": "Produkte und Dienstleistungen mit BCG-Quadrant Ist und Soll und der Leitfrage für KI",
    "feld": "Ausgangslage.firmenprofil.produkte"
-  },
-  {
-   "name": "BMM4AI",
-   "schritt": "1.1.3",
-   "beschreibung": "KI-Vision und Influencer mit ihrer Wirkung",
-   "feld": "Ausgangslage.firmenprofil (ai_vision, influencer)"
   },
   {
    "name": "CapabilityMap",
    "schritt": "1.1.4",
-   "beschreibung": "Fähigkeiten mit Einschätzung sehr gut, gut, verbesserungsfähig",
+   "beschreibung": "Fähigkeiten mit Einschätzung sehr gut, gut, verbesserungsfähig und dem Engpass",
    "feld": "Ausgangslage.firmenprofil.faehigkeiten"
   },
   {
@@ -1178,130 +1138,40 @@
    "feld": "PythiaOutput.reifegrad"
   },
   {
-   "name": "Wissensaufgaben",
-   "schritt": "1.2.1",
-   "beschreibung": "Wissens- oder datenintensive Aufgaben und belegte Pain Points, je mit Zitat des KMU",
-   "feld": "Problemverstaendnis (wissensaufgaben, pain_points_belegt)"
-  },
-  {
-   "name": "Problemstellung",
-   "schritt": "1.3.2.2",
-   "beschreibung": "Das Kernproblem in einem Satz",
-   "feld": "Problemverstaendnis.problemstellung"
-  },
-  {
-   "name": "ITLandschaft",
-   "schritt": "1.3.1.1",
-   "beschreibung": "Systeme, Datenquellen, Schnittstellen, Datenschutz, technische Risiken",
-   "feld": "ITLandschaft"
-  },
-  {
    "name": "Anwendungsoptionen",
    "schritt": "1.1.5",
    "beschreibung": "3 bis 4 klar abgegrenzte KI-Anwendungsoptionen mit Umsetzungstyp",
-   "feld": "Optionen.optionen (name, beschreibung, umsetzungstyp, schritt_id)"
+   "feld": "Optionen.optionen (name, beschreibung, umsetzungstyp, schritt_id, begruendung)"
   },
   {
    "name": "Bewertung",
-   "schritt": "1.1.6",
-   "beschreibung": "Erfüllte Kriterien 1 bis 8 und Machbarkeit pro Option",
+   "schritt": "1.1.5",
+   "beschreibung": "Erfüllte Kriterien 1 bis 8 und Machbarkeit (Daten, Ressourcen, Aufwand, Risiko) pro Option",
    "feld": "Optionen.optionen (kriterien, machbarkeit)"
   },
   {
-   "name": "MakeOrBuy",
-   "schritt": "1.3.2.3",
-   "beschreibung": "Bestehende Lösungen: Make, Buy oder offen pro Option",
-   "feld": "Optionen.optionen.make_or_buy"
-  },
-  {
-   "name": "Potenziale",
-   "schritt": "1.2.2",
-   "beschreibung": "Auswirkung jeder Option auf das Geschäft, 1 bis 5",
+   "name": "Auswirkung",
+   "schritt": "1.1.6",
+   "beschreibung": "Auswirkung jeder Option auf den Unternehmenserfolg, 1 bis 5, aus Portfolio und Fähigkeiten",
    "feld": "Priorisierung.auswirkungen"
   },
   {
-   "name": "ZieleKPIs",
-   "schritt": "1.2.3",
-   "beschreibung": "2 bis 3 Ziele nach Balanced Scorecard, je mit KPI und Zielwert",
-   "feld": "Priorisierung.ziele_kpis"
-  },
-  {
    "name": "Roadmap",
-   "schritt": "1.3.3.4",
-   "beschreibung": "Optionen mit Quadrant und Rang der Wert-Aufwand-Matrix; Quadrant und Rang nur aus dem Tool prioritize",
+   "schritt": "1.1.6",
+   "beschreibung": "Optionen mit Quadrant und Rang (Auswirkung × Machbarkeit); Quadrant und Rang nur aus dem Tool prioritize",
    "feld": "PythiaOutput.roadmap"
   },
   {
    "name": "GewaehlteOption",
-   "schritt": "1.3.3.4",
+   "schritt": "1.1.6",
    "beschreibung": "Die KI-Option auf Rang 1 der Roadmap, mit Quadrant, Auswirkung und Machbarkeit",
    "feld": "PythiaOutput.roadmap[0]"
   },
   {
-   "name": "Persona",
-   "schritt": "1.3.1.3",
-   "beschreibung": "Hauptnutzer:in der gewählten Option als Rolle, ohne Namen",
-   "feld": "MenschKI.persona"
-  },
-  {
-   "name": "MenschKIRollen",
-   "schritt": "1.3.3.3",
-   "beschreibung": "Aufgaben Mensch und KI, Interaktionsmuster, Akzeptanzrisiken",
-   "feld": "MenschKI (aufgaben_mensch, aufgaben_ki, muster, akzeptanzrisiken)"
-  },
-  {
-   "name": "Systemkontext",
-   "schritt": "1.3.4.2",
-   "beschreibung": "Anbindung der gewählten Option an die Systeme, integrierbar ja, mit Aufwand, nein",
-   "feld": "Systemkontext (anbindung, integrierbar)"
-  },
-  {
-   "name": "Betrieb",
-   "schritt": "3.1",
-   "beschreibung": "Datenschutz- und Sicherheitsmassnahmen, Verantwortung, Monitoring, Kostenkontrolle",
-   "feld": "Systemkontext (datenschutz_massnahmen, betrieb)"
-  },
-  {
-   "name": "Zielprozess",
-   "schritt": "2.1",
-   "beschreibung": "Der künftige Prozess in 3 bis 5 Schritten, Mensch und KI",
-   "feld": "Umsetzung.zielprozess"
-  },
-  {
-   "name": "Softwarekomponenten",
-   "schritt": "2.2",
-   "beschreibung": "Komponenten der Lösung und ihre Rolle",
-   "feld": "Umsetzung.komponenten"
-  },
-  {
-   "name": "Vorgehensmodell",
-   "schritt": "2.3",
-   "beschreibung": "Bauen, evaluieren, einführen in 3 bis 5 Schritten, plus erste Testhypothese",
-   "feld": "Umsetzung (vorgehen, testhypothese)"
-  },
-  {
-   "name": "Praxischeck",
-   "schritt": "1.3.5.1",
-   "beschreibung": "Input zum Testblatt: passt die Option zum Arbeitsalltag, Belege, Praxisrisiken, Fragen an Mitarbeitende",
-   "feld": "Praxischeck"
-  },
-  {
-   "name": "BusinessCase",
-   "schritt": "1.3.5.1",
-   "beschreibung": "Testblatt-Entscheid Go, No-Go oder Iterate mit Ersparnis, Amortisation, ROI, Risiken; Zahlen nur aus dem Tool roi_calc",
-   "feld": "PythiaOutput.business_case"
-  },
-  {
-   "name": "KommunikationsblattStrategie",
-   "schritt": "1.2.4",
-   "beschreibung": "Ergebnis und Begründung für die Geschäftsleitung auf einer Seite",
-   "feld": "Synthese (ergebnis, begruendung)"
-  },
-  {
-   "name": "KommunikationsblattIdee",
-   "schritt": "1.3.3.6",
-   "beschreibung": "Nächste Schritte mit Schritt-ID und Widersprüche zwischen den Rollen",
-   "feld": "Synthese (naechste_schritte, widersprueche)"
+   "name": "Zusammenfassung",
+   "schritt": "1.1.6",
+   "beschreibung": "Pythia-Erweiterung am Ende der Unternehmensebene: Ergebnis für die Geschäftsleitung und Fragen für den Workshop der Prozessebene",
+   "feld": "Synthese (ergebnis, begruendung, naechste_schritte)"
   }
  ],
  "aufgaben": [
@@ -1311,7 +1181,6 @@
    "schritte": [
     "1.1.1",
     "1.1.2",
-    "1.1.3",
     "1.1.4"
    ],
    "braucht": [
@@ -1320,42 +1189,9 @@
    "liefert": [
     "Ausgangslage",
     "Portfolio",
-    "BMM4AI",
     "CapabilityMap"
    ],
    "stufe": 1
-  },
-  {
-   "name": "fachexpertin_problem",
-   "rolle": "Fachexpert:in",
-   "schritte": [
-    "1.2.1",
-    "1.3.2.2"
-   ],
-   "braucht": [
-    "Steckbrief",
-    "Ausgangslage"
-   ],
-   "liefert": [
-    "Wissensaufgaben",
-    "Problemstellung"
-   ],
-   "stufe": 2
-  },
-  {
-   "name": "it_leiterin_landschaft",
-   "rolle": "IT-Leiter:in",
-   "schritte": [
-    "1.3.1.1"
-   ],
-   "braucht": [
-    "Steckbrief",
-    "Ausgangslage"
-   ],
-   "liefert": [
-    "ITLandschaft"
-   ],
-   "stufe": 2
   },
   {
    "name": "ki_expertin_reifegrad",
@@ -1375,162 +1211,55 @@
    "name": "ki_expertin_optionen",
    "rolle": "KI-Expert:in",
    "schritte": [
-    "1.1.5",
-    "1.1.6",
-    "1.3.2.3"
+    "1.1.5"
    ],
    "braucht": [
+    "Steckbrief",
     "Ausgangslage",
     "Portfolio",
-    "BMM4AI",
-    "CapabilityMap",
-    "Wissensaufgaben",
-    "Problemstellung",
-    "ITLandschaft",
-    "Reifegrad"
+    "CapabilityMap"
    ],
    "liefert": [
     "Anwendungsoptionen",
-    "Bewertung",
-    "MakeOrBuy"
+    "Bewertung"
    ],
-   "stufe": 3
+   "stufe": 2
   },
   {
    "name": "managerin_prioritaet",
    "rolle": "Manager:in",
    "schritte": [
-    "1.2.2",
-    "1.2.3",
-    "1.3.3.4"
+    "1.1.6"
    ],
    "braucht": [
     "Ausgangslage",
-    "BMM4AI",
-    "Wissensaufgaben",
+    "Portfolio",
+    "CapabilityMap",
     "Anwendungsoptionen",
     "Bewertung"
    ],
    "liefert": [
-    "Potenziale",
-    "ZieleKPIs",
+    "Auswirkung",
     "Roadmap",
     "GewaehlteOption"
    ],
-   "stufe": 4
-  },
-  {
-   "name": "it_leiterin_systemkontext",
-   "rolle": "IT-Leiter:in",
-   "schritte": [
-    "1.3.4.2",
-    "3.1"
-   ],
-   "braucht": [
-    "GewaehlteOption",
-    "ITLandschaft"
-   ],
-   "liefert": [
-    "Systemkontext",
-    "Betrieb"
-   ],
-   "stufe": 5
-  },
-  {
-   "name": "hcd_expertin_mensch_ki",
-   "rolle": "HCD-Expert:in",
-   "schritte": [
-    "1.3.1.3",
-    "1.3.3.3"
-   ],
-   "braucht": [
-    "GewaehlteOption",
-    "Ausgangslage",
-    "Wissensaufgaben",
-    "Problemstellung"
-   ],
-   "liefert": [
-    "Persona",
-    "MenschKIRollen"
-   ],
-   "stufe": 5
-  },
-  {
-   "name": "softwareentwicklerin_umsetzung",
-   "rolle": "Softwareentwickler:in",
-   "schritte": [
-    "2.1",
-    "2.2",
-    "2.3"
-   ],
-   "braucht": [
-    "GewaehlteOption",
-    "ITLandschaft",
-    "Reifegrad"
-   ],
-   "liefert": [
-    "Zielprozess",
-    "Softwarekomponenten",
-    "Vorgehensmodell"
-   ],
-   "stufe": 5
-  },
-  {
-   "name": "fachexpertin_praxis",
-   "rolle": "Fachexpert:in",
-   "schritte": [],
-   "braucht": [
-    "GewaehlteOption",
-    "Steckbrief",
-    "Wissensaufgaben",
-    "Problemstellung"
-   ],
-   "liefert": [
-    "Praxischeck"
-   ],
-   "stufe": 5
-  },
-  {
-   "name": "managerin_entscheid",
-   "rolle": "Manager:in",
-   "schritte": [
-    "1.3.5.1"
-   ],
-   "braucht": [
-    "Ausgangslage",
-    "GewaehlteOption",
-    "ZieleKPIs",
-    "Systemkontext",
-    "Betrieb",
-    "MenschKIRollen",
-    "Vorgehensmodell",
-    "Praxischeck",
-    "Teamprotokoll"
-   ],
-   "liefert": [
-    "BusinessCase"
-   ],
-   "stufe": 6
+   "stufe": 3
   },
   {
    "name": "moderator_synthese",
    "rolle": "Moderator:in",
-   "schritte": [
-    "1.2.4",
-    "1.3.3.6"
-   ],
+   "schritte": [],
    "braucht": [
     "Ausgangslage",
     "Reifegrad",
     "Roadmap",
-    "BusinessCase",
+    "GewaehlteOption",
     "Teamprotokoll"
    ],
    "liefert": [
-    "KommunikationsblattStrategie",
-    "KommunikationsblattIdee"
+    "Zusammenfassung"
    ],
-   "stufe": 7
+   "stufe": 4
   }
  ]
 }

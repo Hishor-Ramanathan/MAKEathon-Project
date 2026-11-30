@@ -35,7 +35,7 @@ def test_class_diagram_counts_what_the_ontology_holds(ontology):
     counts = {box.name: box.count for box in schema_classes(steps, roles, flow)}
     assert counts == {"Phase": 3, "Ebene": 3, "Schritt": len(raw["knoten"]), "Rolle": 7,
                       "Aufgabe": len(raw["aufgaben"]), "Artefakt": len(raw["artefakte"])}
-    assert (counts["Schritt"], counts["Aufgabe"], counts["Artefakt"]) == (32, 12, 29)
+    assert (counts["Schritt"], counts["Aufgabe"], counts["Artefakt"]) == (32, 5, 13)
 
 
 def test_class_diagram_counts_the_links_of_each_relation(ontology):
@@ -75,18 +75,18 @@ def test_data_flow_links_each_task_to_its_suppliers_and_consumers(ontology):
     _, steps, _, _ = ontology
     markup = data_flow_explorer(flow, steps)
     tasks = re.findall(r'data-task="([^"]+)" data-suppliers="([^"]*)" data-consumers="([^"]*)"', markup)
-    assert len(tasks) == len(raw["aufgaben"]) == 12
+    assert len(tasks) == len(raw["aufgaben"]) == 5
     links = {name: (set(suppliers.split()), set(consumers.split())) for name, suppliers, consumers in tasks}
     assert links["moderator_ausgangslage"][0] == set()
-    assert "fachexpertin_problem" in links["moderator_ausgangslage"][1]
-    assert "moderator_ausgangslage" in links["fachexpertin_problem"][0]
+    assert "ki_expertin_optionen" in links["moderator_ausgangslage"][1]
+    assert "moderator_ausgangslage" in links["ki_expertin_optionen"][0]
     assert f"Stufe {max(task['stufe'] for task in raw['aufgaben'])}" in markup
 
 
 def test_reading_example_follows_the_relations_of_1_1_6(ontology):
     _, steps, _, flow = ontology
     assert "Schritt 1.1.6" in reading_example(steps, flow)
-    assert "Zuständig im Pythia-Team: KI-Expert:in" in reading_example(steps, flow)
+    assert "Zuständig im Pythia-Team: Manager:in" in reading_example(steps, flow)
 
 
 def test_limits_count_the_steps_without_agent(ontology):
@@ -123,5 +123,5 @@ def test_task_card_says_what_the_agent_is_in_charge_of(ontology):
     _, steps, _, flow = ontology
     titles = {step.schritt_id: step.titel for step in steps}
     options = flow.tasks["ki_expertin_optionen"]
-    assert titles["1.1.6"] in responsibility(options, titles)
+    assert titles["1.1.5"] in responsibility(options, titles)
     assert responsibility(flow.tasks["ki_expertin_reifegrad"], titles) == "Reifegrad"

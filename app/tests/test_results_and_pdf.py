@@ -163,3 +163,12 @@ def _inflate(stream: bytes) -> bytes:
         return zlib.decompress(stream)
     except zlib.error:
         return b""
+
+
+def test_unternehmensebene_without_business_case_shows_rank_1_and_says_why(antwort):
+    antwort["business_case"] = None
+    tiles = key_figures(antwort)
+    assert "Rang 1" in tiles and antwort["roadmap"][0]["name"] in tiles and "Ersparnis" not in tiles
+    summary = dict(pdf_export.summary_sections(antwort))
+    assert "Prozessebene" in summary["Business Case (berechnet)"]
+    assert communication_sheets_pdf(antwort, STECKBRIEF).startswith(b"%PDF")

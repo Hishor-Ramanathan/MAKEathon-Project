@@ -1,22 +1,19 @@
-"""Pythia-Team: the order of the Fahrplan, run in code under the lead of the Moderator:in.
+"""Pythia-Team: the Unternehmensebene of the Fahrplan, run in code under the lead of the Moderator:in.
 
-Stage 1  Moderator:in        Ausgangslage (1.1.1 to 1.1.4)
-Stage 2  in parallel         Fachexpert:in Problemverständnis (1.2.1, 1.3.2.2)
-                             IT-Leiter:in IT-Landschaft (1.3.1.1)
-                             KI-Expert:in Reifegrad (output of 1.1.1; scores by maturity_score in code)
-Stage 3  KI-Expert:in        Optionen and Machbarkeit (1.1.5, 1.1.6, 1.3.2.3)
-Stage 4  Manager:in          Auswirkung, goals and KPIs (1.2.2, 1.2.3); prioritize in code (1.3.3.4)
-Stage 5  in parallel on the best AI option
-                             IT-Leiter:in Systemkontext and operation (1.3.4.2, 3.1)
-                             HCD-Expert:in Mensch-KI (1.3.1.3, 1.3.3.3)
-                             Softwareentwickler:in Umsetzung (2.1 to 2.3)
-                             Fachexpert:in Praxischeck (input to 1.3.5.1)
-Stage 6  Manager:in          Business case with roi_calc, Entscheid (1.3.5.1)
-Stage 7  Moderator:in        Synthese (1.2.4, 1.3.3.6)
+Branch feat/unternehmensebene: only the four parts of the Unternehmensebene in the workshop canvas (Kapitel und
+Canvas S. 30), the entry point for an SME that suspects AI could help (S. 6). Prozess- and Aufgabenebene are the
+workshops that follow; the Fahrplan lists them as such.
+
+Stage 1  Moderator:in        1.1 Situation und Erwartungen, 1.2 Portfolio, 1.3 Fähigkeiten (Katalog 1.1.1, 1.1.2,
+                             1.1.4); pain points with a verbatim quote, the code drops every other quote
+Stage 2  in parallel         KI-Expert:in Reifegrad (output of 1.1.1; scores by maturity_score in code)
+                             KI-Expert:in Anwendungsoptionen, 8 criteria and feasibility (1.4, Katalog 1.1.5)
+Stage 3  Manager:in          Auswirkung (1.4, Katalog 1.1.6); quadrant and rank by prioritize in code
+Stage 4  Moderator:in        Zusammenfassung and questions for the Prozessebene workshop; sheets of 1.1.x alongside
 
 Why code and not an LLM orchestrator: the order of the method is fixed, and the LLM orchestrator of 24.10.
-needed 263 s and computed the business case for the wrong option (agents/README.md). Every task belongs to
-exactly one role (team/rollen.py); numbers come only from maturity_score, prioritize and roi_calc.
+needed 263 s (agents/README.md). Every task belongs to exactly one role (team/rollen.py); numbers come only from
+maturity_score and prioritize.
 """
 import json
 import logging
@@ -30,12 +27,11 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from pydantic import BaseModel
-from strands import Agent, tool
+from strands import Agent
 
-from methodenblatt import GRUPPEN, Methodenblatt, accept_group, load_vorlagen, sheet_task
+from methodenblatt import Methodenblatt, accept_group, load_vorlagen, sheet_task
 from models import knowledge_tools, model
 from schema import (
-    BusinessCase,
     Dimension,
     Fahrplan,
     FahrplanSchritt,
@@ -48,36 +44,29 @@ from schema import (
 from team.arbeitsstand import Arbeitsstand
 from team.ausgaben import (
     Ausgangslage,
-    Entscheid,
-    ITLandschaft,
-    MenschKI,
+    Firmenprofil,
     Optionen,
-    Praxischeck,
     Priorisierung,
-    Problemverstaendnis,
     Reifegradeinschaetzung,
     RollenErgebnis,
     Synthese,
-    Systemkontext,
-    Umsetzung,
 )
+from team.belege import zitat_belegt
 from team.rollen import rollen, rollenkarte
-from tools_stub import DIMENSIONEN, _ontologie, _stufe, kg_query, maturity_score_logic, prioritize_logic, roi_calc_logic
+from tools_stub import DIMENSIONEN, _ontologie, _stufe, kg_query, maturity_score_logic, prioritize_logic
 
 PROMPTS = Path(__file__).resolve().parent.parent / "prompts" / "team"
 MODELLNAME = {True: "Claude Haiku 4.5", False: "Claude Sonnet 5"}
-EIGENE_SCHRITTE_MODERATION = {"1.1.2", "1.1.3", "1.1.4"}  # the only steps the Moderator:in may skip
+EIGENE_SCHRITTE_MODERATION = {"1.1.2", "1.1.4"}  # the only steps the Moderator:in may skip
+BLATT_GRUPPE = "unternehmen"  # method sheets of the Unternehmensebene only
+NICHT_IM_CANVAS = {"1.1.3"}  # BMM4AI: in the Methodenkatalog, not in the workshop canvas of the Unternehmensebene
 ROLLENFELDER = set(RollenErgebnis.model_fields)  # ergebnis, einwaende, offene_fragen: go to the Teamprotokoll
 METHODENBLATT_PROMPT = Path(__file__).resolve().parent.parent / "prompts" / "methodenblatt.md"
 # Readable label per task for the live view in the frontend (which agent is working on what)
 AUFGABEN_TITEL = {
-    "moderator_ausgangslage": "erfasst die Ausgangslage", "fachexpertin_problem": "klärt das Problem",
-    "it_leiterin_landschaft": "prüft die IT-Landschaft", "ki_expertin_reifegrad": "schätzt den Reifegrad ein",
+    "moderator_ausgangslage": "erfasst die Ausgangslage", "ki_expertin_reifegrad": "schätzt den Reifegrad ein",
     "ki_expertin_optionen": "findet KI-Optionen", "managerin_prioritaet": "priorisiert die Optionen",
-    "it_leiterin_systemkontext": "prüft die Integration", "hcd_expertin_mensch_ki": "gestaltet Mensch und KI",
-    "softwareentwicklerin_umsetzung": "skizziert die Umsetzung", "fachexpertin_praxis": "prüft den Alltag",
-    "managerin_entscheid": "rechnet den Business Case", "moderator_synthese": "fasst zusammen",
-    "methodenblaetter": "füllt die Methodenblätter",
+    "moderator_synthese": "fasst zusammen", "methodenblaetter": "füllt die Methodenblätter",
 }
 
 
@@ -111,39 +100,6 @@ class Rollenprotokoll:
     details: dict = field(default_factory=dict)
 
 
-class RoiProtokoll:
-    """roi_calc as a tool that records its last call, so the business case carries the tool's numbers."""
-
-    def __init__(self):
-        self.eingaben: dict | None = None
-        self.ergebnis: dict | None = None
-
-    def tool(self):
-        protokoll = self
-
-        @tool
-        def roi_calc(stunden_pro_woche: float, zeitersparnis: float, stundensatz: float,
-                     einmalkosten: float, laufende_kosten: float, wochen: int = 46) -> str:
-            """Berechnet Ersparnis, Netto-Nutzen, Amortisation und ROI nach 3 Jahren (Pythia-Erweiterung).
-
-            Args:
-                stunden_pro_woche: Stunden pro Woche, die der Prozess heute kostet.
-                zeitersparnis: Anteil der Zeit, den die KI spart, zwischen 0 und 1.
-                stundensatz: Interner Stundensatz in CHF.
-                einmalkosten: Einmalige Kosten der Einführung in CHF.
-                laufende_kosten: Laufende Kosten pro Jahr in CHF, inklusive KI-Betrieb.
-                wochen: Arbeitswochen pro Jahr, Standard 46.
-            """
-            protokoll.eingaben = {"stunden_pro_woche": stunden_pro_woche, "zeitersparnis": zeitersparnis,
-                                  "stundensatz": stundensatz, "einmalkosten": einmalkosten,
-                                  "laufende_kosten": laufende_kosten, "wochen": wochen}
-            protokoll.ergebnis = roi_calc_logic(stunden_pro_woche, zeitersparnis, stundensatz, einmalkosten,
-                                                laufende_kosten, wochen)
-            return json.dumps(protokoll.ergebnis)
-
-        return roi_calc
-
-
 def _json(obj) -> str:
     return json.dumps(obj, ensure_ascii=False,
                       default=lambda o: o.model_dump() if isinstance(o, BaseModel) else str(o))
@@ -174,6 +130,17 @@ def _gueltiger_quickcheck(quickcheck: dict | None) -> dict:
 
 def _ohne_doppel(texte: list[str]) -> list[str]:
     return list(dict.fromkeys(t.strip() for t in texte if t and t.strip()))
+
+
+def _workshop_grund(sid: str, k: dict) -> str:
+    """Why a step is left to the people of the SME; the team does only the Unternehmensebene."""
+    if sid in NICHT_IM_CANVAS:
+        return "Steht im Methodenkatalog, nicht im Workshop-Canvas der Unternehmensebene"
+    if not k["vereinfacht"]:
+        return "Nur in der vertieften Variante"
+    if k.get("phase") != "Design":
+        return f"Phase {k.get('phase')}: erst nach der Design-Phase"
+    return f"Im nächsten Workshop ({k.get('ebene')}) mit den Menschen aus dem KMU"
 
 
 class PythiaTeam:
@@ -227,38 +194,33 @@ class PythiaTeam:
         except Exception:  # noqa: BLE001 - the live view is optional
             pass
 
-    def _methodenblaetter(self, profil: str, roadmap: list, beste_json: str, ziele_kpis, bc) -> dict:
-        """Hishor's method sheets (#61) for the team, same four groups as the pipeline; a failing group is skipped."""
+    def _methodenblaetter(self, profil: str, roadmap: list) -> dict:
+        """Hishor's method sheets (#61) of the Unternehmensebene, BMM4AI left out; never breaks the main result."""
         self._melde("Pythia", "P", "methodenblaetter", "laeuft")
-        vorlagen = load_vorlagen()
+        vorlagen = {sid: v for sid, v in load_vorlagen().items() if sid not in NICHT_IM_CANVAS}
         system = METHODENBLATT_PROMPT.read_text(encoding="utf-8").strip()
-        liste = "Roadmap (KI-Anwendungsoptionen):\n" + "\n".join(f"- {e.name}" for e in roadmap)
-        kontext = {"unternehmen": liste, "prozess": liste,
-                   "aufgabe": f"Beste KI-Option:\n{beste_json}\n\nZiele und KPIs:\n{_json(ziele_kpis)}",
-                   "run": f"Business Case:\n{_json(bc)}"}
+        kontext = "Roadmap (KI-Anwendungsoptionen):\n" + "\n".join(f"- {e.name}" for e in roadmap)
 
-        def gruppe(name: str) -> dict:
+        def gruppe() -> dict:
             try:
-                out, verbraucht = self.llm(system, sheet_task(name, vorlagen, profil, kontext[name]), BlattGruppe,
+                out, verbraucht = self.llm(system, sheet_task(BLATT_GRUPPE, vorlagen, profil, kontext), BlattGruppe,
                                            [], True, None)
                 with self._lock:
                     self.blatt_tokens += verbraucht
-                return accept_group(name, out.blaetter, vorlagen) if out else {}
+                return accept_group(BLATT_GRUPPE, out.blaetter, vorlagen) if out else {}
             except Exception:  # noqa: BLE001 - sheets never break the main result
                 return {}
 
-        # The sheets must not hold the answer back: whatever is ready after the time limit is shown, the rest
-        # is dropped (logged). Live run 25.10.: sheets alone took up to 200 s, the whole team 170 s.
+        # The sheets must not hold the answer back: after the time limit they are dropped (logged).
         frist = float(os.getenv("PYTHIA_SHEET_LIMIT_S", "75"))
-        pool = ThreadPoolExecutor(len(GRUPPEN))
-        futures = [pool.submit(gruppe, g) for g in GRUPPEN]
-        fertig, offen = wait(futures, timeout=frist)
+        pool = ThreadPoolExecutor(1)
+        future = pool.submit(gruppe)
+        fertig, _ = wait([future], timeout=frist)
         pool.shutdown(wait=False, cancel_futures=True)
-        if offen:
-            logging.warning("Methodenblaetter: %d von %d Gruppen nach %.0f s nicht fertig", len(offen), len(futures), frist)
-        blaetter = {sid: b for f in fertig for sid, b in f.result().items()}
+        if not fertig:
+            logging.warning("Methodenblaetter nach %.0f s nicht fertig", frist)
         self._melde("Pythia", "P", "methodenblaetter", "fertig")
-        return blaetter
+        return future.result() if fertig else {}
 
     def _buchen(self, rolle: str, name: str, ergebnis: BaseModel, latenz: float, tokens: int, modell: str):
         with self._lock:
@@ -271,10 +233,10 @@ class PythiaTeam:
             p.einwaende.extend(getattr(ergebnis, "einwaende", []))
             p.offene_fragen.extend(getattr(ergebnis, "offene_fragen", []))
 
-    # The Fahrplan -------------------------------------------------------------------------------------------
+    # The Unternehmensebene ------------------------------------------------------------------------------------
     def run(self, eingabe: str, quickcheck: dict | None = None, session_id: str | None = None) -> PythiaOutput:
-        """The Fahrplan. Each task reads its artefacts from the Arbeitsstand and stores what it delivers there;
-        which artefacts these are is set in the ontology (datenfluss.json), how they are cut from the outputs here."""
+        """Each task reads its artefacts from the Arbeitsstand and stores what it delivers there; which artefacts
+        these are is set in the ontology (datenfluss.json), how they are cut from the outputs here."""
         start = time.perf_counter()
         stand = self.stand = Arbeitsstand(session_id or f"lokal-{uuid.uuid4().hex[:12]}", self.tabelle)
         qc = _gueltiger_quickcheck(quickcheck)
@@ -282,40 +244,31 @@ class PythiaTeam:
         if qc:
             stand.eingabe("QuickCheck", qc)
 
-        # Stage 1: Moderator:in
+        # Stage 1: Moderator:in, then the quote check in code
         lage: Ausgangslage = self.aufgabe("Moderator:in", "moderator_ausgangslage", Ausgangslage)
         profil = lage.firmenprofil
+        self._belege_pruefen(profil, eingabe)
         stand.ablegen("moderator_ausgangslage", {
-            "Ausgangslage": profil.model_dump(include={"branche", "groesse", "pain_points", "ziele_und_erwartungen",
-                                                       "ki_erfahrung"}),
+            "Ausgangslage": profil.model_dump(include={"branche", "groesse", "pain_points", "pain_points_belegt",
+                                                       "ziele_und_erwartungen", "ki_erfahrung"}),
             "Portfolio": profil.produkte,
-            "BMM4AI": profil.model_dump(include={"ai_vision", "influencer"}),
             "CapabilityMap": profil.faehigkeiten})
 
-        # Stage 2: Fachexpert:in, IT-Leiter:in, KI-Expert:in in parallel
-        with ThreadPoolExecutor(max_workers=3) as pool:
-            f_problem = pool.submit(self.aufgabe, "Fachexpert:in", "fachexpertin_problem", Problemverstaendnis)
-            f_it = pool.submit(self.aufgabe, "IT-Leiter:in", "it_leiterin_landschaft", ITLandschaft)
+        # Stage 2: KI-Expert:in, maturity and options in parallel (the options need only stage 1, canvas 1.4)
+        with ThreadPoolExecutor(max_workers=2) as pool:
             f_reife = pool.submit(self._reifegrad, qc)
-        problem: Problemverstaendnis = f_problem.result()
-        it: ITLandschaft = f_it.result()
+            f_optionen = pool.submit(self.aufgabe, "KI-Expert:in", "ki_expertin_optionen", Optionen,
+                                     tools=[kg_query, *knowledge_tools()], pruefen=self._optionen_ok)
         reifegrad, reife_gesamt = f_reife.result()
-        stand.ablegen("fachexpertin_problem", {
-            "Wissensaufgaben": problem.model_dump(include={"wissensaufgaben", "pain_points_belegt"}),
-            "Problemstellung": problem.problemstellung})
-        stand.ablegen("it_leiterin_landschaft", {"ITLandschaft": it.model_dump(exclude=ROLLENFELDER)})
+        optionen: Optionen = f_optionen.result()
         stand.ablegen("ki_expertin_reifegrad", {"Reifegrad": {"dimensionen": reifegrad.model_dump(), **reife_gesamt}})
-
-        # Stage 3: KI-Expert:in
-        optionen: Optionen = self.aufgabe("KI-Expert:in", "ki_expertin_optionen", Optionen,
-                                          tools=[kg_query, *knowledge_tools()], pruefen=self._optionen_ok)
         stand.ablegen("ki_expertin_optionen", {
-            "Anwendungsoptionen": [o.model_dump(include={"name", "beschreibung", "umsetzungstyp", "schritt_id",
-                                                         "begruendung"}) for o in optionen.optionen],
-            "Bewertung": [o.model_dump(include={"name", "kriterien", "machbarkeit"}) for o in optionen.optionen],
-            "MakeOrBuy": [o.model_dump(include={"name", "make_or_buy"}) for o in optionen.optionen]})
+            "Anwendungsoptionen": [o.model_dump(include={"name", "beschreibung", "faehigkeit", "umsetzungstyp",
+                                                         "schritt_id", "begruendung"}) for o in optionen.optionen],
+            "Bewertung": [o.model_dump(include={"name", "kriterien", "machbarkeit", "machbarkeit_begruendung"})
+                          for o in optionen.optionen]})
 
-        # Stage 4: Manager:in, then prioritize in code
+        # Stage 3: Manager:in, then prioritize in code
         namen = {_name(o.name): o.name for o in optionen.optionen}
         prio: Priorisierung = self.aufgabe("Manager:in", "managerin_prioritaet", Priorisierung,
                                            pruefen=lambda p: self._auswirkung_fehlt(namen, p))
@@ -324,52 +277,24 @@ class PythiaTeam:
         beste_option = next(o for o in optionen.optionen if o.name == beste.name)
         gewaehlt = {**beste_option.model_dump(), "quadrant": beste.quadrant, "auswirkung": beste.auswirkung,
                     "machbarkeit_gesamt": beste.machbarkeit}
-        stand.ablegen("managerin_prioritaet", {
-            "Potenziale": prio.auswirkungen, "ZieleKPIs": prio.ziele_kpis, "Roadmap": roadmap,
-            "GewaehlteOption": gewaehlt})
+        stand.ablegen("managerin_prioritaet", {"Auswirkung": prio.auswirkungen, "Roadmap": roadmap,
+                                               "GewaehlteOption": gewaehlt})
 
-        # Stage 5: four checks of the best option in parallel
-        with ThreadPoolExecutor(max_workers=4) as pool:
-            f_kontext = pool.submit(self.aufgabe, "IT-Leiter:in", "it_leiterin_systemkontext", Systemkontext)
-            f_mensch = pool.submit(self.aufgabe, "HCD-Expert:in", "hcd_expertin_mensch_ki", MenschKI)
-            f_umsetzung = pool.submit(self.aufgabe, "Softwareentwickler:in", "softwareentwicklerin_umsetzung",
-                                      Umsetzung)
-            f_praxis = pool.submit(self.aufgabe, "Fachexpert:in", "fachexpertin_praxis", Praxischeck)
-        kontext, mensch, umsetzung, praxis = (f.result() for f in (f_kontext, f_mensch, f_umsetzung, f_praxis))
-        stand.ablegen("it_leiterin_systemkontext", {
-            "Systemkontext": kontext.model_dump(include={"anbindung", "integrierbar"}),
-            "Betrieb": kontext.model_dump(include={"datenschutz_massnahmen", "betrieb"})})
-        stand.ablegen("hcd_expertin_mensch_ki", {
-            "Persona": mensch.persona,
-            "MenschKIRollen": mensch.model_dump(include={"aufgaben_mensch", "aufgaben_ki", "muster",
-                                                         "akzeptanzrisiken"})})
-        stand.ablegen("softwareentwicklerin_umsetzung", {
-            "Zielprozess": umsetzung.zielprozess, "Softwarekomponenten": umsetzung.komponenten,
-            "Vorgehensmodell": umsetzung.model_dump(include={"vorgehen", "testhypothese"})})
-        stand.ablegen("fachexpertin_praxis", {"Praxischeck": praxis.model_dump(exclude=ROLLENFELDER)})
-
-        # Stage 6: Manager:in decides, numbers only from roi_calc
-        stand.eingabe("Teamprotokoll", self._kurzbeitraege())
-        bc = self._entscheid()
-        stand.ablegen("managerin_entscheid", {"BusinessCase": bc})
-
-        # Stage 7: Moderator:in, method sheets in parallel (they need only profile, roadmap and business case)
+        # Stage 4: Moderator:in, method sheets of 1.1.x in parallel
         stand.eingabe("Teamprotokoll", self._kurzbeitraege())
         with ThreadPoolExecutor(max_workers=1) as pool:
-            f_blaetter = pool.submit(self._methodenblaetter, _json(profil), roadmap, _json(gewaehlt),
-                                     prio.ziele_kpis, bc)
+            f_blaetter = pool.submit(self._methodenblaetter, _json(profil), roadmap)
             synthese: Synthese = self.aufgabe("Moderator:in", "moderator_synthese", Synthese)
             methodenblaetter = f_blaetter.result()
         stand.ablegen("moderator_synthese", {
-            "KommunikationsblattStrategie": synthese.model_dump(include={"ergebnis", "begruendung"}),
-            "KommunikationsblattIdee": synthese.model_dump(include={"naechste_schritte", "widersprueche"})})
+            "Zusammenfassung": synthese.model_dump(include={"ergebnis", "begruendung", "naechste_schritte"})})
 
         out = PythiaOutput(
-            ergebnis=_einordnung(reife_gesamt) + synthese.ergebnis, begruendung=synthese.begruendung, quellen=optionen.quellen,
-            confidence=synthese.confidence, reifegrad=reifegrad, roadmap=roadmap, business_case=bc,
-            naechste_schritte=synthese.naechste_schritte,
+            ergebnis=_einordnung(reife_gesamt) + synthese.ergebnis, begruendung=synthese.begruendung,
+            quellen=optionen.quellen, confidence=synthese.confidence, reifegrad=reifegrad, roadmap=roadmap,
+            business_case=None, naechste_schritte=synthese.naechste_schritte,
             offene_fragen=_ohne_doppel(synthese.offene_fragen)[:5],
-            team=self._team(reife_gesamt, roadmap, bc), fahrplan=self._fahrplan(lage),
+            team=self._team(reife_gesamt, roadmap), fahrplan=self._fahrplan(lage),
             methodenblaetter=methodenblaetter,
             kosten=Kosten(tokens=sum(p.tokens for p in self.protokoll.values()) + self.blatt_tokens,
                           latenz_s=round(time.perf_counter() - start, 1)))
@@ -379,6 +304,20 @@ class PythiaTeam:
         return out
 
     # Stages with code around the model ------------------------------------------------------------------------
+    def _belege_pruefen(self, profil: Firmenprofil, eingabe: str) -> None:
+        """Drops every pain point whose quote is not in the description and says so in the team protocol;
+        the stored task result is corrected too, so the team card shows only checked quotes."""
+        verworfen = [b for b in profil.pain_points_belegt if not zitat_belegt(b.zitat, eingabe)]
+        if not verworfen:
+            return
+        profil.pain_points_belegt = [b for b in profil.pain_points_belegt if b not in verworfen]
+        with self._lock:
+            p = self.protokoll["Moderator:in"]
+            p.details["moderator_ausgangslage"]["firmenprofil"]["pain_points_belegt"] = [
+                b.model_dump() for b in profil.pain_points_belegt]
+            p.einwaende.append("Ohne wörtliches Zitat verworfen (Regel im Code): "
+                               + "; ".join(f"«{b.aussage}»" for b in verworfen))
+
     @staticmethod
     def _auswirkung_fehlt(namen: dict[str, str], p: Priorisierung) -> str | None:
         bewertet = {_name(a.name) for a in p.auswirkungen}
@@ -421,28 +360,13 @@ class PythiaTeam:
         eintraege.sort(key=lambda e: (e.umsetzungstyp == "Massnahme", rang[e.name]["rang"]))
         return eintraege
 
-    def _entscheid(self) -> BusinessCase:
-        roi = RoiProtokoll()
-        e: Entscheid = self.aufgabe("Manager:in", "managerin_entscheid", Entscheid, tools=[roi.tool()],
-                                    pruefen=lambda _: None if roi.ergebnis else "roi_calc wurde nicht aufgerufen")
-        zahlen = roi.ergebnis
-        entscheid = e.entscheid
-        if entscheid == "Go" and zahlen["netto_jahr"] <= 0:
-            entscheid = "Iterate"
-            self.protokoll["Manager:in"].einwaende.append(
-                "Go widerspricht dem negativen Netto-Nutzen aus roi_calc, darum Iterate (Regel im Code).")
-        self.protokoll["Manager:in"].details["roi_calc"] = {"eingaben": roi.eingaben, "ergebnis": zahlen}
-        return BusinessCase(ersparnis_jahr=zahlen["ersparnis_jahr"], amortisation_monate=zahlen["amortisation_monate"],
-                            roi_3j=zahlen["roi_3j"], kpis=e.kpis, risiken=e.risiken, mitigation=e.mitigation,
-                            entscheid=entscheid)
-
     # Output for the frontend ----------------------------------------------------------------------------------
     def _kurzbeitraege(self) -> dict:
         return {name: {"ergebnis": " ".join(p.ergebnisse), "einwaende": p.einwaende}
                 for name, p in self.protokoll.items() if p.ergebnisse}
 
-    def _team(self, reife: dict, roadmap: list[RoadmapEintrag], bc: BusinessCase) -> list[TeamBeitrag]:
-        punkte = self._punkte(reife, roadmap, bc)
+    def _team(self, reife: dict, roadmap: list[RoadmapEintrag]) -> list[TeamBeitrag]:
+        punkte = self._punkte(reife, roadmap)
         return [TeamBeitrag(rolle=name, kuerzel=r.kuerzel, auftrag=r.auftrag, schritt_ids=list(r.schritt_ids),
                             ergebnis=" ".join(t for t in p.ergebnisse if t), punkte=punkte.get(name, []),
                             einwaende=_ohne_doppel(p.einwaende), offene_fragen=_ohne_doppel(p.offene_fragen),
@@ -450,26 +374,19 @@ class PythiaTeam:
                             latenz_s=round(p.latenz_s, 1), tokens=p.tokens)
                 for name, r in self.rollen.items() for p in [self.protokoll[name]]]
 
-    def _punkte(self, reife: dict, roadmap: list[RoadmapEintrag], bc: BusinessCase) -> dict[str, list[str]]:
-        d = {name: p.details for name, p in self.protokoll.items()}
-        profil = d["Moderator:in"]["moderator_ausgangslage"]["firmenprofil"]
-        problem = d["Fachexpert:in"]["fachexpertin_problem"]
-        it, kontext = d["IT-Leiter:in"]["it_leiterin_landschaft"], d["IT-Leiter:in"]["it_leiterin_systemkontext"]
-        mensch = d["HCD-Expert:in"]["hcd_expertin_mensch_ki"]
-        umsetzung = d["Softwareentwickler:in"]["softwareentwicklerin_umsetzung"]
+    def _punkte(self, reife: dict, roadmap: list[RoadmapEintrag]) -> dict[str, list[str]]:
+        profil = self.protokoll["Moderator:in"].details["moderator_ausgangslage"]["firmenprofil"]
         return {
-            "Moderator:in": [f"{profil['branche']}, {profil['groesse']}", *profil["pain_points"][:2]],
-            "Fachexpert:in": [problem["problemstellung"], *d["Fachexpert:in"]["fachexpertin_praxis"]
-                              ["fragen_an_mitarbeitende"][:2]],
-            "IT-Leiter:in": [f"Systeme: {', '.join(it['systeme'][:4])}", f"Integration: {kontext['integrierbar']}"],
+            "Moderator:in": [f"{profil['branche']}, {profil['groesse']}",
+                             *[b["aussage"] for b in profil["pain_points_belegt"][:2]]],
             "KI-Expert:in": [f"Reifegrad {reife['gesamt']} ({reife['stufe']}), Blocker {reife['blocker']}",
                              *[f"{e.name}: Machbarkeit {e.machbarkeit}" for e in roadmap[:3]]],
-            "Manager:in": [f"Rang 1: {roadmap[0].name} ({roadmap[0].quadrant})", f"Entscheid: {bc.entscheid}"],
-            "HCD-Expert:in": [mensch["muster"], *mensch["aufgaben_mensch"][:2]],
-            "Softwareentwickler:in": [umsetzung["umsetzungstyp"], *umsetzung["komponenten"][:3]],
+            "Manager:in": [f"Rang 1: {roadmap[0].name} ({roadmap[0].quadrant})",
+                           *[f"{e.name}: Auswirkung {e.auswirkung:g}" for e in roadmap[1:3]]],
         }
 
     def _fahrplan(self, lage: Ausgangslage) -> Fahrplan:
+        """Every step of the method with its status; only the Unternehmensebene is done before the workshop."""
         knoten, _ = _ontologie()
         uebersprungen = {u.schritt_id: u.grund for u in lage.uebersprungen
                          if u.schritt_id in EIGENE_SCHRITTE_MODERATION}
@@ -481,9 +398,7 @@ class PythiaTeam:
             elif rolle:
                 status, grund = "bearbeitet", ""
             else:
-                status = "workshop"
-                grund = ("Nur in der vertieften Variante" if not k["vereinfacht"]
-                         else "Braucht die Menschen aus dem KMU im Workshop")
+                status, grund = "workshop", _workshop_grund(sid, k)
             schritte.append(FahrplanSchritt(schritt_id=sid, titel=k["titel"], rolle=rolle, status=status, grund=grund))
         return Fahrplan(schritte=schritte)
 

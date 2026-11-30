@@ -29,10 +29,10 @@ SWITCH_HELP = ("Ein: Pythia analysiert Ihre Angaben, das dauert rund 2 Minuten. 
 NAV = ((START, "Startseite"), (QUICKCHECK, "Quick-Check"), (CONVERSATION, "Ergebnis"))
 DEMO_RESULT_LABEL = "Demo-Ergebnis ansehen"
 START_TABS = ("Beratung", "So funktioniert Pythia")
-LEAD = ("Pythia arbeitet wie ein Beratungsteam: Sieben KI-Agenten in den Rollen der FHNW-Methode KI-4-KMU gehen "
-        "für Ihr Unternehmen den Fahrplan der Methode durch, vom KI-Reifegrad über passende KI-Anwendungen bis zum "
-        "Business Case und dem Entscheid, ob sich ein Pilot lohnt.")
-BENEFITS = ("Methode KI-4-KMU der FHNW", "7 KI-Agenten im Team", "Zahlen gerechnet, nicht geschätzt")
+LEAD = ("Pythia arbeitet wie ein Beratungsteam, bevor der Workshop beginnt: Drei KI-Agenten in den Rollen der "
+        "FHNW-Methode KI-4-KMU gehen mit Ihnen die Unternehmensebene durch, von Portfolio und Fähigkeiten bis zu den "
+        "KI-Anwendungen, in die sich eine Investition lohnt, und den Fragen für den nächsten Workshop.")
+BENEFITS = ("Methode KI-4-KMU der FHNW", "3 KI-Agenten im Team", "Zahlen gerechnet, nicht geschätzt")
 # One line under each start button, so the two ways in can be told apart before the click.
 ENTRY_HINTS = (
     "Schneller Einstieg: 6 Fragen zum Anklicken, ohne Login. Pythia wertet direkt danach aus.",
@@ -44,33 +44,31 @@ HOW_IT_WORKS = (
     ("clipboard-checklist", "Sie beschreiben Ihren Betrieb",
      "Quick-Check oder vertiefte Variante, dann im Chat: wie Sie heute arbeiten und wo der Schuh drückt."),
     ("route", "Das Pythia-Team arbeitet",
-     "Sieben Agenten bearbeiten die Schritte des Fahrplans, jede Rolle ihre eigenen. Das dauert rund 2 Minuten."),
-    ("check", "Sie entscheiden",
-     "Mit Reifegrad, Roadmap, Business Case und der Empfehlung Go, Iterate oder No-Go. Rückfragen im Chat."),
+     "Drei Agenten bearbeiten die Unternehmensebene des Fahrplans, jede Rolle ihre eigenen Schritte. "
+     "Das dauert rund 2 Minuten."),
+    ("check", "Sie gehen vorbereitet in den Workshop",
+     "Mit Reifegrad, priorisierten KI-Anwendungen und den Fragen für die Prozessebene. Rückfragen im Chat."),
 )
 DELIVERABLES = (
     ("speedometer", "KI-Reifegrad",
      "Ihre Stufe in sechs Dimensionen, von Strategie bis Governance, und der Blocker, der Sie heute bremst."),
-    ("target", "Priorisierte KI-Ideen",
-     "Passende KI-Anwendungen, bewertet nach Auswirkung und Machbarkeit. Quick Wins zuerst."),
-    ("grow-money", "Business Case",
-     "Ersparnis pro Jahr, Amortisation, ROI nach 3 Jahren und die KPIs, mit denen Sie den Erfolg messen."),
+    ("target", "Priorisierte KI-Anwendungen",
+     "Aus Portfolio und Fähigkeiten abgeleitet, bewertet nach Auswirkung und Machbarkeit. Quick Wins zuerst."),
+    ("route", "Fragen für den nächsten Workshop",
+     "Was die Menschen aus dem Prozess klären müssen, bevor sich Ersparnis und ROI ehrlich rechnen lassen."),
     ("textbook", "Bericht nach Fahrplan",
-     "Ergebnisblätter zu den Methodenschritten und eine Zusammenfassung als PDF für die Geschäftsleitung."),
+     "Ergebnisblätter zur Unternehmensebene und eine Zusammenfassung als PDF für die Geschäftsleitung."),
 )
-# The Pythia-Team's job per role, condensed from agents/README.md (table «Auftrag im Team»).
+# The Pythia-Team's job per role on the Unternehmensebene (agents/team/rollen.py).
 TEAM_TASKS = {
-    "Moderator:in": "Erfasst die Ausgangslage, führt durch den Fahrplan und fasst für die Geschäftsleitung zusammen.",
-    "Fachexpert:in": "Belegt Pain Points mit Ihren eigenen Aussagen und prüft die Lösung auf Praxistauglichkeit.",
-    "IT-Leiter:in": "Prüft IT-Landschaft, Systemkontext, Datenschutz und Betrieb.",
-    "KI-Expert:in": "Bestimmt den Reifegrad, sucht KI-Anwendungen und prüft ihre Machbarkeit.",
-    "Manager:in": "Bewertet die Auswirkung, setzt Ziele und KPIs, rechnet den Business Case, empfiehlt den Entscheid.",
-    "HCD-Expert:in": "Achtet auf die Menschen: wer mit der KI arbeitet und ob sie akzeptiert wird.",
-    "Softwareentwickler:in": "Skizziert Zielprozess, Komponenten und Vorgehen für den Pilot.",
+    "Moderator:in": "Erfasst Situation, Portfolio und Fähigkeiten, belegt jeden Pain Point mit Ihren eigenen Worten "
+                    "und fasst für die Geschäftsleitung zusammen.",
+    "KI-Expert:in": "Bestimmt den Reifegrad, leitet KI-Anwendungen ab und prüft ihre Machbarkeit.",
+    "Manager:in": "Bewertet die Auswirkung jeder Anwendung auf Ihr Geschäft; Rang und Quadrant rechnet ein Tool.",
 }
 TRUST = (
     ("check", "Gerechnet, nicht geraten",
-     "Reifegrad, Ersparnis, Amortisation und ROI kommen aus festen Formeln, nicht vom Sprachmodell."),
+     "Reifegrad, Quadrant und Rang kommen aus festen Formeln, nicht vom Sprachmodell."),
     ("textbook", "Mit Quelle",
      "Empfehlungen stützen sich auf Methodenkatalog und Praxisleitfaden KI-4-KMU der FHNW und nennen die Seite."),
     ("building-simple", "Ihr Team bleibt dabei",
