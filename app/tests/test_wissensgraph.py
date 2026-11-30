@@ -100,7 +100,8 @@ def test_start_page_explains_the_level_and_how_pythia_works(monkeypatch):
     assert not app.exception
     assert not app.tabs  # one navbar, no second row of tabs
     assert [b.label for b in app.button if b.key and b.key.startswith("nav_")] == [
-        "Startseite", "Unternehmensebene", "So funktioniert Pythia", "Quick-Check", "Ergebnis"]
+        "Startseite", "Unternehmensebene", "So funktioniert Pythia", "Quick-Check", "Vertiefte Variante",
+        "Ergebnis"]
     app.button(key="nav_unternehmensebene").click().run()
     assert app.header[0].value == "Die Unternehmensebene"
     level = " ".join(markdown.value for markdown in app.markdown)

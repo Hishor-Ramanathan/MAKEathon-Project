@@ -84,7 +84,7 @@
 .st-key-nav .st-key-nav_conversation button:disabled { border-bottom-color: transparent !important; }
 .st-key-nav .st-key-nav_conversation button:disabled p { color: var(--fhnw-text-secondary); }
 /* Too narrow for logo, navbar and switch in one bar: the navbar moves into the page, scrollable. */
-@media (max-width: 1150px) {
+@media (max-width: 1300px) {
     .st-key-nav { position: static; height: auto; overflow-x: auto; flex-wrap: nowrap !important; margin-top: 0.75rem; }
 }
 

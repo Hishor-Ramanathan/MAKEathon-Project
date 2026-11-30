@@ -28,7 +28,7 @@ SWITCH_HELP = ("Ein: Pythia analysiert Ihre Angaben, das dauert rund 2 Minuten. 
                "Aus: Beispielmodus mit der fertigen Beratung von GA Weissenstein.")
 # The one navbar, the same on every page; «Ergebnis» opens once there is a consultation to show.
 NAV = ((START, "Startseite"), (LEVEL, "Unternehmensebene"), (METHOD, "So funktioniert Pythia"),
-       (QUICKCHECK, "Quick-Check"), (CONVERSATION, "Ergebnis"))
+       (QUICKCHECK, "Quick-Check"), (FRAGEBOGEN, "Vertiefte Variante"), (CONVERSATION, "Ergebnis"))
 DEMO_RESULT_LABEL = "Demo-Ergebnis ansehen"
 LEAD = ("Pythia arbeitet wie ein Beratungsteam, bevor der Workshop beginnt: Drei KI-Agenten in den Rollen der "
         "FHNW-Methode KI-4-KMU gehen mit Ihnen die Unternehmensebene durch, von Portfolio und Fähigkeiten bis zu den "
