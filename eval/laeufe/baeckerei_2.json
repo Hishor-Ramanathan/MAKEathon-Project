@@ -1,0 +1,475 @@
+{
+ "steckbrief": "Bäckerei-Konditorei mit 4 Filialen und 35 Mitarbeitenden. Jeden Abend schätzt die Filialleitung aus Erfahrung, wie viel Brot für den nächsten Tag bestellt wird; oft bleibt viel übrig oder es ist am Nachmittag ausverkauft. Die Kassendaten der letzten 3 Jahre pro Artikel und Filiale liegen im Kassensystem. Allergen- und Deklarationsregeln müssen bei jedem neuen Produkt geprüft werden, das macht heute die Produktionsleiterin von Hand.",
+ "status": "vollstaendig",
+ "fazit": "Start mit «Tagesbestellmengen für Brot pro Filiale mit Nachfrageprognose unterstützen» (Quick Win: Wirkung 4/5, Machbarkeit 3.0/5). Point of View: Die Filialleitungen brauchen eine verlässlichere Bestellmenge pro Tag, damit weniger Brot übrig bleibt und am Nachmittag nicht ausverkauft ist. Nächster Schritt: Prototyp (Low-Fidelity) zu «Nachfrageprognose pro Filiale aus Kassendaten» bauen und mit der Demo-Methode testen. Persona und Storyboard sind Hypothesen für die Fokusgruppe.",
+ "unternehmen": {
+  "situation": "Die Filialen bestellen Brot jeden Abend nach Erfahrung der Filialleitung, sodass oft viel übrig bleibt oder am Nachmittag ausverkauft ist. Gleichzeitig müssen Allergen- und Deklarationsregeln bei jedem neuen Produkt von Hand geprüft werden.",
+  "ki_verstaendnis": "offen",
+  "produkte": [
+   {
+    "name": "Brot",
+    "ist": "offen",
+    "soll": "offen",
+    "ki_frage": "Kann KI die Bestellmenge pro Filiale und Tag so planen, dass weniger Brot übrig bleibt und weniger ausverkauft ist?"
+   },
+   {
+    "name": "Konditoreiwaren",
+    "ist": "offen",
+    "soll": "offen",
+    "ki_frage": "Gilt die gleiche Nachfrageplanung auch für Konditoreiwaren, und wo liegt dort der grösste Nutzen?"
+   }
+  ],
+  "faehigkeiten": [
+   {
+    "name": "Bestellmengen für Brot planen",
+    "art": "operativ",
+    "bewertung": "verbesserungsfähig",
+    "engpass": "Die Mengen werden abends subjektiv nach Erfahrung der Filialleitung geschätzt."
+   },
+   {
+    "name": "Verkaufsdaten pro Artikel und Filiale auswerten",
+    "art": "unterstützend",
+    "bewertung": "offen",
+    "engpass": ""
+   },
+   {
+    "name": "Allergen- und Deklarationsregeln prüfen",
+    "art": "unterstützend",
+    "bewertung": "verbesserungsfähig",
+    "engpass": "Die Prüfung liegt manuell bei einer einzelnen Person in der Produktionsleitung."
+   }
+  ],
+  "ziel_klar": true,
+  "fehlende_infos": [
+   "Welche Produkte machen den grössten Umsatz und Ertrag?",
+   "Wie hoch sind heute die Verluste durch Übriggebliebenes und durch Ausverkauf?",
+   "Wie gut sind die Kassendaten nutzbar, und wer hat Zugriff darauf?",
+   "Gibt es eine Vertretung für die Deklarationsprüfung, wenn die Produktionsleiterin fehlt?",
+   "Welche Vorstellungen hat die Geschäftsleitung konkret unter KI, und gibt es bereits erste Erfahrungen?"
+  ]
+ },
+ "prozess": {
+  "prozess": "Tägliche Bestellung von Brot durch die Filialleitungen auf Basis geschätzter Erfahrungswerte.",
+  "schritte": [
+   "Filialleitung: wertet abends ihre Erfahrung aus → schätzt die Brotmenge für den nächsten Tag",
+   "Filialleitung: gibt die Bestellung an die Produktion weiter → Bestellung liegt vor",
+   "Produktion: backt die bestellte Menge → Brot steht in den Filialen bereit",
+   "Verkauf: verkauft das Brot über den Tag → Ergebnis ist Übrigbliebenes oder Ausverkauf am Nachmittag",
+   "Filialleitung: nimmt die Abweichungen wahr → fliesst nur als Erfahrung in die nächste Schätzung ein"
+  ],
+  "wissensaufgaben": [
+   {
+    "aufgabe": "Bestellmengen für Brot pro Filiale und Tag planen",
+    "typ": "DIA",
+    "begruendung": "Viele historische Verkaufsdaten pro Artikel und Filiale sammeln, bereinigen und analysieren (S. 39); Kassendaten liegen für 3 Jahre vor.",
+    "ki_art": "datenbasiert",
+    "zitat": "Die Kassendaten der letzten 3 Jahre pro Artikel und Filiale liegen im Kassensystem."
+   },
+   {
+    "aufgabe": "Bestellmengen für Brot abends festlegen",
+    "typ": "WIA",
+    "begruendung": "Beruht heute auf Erfahrung und Urteil der Filialleitung und entscheidet über die Bestellung (S. 32: Entscheiden, Erfahrung).",
+    "ki_art": "hybrid",
+    "zitat": "schätzt die Filialleitung aus Erfahrung, wie viel Brot für den nächsten Tag bestellt wird"
+   },
+   {
+    "aufgabe": "Allergen- und Deklarationsregeln bei neuen Produkten prüfen",
+    "typ": "WIA",
+    "begruendung": "Erfordert Fachwissen und Regelverständnis; Entscheid über die Deklaration (S. 32: technisches Wissen, Entscheiden).",
+    "ki_art": "wissensbasiert",
+    "zitat": "Allergen- und Deklarationsregeln müssen bei jedem neuen Produkt geprüft werden"
+   }
+  ]
+ },
+ "priorisierung": {
+  "optionen": [
+   {
+    "name": "Tagesbestellmengen für Brot pro Filiale mit Nachfrageprognose unterstützen",
+    "bereich": "Produktion und Logistik",
+    "ki_art": "datenbasiert",
+    "wissensaufgaben": [
+     "Bestellmengen für Brot pro Filiale und Tag planen"
+    ],
+    "wirkung": 4,
+    "wirkung_begruendung": "Stärkt die heute verbesserungsfähige Fähigkeit, Bestellmengen zu planen, und reduziert sowohl Übriggebliebenes als auch Ausverkauf am Nachmittag.",
+    "machbarkeit": {
+     "daten_verfuegbar": 3,
+     "datenzugriff": 2,
+     "ressourcen": 3,
+     "kompetenzen": 2,
+     "risiko": 4,
+     "aufwand": 4
+    },
+    "machbarkeit_begruendung": "Kassendaten sind laut Steckbrief für 3 Jahre vorhanden, der Zugriff und die Nutzbarkeit der Daten sind aber noch offen. Die Kompetenz für Datenauswertung ist nicht geklärt."
+   },
+   {
+    "name": "Prüfung von Allergen- und Deklarationsregeln bei neuen Produkten unterstützen",
+    "bereich": "Produktion und Qualitätssicherung",
+    "ki_art": "wissensbasiert",
+    "wissensaufgaben": [
+     "Allergen- und Deklarationsregeln bei neuen Produkten prüfen"
+    ],
+    "wirkung": 4,
+    "wirkung_begruendung": "Entlastet eine einzelne Person in der Produktionsleitung und stärkt eine verbesserungsfähige Fähigkeit, ohne dass Entscheide an die Maschine abgegeben werden.",
+    "machbarkeit": {
+     "daten_verfuegbar": 2,
+     "datenzugriff": 3,
+     "ressourcen": 2,
+     "kompetenzen": 3,
+     "risiko": 3,
+     "aufwand": 4
+    },
+    "machbarkeit_begruendung": "Ob die Regeln in strukturierter Form vorliegen, ist offen. Die Abhängigkeit von einer einzelnen Person bindet Ressourcen, und eine Vertretung fehlt bisher."
+   },
+   {
+    "name": "Nachfrageplanung für Konditoreiwaren prüfen",
+    "bereich": "Verkauf und Vertrieb",
+    "ki_art": "datenbasiert",
+    "wissensaufgaben": [
+     "Bestellmengen für Brot pro Filiale und Tag planen"
+    ],
+    "wirkung": 2,
+    "wirkung_begruendung": "Der Nutzen ist heute nicht belegt, weil Umsatz und Verluste pro Produktgruppe noch fehlen. Eine Wirkung lässt sich deshalb erst nach einer Klärung abschätzen.",
+    "machbarkeit": {
+     "daten_verfuegbar": 2,
+     "datenzugriff": 2,
+     "ressourcen": 3,
+     "kompetenzen": 2,
+     "risiko": 3,
+     "aufwand": 3
+    },
+    "machbarkeit_begruendung": "Die Verkaufsdaten für Konditoreiwaren sind nicht bekannt. Ob die Methode direkt übertragbar ist, muss zuerst geprüft werden."
+   }
+  ]
+ },
+ "rangliste": [
+  {
+   "name": "Tagesbestellmengen für Brot pro Filiale mit Nachfrageprognose unterstützen",
+   "quadrant": "Quick Win",
+   "wirkung": 4,
+   "machbarkeit": 3.0
+  },
+  {
+   "name": "Prüfung von Allergen- und Deklarationsregeln bei neuen Produkten unterstützen",
+   "quadrant": "Big Bet",
+   "wirkung": 4,
+   "machbarkeit": 2.83
+  },
+  {
+   "name": "Nachfrageplanung für Konditoreiwaren prüfen",
+   "quadrant": "Time Sink",
+   "wirkung": 2,
+   "machbarkeit": 2.5
+  }
+ ],
+ "gewaehlte_option": {
+  "name": "Tagesbestellmengen für Brot pro Filiale mit Nachfrageprognose unterstützen",
+  "bereich": "Produktion und Logistik",
+  "ki_art": "datenbasiert",
+  "wissensaufgaben": [
+   "Bestellmengen für Brot pro Filiale und Tag planen"
+  ],
+  "wirkung": 4,
+  "wirkung_begruendung": "Stärkt die heute verbesserungsfähige Fähigkeit, Bestellmengen zu planen, und reduziert sowohl Übriggebliebenes als auch Ausverkauf am Nachmittag.",
+  "machbarkeit": {
+   "daten_verfuegbar": 3,
+   "datenzugriff": 2,
+   "ressourcen": 3,
+   "kompetenzen": 2,
+   "risiko": 4,
+   "aufwand": 4
+  },
+  "machbarkeit_begruendung": "Kassendaten sind laut Steckbrief für 3 Jahre vorhanden, der Zugriff und die Nutzbarkeit der Daten sind aber noch offen. Die Kompetenz für Datenauswertung ist nicht geklärt."
+ },
+ "ziele": {
+  "marktpotenzial": "Kundschaft profitiert, wenn Brot am Nachmittag häufiger verfügbar ist und die Filialen die Nachfrage besser treffen; Ausmass offen, bis die Kassendaten geprüft sind.",
+  "optimierungspotenzial": "Das Unternehmen profitiert, wenn weniger Brot übrig bleibt und Bestellmengen auf Basis historischer Verkaufsdaten statt allein aus Erfahrung geplant werden; Wirkung in Franken offen.",
+  "ziele": [
+   {
+    "id": "Z1",
+    "ziel": "Am Nachmittag ist seltener Brot ausverkauft, wenn die Bestellmengen besser passen.",
+    "perspektive": "Kunden",
+    "herkunft": "extern",
+    "kpi": "Anteil Filialtage mit Ausverkauf vor Ladenschluss",
+    "zielwert": "< 10 % der Filialtage (Vorschlag)",
+    "wirkt_auf": [
+     "Z3"
+    ]
+   },
+   {
+    "id": "Z2",
+    "ziel": "Bestellmengen pro Filiale und Tag werden datenbasiert vorgeschlagen und von der Filialleitung geprüft.",
+    "perspektive": "Prozesse",
+    "herkunft": "intern",
+    "kpi": "Durchschnittliche Abweichung zwischen Bestellung und tatsächlichem Verkauf",
+    "zielwert": "≤ 10 % Abweichung (Vorschlag)",
+    "wirkt_auf": [
+     "Z1",
+     "Z3"
+    ]
+   },
+   {
+    "id": "Z3",
+    "ziel": "Weniger Brot wird übrig und muss abgeschrieben werden.",
+    "perspektive": "Finanzen",
+    "herkunft": "intern",
+    "kpi": "Wert der Abschriften von Brot pro Monat",
+    "zielwert": "−20 % gegenüber Ist-Wert (Vorschlag)",
+    "wirkt_auf": []
+   },
+   {
+    "id": "Z4",
+    "ziel": "Die Prüfung von Allergen- und Deklarationsregeln bei neuen Produkten ist nicht mehr nur bei einer Person gebündelt.",
+    "perspektive": "Potenzial",
+    "herkunft": "neu",
+    "kpi": "Anzahl Personen, die die Prüfung selbstständig durchführen können",
+    "zielwert": "mindestens 2 Personen (Vorschlag)",
+    "wirkt_auf": []
+   }
+  ]
+ },
+ "nutzer": {
+  "persona": {
+   "rolle": "Filialleitung als Sachbearbeiter:in der täglichen Brotbestellung",
+   "use_cases": [
+    "Brotbestellung für den nächsten Tag pro Filiale abends festlegen",
+    "Abweichungen vom Vortag wahrnehmen und in die nächste Schätzung einbeziehen",
+    "Bestellung an die Produktion weitergeben"
+   ],
+   "jobs_to_be_done": [
+    "Als Filialleitung möchte ich die Brotmenge für den nächsten Tag festlegen, um Übriggebliebenes zu vermeiden.",
+    "Als Filialleitung möchte ich verhindern, dass am Nachmittag ausverkauft ist, um Kundschaft nicht zu verlieren.",
+    "Als Filialleitung möchte ich meine Bestellung ohne grossen Zeitaufwand am Abend abschliessen, um den Feierabend zu sichern."
+   ],
+   "gains": [
+    "Die Filialleitung kennt ihre Filiale und ihre Kundschaft aus Erfahrung.",
+    "Die Entscheidung über die Bestellmenge bleibt bei der Filialleitung.",
+    "Die Filialleitung fühlt sich mit ihrem Urteil sicher und kompetent."
+   ],
+   "pains": [
+    "Die Schätzung beruht auf Erfahrung und fühlt sich oft unsicher an.",
+    "Übriggebliebenes Brot bedeutet verlorenen Umsatz und Abschreiber.",
+    "Ausverkauf am Nachmittag bedeutet entgangene Verkäufe.",
+    "Abweichungen fliessen nur indirekt als Erfahrung in die nächste Schätzung ein."
+   ]
+  },
+  "szene_vorher": "Abends wertet die Filialleitung ihre Erfahrung aus und schätzt, wie viel Brot für den nächsten Tag bestellt werden soll. Die Bestellung geht an die Produktion, die Brot für alle Filialen backt.",
+  "szene_problem": "Am nächsten Tag bleibt am Abend viel Brot übrig, oder am Nachmittag ist das Brot ausverkauft. Die Filialleitung nimmt die Abweichung wahr, kann aber nur aus dem Bauch heraus für die nächste Schätzung lernen.",
+  "szene_geloest": "Die Filialleitung sieht am Abend einen Vorschlag für die Bestellmenge pro Brotsorte, der auf den Verkaufsdaten der Filiale beruht. Sie prüft und passt den Vorschlag an, bevor sie bestellt. Übriggebliebenes und Ausverkauf nehmen spürbar ab.",
+  "im_workshop_pruefen": [
+   "Die Kassendaten pro Artikel und Filiale sind über drei Jahre tatsächlich nutzbar und vollständig.",
+   "Die Filialleitung akzeptiert einen Vorschlag der Bestellmenge und will die Entscheidung weiterhin selbst treffen.",
+   "Die Filialleitung kann die Vorschläge verstehen und einordnen.",
+   "Die Abweichungen von Bestellung und Verkauf sind für die Filialleitung heute wirklich das grösste Problem.",
+   "Die Brotsorten und Filialen, bei denen die Prognose den grössten Nutzen bringt, sind bekannt.",
+   "Der Zugriff auf die Kassendaten und die nötigen Auswertungskompetenzen sind geklärt."
+  ]
+ },
+ "problem": {
+  "was": "Die Bestellmengen für Brot pro Filiale und Tag werden aus Erfahrung geschätzt, was zu Übriggebliebenem oder zu Ausverkauf am Nachmittag führt.",
+  "wer": "Die Filialleitungen der 4 Filialen, die abends bestellen, die Produktion, die backt, und der Verkauf, der das Brot über den Tag verkauft.",
+  "warum": "Abweichungen fliessen nur als Erfahrung in die nächste Schätzung ein; offen ist, warum die Kassendaten der letzten 3 Jahre heute nicht als Grundlage der Bestellung genutzt werden.",
+  "wann": "Jeden Abend, wenn die Filialleitung die Bestellung für den nächsten Tag festlegt; sichtbar wird es am Tag, wenn Brot übrig bleibt oder am Nachmittag ausverkauft ist.",
+  "wo": "In den 4 Filialen, an der Schnittstelle von Filialleitung zur Produktion bei der Bestellung.",
+  "wie_heute": "Die Filialleitung wertet abends ihre Erfahrung aus, schätzt die Menge und gibt die Bestellung an die Produktion weiter; Abweichungen nimmt sie nur wahr.",
+  "point_of_view": "Die Filialleitungen brauchen eine verlässlichere Bestellmenge pro Tag, damit weniger Brot übrig bleibt und am Nachmittag nicht ausverkauft ist.",
+  "wie_koennen_wir": "Wie können wir die Bestellmengen für Brot pro Filiale und Tag mit einer Nachfrageprognose aus den Kassendaten unterstützen?"
+ },
+ "loesung": {
+  "ideen": [
+   {
+    "titel": "Nachfrageprognose pro Filiale aus Kassendaten",
+    "beschreibung": "Ein datenbasiertes Modell schlägt pro Filiale und Tag eine Bestellmenge vor, die auf den Verkaufszahlen der letzten Jahre beruht. Die Filialleitung kann den Vorschlag annehmen oder anpassen.",
+    "technische_machbarkeit": 3,
+    "wirtschaftliche_tragfaehigkeit": 4
+   },
+   {
+    "titel": "Wochentags- und Wetterkalender für Bestellmengen",
+    "beschreibung": "Eine einfache Regeltabelle berücksichtigt Wochentag, Feiertage und Wetter und gibt eine Empfehlung für die Bestellmenge aus.",
+    "technische_machbarkeit": 4,
+    "wirtschaftliche_tragfaehigkeit": 3
+   },
+   {
+    "titel": "Abweichungs-Dashboard am Morgen",
+    "beschreibung": "Eine Übersicht zeigt pro Filiale die Abweichungen vom Vortag, also Reste und Ausverkäufe, damit die Erfahrung gezielter in die nächste Schätzung einfliesst.",
+    "technische_machbarkeit": 5,
+    "wirtschaftliche_tragfaehigkeit": 2
+   },
+   {
+    "titel": "Automatische Bestellvorschläge für die Produktion",
+    "beschreibung": "Die Bestellmengen aller Filialen werden gesammelt und als Produktionsplan an die Backstube übermittelt, die Filialleitung gibt nur noch frei.",
+    "technische_machbarkeit": 2,
+    "wirtschaftliche_tragfaehigkeit": 4
+   },
+   {
+    "titel": "Ampelsystem für Ausverkaufsrisiko am Nachmittag",
+    "beschreibung": "Ein Signal warnt am Abend, wenn die geplante Menge voraussichtlich nicht reicht, und empfiehlt eine leichte Erhöhung.",
+    "technische_machbarkeit": 3,
+    "wirtschaftliche_tragfaehigkeit": 3
+   },
+   {
+    "titel": "Restmengen-Erfassung mit Lernfunktion",
+    "beschreibung": "Die Filialleitung erfasst am Abend die Restmenge, und eine einfache Lernfunktion passt die nächste Empfehlung an.",
+    "technische_machbarkeit": 4,
+    "wirtschaftliche_tragfaehigkeit": 3
+   },
+   {
+    "titel": "Sprachassistent für die Bestellung",
+    "beschreibung": "Die Filialleitung diktiert die Bestellung abends, und das System übernimmt die Menge und gibt sie weiter.",
+    "technische_machbarkeit": 2,
+    "wirtschaftliche_tragfaehigkeit": 2
+   },
+   {
+    "titel": "Gemeinsame Prognose über alle 4 Filialen",
+    "beschreibung": "Ein Modell lernt aus den Daten aller Filialen gemeinsam und schlägt Mengen vor, die Ausreisser zwischen den Filialen ausgleichen.",
+    "technische_machbarkeit": 2,
+    "wirtschaftliche_tragfaehigkeit": 3
+   }
+  ],
+  "gewaehlte_idee": "Nachfrageprognose pro Filiale aus Kassendaten",
+  "auswahl_begruendung": "Die Idee greift direkt das Problem der geschätzten Bestellmengen auf, nutzt die vorhandenen Kassendaten der letzten 3 Jahre und lässt die Entscheidung bei der Filialleitung. Die technische Machbarkeit ist noch offen, weil Datenzugriff und Kompetenzen geklärt werden müssen.",
+  "bestehende_loesungen": [
+   {
+    "art": "Verkaufsauswertungen aus dem Kassensystem mit Tagesberichten pro Filiale",
+    "staerken": "Die Daten sind bereits vorhanden und die Filialleitung kennt die Berichte.",
+    "luecken": "Sie zeigen Vergangenes, aber keine Empfehlung für die Bestellmenge des nächsten Tages."
+   },
+   {
+    "art": "Bestellsysteme mit Prognosefunktion für den Einzelhandel oder die Gastronomie",
+    "staerken": "Sie verbinden Verkaufsdaten mit Bestellvorschlägen und sind auf Frischwaren ausgelegt.",
+    "luecken": "Sie erfordern oft Schnittstellen zum Kassensystem und Einarbeitung, die im KMU noch offen sind."
+   },
+   {
+    "art": "Tabellenbasierte Prognosen mit einfachen Auswertungen",
+    "staerken": "Sie sind günstig, schnell umsetzbar und für die Filialleitung verständlich.",
+    "luecken": "Sie berücksichtigen Wochentage und Ausnahmen nur begrenzt und müssen manuell gepflegt werden."
+   }
+  ],
+  "prototyp_typ": "Prototyp",
+  "fidelity": "Low-Fidelity",
+  "soll_szenario": "Die Filialleitung öffnet abends eine Übersicht mit dem Bestellvorschlag für den nächsten Tag pro Filiale. Sie sieht kurz die Begründung, etwa Verkaufsmuster der letzten Wochen, passt die Menge bei Bedarf an und schliesst die Bestellung ab. Die Bestellung geht danach an die Produktion weiter. Am nächsten Morgen sieht sie die Abweichungen vom Vortag und kann sie in die nächste Schätzung einbeziehen.",
+  "testplan": {
+   "szenario": "Die Filialleitung plant an einem typischen Abend die Brotbestellung für den nächsten Tag mit dem Low-Fidelity-Prototyp und passt sie bei Bedarf an.",
+   "kriterien": [
+    "Die Filialleitung schliesst die Bestellung in weniger als 5 Minuten ab.",
+    "Die Filialleitung versteht den Bestellvorschlag und seine Begründung ohne Erklärung.",
+    "Die Filialleitung behält die Entscheidung über die finale Menge.",
+    "Die Filialleitung schätzt den Vorschlag als verlässlicher ein als die eigene Schätzung."
+   ],
+   "rollen": [
+    "Endnutzer:innen: Filialleitungen der 4 Filialen",
+    "Entscheidungsträger:innen: Geschäftsleitung des KMU",
+    "Entscheidungsträger:innen: Leitung der Produktion"
+   ],
+   "ablauf": [
+    "Kurze Einführung in das Szenario und die Persona durch Pythia.",
+    "Die Filialleitung führt die Bestellung im Prototyp für einen typischen Abend durch und denkt laut mit.",
+    "Die Beobachtung wird notiert, Rückfragen werden gesammelt.",
+    "Die Entscheidungsträger:innen beurteilen den Nutzen und die Machbarkeit.",
+    "Abschlussrunde: Festhalten der Erkenntnisse und offenen Fragen zu Daten und Kompetenzen."
+   ]
+  }
+ },
+ "befunde": [
+  {
+   "regel": "Produkte und Fähigkeiten erfasst",
+   "schritt": "Unternehmensebene",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Wissensaufgaben belegt",
+   "schritt": "Prozessebene",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "3 bis 4 Anwendungsoptionen",
+   "schritt": "Priorisierung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Jede Option stützt eine belegte Wissensaufgabe",
+   "schritt": "Priorisierung",
+   "ok": true,
+   "stufe": "hinweis",
+   "detail": ""
+  },
+  {
+   "regel": "Jedes Ziel hat KPI und Zielwert",
+   "schritt": "Ziele",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Ursache-Wirkung zeigt auf bestehende Ziele",
+   "schritt": "Ziele",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Extern meist Kunden, intern meist Prozesse (S. 33)",
+   "schritt": "Ziele",
+   "ok": true,
+   "stufe": "hinweis",
+   "detail": ""
+  },
+  {
+   "regel": "Sechs W-Fragen beantwortet",
+   "schritt": "Problemstellung",
+   "ok": true,
+   "stufe": "hinweis",
+   "detail": ""
+  },
+  {
+   "regel": "Point of View formuliert",
+   "schritt": "Problemstellung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Crazy 8: genau 8 Ideen",
+   "schritt": "Lösung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Gewählte Idee stammt aus den Ideen",
+   "schritt": "Lösung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Keine Idee ist in beiden Achsen besser (2×2)",
+   "schritt": "Lösung",
+   "ok": true,
+   "stufe": "hinweis",
+   "detail": ""
+  },
+  {
+   "regel": "Testplan mit Szenario, Kriterien, Rollen, Ablauf",
+   "schritt": "Lösung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Keine Tool- oder Anbieternamen",
+   "schritt": "alle",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  }
+ ],
+ "tokens": 36558,
+ "dauer_s": 38.8
+}

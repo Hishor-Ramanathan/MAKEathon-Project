@@ -110,7 +110,7 @@ class DesignAdviser:
                                       "beginnt die Arbeit darum auf Unternehmensebene: zuerst die Fragen unten im "
                                       "Einstiegs-Workshop mit der Geschäftsleitung klären, dann weiter.")
 
-        prozess: Prozessebene = self.schritt("prozess", Prozessebene, sb, ("Unternehmensebene", unternehmen))
+        prozess = self._prozess_mit_belegen(steckbrief, unternehmen)
         self.verworfen = [w for w in prozess.wissensaufgaben if not zitat_belegt(w.zitat, steckbrief)]
         prozess.wissensaufgaben = [w for w in prozess.wissensaufgaben if w not in self.verworfen]
         if not prozess.wissensaufgaben:
@@ -141,6 +141,21 @@ class DesignAdviser:
         return self._fertig(start, steckbrief, "vollstaendig", unternehmen, prozess=prozess, priorisierung=prio,
                             rangliste=rang, gewaehlte_option=beste, ziele=ziele, nutzer=nutzer, problem=problem,
                             loesung=loesung, fazit=fazit)
+
+    def _prozess_mit_belegen(self, steckbrief: str, unternehmen: Unternehmensebene) -> Prozessebene:
+        """The model tends to quote its own summary instead of the Steckbrief (live runs CCT, 30.11.); one repair
+        round names the failed quotes. Whatever still fails is dropped by the caller and reported."""
+        sb, ue = ("Steckbrief des KMU (einzige Quelle für Zitate)", steckbrief), ("Unternehmensebene", unternehmen)
+        prozess: Prozessebene = self.schritt("prozess", Prozessebene, sb, ue)
+        falsch = [w for w in prozess.wissensaufgaben if not zitat_belegt(w.zitat, steckbrief)]
+        if not falsch:
+            return prozess
+        rueckmeldung = ("Diese Zitate stehen NICHT wörtlich im Steckbrief: "
+                        + "; ".join(f"«{w.zitat}» (Aufgabe «{w.aufgabe}»)" for w in falsch)
+                        + ". Ersetze jedes durch ein zusammenhängendes Stück, das Zeichen für Zeichen im Steckbrief "
+                          "steht, oder streiche die Aufgabe, wenn der Steckbrief sie nicht belegt.")
+        return self.schritt("prozess", Prozessebene, sb, ue, ("Dein erster Entwurf", prozess),
+                            ("Korrektur", rueckmeldung))
 
     def _fertig(self, start: float, steckbrief: str, status: str, unternehmen: Unternehmensebene, fazit: str,
                 **rest) -> DesignErgebnis:

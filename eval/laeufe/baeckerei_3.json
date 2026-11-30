@@ -1,0 +1,456 @@
+{
+ "steckbrief": "Bäckerei-Konditorei mit 4 Filialen und 35 Mitarbeitenden. Jeden Abend schätzt die Filialleitung aus Erfahrung, wie viel Brot für den nächsten Tag bestellt wird; oft bleibt viel übrig oder es ist am Nachmittag ausverkauft. Die Kassendaten der letzten 3 Jahre pro Artikel und Filiale liegen im Kassensystem. Allergen- und Deklarationsregeln müssen bei jedem neuen Produkt geprüft werden, das macht heute die Produktionsleiterin von Hand.",
+ "status": "vollstaendig",
+ "fazit": "Start mit «Allergen- und Deklarationsprüfung neuer Produkte unterstützen» (Quick Win: Wirkung 3/5, Machbarkeit 3.33/5). Point of View: Die Produktionsleitung braucht eine verlässliche Prüfung neuer Produkte, damit Deklarationen stimmen und das Wissen nicht bei einer einzelnen Person liegt. Nächster Schritt: Proof of Concept (Low-Fidelity) zu «KI-Assistent für Regelabgleich» bauen und mit der Demo-Methode testen. Persona und Storyboard sind Hypothesen für die Fokusgruppe.",
+ "unternehmen": {
+  "situation": "Die Filialleitung schätzt jeden Abend aus Erfahrung, wie viel Brot am nächsten Tag bestellt wird, mit der Folge, dass oft viel übrig bleibt oder am Nachmittag alles ausverkauft ist. Die Allergen- und Deklarationsprüfung bei jedem neuen Produkt liegt heute manuell bei der Produktionsleiterin.",
+  "ki_verstaendnis": "offen",
+  "produkte": [
+   {
+    "name": "Brot",
+    "ist": "offen",
+    "soll": "offen",
+    "ki_frage": "Kann KI die Bestellmengen pro Filiale so planen, dass weniger Brot übrig bleibt und weniger Kundschaft am Nachmittag leer ausgeht?"
+   },
+   {
+    "name": "Neue Produkte (Konditorei)",
+    "ist": "offen",
+    "soll": "offen",
+    "ki_frage": "Kann KI die Allergen- und Deklarationsprüfung neuer Produkte so unterstützen, dass sie schneller und sicherer abläuft?"
+   }
+  ],
+  "faehigkeiten": [
+   {
+    "name": "Bestellmengen für Brot planen",
+    "art": "operativ",
+    "bewertung": "verbesserungsfähig",
+    "engpass": "Entscheide beruhen auf Erfahrung einzelner Filialleitungen und sind subjektiv."
+   },
+   {
+    "name": "Allergen- und Deklarationsregeln prüfen",
+    "art": "operativ",
+    "bewertung": "verbesserungsfähig",
+    "engpass": "Die Prüfung liegt von Hand bei der Produktionsleiterin, das Wissen ist auf eine Person konzentriert."
+   },
+   {
+    "name": "Verkaufsdaten auswerten",
+    "art": "unterstützend",
+    "bewertung": "offen",
+    "engpass": ""
+   }
+  ],
+  "ziel_klar": true,
+  "fehlende_infos": [
+   "Welche Produkte machen den grössten Umsatzanteil aus und wo liegt die Konditorei im Portfolio?",
+   "Wie oft kommt Ausverkauf oder Übrigbleiben vor, und welche Mengen sind betroffen?",
+   "Wie gut sind die Kassendaten nutzbar, und wer hat Zugriff darauf?",
+   "Wie viele neue Produkte kommen pro Jahr dazu und wie lange dauert die Prüfung heute?",
+   "Welche Erfahrungen hat das KMU bisher mit KI gemacht oder was versteht es darunter?"
+  ]
+ },
+ "prozess": {
+  "prozess": "Tägliche Bestellung der Brotmengen pro Filiale, die heute aus Erfahrung der Filialleitung geschätzt werden.",
+  "schritte": [
+   "Filialleitung: wertet am Abend den Verkauf des Tages aus Erfahrung aus → subjektive Einschätzung",
+   "Filialleitung: schätzt die Bestellmenge Brot für den nächsten Tag → Bestellung je Filiale",
+   "Produktion: backt die bestellte Menge Brot → Brot für die Filialen",
+   "Filialen: verkaufen das Brot → Überschuss am Abend oder Ausverkauf am Nachmittag",
+   "Filialleitung: passt die Schätzung am nächsten Abend wieder aus Erfahrung an → Kreislauf ohne Datenbasis"
+  ],
+  "wissensaufgaben": [
+   {
+    "aufgabe": "Bestellmengen für Brot pro Filiale und Tag festlegen",
+    "typ": "WIA",
+    "begruendung": "Entscheid beruht auf Erfahrung und Urteil der Filialleitung (S. 32: Probleme lösen oder entscheiden, Erfahrung nötig).",
+    "ki_art": "hybrid",
+    "zitat": "schätzt die Filialleitung aus Erfahrung, wie viel Brot"
+   },
+   {
+    "aufgabe": "Kassendaten der letzten 3 Jahre pro Artikel und Filiale sammeln, bereinigen und auswerten",
+    "typ": "DIA",
+    "begruendung": "Grosse Datenmengen aus dem Kassensystem müssen gesammelt und analysiert werden (S. 39: DIA; S. 32: nutzt oder erzeugt Daten).",
+    "ki_art": "datenbasiert",
+    "zitat": "Die kassendaten der letzten 3 Jahre pro Artikel und Filiale liegen im Kassensystem"
+   }
+  ]
+ },
+ "priorisierung": {
+  "optionen": [
+   {
+    "name": "Tägliche Bestellmengen Brot pro Filiale unterstützen",
+    "bereich": "Produktion und Logistik",
+    "ki_art": "hybrid",
+    "wissensaufgaben": [
+     "Bestellmengen für Brot pro Filiale und Tag festlegen",
+     "Kassendaten der letzten 3 Jahre pro Artikel und Filiale sammeln, bereinigen und auswerten"
+    ],
+    "wirkung": 4,
+    "wirkung_begruendung": "Die Bestellung beruht heute auf subjektiver Erfahrung und wird jeden Tag neu geschätzt. Eine datenbasierte Grundlage stärkt diese verbesserungsfähige Fähigkeit und reduziert Überschuss und Ausverkauf.",
+    "machbarkeit": {
+     "daten_verfuegbar": 3,
+     "datenzugriff": 3,
+     "ressourcen": 3,
+     "kompetenzen": 2,
+     "risiko": 3,
+     "aufwand": 3
+    },
+    "machbarkeit_begruendung": "Kassendaten sind vorhanden, ihre Qualität und Nutzbarkeit sind aber offen. Die Kompetenzen für Datenauswertung im Betrieb fehlen vermutlich noch und müssen im Workshop geklärt werden."
+   },
+   {
+    "name": "Allergen- und Deklarationsprüfung neuer Produkte unterstützen",
+    "bereich": "Produktion und Qualitätssicherung",
+    "ki_art": "wissensbasiert",
+    "wissensaufgaben": [
+     "Allergen- und Deklarationsprüfung neuer Produkte durchführen"
+    ],
+    "wirkung": 3,
+    "wirkung_begruendung": "Die Prüfung liegt heute bei einer einzelnen Person, das Wissen ist konzentriert. Eine Unterstützung stärkt die verbesserungsfähige Fähigkeit und verringert das Abhängigkeitsrisiko.",
+    "machbarkeit": {
+     "daten_verfuegbar": 3,
+     "datenzugriff": 4,
+     "ressourcen": 3,
+     "kompetenzen": 2,
+     "risiko": 4,
+     "aufwand": 4
+    },
+    "machbarkeit_begruendung": "Die Regeln sind klar umrissen und der Aufwand für einen Prototyp wäre gering. Unklar ist, wie viele neue Produkte pro Jahr anfallen und welche Unterlagen verfügbar sind."
+   },
+   {
+    "name": "Verkaufsdaten für Filialentscheide aufbereiten",
+    "bereich": "Verkauf und Filialen",
+    "ki_art": "datenbasiert",
+    "wissensaufgaben": [
+     "Kassendaten der letzten 3 Jahre pro Artikel und Filiale sammeln, bereinigen und auswerten"
+    ],
+    "wirkung": 3,
+    "wirkung_begruendung": "Eine Übersicht über Verkaufsdaten unterstützt Entscheide der Filialleitung, ersetzt sie aber nicht. Der Nutzen hängt davon ab, ob die Auswertung im Alltag tatsächlich verwendet wird.",
+    "machbarkeit": {
+     "daten_verfuegbar": 2,
+     "datenzugriff": 2,
+     "ressourcen": 3,
+     "kompetenzen": 2,
+     "risiko": 3,
+     "aufwand": 3
+    },
+    "machbarkeit_begruendung": "Die Verfügbarkeit und der Zugriff auf die Kassendaten sind offen. Vorsichtig bewertet, da unklar ist, wer Zugriff hat und wie gut die Daten nutzbar sind."
+   }
+  ]
+ },
+ "rangliste": [
+  {
+   "name": "Allergen- und Deklarationsprüfung neuer Produkte unterstützen",
+   "quadrant": "Quick Win",
+   "wirkung": 3,
+   "machbarkeit": 3.33
+  },
+  {
+   "name": "Tägliche Bestellmengen Brot pro Filiale unterstützen",
+   "quadrant": "Big Bet",
+   "wirkung": 4,
+   "machbarkeit": 2.83
+  },
+  {
+   "name": "Verkaufsdaten für Filialentscheide aufbereiten",
+   "quadrant": "Big Bet",
+   "wirkung": 3,
+   "machbarkeit": 2.5
+  }
+ ],
+ "gewaehlte_option": {
+  "name": "Allergen- und Deklarationsprüfung neuer Produkte unterstützen",
+  "bereich": "Produktion und Qualitätssicherung",
+  "ki_art": "wissensbasiert",
+  "wissensaufgaben": [
+   "Allergen- und Deklarationsprüfung neuer Produkte durchführen"
+  ],
+  "wirkung": 3,
+  "wirkung_begruendung": "Die Prüfung liegt heute bei einer einzelnen Person, das Wissen ist konzentriert. Eine Unterstützung stärkt die verbesserungsfähige Fähigkeit und verringert das Abhängigkeitsrisiko.",
+  "machbarkeit": {
+   "daten_verfuegbar": 3,
+   "datenzugriff": 4,
+   "ressourcen": 3,
+   "kompetenzen": 2,
+   "risiko": 4,
+   "aufwand": 4
+  },
+  "machbarkeit_begruendung": "Die Regeln sind klar umrissen und der Aufwand für einen Prototyp wäre gering. Unklar ist, wie viele neue Produkte pro Jahr anfallen und welche Unterlagen verfügbar sind."
+ },
+ "ziele": {
+  "marktpotenzial": "Kundschaft profitiert, wenn neue Produkte korrekt deklariert und Allergene zuverlässig ausgewiesen sind. Ausgangslage aus dem Steckbrief: «Allergen- und Deklarationsregeln müssen bei jedem neuen Produkt geprüft werden». Offen ist, wie viele neue Produkte pro Jahr anfallen.",
+  "optimierungspotenzial": "Das Unternehmen profitiert, wenn die Prüfung nicht mehr allein bei der Produktionsleiterin liegt und die Prüfung schneller und nachvollziehbar abläuft. Offen ist, wie lange die Prüfung heute pro Produkt dauert und welche Unterlagen verfügbar sind.",
+  "ziele": [
+   {
+    "id": "Z1",
+    "ziel": "Jedes neue Produkt wird vor dem Verkauf auf Allergene und Deklaration geprüft",
+    "perspektive": "Kunden",
+    "herkunft": "extern",
+    "kpi": "Anteil neuer Produkte mit dokumentierter Prüfung vor Verkaufsstart",
+    "zielwert": "100 %",
+    "wirkt_auf": [
+     "Z3"
+    ]
+   },
+   {
+    "id": "Z2",
+    "ziel": "Die Prüfung neuer Produkte läuft strukturiert und schneller ab",
+    "perspektive": "Prozesse",
+    "herkunft": "intern",
+    "kpi": "Durchlaufzeit der Prüfung pro neuem Produkt",
+    "zielwert": "Ausgangswert offen, Vorschlag: 25 % kürzer",
+    "wirkt_auf": [
+     "Z3"
+    ]
+   },
+   {
+    "id": "Z3",
+    "ziel": "Das Prüfwissen ist auf mehrere Personen verteilt",
+    "perspektive": "Potenzial",
+    "herkunft": "neu",
+    "kpi": "Anzahl Personen, die die Prüfung selbstständig durchführen können",
+    "zielwert": "mindestens 2 Personen",
+    "wirkt_auf": []
+   }
+  ]
+ },
+ "nutzer": {
+  "persona": {
+   "rolle": "Produktionsleitung, die neue Produkte auf Allergen- und Deklarationsregeln prüft",
+   "use_cases": [
+    "Neues Produkt auf Allergene prüfen",
+    "Deklaration eines neuen Produkts gegen die geltenden Regeln abgleichen",
+    "Ergebnis der Prüfung nachvollziehbar festhalten"
+   ],
+   "jobs_to_be_done": [
+    "Als Produktionsleitung möchte ich jedes neue Produkt auf Allergen- und Deklarationsregeln prüfen, um die Kundschaft korrekt zu informieren.",
+    "Als Produktionsleitung möchte ich sicher sein, dass bei der Prüfung nichts übersehen wurde, um Fehler in der Deklaration zu vermeiden.",
+    "Als Produktionsleitung möchte ich die Prüfung auch bei Abwesenheit abdecken können, um den Betrieb nicht zu verzögern."
+   ],
+   "gains": [
+    "Das fachliche Urteil bleibt bei der Produktionsleitung (hypothetisch, im Workshop prüfen).",
+    "Die Produktionsleitung kennt Regeln und Produkte und behält die Kontrolle über die Prüfung."
+   ],
+   "pains": [
+    "Die Prüfung erfolgt von Hand und bindet Zeit.",
+    "Das Wissen für die Prüfung ist bei einer einzelnen Person konzentriert.",
+    "Wie viele neue Produkte pro Jahr anfallen, ist offen."
+   ]
+  },
+  "szene_vorher": "Ein neues Produkt ist in der Entwicklung. Die Produktionsleitung hat die Rezeptur vor sich, die Allergen- und Deklarationsregeln sind bekannt, die verwendeten Unterlagen sind offen.",
+  "szene_problem": "Die Prüfung wird von Hand durchgeführt. Jede Zutat muss gegen die Regeln abgeglichen werden, das macht heute die Produktionsleiterin von Hand, und das Wissen bleibt bei einer Person.",
+  "szene_geloest": "Eine wissensbasierte Unterstützung zeigt zu jeder Zutat die relevanten Regeln und schlägt eine Deklaration vor. Die Produktionsleitung prüft das Ergebnis, entscheidet selbst und behält das fachliche Urteil.",
+  "im_workshop_pruefen": [
+   "Wie viele neue Produkte fallen pro Jahr an?",
+   "Welche Unterlagen zu Allergen- und Deklarationsregeln sind verfügbar und aktuell?",
+   "Wer kann die Prüfung heute übernehmen, wenn die Produktionsleitung abwesend ist?",
+   "Welche Schritte der Prüfung sind heute am aufwendigsten?",
+   "Ist eine Vorschlagsfunktion mit Freigabe durch die Produktionsleitung für das Team akzeptabel?"
+  ]
+ },
+ "problem": {
+  "was": "Die Prüfung neuer Produkte auf Allergene und Deklarationsregeln erfolgt heute von Hand; wie viele neue Produkte pro Jahr anfallen, ist offen.",
+  "wer": "Die Produktionsleiterin führt die Prüfung heute durch; weitere Beteiligte in Produktion und Qualitätssicherung sind offen.",
+  "warum": "Allergen- und Deklarationsregeln müssen bei jedem neuen Produkt geprüft werden, und das Wissen ist bei einer einzelnen Person konzentriert.",
+  "wann": "Bei jedem neuen Produkt vor dessen Einführung; die Häufigkeit ist offen.",
+  "wo": "In der Produktion und Qualitätssicherung, bei der Prüfung neuer Produkte.",
+  "wie_heute": "Die Produktionsleiterin prüft die Regeln von Hand; welche Unterlagen dafür verfügbar sind, ist offen.",
+  "point_of_view": "Die Produktionsleitung braucht eine verlässliche Prüfung neuer Produkte, damit Deklarationen stimmen und das Wissen nicht bei einer einzelnen Person liegt.",
+  "wie_koennen_wir": "Wie können wir die Prüfung neuer Produkte auf Allergene und Deklaration so unterstützen, dass das Wissen breiter verfügbar wird?"
+ },
+ "loesung": {
+  "ideen": [
+   {
+    "titel": "Checkliste mit Regelkatalog",
+    "beschreibung": "Eine strukturierte Checkliste führt durch alle Allergene und Deklarationsregeln für jedes neue Produkt und dokumentiert das Ergebnis.",
+    "technische_machbarkeit": 5,
+    "wirtschaftliche_tragfaehigkeit": 4
+   },
+   {
+    "titel": "Wissensdatenbank mit Suchfunktion",
+    "beschreibung": "Die geltenden Allergen- und Deklarationsregeln sind durchsuchbar hinterlegt, sodass auch andere Beteiligte die Regeln nachschlagen können.",
+    "technische_machbarkeit": 4,
+    "wirtschaftliche_tragfaehigkeit": 4
+   },
+   {
+    "titel": "KI-Assistent für Regelabgleich",
+    "beschreibung": "Ein wissensbasierter Assistent gleicht die Zutatenliste eines neuen Produkts mit den Regeln ab und markiert auffällige Punkte zur Prüfung durch die Produktionsleitung.",
+    "technische_machbarkeit": 3,
+    "wirtschaftliche_tragfaehigkeit": 4
+   },
+   {
+    "titel": "Automatische Zutatenerkennung aus Rezepturen",
+    "beschreibung": "Ein System liest Rezepturen aus Dokumenten aus und ordnet die Zutaten automatisch den Allergenen zu.",
+    "technische_machbarkeit": 2,
+    "wirtschaftliche_tragfaehigkeit": 3
+   },
+   {
+    "titel": "Schulungsmodul für Prüfregeln",
+    "beschreibung": "Ein interaktives Lernmodul vermittelt weiteren Mitarbeitenden die Prüfregeln anhand von Beispielprodukten.",
+    "technische_machbarkeit": 5,
+    "wirtschaftliche_tragfaehigkeit": 3
+   },
+   {
+    "titel": "Vier-Augen-Prüfung mit Fallbeispielen",
+    "beschreibung": "Eine zweite Person prüft neue Produkte nach einem festen Ablauf anhand dokumentierter Fallbeispiele.",
+    "technische_machbarkeit": 5,
+    "wirtschaftliche_tragfaehigkeit": 3
+   },
+   {
+    "titel": "Frage-Antwort-Werkzeug für Deklarationen",
+    "beschreibung": "Mitarbeitende stellen Fragen zu einzelnen Deklarationsregeln und erhalten Antworten aus den hinterlegten Unterlagen.",
+    "technische_machbarkeit": 3,
+    "wirtschaftliche_tragfaehigkeit": 3
+   },
+   {
+    "titel": "Prüfprotokoll mit Vorlagen",
+    "beschreibung": "Vorgefertigte Protokollvorlagen halten für jedes neue Produkt die Prüfschritte und Ergebnisse nachvollziehbar fest.",
+    "technische_machbarkeit": 5,
+    "wirtschaftliche_tragfaehigkeit": 2
+   }
+  ],
+  "gewaehlte_idee": "KI-Assistent für Regelabgleich",
+  "auswahl_begruendung": "Die Idee verbindet eine hohe Wirkung bei der Wissensverteilung mit mittlerer technischer Machbarkeit. Die Produktionsleitung behält das fachliche Urteil, und die Regeln sind klar umrissen.",
+  "bestehende_loesungen": [
+   {
+    "art": "Wissensbasierte Assistenzsysteme für Regelprüfung in der Lebensmittelbranche",
+    "staerken": "Regeln werden konsistent angewendet und Prüfschritte sind dokumentiert.",
+    "luecken": "Oft nicht auf kleine Betriebe mit eigenen Rezepturen zugeschnitten."
+   },
+   {
+    "art": "Allgemeine Dokumentenrecherche-Werkzeuge mit Frage-Antwort-Funktion",
+    "staerken": "Schneller Zugriff auf hinterlegte Unterlagen ohne Programmierung.",
+    "luecken": "Keine Gewähr für vollständige Prüfung und keine automatische Dokumentation des Ergebnisses."
+   },
+   {
+    "art": "Spezialisierte Laborprüfungen und externe Beratung für Deklarationen",
+    "staerken": "Hohe fachliche Verlässlichkeit durch Expertise und Analysen.",
+    "luecken": "Kosten und Wartezeiten pro Produkt, dadurch wenig geeignet für eine schnelle Vorprüfung."
+   }
+  ],
+  "prototyp_typ": "Proof of Concept",
+  "fidelity": "Low-Fidelity",
+  "soll_szenario": "Die Produktionsleiterin gibt die Zutatenliste eines neuen Produkts in ein Mockup ein. Der Assistent zeigt markierte Allergene und Deklarationspunkte mit Verweis auf die Regel. Sie prüft die Markierungen, bestätigt oder verwirft sie und speichert das Ergebnis als Prüfprotokoll.",
+  "testplan": {
+   "szenario": "Die Produktionsleiterin prüft ein bereits bekanntes neues Produkt mit dem Low-Fidelity-Mockup und begleitet die Prüfung laut denkend.",
+   "kriterien": [
+    "Die Markierungen des Assistenten sind nachvollziehbar und vollständig.",
+    "Die Produktionsleitung behält das fachliche Urteil und kann Markierungen bestätigen oder verwerfen.",
+    "Das Prüfergebnis lässt sich ohne Zusatzaufwand festhalten.",
+    "Weitere Mitarbeitende können die Prüfung mit dem Mockup nachvollziehen."
+   ],
+   "rollen": [
+    "Endnutzerin: Produktionsleiterin als Prüferin",
+    "Endnutzer:innen aus der Qualitätssicherung (falls verfügbar, offen)",
+    "Entscheidungsträger:innen: Geschäftsleitung als Entscheidungsträgerin über den weiteren Einsatz"
+   ],
+   "ablauf": [
+    "Kurze Einführung in das Ziel des Prototyps und das Szenario.",
+    "Die Produktionsleiterin prüft ein Beispielprodukt im Mockup und spricht dabei laut.",
+    "Beobachtung der Stellen, an denen Unklarheiten oder Fehlmarkierungen auftreten.",
+    "Befragung der Endnutzer:innen und der Entscheidungsträger:innen zu Nutzen, Vertrauen und offenen Punkten.",
+    "Sammeln der Erkenntnisse und Festlegen des nächsten Schritts."
+   ]
+  }
+ },
+ "befunde": [
+  {
+   "regel": "Produkte und Fähigkeiten erfasst",
+   "schritt": "Unternehmensebene",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Wissensaufgaben belegt",
+   "schritt": "Prozessebene",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "3 bis 4 Anwendungsoptionen",
+   "schritt": "Priorisierung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Jede Option stützt eine belegte Wissensaufgabe",
+   "schritt": "Priorisierung",
+   "ok": false,
+   "stufe": "hinweis",
+   "detail": "ohne belegte Wissensaufgabe: ['Allergen- und Deklarationsprüfung neuer Produkte unterstützen']"
+  },
+  {
+   "regel": "Jedes Ziel hat KPI und Zielwert",
+   "schritt": "Ziele",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Ursache-Wirkung zeigt auf bestehende Ziele",
+   "schritt": "Ziele",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Extern meist Kunden, intern meist Prozesse (S. 33)",
+   "schritt": "Ziele",
+   "ok": true,
+   "stufe": "hinweis",
+   "detail": ""
+  },
+  {
+   "regel": "Sechs W-Fragen beantwortet",
+   "schritt": "Problemstellung",
+   "ok": true,
+   "stufe": "hinweis",
+   "detail": ""
+  },
+  {
+   "regel": "Point of View formuliert",
+   "schritt": "Problemstellung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Crazy 8: genau 8 Ideen",
+   "schritt": "Lösung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Gewählte Idee stammt aus den Ideen",
+   "schritt": "Lösung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Keine Idee ist in beiden Achsen besser (2×2)",
+   "schritt": "Lösung",
+   "ok": true,
+   "stufe": "hinweis",
+   "detail": ""
+  },
+  {
+   "regel": "Testplan mit Szenario, Kriterien, Rollen, Ablauf",
+   "schritt": "Lösung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Keine Tool- oder Anbieternamen",
+   "schritt": "alle",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  }
+ ],
+ "tokens": 35666,
+ "dauer_s": 39.4
+}

@@ -1,0 +1,509 @@
+{
+ "steckbrief": "CCT Elektro AG, Glattbrugg. Elektroinstallationen, Service und Unterhalt, E-Mobility, gegründet 1997, 37 Mitarbeitende. Branchensoftware Schoch (Module Auftrag, Workflow für Zeiterfassung, Projekt für Nachkalkulation, Service für Serviceberichte), dazu Excel-Listen, weil nicht alle Projektkosten abgebildet sind. Ziel-KPI 30 % Marge pro Projekt. Geschäftsfeld Service soll wachsen. Schwächen: kleinere Kunden kommen zu kurz, schnelle Reaktionszeiten belasten das Team. KI bisher: Copilot und ChatGPT für Texte (Inserate, Zeugnisse).",
+ "status": "vollstaendig",
+ "fazit": "Start mit «Serviceberichte aus erfassten Einsatzdaten vorbereiten» (Quick Win: Wirkung 3/5, Machbarkeit 3.33/5). Point of View: Das Büro braucht vollständige Serviceberichte aus den Einsatzdaten, weil so Zeit für Kundschaft und Nachkalkulation frei wird und die Marge im Service nachvollziehbar bleibt. Nächster Schritt: Proof of Concept (Low-Fidelity) zu «Automatischer Berichtsentwurf aus Einsatzdaten» bauen und mit der Demo-Methode testen. Persona und Storyboard sind Hypothesen für die Fokusgruppe.",
+ "unternehmen": {
+  "situation": "Das KMU hat 37 Mitarbeitende und arbeitet in Elektroinstallationen, Service und Unterhalt sowie E-Mobility. Kleinere Kunden kommen zu kurz, und schnelle Reaktionszeiten belasten das Team, während das Ziel eine Marge von 30 % pro Projekt ist. Das Geschäftsfeld Service soll wachsen.",
+  "ki_verstaendnis": "KI wird bisher vor allem für Texte genutzt, etwa für Inserate und Zeugnisse. Was das KMU unter KI im Kern versteht und welche weiteren Anwendungen geplant sind, ist offen.",
+  "produkte": [
+   {
+    "name": "Elektroinstallationen",
+    "ist": "offen",
+    "soll": "offen",
+    "ki_frage": "Wo entstehen in den Projekten die Kostenabweichungen, die heute die Marge von 30 % gefährden?"
+   },
+   {
+    "name": "Service und Unterhalt",
+    "ist": "offen",
+    "soll": "Star",
+    "ki_frage": "Kann KI aus dem Service einen Star machen, indem sie Reaktionszeiten verkürzt, ohne das Team zusätzlich zu belasten?"
+   },
+   {
+    "name": "E-Mobility",
+    "ist": "offen",
+    "soll": "offen",
+    "ki_frage": "Ist E-Mobility ein Question Mark, der mit KI zum Star werden kann, oder wird das Geschäft bereits als Cash Cow geführt?"
+   }
+  ],
+  "faehigkeiten": [
+   {
+    "name": "Projektkosten erfassen und nachkalkulieren",
+    "art": "operativ",
+    "bewertung": "verbesserungsfähig",
+    "engpass": "Nicht alle Projektkosten sind im System abgebildet, daher werden Tabellenlisten parallel geführt."
+   },
+   {
+    "name": "Serviceanfragen annehmen und Serviceberichte erstellen",
+    "art": "operativ",
+    "bewertung": "verbesserungsfähig",
+    "engpass": "Schnelle Reaktionszeiten belasten das Team, vermutlich fehlt Kapazität für Spitzen."
+   },
+   {
+    "name": "Kleinere Kunden betreuen",
+    "art": "operativ",
+    "bewertung": "verbesserungsfähig",
+    "engpass": "Kleinere Kunden kommen heute zu kurz, weil die Zeit für sie fehlt."
+   },
+   {
+    "name": "Zeiterfassung im Workflow",
+    "art": "unterstützend",
+    "bewertung": "offen",
+    "engpass": ""
+   },
+   {
+    "name": "Texte erstellen (Inserate, Zeugnisse)",
+    "art": "unterstützend",
+    "bewertung": "offen",
+    "engpass": ""
+   },
+   {
+    "name": "Wissensmanagement",
+    "art": "unterstützend",
+    "bewertung": "offen",
+    "engpass": ""
+   }
+  ],
+  "ziel_klar": true,
+  "fehlende_infos": [
+   "Welche Projekte liegen heute unter 30 % Marge und woran liegt das?",
+   "Wie viele Serviceanfragen gehen pro Woche ein und wie lange dauert die Reaktion heute?",
+   "Welche kleineren Kunden sind betroffen und wie viel Umsatz machen sie?",
+   "Wie ist der Anteil von Service, Installation und E-Mobility am Umsatz?",
+   "Welche Teile der Projektkosten fehlen in der Branchensoftware und wer pflegt die Excel-Listen?"
+  ]
+ },
+ "prozess": {
+  "prozess": "Serviceanfragen annehmen und Serviceberichte erstellen im Geschäftsfeld Service und Unterhalt, wo schnelle Reaktionszeiten das Team belasten.",
+  "schritte": [
+   "Kundschaft: meldet Störung oder Serviceanfrage → Eingang bei der Auftragsannahme",
+   "Disponent/in: prüft Dringlichkeit und plant Einsatz ein → Einsatzplan mit Zeitfenster",
+   "Monteur/in: führt Service vor Ort aus und erfasst Arbeitszeit → Zeitdaten im Workflow",
+   "Monteur/in: hält Befund und Material fest → Rohdaten für den Servicebericht",
+   "Büro: erstellt Servicebericht im Modul Service → Bericht für Kundschaft",
+   "Büro: übergibt Bericht und Kosten an Nachkalkulation → Abschluss des Serviceauftrags"
+  ],
+  "wissensaufgaben": [
+   {
+    "aufgabe": "Serviceanfragen nach Dringlichkeit beurteilen und Einsätze planen",
+    "typ": "WIA",
+    "begruendung": "Entscheidung unter Zeitdruck: Die Einsatzplanung verlangt Erfahrung und Urteil bei knapper Kapazität (S. 32: Probleme lösen oder entscheiden).",
+    "ki_art": "hybrid",
+    "zitat": "schnelle Reaktionszeiten belasten das Team"
+   },
+   {
+    "aufgabe": "Serviceberichte aus erfassten Einsatzdaten erstellen",
+    "typ": "DIA",
+    "begruendung": "Erzeugt und nutzt Daten aus Zeiterfassung und Einsatzbefunden im Modul für Serviceberichte (S. 32: nutzt oder erzeugt Daten).",
+    "ki_art": "datenbasiert",
+    "zitat": "Service für Serviceberichte"
+   }
+  ]
+ },
+ "priorisierung": {
+  "optionen": [
+   {
+    "name": "Eingehende Serviceanfragen nach Dringlichkeit vorsortieren und Einsätze vorplanen",
+    "bereich": "Kundenservice",
+    "ki_art": "hybrid",
+    "wissensaufgaben": [
+     "Serviceanfragen nach Dringlichkeit beurteilen und Einsätze planen"
+    ],
+    "wirkung": 4,
+    "wirkung_begruendung": "Die Reaktionszeit ist laut Steckbrief ein Engpass, und eine Stärkung der Einsatzplanung würde die verbesserungsfähige Fähigkeit direkt adressieren. Ob sich die Investition lohnt, ist noch offen.",
+    "machbarkeit": {
+     "daten_verfuegbar": 3,
+     "datenzugriff": 3,
+     "ressourcen": 2,
+     "kompetenzen": 2,
+     "risiko": 3,
+     "aufwand": 3
+    },
+    "machbarkeit_begruendung": "Anfragen und Einsatzdaten sind teilweise vorhanden, aber Zugriff und Zuständigkeiten im Workflow sind offen. Die Disposition braucht Erfahrung, und die Kapazität für Spitzen ist unklar."
+   },
+   {
+    "name": "Serviceberichte aus erfassten Einsatzdaten vorbereiten",
+    "bereich": "Administration und Dokumentation",
+    "ki_art": "datenbasiert",
+    "wissensaufgaben": [
+     "Serviceberichte aus erfassten Einsatzdaten erstellen"
+    ],
+    "wirkung": 3,
+    "wirkung_begruendung": "Die Berichtserstellung entlastet das Büro, berührt aber nicht direkt den Engpass bei Reaktionszeiten. Der Nutzen für die Marge hängt davon ab, wie viel Zeit heute für Berichte anfällt, was offen ist.",
+    "machbarkeit": {
+     "daten_verfuegbar": 3,
+     "datenzugriff": 3,
+     "ressourcen": 3,
+     "kompetenzen": 3,
+     "risiko": 4,
+     "aufwand": 4
+    },
+    "machbarkeit_begruendung": "Das Modul Service ist vorhanden und die Einsatzdaten entstehen im Ablauf. Ob Zeitdaten vollständig im Workflow erfasst werden, ist offen. Das Risiko ist gering, weil der Bericht vor Versand geprüft wird."
+   },
+   {
+    "name": "Projektkosten laufend mit der Nachkalkulation abgleichen",
+    "bereich": "Finanzen und Controlling",
+    "ki_art": "datenbasiert",
+    "wissensaufgaben": [
+     "Projektkosten erfassen und nachkalkulieren"
+    ],
+    "wirkung": 4,
+    "wirkung_begruendung": "Die Marge von 30 % pro Projekt ist das Ziel, und die Fähigkeit zur Nachkalkulation ist laut Steckbrief verbesserungsfähig. Welche Projekte heute darunter liegen, ist noch offen.",
+    "machbarkeit": {
+     "daten_verfuegbar": 2,
+     "datenzugriff": 2,
+     "ressourcen": 3,
+     "kompetenzen": 3,
+     "risiko": 3,
+     "aufwand": 2
+    },
+    "machbarkeit_begruendung": "Nicht alle Projektkosten sind im System abgebildet und Excel-Listen werden parallel geführt. Wer diese Listen pflegt, ist offen. Der Aufwand für die Datenbereinigung ist vermutlich hoch."
+   },
+   {
+    "name": "Standardfragen zu kleineren Kunden mit einer Wissensbasis beantworten",
+    "bereich": "Kundenservice",
+    "ki_art": "wissensbasiert",
+    "wissensaufgaben": [
+     "Kleinere Kunden betreuen",
+     "Wissen zu wiederkehrenden Kundenfragen bereitstellen"
+    ],
+    "wirkung": 3,
+    "wirkung_begruendung": "Kleinere Kunden kommen heute zu kurz, und eine Wissensbasis könnte Zeit freisetzen. Die Wirkung hängt von Anzahl und Umsatz dieser Kunden ab, die noch offen sind.",
+    "machbarkeit": {
+     "daten_verfuegbar": 2,
+     "datenzugriff": 2,
+     "ressourcen": 2,
+     "kompetenzen": 2,
+     "risiko": 3,
+     "aufwand": 3
+    },
+    "machbarkeit_begruendung": "Wissensmanagement ist im Steckbrief offen bewertet und es fehlt eine geordnete Wissensbasis. Welche Kundenfragen wiederkehren, ist nicht bekannt. Die Bewertung ist vorsichtig angesetzt."
+   }
+  ]
+ },
+ "rangliste": [
+  {
+   "name": "Serviceberichte aus erfassten Einsatzdaten vorbereiten",
+   "quadrant": "Quick Win",
+   "wirkung": 3,
+   "machbarkeit": 3.33
+  },
+  {
+   "name": "Eingehende Serviceanfragen nach Dringlichkeit vorsortieren und Einsätze vorplanen",
+   "quadrant": "Big Bet",
+   "wirkung": 4,
+   "machbarkeit": 2.67
+  },
+  {
+   "name": "Projektkosten laufend mit der Nachkalkulation abgleichen",
+   "quadrant": "Big Bet",
+   "wirkung": 4,
+   "machbarkeit": 2.5
+  },
+  {
+   "name": "Standardfragen zu kleineren Kunden mit einer Wissensbasis beantworten",
+   "quadrant": "Big Bet",
+   "wirkung": 3,
+   "machbarkeit": 2.33
+  }
+ ],
+ "gewaehlte_option": {
+  "name": "Serviceberichte aus erfassten Einsatzdaten vorbereiten",
+  "bereich": "Administration und Dokumentation",
+  "ki_art": "datenbasiert",
+  "wissensaufgaben": [
+   "Serviceberichte aus erfassten Einsatzdaten erstellen"
+  ],
+  "wirkung": 3,
+  "wirkung_begruendung": "Die Berichtserstellung entlastet das Büro, berührt aber nicht direkt den Engpass bei Reaktionszeiten. Der Nutzen für die Marge hängt davon ab, wie viel Zeit heute für Berichte anfällt, was offen ist.",
+  "machbarkeit": {
+   "daten_verfuegbar": 3,
+   "datenzugriff": 3,
+   "ressourcen": 3,
+   "kompetenzen": 3,
+   "risiko": 4,
+   "aufwand": 4
+  },
+  "machbarkeit_begruendung": "Das Modul Service ist vorhanden und die Einsatzdaten entstehen im Ablauf. Ob Zeitdaten vollständig im Workflow erfasst werden, ist offen. Das Risiko ist gering, weil der Bericht vor Versand geprüft wird."
+ },
+ "ziele": {
+  "marktpotenzial": "Kleinere Kundschaft im Service erhält Berichte zeitnah und nachvollziehbar, sofern die Berichtserstellung aus den Einsatzdaten entlastet wird; wie viele Berichte heute pro Woche anfallen, ist offen.",
+  "optimierungspotenzial": "Das Büro übernimmt Serviceberichte aus Zeitdaten und Befunden mit weniger manueller Nacherfassung; ob dadurch Zeit für Nachkalkulation und Marge frei wird, ist offen.",
+  "ziele": [
+   {
+    "id": "Z1",
+    "ziel": "Kleinere Kunden erhalten Serviceberichte schneller nach dem Einsatz.",
+    "perspektive": "Kunden",
+    "herkunft": "extern",
+    "kpi": "Durchlaufzeit von Einsatzende bis zum versandten Servicebericht",
+    "zielwert": "< 1 Arbeitstag (Vorschlag)",
+    "wirkt_auf": [
+     "Z2"
+    ]
+   },
+   {
+    "id": "Z2",
+    "ziel": "Das Büro erstellt Serviceberichte aus den erfassten Einsatzdaten mit weniger manueller Nacherfassung.",
+    "perspektive": "Prozesse",
+    "herkunft": "intern",
+    "kpi": "Anteil Servicberichte, deren Zeit- und Befunddaten ohne Nacherfassung übernommen werden",
+    "zielwert": "85 % (Vorschlag)",
+    "wirkt_auf": [
+     "Z3"
+    ]
+   },
+   {
+    "id": "Z3",
+    "ziel": "Die Marge pro Serviceprojekt steigt, weil Büroaufwand und Nachkalkulation sinken.",
+    "perspektive": "Finanzen",
+    "herkunft": "intern",
+    "kpi": "Marge pro Serviceprojekt",
+    "zielwert": "30 % (Ziel-KPI aus dem Steckbrief)",
+    "wirkt_auf": []
+   }
+  ]
+ },
+ "nutzer": {
+  "persona": {
+   "rolle": "Sachbearbeiter:in Büro Service",
+   "use_cases": [
+    "Serviceberichte aus erfassten Einsatzdaten erstellen",
+    "Bericht und Kosten an die Nachkalkulation übergeben",
+    "Rückfragen zu Serviceaufträgen aus den Einsatzdaten beantworten"
+   ],
+   "jobs_to_be_done": [
+    "Als Sachbearbeiter:in möchte ich Serviceberichte aus den Einsatzdaten rasch erstellen, um die Kundschaft zeitnah zu informieren.",
+    "Als Sachbearbeiter:in möchte ich Zeitdaten und Material vollständig übernehmen, um die Nachkalkulation korrekt abzuschliessen.",
+    "Als Sachbearbeiter:in möchte ich Berichte vor dem Versand prüfen können, um Fehler beim Kunden zu vermeiden."
+   ],
+   "gains": [
+    "Die Prüfung des Berichts vor dem Versand bleibt bei der Person im Büro.",
+    "Die fachliche Kontrolle der Befunde durch die Person bleibt erhalten.",
+    "Der direkte Kontakt zur Kundschaft bleibt bei der Person im Büro."
+   ],
+   "pains": [
+    "Die Berichtserstellung bindet heute Zeit, deren Umfang offen ist.",
+    "Zeitdaten könnten unvollständig im Workflow erfasst sein.",
+    "Kosten fliessen nicht vollständig ins System, weil Excel-Listen dazu genutzt werden."
+   ]
+  },
+  "szene_vorher": "Die Monteur:in kehrt vom Einsatz zurück und hält Zeit, Befund und Material fest. Das Büro übernimmt die Daten und erstellt den Servicebericht im Modul Service, während parallel neue Serviceanfragen eingehen.",
+  "szene_problem": "Die Daten sind unvollständig oder verstreut, etwa Zeiten im Workflow und Kosten in Excel-Listen. Das Büro muss nachfragen, Berichte verzögern sich und die Kundschaft wartet länger auf den Bericht.",
+  "szene_geloest": "Aus den erfassten Einsatzdaten entsteht ein Entwurf des Servicebericht. Die Person im Büro prüft ihn, ergänzt fehlende Angaben und gibt ihn frei. Der Bericht geht zeitnah an die Kundschaft und die Kosten an die Nachkalkulation.",
+  "im_workshop_pruefen": [
+   "Wie viel Zeit wird heute pro Servicebericht im Büro aufgewendet?",
+   "Werden Zeitdaten und Material vollständig im Workflow erfasst?",
+   "Welche Angaben fehlen heute am häufigsten im Servicebericht?",
+   "Welche Berichtsform erwartet die Kundschaft, besonders kleinere Kunden?",
+   "Bleibt die Prüfung durch das Büro vor dem Versand bestehen?",
+   "Wirkt eine Entlastung im Büro spürbar auf die Reaktionszeiten?"
+  ]
+ },
+ "problem": {
+  "was": "Serviceberichte entstehen nach jedem Einsatz nur mit manuellem Aufwand, weil Befund, Material und Arbeitszeit nicht durchgehend vollständig im System erfasst sind; Excel-Listen ergänzen die Projektkosten.",
+  "wer": "Monteurinnen und Monteure erfassen die Einsatzdaten, das Büro erstellt die Berichte, und die Kundschaft im Service- und Unterhaltsgeschäft erhält sie, besonders kleinere Kunden.",
+  "warum": "Die Berichte bilden die Grundlage für Kundschaft und Nachkalkulation; ohne vollständige Daten lässt sich die Ziel-Marge von 30 % pro Projekt nicht sicher beurteilen.",
+  "wann": "Nach jedem Serviceeinsatz, wenn Befund, Material oder Zeitdaten für den Bericht fehlen oder doppelt erfasst werden; wie häufig das geschieht, ist offen.",
+  "wo": "Im Übergang vom Einsatz vor Ort zum Büro, also bei der Erfassung im Workflow, im Modul Service und bei der Übergabe an die Nachkalkulation; welche Schritte heute manuell laufen, ist offen.",
+  "wie_heute": "Monteurinnen und Monteure halten Befund und Material fest, das Büro erstellt den Servicebericht im Modul Service und ergänzt Kosten in Excel-Listen, die nicht im System abgebildet sind.",
+  "point_of_view": "Das Büro braucht vollständige Serviceberichte aus den Einsatzdaten, weil so Zeit für Kundschaft und Nachkalkulation frei wird und die Marge im Service nachvollziehbar bleibt.",
+  "wie_koennen_wir": "Wie können wir aus den im Ablauf erfassten Einsatzdaten Serviceberichte vorbereiten, die das Büro vor dem Versand prüft?"
+ },
+ "loesung": {
+  "ideen": [
+   {
+    "titel": "Automatischer Berichtsentwurf aus Einsatzdaten",
+    "beschreibung": "Das System fasst Befund, Material und Zeitdaten eines Einsatzes zu einem Berichtsentwurf zusammen, den das Büro vor dem Versand prüft.",
+    "technische_machbarkeit": 4,
+    "wirtschaftliche_tragfaehigkeit": 4
+   },
+   {
+    "titel": "Mobile Erfassung mit Pflichtfeldern vor Ort",
+    "beschreibung": "Monteurinnen und Monteure erfassen Befund, Material und Zeit direkt am Einsatzort über eine geführte Eingabemaske, sodass keine Angaben fehlen.",
+    "technische_machbarkeit": 4,
+    "wirtschaftliche_tragfaehigkeit": 3
+   },
+   {
+    "titel": "Sprachnotizen in strukturierte Befunde umwandeln",
+    "beschreibung": "Monteurinnen und Monteure sprechen den Befund nach dem Einsatz ein, und eine KI-Hilfe gliedert die Aussagen in Berichtsfelder.",
+    "technische_machbarkeit": 3,
+    "wirtschaftliche_tragfaehigkeit": 3
+   },
+   {
+    "titel": "Materialvorschlag aus früheren Einsätzen",
+    "beschreibung": "Das System schlägt aufgrund ähnlicher früherer Serviceaufträge das voraussichtlich benötigte Material vor, das die Person bestätigt.",
+    "technische_machbarkeit": 3,
+    "wirtschaftliche_tragfaehigkeit": 3
+   },
+   {
+    "titel": "Automatische Übernahme der Zeitdaten in die Nachkalkulation",
+    "beschreibung": "Erfasste Arbeitszeiten und Materialien werden direkt an die Nachkalkulation übergeben, ohne dass Excel-Listen nötig sind.",
+    "technische_machbarkeit": 4,
+    "wirtschaftliche_tragfaehigkeit": 3
+   },
+   {
+    "titel": "Abweichungswarnung bei unplausiblen Einsatzdaten",
+    "beschreibung": "Das System meldet auffällige Zeit- oder Materialangaben, bevor der Bericht ins Büro geht, damit Fehler früh korrigiert werden.",
+    "technische_machbarkeit": 3,
+    "wirtschaftliche_tragfaehigkeit": 2
+   },
+   {
+    "titel": "Kundenportal mit Direktabruf der Berichte",
+    "beschreibung": "Kundschaft kann ihre Serviceberichte über ein Portal selbst abrufen, sobald das Büro sie freigegeben hat.",
+    "technische_machbarkeit": 2,
+    "wirtschaftliche_tragfaehigkeit": 3
+   },
+   {
+    "titel": "Rückfragen-Assistent für Serviceaufträge",
+    "beschreibung": "Ein Assistent beantwortet Rückfragen zu einzelnen Serviceaufträgen anhand der erfassten Einsatzdaten, bevor das Büro sie prüft.",
+    "technische_machbarkeit": 3,
+    "wirtschaftliche_tragfaehigkeit": 2
+   }
+  ],
+  "gewaehlte_idee": "Automatischer Berichtsentwurf aus Einsatzdaten",
+  "auswahl_begruendung": "Die Idee setzt direkt bei der Persona im Büro an, die Berichte rasch erstellen und vor dem Versand prüfen möchte. Sie nutzt die Einsatzdaten, die im Ablauf entstehen, und lässt die Prüfung und den Kundenkontakt bei der Person. Die Machbarkeit ist mit dem vorhandenen Modul Service gut, offen bleibt die Vollständigkeit der Zeitdaten.",
+  "bestehende_loesungen": [
+   {
+    "art": "Standardfunktion von Service-Modulen für Berichtsvorlagen mit Textbausteinen",
+    "staerken": "Berichte lassen sich ohne Neuentwicklung einheitlich gestalten und versenden.",
+    "luecken": "Die Daten müssen weiterhin manuell übernommen werden, und Kosten aus Zusatzlisten fehlen."
+   },
+   {
+    "art": "Mobile Feldapplikationen für Monteure mit Foto- und Zeiterfassung",
+    "staerken": "Befund, Material und Zeit werden direkt am Einsatzort festgehalten.",
+    "luecken": "Die Anbindung an Berichte und Nachkalkulation ist je nach Anbieter unterschiedlich aufwendig."
+   },
+   {
+    "art": "Generatoren für Berichtstexte auf Basis strukturierter Eingaben",
+    "staerken": "Aus strukturierten Angaben entstehen rasch lesbare Berichtsentwürfe.",
+    "luecken": "Die Qualität hängt stark von der Vollständigkeit der Eingaben ab, und eine Prüfung bleibt nötig."
+   }
+  ],
+  "prototyp_typ": "Proof of Concept",
+  "fidelity": "Low-Fidelity",
+  "soll_szenario": "Die Sachbearbeiterin öffnet nach einem Serviceeinsatz den Auftrag im Modul Service und sieht einen vorbereiteten Berichtsentwurf mit Befund, Material und Arbeitszeit aus den erfassten Einsatzdaten. Fehlende Angaben sind markiert. Sie ergänzt sie, prüft den Entwurf fachlich, übergibt Bericht und Kosten an die Nachkalkulation und versendet den Bericht an die Kundschaft.",
+  "testplan": {
+   "szenario": "Ein typischer Serviceeinsatz mit Befund, Material und Arbeitszeit wird als Mockup durchgespielt, vom Entwurf bis zur Übergabe an die Nachkalkulation.",
+   "kriterien": [
+    "Der Berichtsentwurf enthält Befund, Material und Arbeitszeit vollständig aus den Einsatzdaten.",
+    "Fehlende Angaben sind für das Büro klar erkennbar.",
+    "Die Prüfung vor dem Versand bleibt bei der Sachbearbeitung und ist ohne Umwege möglich.",
+    "Die Übergabe an die Nachkalkulation ist ohne Excel-Listen nachvollziehbar.",
+    "Die Zeit für die Berichtserstellung sinkt gegenüber dem heutigen Ablauf spürbar."
+   ],
+   "rollen": [
+    "Endnutzer:in: Sachbearbeiter:in Büro Service",
+    "Endnutzer:in: Monteur:in als Erfasser:in der Einsatzdaten",
+    "Entscheidungsträger:in: Geschäftsleitung oder verantwortliche Person für die Marge im Service"
+   ],
+   "ablauf": [
+    "Vorstellung des Szenarios und der Ziele des Prototyps.",
+    "Durchspielen des Mockups anhand eines konkreten Serviceeinsatzes.",
+    "Laute Denkprozesse der Endnutzer:innen festhalten, insbesondere bei Prüfung und fehlenden Angaben.",
+    "Rückmeldung der Entscheidungsträger:innen zu Nutzen für die Marge und Aufwand.",
+    "Auswertung der Erkenntnisse und Festlegung der nächsten Iteration."
+   ]
+  }
+ },
+ "befunde": [
+  {
+   "regel": "Produkte und Fähigkeiten erfasst",
+   "schritt": "Unternehmensebene",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Wissensaufgaben belegt",
+   "schritt": "Prozessebene",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "3 bis 4 Anwendungsoptionen",
+   "schritt": "Priorisierung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Jede Option stützt eine belegte Wissensaufgabe",
+   "schritt": "Priorisierung",
+   "ok": false,
+   "stufe": "hinweis",
+   "detail": "ohne belegte Wissensaufgabe: ['Projektkosten laufend mit der Nachkalkulation abgleichen', 'Standardfragen zu kleineren Kunden mit einer Wissensbasis beantworten']"
+  },
+  {
+   "regel": "Jedes Ziel hat KPI und Zielwert",
+   "schritt": "Ziele",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Ursache-Wirkung zeigt auf bestehende Ziele",
+   "schritt": "Ziele",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Extern meist Kunden, intern meist Prozesse (S. 33)",
+   "schritt": "Ziele",
+   "ok": true,
+   "stufe": "hinweis",
+   "detail": ""
+  },
+  {
+   "regel": "Sechs W-Fragen beantwortet",
+   "schritt": "Problemstellung",
+   "ok": true,
+   "stufe": "hinweis",
+   "detail": ""
+  },
+  {
+   "regel": "Point of View formuliert",
+   "schritt": "Problemstellung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Crazy 8: genau 8 Ideen",
+   "schritt": "Lösung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Gewählte Idee stammt aus den Ideen",
+   "schritt": "Lösung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Keine Idee ist in beiden Achsen besser (2×2)",
+   "schritt": "Lösung",
+   "ok": true,
+   "stufe": "hinweis",
+   "detail": ""
+  },
+  {
+   "regel": "Testplan mit Szenario, Kriterien, Rollen, Ablauf",
+   "schritt": "Lösung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Keine Tool- oder Anbieternamen",
+   "schritt": "alle",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  }
+ ],
+ "tokens": 38949,
+ "dauer_s": 54.9
+}

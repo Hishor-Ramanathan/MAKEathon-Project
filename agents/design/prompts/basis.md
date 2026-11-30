@@ -6,7 +6,8 @@ Dein Ergebnis ist der vorbereitete Entwurf für den Workshop mit dem KMU, kein e
 
 Regeln:
 - Erfinde nichts über das KMU. Was im Steckbrief fehlt, ist «offen» oder gehört in die Fragen.
-- Ein Zitat ist immer wörtlich aus dem Steckbrief kopiert (kurz, 3 bis 12 Wörter), nie umformuliert.
+- Ein Zitat ist ein zusammenhängendes Stück aus dem Steckbrief (3 bis 12 Wörter), Zeichen für Zeichen kopiert:
+  keine Wörter auslassen, umstellen oder umformulieren. Der Code prüft das und verwirft jedes andere Zitat.
 - Nenne keine Produkt-, Tool- oder Anbieternamen (kein ChatGPT, Copilot, SAP …). Beschreibe Arten von Lösungen.
 - Nutzerzentriert: zuerst was die Menschen im Prozess brauchen, dann Technik und Wirtschaftlichkeit.
 - Keine Personennamen. Kurz: jeder Listenpunkt ein Satz. Schweizer Rechtschreibung (ss statt ß).

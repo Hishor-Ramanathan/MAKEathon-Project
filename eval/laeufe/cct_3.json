@@ -1,0 +1,526 @@
+{
+ "steckbrief": "CCT Elektro AG, Glattbrugg. Elektroinstallationen, Service und Unterhalt, E-Mobility, gegründet 1997, 37 Mitarbeitende. Branchensoftware Schoch (Module Auftrag, Workflow für Zeiterfassung, Projekt für Nachkalkulation, Service für Serviceberichte), dazu Excel-Listen, weil nicht alle Projektkosten abgebildet sind. Ziel-KPI 30 % Marge pro Projekt. Geschäftsfeld Service soll wachsen. Schwächen: kleinere Kunden kommen zu kurz, schnelle Reaktionszeiten belasten das Team. KI bisher: Copilot und ChatGPT für Texte (Inserate, Zeugnisse).",
+ "status": "vollstaendig",
+ "fazit": "Start mit «Technische Angaben in Serviceberichten vorbereiten» (Quick Win: Wirkung 3/5, Machbarkeit 3.17/5). Point of View: Monteure und Büro brauchen vollständige Serviceberichte mit technischen Angaben, die rasch entstehen, weil dies die Dokumentation sichert, das Team entlastet und Reaktionszeiten für kleinere Kunden ermöglicht. Nächster Schritt: Prototyp (Low-Fidelity) zu «Vorausgefüllte Berichtsvorlage» bauen und mit der Demo-Methode testen. Persona und Storyboard sind Hypothesen für die Fokusgruppe.",
+ "unternehmen": {
+  "situation": "Der Service soll wachsen, während schnelle Reaktionszeiten das Team belasten und kleinere Kunden zu kurz kommen. Projektkosten sind nicht vollständig in der Branchensoftware abgebildet, weshalb zusätzlich Tabellenlisten geführt werden und das Ziel von 30 % Marge pro Projekt schwer zu steuern ist.",
+  "ki_verstaendnis": "KI wird bisher für Texte wie Inserate und Zeugnisse über allgemeine Assistenzprogramme genutzt. Weiteres Verständnis von KI und geplante Einsätze im Betrieb sind offen.",
+  "produkte": [
+   {
+    "name": "Elektroinstallationen",
+    "ist": "offen",
+    "soll": "offen",
+    "ki_frage": "Wo entstehen in Projekten die grössten Kostenabweichungen, und könnte KI die Nachkalkulation verlässlicher machen?"
+   },
+   {
+    "name": "Service und Unterhalt",
+    "ist": "offen",
+    "soll": "Star",
+    "ki_frage": "Kann KI helfen, Reaktionszeiten zu verkürzen, ohne das Team weiter zu belasten, sodass aus dem Service ein Star wird?"
+   },
+   {
+    "name": "E-Mobility",
+    "ist": "offen",
+    "soll": "offen",
+    "ki_frage": "Ist E-Mobility heute ein Question Mark, und kann KI hier einen Star aufbauen oder bestehende Stärken halten?"
+   }
+  ],
+  "faehigkeiten": [
+   {
+    "name": "Projektkosten erfassen und nachkalkulieren",
+    "art": "operativ",
+    "bewertung": "verbesserungsfähig",
+    "engpass": "Nicht alle Projektkosten sind in der Branchensoftware abgebildet, Wissen liegt in Tabellenlisten."
+   },
+   {
+    "name": "Serviceeinsätze mit schnellen Reaktionszeiten abwickeln",
+    "art": "operativ",
+    "bewertung": "verbesserungsfähig",
+    "engpass": "Schnelle Reaktionszeiten belasten das Team."
+   },
+   {
+    "name": "Kleinere Kunden betreuen",
+    "art": "operativ",
+    "bewertung": "verbesserungsfähig",
+    "engpass": "Kleinere Kunden kommen zu kurz; Ursache ist offen."
+   },
+   {
+    "name": "Serviceberichte erstellen",
+    "art": "operativ",
+    "bewertung": "offen",
+    "engpass": ""
+   },
+   {
+    "name": "Zeiterfassung und Auftragsabwicklung",
+    "art": "unterstützend",
+    "bewertung": "offen",
+    "engpass": ""
+   },
+   {
+    "name": "Wissensmanagement",
+    "art": "unterstützend",
+    "bewertung": "verbesserungsfähig",
+    "engpass": "Projektwissen ist nicht zentral in der Software gebündelt und liegt teils in Tabellenlisten."
+   },
+   {
+    "name": "Margensteuerung pro Projekt",
+    "art": "strategisch",
+    "bewertung": "verbesserungsfähig",
+    "engpass": "Ziel-Marge von 30 % pro Projekt kann mit den vorhandenen Daten nicht durchgehend überprüft werden."
+   }
+  ],
+  "ziel_klar": true,
+  "fehlende_infos": [
+   "Welche Produkte bringen heute den grössten Umsatz und die grösste Marge?",
+   "Wie viele Serviceeinsätze pro Woche fallen an und wie hoch ist die Reaktionszeit heute?",
+   "Welche Kundengruppen gelten als klein, und wie viel Umsatz machen sie?",
+   "Welche Projektkosten fehlen in der Branchensoftware und wer pflegt die Excel-Listen?",
+   "Wie entwickelt sich E-Mobility, und ist der Bereich eher Wachstumsmarkt oder Nischenangebot?"
+  ]
+ },
+ "prozess": {
+  "prozess": "Serviceeinsatz im Bereich Service und Unterhalt, von der Störungsmeldung über den Einsatz bis zur Nachkalkulation.",
+  "schritte": [
+   "Kunde meldet Störung → Disposition nimmt Auftrag auf und priorisiert ihn nach Dringlichkeit",
+   "Disposition plant Einsatz und Monteur → Einsatz ist terminiert",
+   "Monteur führt Einsatz beim Kunden aus → Arbeit und Material sind erledigt",
+   "Monteur erfasst Zeit und Material → Zeitdaten liegen in der Branchensoftware vor",
+   "Monteur oder Büro erstellt Servicebericht → Bericht ist für den Kunden dokumentiert",
+   "Büro übernimmt Kosten in die Nachkalkulation → fehlende Projektkosten werden in Excel-Listen nachgeführt",
+   "Geschäftsleitung prüft Marge pro Projekt → Abgleich mit dem Ziel von 30 %"
+  ],
+  "wissensaufgaben": [
+   {
+    "aufgabe": "Eingehende Störungsmeldungen priorisieren und Einsätze disponieren",
+    "typ": "WIA",
+    "begruendung": "Entscheidung unter Zeitdruck, die auf Erfahrung und Urteil beruht (S. 32: Probleme lösen oder entscheiden, Erfahrung).",
+    "ki_art": "hybrid",
+    "zitat": "schnelle Reaktionszeiten belasten das Team"
+   },
+   {
+    "aufgabe": "Serviceberichte mit technischen Angaben erstellen",
+    "typ": "WIA",
+    "begruendung": "Braucht technisches Wissen und Urteil der Fachperson über Befund und Massnahme (S. 32: technisches Wissen).",
+    "ki_art": "wissensbasiert",
+    "zitat": "Service für Serviceberichte"
+   },
+   {
+    "aufgabe": "Projektkosten aus Excel-Listen zusammentragen und nachkalkulieren",
+    "typ": "DIA",
+    "begruendung": "Sammeln, Bereinigen und Analysieren verteilter Kostendaten, die nicht in der Branchensoftware liegen (S. 39: Sammeln, Bereinigen, Analysieren).",
+    "ki_art": "datenbasiert",
+    "zitat": "Excel-Listen, weil nicht alle Projektkosten abgebildet sind"
+   },
+   {
+    "aufgabe": "Zeit- und Auftragsdaten aus der Zeiterfassung für die Margenauswertung aufbereiten",
+    "typ": "DIA",
+    "begruendung": "Grosse Datenmengen aus Zeiterfassung und Projekt sammeln und transformieren (S. 39: Transformieren, Analysieren).",
+    "ki_art": "datenbasiert",
+    "zitat": "Workflow für Zeiterfassung"
+   }
+  ]
+ },
+ "priorisierung": {
+  "optionen": [
+   {
+    "name": "Störungsmeldungen priorisieren und Einsätze disponieren",
+    "bereich": "Service und Unterhalt",
+    "ki_art": "hybrid",
+    "wissensaufgaben": [
+     "Eingehende Störungsmeldungen priorisieren und Einsätze disponieren"
+    ],
+    "wirkung": 4,
+    "wirkung_begruendung": "Kürzere Reaktionszeiten entlasten das Team und stärken den Service, der laut Ziel zum Star werden soll; die Priorisierung beruht heute auf Erfahrung und Urteil.",
+    "machbarkeit": {
+     "daten_verfuegbar": 2,
+     "datenzugriff": 3,
+     "ressourcen": 3,
+     "kompetenzen": 2,
+     "risiko": 3,
+     "aufwand": 4
+    },
+    "machbarkeit_begruendung": "Anzahl und Verlauf der Serviceeinsätze sowie die heutigen Reaktionszeiten sind offen; die Disposition ist im Prozess klar verankert, die Kompetenzen für den Einsatz von KI sind noch unklar."
+   },
+   {
+    "name": "Technische Angaben in Serviceberichten vorbereiten",
+    "bereich": "Service und Unterhalt",
+    "ki_art": "wissensbasiert",
+    "wissensaufgaben": [
+     "Serviceberichte mit technischen Angaben erstellen"
+    ],
+    "wirkung": 3,
+    "wirkung_begruendung": "Schnellere Berichte entlasten das Büro und die Monteure, wirken aber weniger direkt auf Reaktionszeit und Marge.",
+    "machbarkeit": {
+     "daten_verfuegbar": 3,
+     "datenzugriff": 3,
+     "ressourcen": 3,
+     "kompetenzen": 2,
+     "risiko": 4,
+     "aufwand": 4
+    },
+    "machbarkeit_begruendung": "Die Berichte entstehen im Prozess bereits; ob technische Angaben vollständig vorliegen, ist offen und die Fachperson bleibt für Befund und Massnahme verantwortlich."
+   },
+   {
+    "name": "Projektkosten aus Tabellenlisten nachkalkulieren",
+    "bereich": "Finanzen und Administration",
+    "ki_art": "datenbasiert",
+    "wissensaufgaben": [
+     "Projektkosten aus Excel-Listen zusammentragen und nachkalkulieren"
+    ],
+    "wirkung": 4,
+    "wirkung_begruendung": "Verlässlichere Nachkalkulation hilft, die Ziel-Marge von 30 % pro Projekt zu steuern, und das Wissen aus den Tabellenlisten wird nutzbar.",
+    "machbarkeit": {
+     "daten_verfuegbar": 2,
+     "datenzugriff": 3,
+     "ressourcen": 2,
+     "kompetenzen": 2,
+     "risiko": 3,
+     "aufwand": 3
+    },
+    "machbarkeit_begruendung": "Die Excel-Listen sind vorhanden, aber welche Projektkosten fehlen und wer sie pflegt, ist offen; der Aufwand für Bereinigung und Zusammenführung ist noch nicht abgeschätzt."
+   },
+   {
+    "name": "Margenauswertung pro Projekt aus Zeit- und Auftragsdaten",
+    "bereich": "Finanzen und Administration",
+    "ki_art": "datenbasiert",
+    "wissensaufgaben": [
+     "Zeit- und Auftragsdaten aus der Zeiterfassung für die Margenauswertung aufbereiten"
+    ],
+    "wirkung": 4,
+    "wirkung_begruendung": "Eine durchgehende Margenprüfung pro Projekt unterstützt die Geschäftsleitung direkt bei der Steuerung des Ziels von 30 %.",
+    "machbarkeit": {
+     "daten_verfuegbar": 2,
+     "datenzugriff": 2,
+     "ressourcen": 3,
+     "kompetenzen": 2,
+     "risiko": 3,
+     "aufwand": 3
+    },
+    "machbarkeit_begruendung": "Die Zeiterfassung ist vorhanden, aber der Zugriff auf die Daten und ihre Verknüpfung mit den Tabellenlisten sind offen; die Auswertung braucht Zeit der Geschäftsleitung."
+   }
+  ]
+ },
+ "rangliste": [
+  {
+   "name": "Technische Angaben in Serviceberichten vorbereiten",
+   "quadrant": "Quick Win",
+   "wirkung": 3,
+   "machbarkeit": 3.17
+  },
+  {
+   "name": "Störungsmeldungen priorisieren und Einsätze disponieren",
+   "quadrant": "Big Bet",
+   "wirkung": 4,
+   "machbarkeit": 2.83
+  },
+  {
+   "name": "Projektkosten aus Tabellenlisten nachkalkulieren",
+   "quadrant": "Big Bet",
+   "wirkung": 4,
+   "machbarkeit": 2.5
+  },
+  {
+   "name": "Margenauswertung pro Projekt aus Zeit- und Auftragsdaten",
+   "quadrant": "Big Bet",
+   "wirkung": 4,
+   "machbarkeit": 2.5
+  }
+ ],
+ "gewaehlte_option": {
+  "name": "Technische Angaben in Serviceberichten vorbereiten",
+  "bereich": "Service und Unterhalt",
+  "ki_art": "wissensbasiert",
+  "wissensaufgaben": [
+   "Serviceberichte mit technischen Angaben erstellen"
+  ],
+  "wirkung": 3,
+  "wirkung_begruendung": "Schnellere Berichte entlasten das Büro und die Monteure, wirken aber weniger direkt auf Reaktionszeit und Marge.",
+  "machbarkeit": {
+   "daten_verfuegbar": 3,
+   "datenzugriff": 3,
+   "ressourcen": 3,
+   "kompetenzen": 2,
+   "risiko": 4,
+   "aufwand": 4
+  },
+  "machbarkeit_begruendung": "Die Berichte entstehen im Prozess bereits; ob technische Angaben vollständig vorliegen, ist offen und die Fachperson bleibt für Befund und Massnahme verantwortlich."
+ },
+ "ziele": {
+  "marktpotenzial": "Kleinere Kunden kommen zu kurz; ein schnellerer, vollständiger Servicebericht könnte ihnen nachvollziehbare Dokumentation ohne Zusatzaufwand bieten, offen ist, ob dies den Kundennutzen spürbar erhöht.",
+  "optimierungspotenzial": "Technische Angaben in Serviceberichten vorbereiten könnte das Büro und die Monteure entlasten, die Fachperson bleibt für Befund und Massnahme verantwortlich.",
+  "ziele": [
+   {
+    "id": "Z1",
+    "ziel": "Kleinere Kunden erhalten zeitnah vollständige Serviceberichte",
+    "perspektive": "Kunden",
+    "herkunft": "extern",
+    "kpi": "Anteil Serviceberichte bei kleineren Kunden mit vollständigen technischen Angaben innert vereinbarter Frist",
+    "zielwert": "90 % innert 2 Arbeitstagen (Vorschlag)",
+    "wirkt_auf": [
+     "Z2"
+    ]
+   },
+   {
+    "id": "Z2",
+    "ziel": "Büro und Monteure erstellen Serviceberichte mit weniger Aufwand",
+    "perspektive": "Prozesse",
+    "herkunft": "intern",
+    "kpi": "Durchschnittlicher Zeitaufwand für die Erstellung eines Servicberichts",
+    "zielwert": "-30 % gegenüber Ist-Zustand (Vorschlag)",
+    "wirkt_auf": [
+     "Z3"
+    ]
+   },
+   {
+    "id": "Z3",
+    "ziel": "Service-Projekte erreichen die Ziel-Marge von 30 % nachvollziehbarer",
+    "perspektive": "Finanzen",
+    "herkunft": "intern",
+    "kpi": "Anteil Service-Projekte mit vollständig erfassten Kosten und überprüfbarer Marge",
+    "zielwert": "85 % (Vorschlag)",
+    "wirkt_auf": []
+   }
+  ]
+ },
+ "nutzer": {
+  "persona": {
+   "rolle": "Sachbearbeiter:in Büro im Bereich Service und Unterhalt",
+   "use_cases": [
+    "Serviceberichte mit technischen Angaben erstellen",
+    "Eingehende Störungsmeldungen priorisieren und Einsätze disponieren",
+    "Projektkosten für die Nachkalkulation nachführen"
+   ],
+   "jobs_to_be_done": [
+    "Als Sachbearbeiter:in möchte ich Serviceberichte vollständig und zügig erstellen, um den Kunden zeitnah zu dokumentieren.",
+    "Als Sachbearbeiter:in möchte ich Einsätze so disponieren, um dringende Störungen rechtzeitig zu bedienen.",
+    "Als Sachbearbeiter:in möchte ich Projektkosten vollständig erfassen, um die Marge pro Projekt beurteilen zu können."
+   ],
+   "gains": [
+    "Die Fachperson behält Befund und Massnahme in der eigenen Hand.",
+    "Erfahrung und Urteil beim Priorisieren von Störungen bleiben bei der Person.",
+    "Die Nachkalkulation liefert eine verlässliche Grundlage für die Marge pro Projekt."
+   ],
+   "pains": [
+    "Die Schwäche: schnelle Reaktionszeiten belasten das Team.",
+    "Die Schwäche: kleinere Kunden kommen zu kurz.",
+    "Projektkosten liegen teils in Excel-Listen, weil nicht alle Projektkosten abgebildet sind.",
+    "Ob technische Angaben im Servicebericht vollständig vorliegen, ist offen."
+   ]
+  },
+  "szene_vorher": "Ein Kunde meldet eine Störung, die Disposition nimmt den Auftrag auf und plant einen Monteur ein. Der Monteur führt den Einsatz aus und erfasst Zeit und Material in der Branchensoftware.",
+  "szene_problem": "Nach dem Einsatz fehlen für den Servicebericht technische Angaben, das Büro muss nachfragen oder suchen. Gleichzeitig wartet die nächste dringende Störung, und das Team gerät unter Zeitdruck.",
+  "szene_geloest": "Ein Entwurf des Serviceberichts mit technischen Angaben liegt bereit. Die Fachperson prüft Befund und Massnahme, ergänzt fehlende Punkte und gibt den Bericht frei, sodass das Büro Zeit für Kunden und Nachkalkulation hat.",
+  "im_workshop_pruefen": [
+   "Technische Angaben liegen nach dem Einsatz heute nur teilweise vor.",
+   "Der Entwurf aus einer Lösung reduziert die Nachfragen im Büro spürbar.",
+   "Die Fachperson kann Befund und Massnahme im Entwurf zuverlässig prüfen.",
+   "Die Berichte aus der Branchensoftware lassen sich für technische Angaben nutzen.",
+   "Die Entlastung des Büros wirkt sich auf die Reaktionszeit für Kunden aus."
+  ]
+ },
+ "problem": {
+  "was": "Das Erstellen von Serviceberichten mit technischen Angaben kann Zeit binden; ob die technischen Angaben im Prozess vollständig vorliegen, ist offen und im Workshop zu klären.",
+  "wer": "Monteure, die Einsätze ausführen, und das Büro, das Berichte erstellt oder abschliesst; ausserdem Kunden, die den Bericht als Dokumentation erhalten.",
+  "warum": "Das Team steht unter Druck durch schnelle Reaktionszeiten, das Geschäftsfeld Service soll wachsen und kleinere Kunden kommen heute zu kurz.",
+  "wann": "Nach jedem Serviceeinsatz beim Kunden, wenn der Bericht erstellt wird; wie oft das besonders belastet, ist offen.",
+  "wo": "Im Prozessschritt «Monteur oder Büro erstellt Servicebericht», zwischen Einsatz beim Kunden und Übernahme der Kosten in die Nachkalkulation.",
+  "wie_heute": "Berichte entstehen im Servicemodul der Branchensoftware; technische Angaben werden manuell erfasst, und KI wird bisher nur für Texte wie Inserate und Zeugnisse genutzt.",
+  "point_of_view": "Monteure und Büro brauchen vollständige Serviceberichte mit technischen Angaben, die rasch entstehen, weil dies die Dokumentation sichert, das Team entlastet und Reaktionszeiten für kleinere Kunden ermöglicht.",
+  "wie_koennen_wir": "Wie können wir technische Angaben in Serviceberichten so vorbereiten, dass Monteure und Büro schneller zu vollständigen Berichten kommen, wobei die Fachperson für Befund und Massnahme verantwortlich bleibt?"
+ },
+ "loesung": {
+  "ideen": [
+   {
+    "titel": "Vorausgefüllte Berichtsvorlage",
+    "beschreibung": "Ein KI-Assistent füllt beim Abschluss des Einsatzes die Standardfelder des Servicemoduls mit den erfassten Eckdaten vor, die Fachperson prüft und ergänzt.",
+    "technische_machbarkeit": 4,
+    "wirtschaftliche_tragfaehigkeit": 3
+   },
+   {
+    "titel": "Sprachnotiz zu Bericht",
+    "beschreibung": "Monteure diktieren ihre Befunde nach dem Einsatz, eine KI-Lösung wandelt die Notiz in einen strukturierten technischen Bericht um.",
+    "technische_machbarkeit": 3,
+    "wirtschaftliche_tragfaehigkeit": 3
+   },
+   {
+    "titel": "Checkliste mit Vollständigkeitsprüfung",
+    "beschreibung": "Ein System prüft beim Speichern, ob alle relevanten technischen Angaben vorliegen, und weist auf fehlende Felder hin.",
+    "technische_machbarkeit": 4,
+    "wirtschaftliche_tragfaehigkeit": 3
+   },
+   {
+    "titel": "Wissensabfrage zu Geräten",
+    "beschreibung": "Das Büro fragt eine interne Wissensbasis mit Gerätedokumentation und früheren Berichten, um technische Angaben schneller zu finden.",
+    "technische_machbarkeit": 3,
+    "wirtschaftliche_tragfaehigkeit": 4
+   },
+   {
+    "titel": "Automatische Kostenübernahme",
+    "beschreibung": "Aus dem Bericht werden Material- und Zeitangaben automatisch in die Nachkalkulation übernommen.",
+    "technische_machbarkeit": 2,
+    "wirtschaftliche_tragfaehigkeit": 4
+   },
+   {
+    "titel": "Kundenfreundliche Zusammenfassung",
+    "beschreibung": "Ein Assistent erstellt aus dem technischen Bericht eine verständliche Kurzfassung für Kunden.",
+    "technische_machbarkeit": 4,
+    "wirtschaftliche_tragfaehigkeit": 2
+   },
+   {
+    "titel": "Priorisierung eingehender Störungen",
+    "beschreibung": "Eine KI bewertet eingehende Störungsmeldungen und schlägt eine Dringlichkeit für die Disposition vor.",
+    "technische_machbarkeit": 3,
+    "wirtschaftliche_tragfaehigkeit": 3
+   },
+   {
+    "titel": "Fotoerkennung am Einsatzort",
+    "beschreibung": "Monteure fotografieren Gerätetypen und Typenschilder, eine Bilderkennung liefert die technischen Angaben für den Bericht.",
+    "technische_machbarkeit": 2,
+    "wirtschaftliche_tragfaehigkeit": 3
+   }
+  ],
+  "gewaehlte_idee": "Vorausgefüllte Berichtsvorlage",
+  "auswahl_begruendung": "Die Idee setzt im Prozessschritt an, in dem die Berichte ohnehin entstehen, und entlastet Monteure und Büro, ohne Befund und Massnahme der Fachperson abzunehmen. Sie ist technisch gut machbar und lässt sich mit einem Low-Fidelity-Prototyp früh mit den Nutzer:innen prüfen.",
+  "bestehende_loesungen": [
+   {
+    "art": "Servicemodule in Branchensoftware mit Vorlagen und Pflichtfeldern",
+    "staerken": "Berichte entstehen bereits im vertrauten System und Vorlagen sind dort vorhanden.",
+    "luecken": "Vorlagen füllen sich nicht selbst mit Einsatzdaten, und Vollständigkeit wird oft nur manuell geprüft."
+   },
+   {
+    "art": "Allgemeine KI-Assistenten für Textentwürfe",
+    "staerken": "Sie formulieren Texte schnell und sind einfach zugänglich.",
+    "luecken": "Sie kennen die technischen Angaben des Betriebs nicht und laufen Gefahr, Angaben ungeprüft zu übernehmen."
+   },
+   {
+    "art": "Spracherfassung für Protokolle im Feld",
+    "staerken": "Monteure können Befunde unterwegs festhalten, ohne zu tippen.",
+    "luecken": "Die Umwandlung in strukturierte Berichtsfelder ist oft nicht integriert und braucht Nacharbeit."
+   }
+  ],
+  "prototyp_typ": "Prototyp",
+  "fidelity": "Low-Fidelity",
+  "soll_szenario": "Ein Monteur schliesst den Einsatz beim Kunden ab und erfasst die Eckdaten im Servicemodul. Die KI-Lösung schlägt eine vorausgefüllte Berichtsvorlage mit technischen Angaben vor und markiert offene Felder. Die Fachperson im Büro prüft Befund und Massnahme, ergänzt fehlende Angaben und gibt den Bericht frei. Der Bericht geht danach an den Kunden und in die Nachkalkulation.",
+  "testplan": {
+   "szenario": "Eine Sachbearbeiter:in im Büro erstellt mit dem Low-Fidelity-Prototyp einen Servicebericht zu einem typischen Einsatz beim Kunden.",
+   "kriterien": [
+    "Die vorausgefüllten Angaben sind nachvollziehbar und stimmen mit den Einsatzdaten überein.",
+    "Offene oder fehlende technische Angaben werden klar angezeigt.",
+    "Befund und Massnahme bleiben von der Fachperson bearbeitbar und prüfbar.",
+    "Die Zeit bis zum fertigen Bericht ist gegenüber dem heutigen Vorgehen spürbar kürzer."
+   ],
+   "rollen": [
+    "Endnutzer:innen: Sachbearbeiter:in Büro und Monteur",
+    "Entscheidungsträger:innen: Geschäftsleitung des KMU"
+   ],
+   "ablauf": [
+    "Kurze Einführung in Ziel und Szenario des Prototyps.",
+    "Die Testperson bearbeitet den Beispielbericht mit dem Prototyp und denkt laut.",
+    "Die Testperson bewertet die Kriterien auf einer einfachen Skala.",
+    "Gemeinsame Auswertung der Beobachtungen mit den Entscheidungsträger:innen und Festlegung nächster Schritte."
+   ]
+  }
+ },
+ "befunde": [
+  {
+   "regel": "Produkte und Fähigkeiten erfasst",
+   "schritt": "Unternehmensebene",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Wissensaufgaben belegt",
+   "schritt": "Prozessebene",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "3 bis 4 Anwendungsoptionen",
+   "schritt": "Priorisierung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Jede Option stützt eine belegte Wissensaufgabe",
+   "schritt": "Priorisierung",
+   "ok": true,
+   "stufe": "hinweis",
+   "detail": ""
+  },
+  {
+   "regel": "Jedes Ziel hat KPI und Zielwert",
+   "schritt": "Ziele",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Ursache-Wirkung zeigt auf bestehende Ziele",
+   "schritt": "Ziele",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Extern meist Kunden, intern meist Prozesse (S. 33)",
+   "schritt": "Ziele",
+   "ok": true,
+   "stufe": "hinweis",
+   "detail": ""
+  },
+  {
+   "regel": "Sechs W-Fragen beantwortet",
+   "schritt": "Problemstellung",
+   "ok": true,
+   "stufe": "hinweis",
+   "detail": ""
+  },
+  {
+   "regel": "Point of View formuliert",
+   "schritt": "Problemstellung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Crazy 8: genau 8 Ideen",
+   "schritt": "Lösung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Gewählte Idee stammt aus den Ideen",
+   "schritt": "Lösung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Keine Idee ist in beiden Achsen besser (2×2)",
+   "schritt": "Lösung",
+   "ok": true,
+   "stufe": "hinweis",
+   "detail": ""
+  },
+  {
+   "regel": "Testplan mit Szenario, Kriterien, Rollen, Ablauf",
+   "schritt": "Lösung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Keine Tool- oder Anbieternamen",
+   "schritt": "alle",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  }
+ ],
+ "tokens": 41001,
+ "dauer_s": 51.2
+}

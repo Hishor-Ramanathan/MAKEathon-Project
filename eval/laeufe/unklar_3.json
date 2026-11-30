@@ -1,0 +1,45 @@
+{
+ "steckbrief": "Wir sind eine Schreinerei mit 12 Mitarbeitenden in Olten. Alle reden von KI, wir wollen auch etwas damit machen. Was sollen wir kaufen?",
+ "status": "nur_unternehmensebene",
+ "fazit": "Der Steckbrief nennt kein konkretes Problem oder Ziel. Nach dem Leitfaden beginnt die Arbeit darum auf Unternehmensebene: zuerst die Fragen unten im Einstiegs-Workshop mit der Geschäftsleitung klären, dann weiter.",
+ "unternehmen": {
+  "situation": "Der Steckbrief beschreibt keine konkrete Marktveränderung und keinen Pain Point. Das KMU sieht, dass alle von KI reden, und will ebenfalls aktiv werden.",
+  "ki_verstaendnis": "offen: Das KMU will etwas mit KI machen, was es konkret darunter versteht und ob schon etwas umgesetzt wurde, ist nicht angegeben.",
+  "produkte": [],
+  "faehigkeiten": [],
+  "ziel_klar": false,
+  "fehlende_infos": [
+   "Welche Produkte und Dienstleistungen bringen heute den meisten Umsatz, und welche davon laufen gut oder schlecht?",
+   "Welche Arbeitsschritte im Betrieb kosten heute am meisten Zeit oder verursachen Ärger?",
+   "Wo spüren Kundinnen und Kunden oder Mitarbeitende heute Probleme, zum Beispiel bei Offerten, Planung oder Montage?",
+   "Was verstehen Sie unter KI, und gibt es bereits Erfahrungen oder Versuche damit im Betrieb?",
+   "Welches Ziel möchten Sie in den nächsten 12 Monaten erreichen, und woran würden Sie merken, dass es erreicht ist?"
+  ]
+ },
+ "prozess": null,
+ "priorisierung": null,
+ "rangliste": [],
+ "gewaehlte_option": null,
+ "ziele": null,
+ "nutzer": null,
+ "problem": null,
+ "loesung": null,
+ "befunde": [
+  {
+   "regel": "Unklares Ziel: Fragen für den Einstiegs-Workshop",
+   "schritt": "Unternehmensebene",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Keine Tool- oder Anbieternamen",
+   "schritt": "alle",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  }
+ ],
+ "tokens": 3557,
+ "dauer_s": 4.7
+}

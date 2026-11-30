@@ -1,0 +1,508 @@
+{
+ "steckbrief": "GA Weissenstein GmbH (GAW), Solothurn. Regionaler Kabelnetzbetreiber, ca. 45 Mitarbeitende, im Besitz der Gemeinden. Internet, digitales TV, Mobilfunk und Festnetz über Glasfaser für 32 Gemeinden in SO und BE. Verkauft Produkte von Quickline, eigener Spielraum begrenzt. Pain Points: anspruchsvolle Kundschaft im Kundenservice, preissensible junge Zielgruppe, Differenzierung als lokale Marke. Kundenservice über Telefon (Audiodateien gespeichert), Mail, Website-FAQ und lokale Shops. Installationsrapporte teils unstrukturiert mit Bildern, Ablage teils im ERP. Marketing: Briefings an Agentur, Social Media intern. KI bisher nur im WLAN-Produkt (Plume).",
+ "status": "vollstaendig",
+ "fazit": "Start mit «KI-gestützter Antwortentwurf für Anfragen per Telefon und Mail» (Big Bet: Wirkung 4/5, Machbarkeit 2.83/5). Point of View: Mitarbeitende im Kundenservice brauchen einen fundierten Antwortentwurf für anspruchsvolle Anfragen, weil das Fachwissen bei wenigen Personen liegt und die Kundschaft kurze Reaktionszeiten erwartet. Nächster Schritt: Proof of Concept (Low-Fidelity) zu «Antwortentwurf aus Wissensbasis» bauen und mit der Demo-Methode testen. Persona und Storyboard sind Hypothesen für die Fokusgruppe.",
+ "unternehmen": {
+  "situation": "Der regionale Kabelnetzbetreiber GAW steht unter Druck durch preissensible junge Kundschaft und eine anspruchsvolle Kundschaft im Kundenservice, zudem muss er sich als lokale Marke differenzieren, obwohl der Spielraum bei den Produkten eines Partners begrenzt ist. Pain Points sind die hohe Erwartungshaltung im Service, unstrukturierte Installationsrapporte mit Bildern und die Frage, wie sich das Angebot gegenüber Mitbewerbern abhebt.",
+  "ki_verstaendnis": "offen; im Steckbrief ist KI nur im WLAN-Produkt eines Anbieters genannt, ein eigenes Verständnis von KI fehlt.",
+  "produkte": [
+   {
+    "name": "Internet",
+    "ist": "offen",
+    "soll": "offen",
+    "ki_frage": "Kann KI die Kundenbindung beim Internet-Produkt stärken, statt nur Preisvergleiche zu bedienen?"
+   },
+   {
+    "name": "Digitales TV",
+    "ist": "offen",
+    "soll": "offen",
+    "ki_frage": "Wie bedroht sind die Cash Cows im TV-Bereich durch Streaming-Angebote, und hilft KI bei der Halteleistung?"
+   },
+   {
+    "name": "Mobilfunk",
+    "ist": "offen",
+    "soll": "offen",
+    "ki_frage": "Kann KI aus dem Mobilfunk-Angebot ein Produkt machen, das junge Kundschaft anspricht?"
+   },
+   {
+    "name": "Festnetz",
+    "ist": "offen",
+    "soll": "offen",
+    "ki_frage": "Wird das Festnetz eher gehalten oder abgebaut, und welche Rolle spielt KI bei dieser Entscheidung?"
+   },
+   {
+    "name": "Glasfaser-Anschlüsse",
+    "ist": "offen",
+    "soll": "offen",
+    "ki_frage": "Kann KI aus dem Glasfaser-Angebot einen Star machen, indem sie Installation und Beratung verbessert?"
+   }
+  ],
+  "faehigkeiten": [
+   {
+    "name": "Anfragen im Kundenservice per Telefon und Mail beantworten",
+    "art": "operativ",
+    "bewertung": "verbesserungsfähig",
+    "engpass": "Wissen zu Anfragen liegt vermutlich bei Einzelnen; Fachpersonal und Einarbeitung offen."
+   },
+   {
+    "name": "Installationsrapporte erfassen und ablegen",
+    "art": "operativ",
+    "bewertung": "verbesserungsfähig",
+    "engpass": "Rapporte sind teils unstrukturiert mit Bildern, die Ablage im ERP ist nur teilweise."
+   },
+   {
+    "name": "Wissensmanagement für FAQ und Kundenservice",
+    "art": "unterstützend",
+    "bewertung": "verbesserungsfähig",
+    "engpass": "Website-FAQ und Audiodateien werden getrennt gepflegt; Wissen ist nicht zentral verfügbar."
+   },
+   {
+    "name": "Briefings für Marketing an Agentur erstellen",
+    "art": "unterstützend",
+    "bewertung": "offen",
+    "engpass": ""
+   },
+   {
+    "name": "Social Media betreuen",
+    "art": "operativ",
+    "bewertung": "offen",
+    "engpass": ""
+   },
+   {
+    "name": "Verkauf in lokalen Shops",
+    "art": "operativ",
+    "bewertung": "offen",
+    "engpass": ""
+   }
+  ],
+  "ziel_klar": true,
+  "fehlende_infos": [
+   "Welche Anfragen im Kundenservice erzeugen heute den meisten Aufwand und welche Kundschaft ist besonders anspruchsvoll?",
+   "Wie viele Installationsrapporte fallen pro Monat an und wer prüft die Bilder heute?",
+   "Welche Produkte bringen den grössten Umsatz und welche Marge haben sie?",
+   "Was versteht die Geschäftsleitung unter KI und welche Erfahrungen gibt es mit der KI im WLAN-Produkt?",
+   "Welche Ziele hat die Geschäftsleitung für die lokale Marke und wer entscheidet über Marketingbudget?"
+  ]
+ },
+ "prozess": {
+  "prozess": "Anfragen im Kundenservice per Telefon und Mail beantworten, ergänzt durch die Pflege des Wissens für FAQ und Kundenservice.",
+  "schritte": [
+   "Kundschaft: meldet Anfrage per Telefon oder Mail → Kundenservice nimmt Anfrage entgegen",
+   "Kundenservice: prüft Anfrage anhand des verteilten Wissens → klärt Sachverhalt mit Fachwissen Einzelner",
+   "Fachperson: beurteilt Sonderfälle und Eskalationen → gibt verbindliche Antwort",
+   "Kundenservice: beantwortet Anfrage per Telefon oder Mail → Kundschaft erhält Antwort",
+   "Wissensverantwortliche: pflegen Website-FAQ und Audiodateien getrennt → Wissen bleibt dezentral",
+   "Geschäftsleitung: entscheidet über Ausbau des Wissensmanagements → offen"
+  ],
+  "wissensaufgaben": [
+   {
+    "aufgabe": "Beurteilung anspruchsvoller Kundenanfragen und Abwägung von Sonderfällen im Kundenservice",
+    "typ": "WIA",
+    "begruendung": "S. 39: beruht auf Erfahrung und Urteil der Person; S. 32: Probleme lösen oder entscheiden",
+    "ki_art": "hybrid",
+    "zitat": "anspruchsvolle Kundschaft im Kundenservice"
+   },
+   {
+    "aufgabe": "Auswertung und Bereinigung der gespeicherten Audiodateien von Kundenanfragen",
+    "typ": "DIA",
+    "begruendung": "S. 39: Sammeln und Analysieren grosser Datenmengen; S. 32: nutzt oder erzeugt Daten",
+    "ki_art": "datenbasiert",
+    "zitat": "Kundenservice über Telefon (Audiodateien gespeichert)"
+   }
+  ]
+ },
+ "priorisierung": {
+  "optionen": [
+   {
+    "name": "KI-gestützter Antwortentwurf für Anfragen per Telefon und Mail",
+    "bereich": "Kundenservice",
+    "ki_art": "hybrid",
+    "wissensaufgaben": [
+     "Beurteilung anspruchsvoller Kundenanfragen und Abwägung von Sonderfällen im Kundenservice",
+     "Auswertung und Bereinigung der gespeicherten Audiodateien von Kundenanfragen"
+    ],
+    "wirkung": 4,
+    "wirkung_begruendung": "Die Fähigkeit Anfragen im Kundenservice zu beantworten ist verbesserungsfähig, weil das Wissen bei Einzelnen liegt. Ein Entwurf für Antworten könnte Einarbeitung verkürzen und die Kundschaft schneller bedienen, was die Erwartungshaltung im Service adressiert.",
+    "machbarkeit": {
+     "daten_verfuegbar": 3,
+     "datenzugriff": 3,
+     "ressourcen": 3,
+     "kompetenzen": 2,
+     "risiko": 3,
+     "aufwand": 3
+    },
+    "machbarkeit_begruendung": "Gespeicherte Audiodateien sind vorhanden, ihre Qualität und Menge sind aber offen. Fachpersonal und Kompetenzen für Prüfung und Einarbeitung fehlen bisher im Steckbrief, daher vorsichtige Bewertung."
+   },
+   {
+    "name": "Zentrale Wissensbasis für Website-FAQ und Kundenservice",
+    "bereich": "Wissensmanagement",
+    "ki_art": "wissensbasiert",
+    "wissensaufgaben": [
+     "Auswertung und Bereinigung der gespeicherten Audiodateien von Kundenanfragen",
+     "Beurteilung anspruchsvoller Kundenanfragen und Abwägung von Sonderfällen im Kundenservice"
+    ],
+    "wirkung": 4,
+    "wirkung_begruendung": "Das Wissensmanagement für FAQ und Kundenservice ist verbesserungsfähig, weil Website-FAQ und Audiodateien getrennt gepflegt werden. Eine gemeinsame Wissensbasis würde die Pflege bündeln und die Beantwortung von Anfragen über alle Kanäle konsistenter machen.",
+    "machbarkeit": {
+     "daten_verfuegbar": 3,
+     "datenzugriff": 3,
+     "ressourcen": 2,
+     "kompetenzen": 2,
+     "risiko": 3,
+     "aufwand": 2
+    },
+    "machbarkeit_begruendung": "Bestehende FAQ und Audiodateien sind Ausgangsmaterial, ihre Vollständigkeit ist aber offen. Die Verantwortung für Pflege und die Entscheidung über den Ausbau sind im Steckbrief noch nicht geklärt."
+   },
+   {
+    "name": "Strukturierte Erfassung von Installationsrapporten mit Bildern",
+    "bereich": "Technischer Service",
+    "ki_art": "datenbasiert",
+    "wissensaufgaben": [
+     "Erfassung und Ablage von Installationsrapporten mit Bildern"
+    ],
+    "wirkung": 3,
+    "wirkung_begruendung": "Die Erfassung der Installationsrapporte ist verbesserungsfähig, weil sie teils unstrukturiert mit Bildern erfolgt. Eine strukturierte Erfassung würde die Ablage im ERP verbessern, die Wirkung auf Kundenbindung ist aber indirekt.",
+    "machbarkeit": {
+     "daten_verfuegbar": 2,
+     "datenzugriff": 3,
+     "ressourcen": 3,
+     "kompetenzen": 2,
+     "risiko": 4,
+     "aufwand": 3
+    },
+    "machbarkeit_begruendung": "Die Anzahl der Rapporte pro Monat und die Prüfung der Bilder sind offen. Die Ablage im ERP ist nur teilweise vorhanden, daher ist die Datenlage unsicher."
+   }
+  ]
+ },
+ "rangliste": [
+  {
+   "name": "KI-gestützter Antwortentwurf für Anfragen per Telefon und Mail",
+   "quadrant": "Big Bet",
+   "wirkung": 4,
+   "machbarkeit": 2.83
+  },
+  {
+   "name": "Zentrale Wissensbasis für Website-FAQ und Kundenservice",
+   "quadrant": "Big Bet",
+   "wirkung": 4,
+   "machbarkeit": 2.5
+  },
+  {
+   "name": "Strukturierte Erfassung von Installationsrapporten mit Bildern",
+   "quadrant": "Big Bet",
+   "wirkung": 3,
+   "machbarkeit": 2.83
+  }
+ ],
+ "gewaehlte_option": {
+  "name": "KI-gestützter Antwortentwurf für Anfragen per Telefon und Mail",
+  "bereich": "Kundenservice",
+  "ki_art": "hybrid",
+  "wissensaufgaben": [
+   "Beurteilung anspruchsvoller Kundenanfragen und Abwägung von Sonderfällen im Kundenservice",
+   "Auswertung und Bereinigung der gespeicherten Audiodateien von Kundenanfragen"
+  ],
+  "wirkung": 4,
+  "wirkung_begruendung": "Die Fähigkeit Anfragen im Kundenservice zu beantworten ist verbesserungsfähig, weil das Wissen bei Einzelnen liegt. Ein Entwurf für Antworten könnte Einarbeitung verkürzen und die Kundschaft schneller bedienen, was die Erwartungshaltung im Service adressiert.",
+  "machbarkeit": {
+   "daten_verfuegbar": 3,
+   "datenzugriff": 3,
+   "ressourcen": 3,
+   "kompetenzen": 2,
+   "risiko": 3,
+   "aufwand": 3
+  },
+  "machbarkeit_begruendung": "Gespeicherte Audiodateien sind vorhanden, ihre Qualität und Menge sind aber offen. Fachpersonal und Kompetenzen für Prüfung und Einarbeitung fehlen bisher im Steckbrief, daher vorsichtige Bewertung."
+ },
+ "ziele": {
+  "marktpotenzial": "Die Kundschaft profitiert, wenn Anfragen per Telefon und Mail schneller und einheitlich beantwortet werden. Der Steckbrief nennt «anspruchsvolle Kundschaft im Kundenservice» als Herausforderung, deren Erwartungen hier direkt adressiert werden könnten. Wie stark der Bedarf tatsächlich ist, bleibt im Workshop zu prüfen.",
+  "optimierungspotenzial": "Das Unternehmen profitiert, wenn Fachwissen aus Einzelpersonen in einer zugänglichen Form vorliegt und die Einarbeitung neuer Mitarbeitender kürzer wird. Heute werden Website-FAQ und Audiodateien getrennt gepflegt, daher ist die Menge und Qualität der Audiodateien noch offen.",
+  "ziele": [
+   {
+    "id": "Z1",
+    "ziel": "Anfragen per Telefon und Mail schneller beantworten",
+    "perspektive": "Kunden",
+    "herkunft": "extern",
+    "kpi": "Durchschnittliche Dauer bis zur verbindlichen Antwort",
+    "zielwert": "< 1 Arbeitstag (Vorschlag)",
+    "wirkt_auf": [
+     "Z3"
+    ]
+   },
+   {
+    "id": "Z2",
+    "ziel": "Fachwissen für Anfragen für alle im Kundenservice zugänglich machen",
+    "perspektive": "Prozesse",
+    "herkunft": "intern",
+    "kpi": "Anteil der Anfragen, die anhand eines dokumentierten Wissensbeitrags beantwortet werden",
+    "zielwert": "70 % (Vorschlag)",
+    "wirkt_auf": [
+     "Z1",
+     "Z3"
+    ]
+   },
+   {
+    "id": "Z3",
+    "ziel": "Einarbeitung neuer Mitarbeitender im Kundenservice verkürzen",
+    "perspektive": "Finanzen",
+    "herkunft": "neu",
+    "kpi": "Dauer bis zur selbstständigen Bearbeitung typischer Anfragen",
+    "zielwert": "-30 % gegenüber heute (Vorschlag)",
+    "wirkt_auf": []
+   }
+  ]
+ },
+ "nutzer": {
+  "persona": {
+   "rolle": "Sachbearbeiter:in im Kundenservice",
+   "use_cases": [
+    "Telefonische Anfragen von Kundschaft entgegennehmen und klären",
+    "Anfragen per Mail beantworten, auch bei Sonderfällen",
+    "Antworten auf Fragen zu Produkten und Installationen geben, die über die Website-FAQ hinausgehen",
+    "Bei Eskalationen die zuständige Fachperson einbeziehen"
+   ],
+   "jobs_to_be_done": [
+    "Als Sachbearbeiter:in im Kundenservice möchte ich Anfragen per Telefon und Mail rasch und korrekt beantworten, um die anspruchsvolle Kundschaft zufriedenzustellen.",
+    "Als Sachbearbeiter:in im Kundenservice möchte ich schnell herausfinden, wer das nötige Fachwissen hat, um ohne lange Wartezeiten eine verbindliche Antwort zu erhalten.",
+    "Als Sachbearbeiter:in im Kundenservice möchte ich Sonderfälle besser einschätzen können, um weniger auf Einzelpersonen angewiesen zu sein.",
+    "Als Sachbearbeiter:in im Kundenservice möchte ich mich rasch einarbeiten können, um neue Fragen selbstständig zu bearbeiten."
+   ],
+   "gains": [
+    "Der Kundenservice kann mit Fachwissen und eigenem Urteil bei Sonderfällen selbst entscheiden und Verantwortung übernehmen (Hypothese, im Workshop prüfen).",
+    "Die direkte Rückmeldung von Kundschaft am Telefon und per Mail wird als sinnvoll erlebt (Hypothese).",
+    "Der Kontakt zur Kundschaft in den lokalen Shops und am Telefon ist für die lokale Marke wichtig (Hypothese)."
+   ],
+   "pains": [
+    "Das Wissen für Anfragen liegt verteilt bei Einzelnen und ist schwer auffindbar.",
+    "Die anspruchsvolle Kundschaft im Kundenservice erwartet schnelle und präzise Antworten.",
+    "Gespeicherte Audiodateien von Kundenanfragen sind nicht strukturiert ausgewertet (Annahme, im Workshop prüfen).",
+    "Die Website-FAQ und die Audiodateien werden getrennt gepflegt, sodass Wissen dezentral bleibt."
+   ]
+  },
+  "szene_vorher": "Eine Kundin ruft beim Kundenservice der GA Weissenstein GmbH an oder schreibt eine Mail mit einer Frage zu ihrem Internet- oder TV-Anschluss. Die Sachbearbeiter:in nimmt die Anfrage entgegen und kennt den Ablauf im Grundsatz.",
+  "szene_problem": "Die Frage betrifft einen Sonderfall. Die Sachbearbeiter:in weiss nicht, welche Regel gilt, und sucht im verteilten Wissen in FAQ, Audiodateien und bei Kolleginnen und Kollegen. Die Antwort verzögert sich, die anspruchsvolle Kundschaft wird ungeduldig.",
+  "szene_geloest": "Die Sachbearbeiter:in erhält einen Antwortentwurf, der auf bereits vorhandenem Wissen beruht und den Sonderfall nennt. Sie prüft den Entwurf, ergänzt ihn bei Bedarf mit der Fachperson und sendet die verbindliche Antwort schneller zurück. Die Entscheidung bleibt bei der Person.",
+  "im_workshop_pruefen": [
+   "Welche Anfragen im Kundenservice wiederkehren und sich für einen Antwortentwurf eignen.",
+   "Wie gut die gespeicherten Audiodateien für eine Auswertung und Bereinigung geeignet sind, insbesondere Qualität und Menge.",
+   "Ob Fachpersonen Zeit und Kompetenz haben, Entwürfe zu prüfen und Sonderfälle zu beurteilen.",
+   "Welche Sonderfälle nie automatisiert vorgeschlagen werden dürfen und bei der Fachperson bleiben müssen.",
+   "Ob die Kundschaft einen KI-gestützten Entwurf akzeptiert und wie transparent die Antwort sein muss.",
+   "Ob der Ausbau des Wissensmanagements durch die Geschäftsleitung überhaupt gewollt ist."
+  ]
+ },
+ "problem": {
+  "was": "Anfragen per Telefon und Mail werden nicht einheitlich beantwortet, weil das nötige Wissen verteilt bei Einzelnen liegt.",
+  "wer": "Mitarbeitende im Kundenservice, Fachpersonen für Sonderfälle sowie anspruchsvolle und preissensible Kundschaft der GA Weissenstein GmbH.",
+  "warum": "Die Kundschaft erwartet schnelle und verlässliche Antworten, und die lokale Marke soll sich im Service differenzieren; das Wissen ist bisher nicht breit verfügbar.",
+  "wann": "Ein Problem entsteht bei anspruchsvollen Anfragen und Sonderfällen, wenn die zuständige Fachperson nicht verfügbar ist; die Häufigkeit ist offen.",
+  "wo": "Zwischen Eingang der Anfrage und verbindlicher Antwort, bei der Klärung mit dem Fachwissen Einzelner; Audiodateien und Website-FAQ werden getrennt gepflegt.",
+  "wie_heute": "Der Kundenservice prüft die Anfrage anhand des verteilten Wissens, klärt Sonderfälle mit Fachpersonen und antwortet per Telefon oder Mail; über den Ausbau des Wissensmanagements entscheidet die Geschäftsleitung noch.",
+  "point_of_view": "Mitarbeitende im Kundenservice brauchen einen fundierten Antwortentwurf für anspruchsvolle Anfragen, weil das Fachwissen bei wenigen Personen liegt und die Kundschaft kurze Reaktionszeiten erwartet.",
+  "wie_koennen_wir": "Wie können wir Antworten im Kundenservice schneller und einheitlicher machen, ohne das Urteil der Fachpersonen zu ersetzen?"
+ },
+ "loesung": {
+  "ideen": [
+   {
+    "titel": "Antwortentwurf aus Wissensbasis",
+    "beschreibung": "Eine KI-Hilfe erstellt zu eingehenden Mail-Anfragen einen Antwortentwurf auf Basis einer zentral gepflegten Wissensbasis; die Sachbearbeitung prüft und versendet.",
+    "technische_machbarkeit": 3,
+    "wirtschaftliche_tragfaehigkeit": 4
+   },
+   {
+    "titel": "Sonderfall-Checkliste mit Hinweisen",
+    "beschreibung": "Eine Anwendung erkennt Sonderfälle anhand von Stichworten und zeigt eine Checkliste mit Prüfschritten und Verweis auf die zuständige Fachperson.",
+    "technische_machbarkeit": 4,
+    "wirtschaftliche_tragfaehigkeit": 3
+   },
+   {
+    "titel": "Fachpersonen-Verzeichnis mit Themenzuordnung",
+    "beschreibung": "Ein durchsuchbares Verzeichnis zeigt, welche Person für welches Thema Wissen hat und wie schnell sie erreichbar ist.",
+    "technische_machbarkeit": 5,
+    "wirtschaftliche_tragfaehigkeit": 2
+   },
+   {
+    "titel": "Transkription und Suche in Audiodateien",
+    "beschreibung": "Gespeicherte Audiodateien von Kundenanfragen werden verschriftlicht und nach Fragen und Antworten durchsuchbar gemacht.",
+    "technische_machbarkeit": 3,
+    "wirtschaftliche_tragfaehigkeit": 3
+   },
+   {
+    "titel": "Telefonische Gesprächsvorbereitung",
+    "beschreibung": "Vor einem Rückruf erstellt eine Hilfe eine kurze Zusammenfassung der bisherigen Anfragen und mögliche Antworten.",
+    "technische_machbarkeit": 3,
+    "wirtschaftliche_tragfaehigkeit": 3
+   },
+   {
+    "titel": "FAQ-Erweiterung aus Anfragen",
+    "beschreibung": "Häufige Fragen aus Mails und Audiodateien werden vorgeschlagen, um die Website-FAQ zu ergänzen.",
+    "technische_machbarkeit": 4,
+    "wirtschaftliche_tragfaehigkeit": 3
+   },
+   {
+    "titel": "Einarbeitungs-Assistent für neue Mitarbeitende",
+    "beschreibung": "Ein interaktiver Leitfaden beantwortet Fragen zu Produkten und Installationen für neue Mitarbeitende.",
+    "technische_machbarkeit": 3,
+    "wirtschaftliche_tragfaehigkeit": 2
+   },
+   {
+    "titel": "Automatische Antwort für Standardanfragen",
+    "beschreibung": "Einfache Standardanfragen werden ohne manuelle Prüfung direkt beantwortet, Sonderfälle gehen an das Team.",
+    "technische_machbarkeit": 4,
+    "wirtschaftliche_tragfaehigkeit": 2
+   }
+  ],
+  "gewaehlte_idee": "Antwortentwurf aus Wissensbasis",
+  "auswahl_begruendung": "Die Idee adressiert das verteilte Wissen direkt und lässt das Urteil der Fachpersonen bei der Prüfung bestehen. Sie hat die beste Kombination aus Nutzen und Machbarkeit, wobei Datenqualität und Kompetenzen noch offen sind.",
+  "bestehende_loesungen": [
+   {
+    "art": "Allgemeine KI-Assistenten für Textentwürfe, die ohne Anbindung an eigenes Wissen arbeiten",
+    "staerken": "Schnell verfügbar und einfach zu bedienen für Textentwürfe.",
+    "luecken": "Kennen die Produkte und Regeln des KMU nicht und brauchen eine sorgfältige Prüfung."
+   },
+   {
+    "art": "Wissensdatenbanken mit Suchfunktion für Kundenservice-Teams",
+    "staerken": "Zentralisieren Wissen und machen es für alle auffindbar.",
+    "luecken": "Müssen laufend gepflegt werden und ersetzen die Klärung von Sonderfällen nicht."
+   },
+   {
+    "art": "Ticketsysteme mit Vorlagen für Standardantworten",
+    "staerken": "Bringen Einheitlichkeit bei wiederkehrenden Anfragen.",
+    "luecken": "Decken Sonderfälle und anspruchsvolle Anfragen oft nur ungenügend ab."
+   }
+  ],
+  "prototyp_typ": "Proof of Concept",
+  "fidelity": "Low-Fidelity",
+  "soll_szenario": "Eine Sachbearbeiter:in erhält eine anspruchsvolle Mail und öffnet den Entwurf in einer Oberfläche mit Anfrage links und Antwortvorschlag rechts. Der Entwurf zeigt verwendete Wissensquellen und markiert Unsicherheiten. Die Person prüft, ergänzt bei Bedarf die zuständige Fachperson und versendet die Antwort.",
+  "testplan": {
+   "szenario": "Eine anspruchsvolle Kundenanfrage per Mail mit einem Sonderfall wird mit dem Low-Fidelity-Mockup bearbeitet.",
+   "kriterien": [
+    "Der Entwurf ist fachlich nachvollziehbar und verständlich.",
+    "Die Quellen und Unsicherheiten sind klar erkennbar.",
+    "Die Person findet die zuständige Fachperson ohne lange Suche.",
+    "Die Prüfung und Freigabe durch die Fachperson bleibt klar geregelt.",
+    "Die Bearbeitungszeit wird als kürzer wahrgenommen."
+   ],
+   "rollen": [
+    "Endnutzer:innen: Sachbearbeiter:innen im Kundenservice",
+    "Entscheidungsträger:innen: Geschäftsleitung der GA Weissenstein GmbH"
+   ],
+   "ablauf": [
+    "Kurze Einführung in das Szenario und das Mockup.",
+    "Die Endnutzer:in bearbeitet die Beispielanfrage mit dem Mockup und denkt laut.",
+    "Beobachtung und Notizen zu Verständnis, Quellen und Unsicherheiten.",
+    "Rückmeldung der Entscheidungsträger:innen zu Nutzen, Risiken und Aufwand.",
+    "Auswertung und Festlegung der nächsten Schritte."
+   ]
+  }
+ },
+ "befunde": [
+  {
+   "regel": "Zitat steht wörtlich im Steckbrief",
+   "schritt": "Prozessebene",
+   "ok": false,
+   "stufe": "fehler",
+   "detail": "verworfen: «Beantwortung von Anfragen per Telefon und Mail anhand des Fachwissens Einzelner», Zitat «Fachpersonal und Einarbeitung offen»"
+  },
+  {
+   "regel": "Produkte und Fähigkeiten erfasst",
+   "schritt": "Unternehmensebene",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Wissensaufgaben belegt",
+   "schritt": "Prozessebene",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "3 bis 4 Anwendungsoptionen",
+   "schritt": "Priorisierung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Jede Option stützt eine belegte Wissensaufgabe",
+   "schritt": "Priorisierung",
+   "ok": false,
+   "stufe": "hinweis",
+   "detail": "ohne belegte Wissensaufgabe: ['Strukturierte Erfassung von Installationsrapporten mit Bildern']"
+  },
+  {
+   "regel": "Jedes Ziel hat KPI und Zielwert",
+   "schritt": "Ziele",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Ursache-Wirkung zeigt auf bestehende Ziele",
+   "schritt": "Ziele",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Extern meist Kunden, intern meist Prozesse (S. 33)",
+   "schritt": "Ziele",
+   "ok": true,
+   "stufe": "hinweis",
+   "detail": ""
+  },
+  {
+   "regel": "Sechs W-Fragen beantwortet",
+   "schritt": "Problemstellung",
+   "ok": true,
+   "stufe": "hinweis",
+   "detail": ""
+  },
+  {
+   "regel": "Point of View formuliert",
+   "schritt": "Problemstellung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Crazy 8: genau 8 Ideen",
+   "schritt": "Lösung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Gewählte Idee stammt aus den Ideen",
+   "schritt": "Lösung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Keine Idee ist in beiden Achsen besser (2×2)",
+   "schritt": "Lösung",
+   "ok": true,
+   "stufe": "hinweis",
+   "detail": ""
+  },
+  {
+   "regel": "Testplan mit Szenario, Kriterien, Rollen, Ablauf",
+   "schritt": "Lösung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Keine Tool- oder Anbieternamen",
+   "schritt": "alle",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  }
+ ],
+ "tokens": 45844,
+ "dauer_s": 48.8
+}

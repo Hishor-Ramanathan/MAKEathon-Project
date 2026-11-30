@@ -1,0 +1,534 @@
+{
+ "steckbrief": "ACME Heat Solutions, Heizung, Lüftung, Klima, rund 60 Mitarbeitende. Vertriebsingenieure erstellen Offerten manuell: Anfrage analysieren, Informationen recherchieren, Anforderungen ans HLK-System definieren, Aufwand schätzen, Offerte erstellen. Zeitaufwendig, fehleranfällig, uneinheitlich. Neues Angebot «Air as a Service» geplant.",
+ "status": "vollstaendig",
+ "fazit": "Start mit «Strukturierte Erfassung und Analyse von Kundenanfragen» (Quick Win: Wirkung 4/5, Machbarkeit 3.33/5). Point of View: Vertriebsingenieure brauchen eine schnelle und einheitliche Erfassung und Analyse von Kundenanfragen, weil sonst Zeit verloren geht und Offerten fehleranfällig werden, was das neue Angebot Air as a Service bremst. Nächster Schritt: Prototyp (Low-Fidelity) zu «Hybride Analyse mit Prüfschritt» bauen und mit der Demo-Methode testen. Persona und Storyboard sind Hypothesen für die Fokusgruppe.",
+ "unternehmen": {
+  "situation": "Offerten für HLK-Anlagen entstehen heute manuell und sind zeitaufwendig, fehleranfällig und uneinheitlich. Mit dem geplanten Angebot «Air as a Service» wächst der Bedarf an schneller, verlässlicher Offertstellung. Änderungen im Markt sind im Steckbrief nicht beschrieben.",
+  "ki_verstaendnis": "offen",
+  "produkte": [
+   {
+    "name": "Offerten und Projektgeschäft Heizung, Lüftung, Klima",
+    "ist": "offen",
+    "soll": "offen",
+    "ki_frage": "Wie bedroht sind die Cash Cows durch den manuellen Offertprozess und durch Wettbewerber?"
+   },
+   {
+    "name": "Air as a Service",
+    "ist": "Question Mark",
+    "soll": "Star",
+    "ki_frage": "Kann KI aus dem Question Mark Air as a Service einen Star machen?"
+   }
+  ],
+  "faehigkeiten": [
+   {
+    "name": "Kundenanfragen analysieren",
+    "art": "operativ",
+    "bewertung": "verbesserungsfähig",
+    "engpass": "Anfragen werden manuell von Vertriebsingenieuren analysiert und sind zeitaufwendig."
+   },
+   {
+    "name": "Informationen recherchieren",
+    "art": "operativ",
+    "bewertung": "verbesserungsfähig",
+    "engpass": "Recherche erfolgt manuell und hängt vom Wissen Einzelner ab."
+   },
+   {
+    "name": "Anforderungen ans HLK-System definieren",
+    "art": "operativ",
+    "bewertung": "verbesserungsfähig",
+    "engpass": "Das Vorgehen ist uneinheitlich und fehleranfällig."
+   },
+   {
+    "name": "Aufwand schätzen",
+    "art": "operativ",
+    "bewertung": "verbesserungsfähig",
+    "engpass": "Schätzungen sind uneinheitlich, vermutlich wegen subjektiver Entscheide."
+   },
+   {
+    "name": "Offerten erstellen",
+    "art": "operativ",
+    "bewertung": "verbesserungsfähig",
+    "engpass": "Die Erstellung ist manuell, zeitaufwendig und fehleranfällig."
+   },
+   {
+    "name": "Wissensmanagement",
+    "art": "unterstützend",
+    "bewertung": "offen",
+    "engpass": ""
+   }
+  ],
+  "ziel_klar": true,
+  "fehlende_infos": [
+   "Wie viele Offerten werden pro Jahr erstellt und wie lange dauert eine Offerte im Schnitt?",
+   "Welchen Umsatzanteil machen die Offerten-Projekte heute und welchen Anteil soll Air as a Service erreichen?",
+   "Wer kennt die Anforderungen ans HLK-System heute, und wie viele Personen verfügen über dieses Wissen?",
+   "Wann soll Air as a Service lanciert werden und welche Kundschaft ist vorgesehen?",
+   "Welche Vorstellungen oder ersten Erfahrungen hat die Geschäftsleitung mit KI?"
+  ]
+ },
+ "prozess": {
+  "prozess": "Erstellung von Offerten für HLK-Anlagen durch Vertriebsingenieure, von der Anfrageanalyse bis zur fertigen Offerte.",
+  "schritte": [
+   "Kunde → stellt Anfrage für HLK-Anlage ein",
+   "Vertriebsingenieur → analysiert Anfrage manuell → erfasst Anforderungen",
+   "Vertriebsingenieur → recherchiert Informationen → Wissensstand hängt von Einzelpersonen ab",
+   "Vertriebsingenieur → definiert Anforderungen ans HLK-System → Ergebnis ist uneinheitlich",
+   "Vertriebsingenieur → schätzt Aufwand → Schätzung ist subjektiv geprägt",
+   "Vertriebsingenieur → erstellt Offerte manuell → Offerte ist fehleranfällig"
+  ],
+  "wissensaufgaben": [
+   {
+    "aufgabe": "Anforderungen ans HLK-System definieren",
+    "typ": "WIA",
+    "begruendung": "Kriterium S. 32: braucht Erfahrung und Urteil der Vertriebsingenieure; Vorgehen laut Steckbrief uneinheitlich.",
+    "ki_art": "hybrid",
+    "zitat": "Anforderungen ans HLK-System definieren, Aufwand schätzen, Offerte erstellen"
+   },
+   {
+    "aufgabe": "Aufwand schätzen",
+    "typ": "WIA",
+    "begruendung": "Kriterium S. 39: beruht auf Erfahrung und subjektivem Urteil der Person, daher uneinheitlich.",
+    "ki_art": "datenbasiert",
+    "zitat": "Aufwand schätzen, Offerte erstellen"
+   },
+   {
+    "aufgabe": "Informationen recherchieren",
+    "typ": "WIA",
+    "begruendung": "Kriterium S. 32: nutzt Wissen; Recherche hängt laut Steckbrief vom Wissen Einzelner ab.",
+    "ki_art": "hybrid",
+    "zitat": "Anfrage analysieren, Informationen recherchieren"
+   },
+   {
+    "aufgabe": "Kundenanfragen analysieren",
+    "typ": "WIA",
+    "begruendung": "Kriterium S. 32: Probleme verstehen und entscheiden; Analyse liegt bei Vertriebsingenieuren.",
+    "ki_art": "hybrid",
+    "zitat": "vertriebsingenieure erstellen offerten manuell: anfrage analysieren"
+   }
+  ]
+ },
+ "priorisierung": {
+  "optionen": [
+   {
+    "name": "Strukturierte Erfassung und Analyse von Kundenanfragen",
+    "bereich": "Marketing und Vertrieb",
+    "ki_art": "hybrid",
+    "wissensaufgaben": [
+     "Kundenanfragen analysieren",
+     "Anforderungen ans HLK-System definieren"
+    ],
+    "wirkung": 4,
+    "wirkung_begruendung": "Die Analyse der Anfragen ist laut Steckbrief zeitaufwendig und manuell; eine Stärkung dieser Fähigkeit wirkt auf jede Offerte und unterstützt das Wachstum von Air as a Service.",
+    "machbarkeit": {
+     "daten_verfuegbar": 3,
+     "datenzugriff": 3,
+     "ressourcen": 3,
+     "kompetenzen": 3,
+     "risiko": 4,
+     "aufwand": 4
+    },
+    "machbarkeit_begruendung": "Anfragen liegen vermutlich vor, ihre Verfügbarkeit in strukturierter Form ist aber offen; das Risiko ist gering, weil die Vertriebsingenieure die Ergebnisse prüfen."
+   },
+   {
+    "name": "Unterstützung bei der Aufwandsschätzung anhand früherer Projekte",
+    "bereich": "Marketing und Vertrieb",
+    "ki_art": "datenbasiert",
+    "wissensaufgaben": [
+     "Aufwand schätzen"
+    ],
+    "wirkung": 4,
+    "wirkung_begruendung": "Die Schätzungen sind laut Steckbrief uneinheitlich; eine einheitlichere Grundlage stärkt die Fähigkeit und sichert die Kalkulation der Offerten.",
+    "machbarkeit": {
+     "daten_verfuegbar": 2,
+     "datenzugriff": 2,
+     "ressourcen": 3,
+     "kompetenzen": 3,
+     "risiko": 3,
+     "aufwand": 4
+    },
+    "machbarkeit_begruendung": "Ob frühere Projektdaten vollständig und zugänglich sind, ist im Steckbrief offen; deshalb wird die Machbarkeit vorsichtig bewertet."
+   },
+   {
+    "name": "Recherche-Unterstützung für Produkt- und Projektinformationen",
+    "bereich": "Marketing und Vertrieb",
+    "ki_art": "hybrid",
+    "wissensaufgaben": [
+     "Informationen recherchieren",
+     "Wissensmanagement"
+    ],
+    "wirkung": 3,
+    "wirkung_begruendung": "Die Recherche hängt laut Steckbrief vom Wissen Einzelner ab; ein gemeinsamer Zugang zu Wissen stärkt die Fähigkeit, wirkt aber weniger direkt auf die Offerten.",
+    "machbarkeit": {
+     "daten_verfuegbar": 3,
+     "datenzugriff": 3,
+     "ressourcen": 3,
+     "kompetenzen": 3,
+     "risiko": 4,
+     "aufwand": 4
+    },
+    "machbarkeit_begruendung": "Die Wissensquellen sind im Steckbrief nicht beschrieben; das Risiko beim Scheitern ist gering, da die Lösung unterstützend und überprüfbar bleibt."
+   },
+   {
+    "name": "Entwurfsunterstützung für die Offerterstellung",
+    "bereich": "Marketing und Vertrieb",
+    "ki_art": "hybrid",
+    "wissensaufgaben": [
+     "Offerte erstellen",
+     "Anforderungen ans HLK-System definieren"
+    ],
+    "wirkung": 5,
+    "wirkung_begruendung": "Die Offerterstellung ist laut Steckbrief manuell, zeitaufwendig und fehleranfällig; eine Verbesserung hat den grössten Hebel, sofern sie zum Angebot Air as a Service passt.",
+    "machbarkeit": {
+     "daten_verfuegbar": 2,
+     "datenzugriff": 2,
+     "ressourcen": 2,
+     "kompetenzen": 2,
+     "risiko": 3,
+     "aufwand": 2
+    },
+    "machbarkeit_begruendung": "Die Offerterstellung ist komplex und betrifft mehrere Systeme und Abläufe; Daten, Zugriff und Kompetenzen sind im Steckbrief nicht beschrieben, daher vorsichtige Bewertung."
+   }
+  ]
+ },
+ "rangliste": [
+  {
+   "name": "Strukturierte Erfassung und Analyse von Kundenanfragen",
+   "quadrant": "Quick Win",
+   "wirkung": 4,
+   "machbarkeit": 3.33
+  },
+  {
+   "name": "Recherche-Unterstützung für Produkt- und Projektinformationen",
+   "quadrant": "Quick Win",
+   "wirkung": 3,
+   "machbarkeit": 3.33
+  },
+  {
+   "name": "Unterstützung bei der Aufwandsschätzung anhand früherer Projekte",
+   "quadrant": "Big Bet",
+   "wirkung": 4,
+   "machbarkeit": 2.83
+  },
+  {
+   "name": "Entwurfsunterstützung für die Offerterstellung",
+   "quadrant": "Big Bet",
+   "wirkung": 5,
+   "machbarkeit": 2.17
+  }
+ ],
+ "gewaehlte_option": {
+  "name": "Strukturierte Erfassung und Analyse von Kundenanfragen",
+  "bereich": "Marketing und Vertrieb",
+  "ki_art": "hybrid",
+  "wissensaufgaben": [
+   "Kundenanfragen analysieren",
+   "Anforderungen ans HLK-System definieren"
+  ],
+  "wirkung": 4,
+  "wirkung_begruendung": "Die Analyse der Anfragen ist laut Steckbrief zeitaufwendig und manuell; eine Stärkung dieser Fähigkeit wirkt auf jede Offerte und unterstützt das Wachstum von Air as a Service.",
+  "machbarkeit": {
+   "daten_verfuegbar": 3,
+   "datenzugriff": 3,
+   "ressourcen": 3,
+   "kompetenzen": 3,
+   "risiko": 4,
+   "aufwand": 4
+  },
+  "machbarkeit_begruendung": "Anfragen liegen vermutlich vor, ihre Verfügbarkeit in strukturierter Form ist aber offen; das Risiko ist gering, weil die Vertriebsingenieure die Ergebnisse prüfen."
+ },
+ "ziele": {
+  "marktpotenzial": "Die Kundschaft profitiert, wenn Anfragen rascher und einheitlicher beantwortet werden. Offen ist, welche Anfragen für das geplante Angebot Air as a Service besonders relevant sind. Im Steckbrief steht: «Vertriebsingenieure erstellen Offerten manuell».",
+  "optimierungspotenzial": "Anfrageanalyse, Recherche und Anforderungsdefinition erfolgen manuell und uneinheitlich. Das Unternehmen profitiert, wenn Offerten weniger zeitaufwendig und weniger fehleranfällig werden. Offen ist, wie die Anfragen heute erfasst werden.",
+  "ziele": [
+   {
+    "id": "Z1",
+    "ziel": "Kundenanfragen werden schneller und strukturierter beantwortet",
+    "perspektive": "Kunden",
+    "herkunft": "extern",
+    "kpi": "Durchlaufzeit von der Anfrage bis zum Offertentwurf",
+    "zielwert": "< 2 Tage (Vorschlag)",
+    "wirkt_auf": [
+     "Z4"
+    ]
+   },
+   {
+    "id": "Z2",
+    "ziel": "Anforderungen ans HLK-System werden einheitlich erfasst",
+    "perspektive": "Prozesse",
+    "herkunft": "intern",
+    "kpi": "Anteil Anfragen mit vollständig erfasster Anforderungsliste",
+    "zielwert": "85 % (Vorschlag)",
+    "wirkt_auf": [
+     "Z3"
+    ]
+   },
+   {
+    "id": "Z3",
+    "ziel": "Offerten werden effizienter und fehlerärmer erstellt",
+    "perspektive": "Prozesse",
+    "herkunft": "intern",
+    "kpi": "Bearbeitungsstunden pro Offerte",
+    "zielwert": "-30 % gegenüber Ist (Vorschlag)",
+    "wirkt_auf": [
+     "Z4"
+    ]
+   },
+   {
+    "id": "Z4",
+    "ziel": "Vertriebskapazität für Air as a Service steigt",
+    "perspektive": "Finanzen",
+    "herkunft": "neu",
+    "kpi": "Anzahl erstellter Offerten pro Vertriebsingenieur und Monat",
+    "zielwert": "+20 % (Vorschlag)",
+    "wirkt_auf": []
+   }
+  ]
+ },
+ "nutzer": {
+  "persona": {
+   "rolle": "Vertriebsingenieur:in für HLK-Offerten",
+   "use_cases": [
+    "Kundenanfrage für eine HLK-Anlage analysieren und Anforderungen erfassen",
+    "Informationen für die Offerte recherchieren",
+    "Anforderungen ans HLK-System definieren und Aufwand schätzen",
+    "Offerte für die HLK-Anlage erstellen"
+   ],
+   "jobs_to_be_done": [
+    "Als Vertriebsingenieur:in möchte ich die Kundenanfrage schnell und vollständig verstehen, um eine passende Offerte zu erstellen.",
+    "Als Vertriebsingenieur:in möchte ich die Anforderungen ans HLK-System einheitlich definieren, um Fehler in der Offerte zu vermeiden.",
+    "Als Vertriebsingenieur:in möchte ich den Aufwand nachvollziehbar schätzen, um realistische Offerten zu liefern.",
+    "Als Vertriebsingenieur:in möchte ich Informationen ohne lange Suche finden, um mehr Zeit für die Kundenberatung zu haben."
+   ],
+   "gains": [
+    "Fachliches Urteil und Erfahrung bei der Beurteilung der Anfrage bleiben bei der Person.",
+    "Die Person behält die Kontrolle über die Anforderungen und die fertige Offerte.",
+    "Kundennähe und Beratung bleiben Kern der Arbeit."
+   ],
+   "pains": [
+    "Anfragen analysieren ist zeitaufwendig.",
+    "Offerten entstehen manuell und sind fehleranfällig.",
+    "Das Vorgehen ist uneinheitlich, je nach Person.",
+    "Der Wissensstand für die Recherche hängt von Einzelpersonen ab."
+   ]
+  },
+  "szene_vorher": "Eine Kundenanfrage für eine HLK-Anlage geht ein. Die Vertriebsingenieur:in liest sie und beginnt, die Anforderungen von Hand zu erfassen und Informationen zusammenzusuchen.",
+  "szene_problem": "Die Analyse dauert lange, Anforderungen werden je nach Person unterschiedlich definiert, und der Aufwand wird subjektiv geschätzt. Die Offerte wird manuell erstellt und enthält Fehler oder Lücken.",
+  "szene_geloest": "Die Anfrage wird strukturiert erfasst und analysiert. Die Vertriebsingenieur:in prüft einen Vorschlag mit den wichtigsten Anforderungen und Informationen, entscheidet selbst und erstellt die Offerte schneller und einheitlicher.",
+  "im_workshop_pruefen": [
+   "Liegen Kundenanfragen heute in strukturierter Form vor oder nur als freier Text, E-Mail oder Telefonnotiz? Verfügbarkeit: offen.",
+   "Welche Anforderungen ans HLK-System wiederholen sich bei den meisten Anfragen?",
+   "Wie viel Zeit benötigt die Anfrageanalyse heute pro Offerte? Zeitaufwand: offen.",
+   "Welche Teile der Analyse sollen Vertriebsingenieur:innen auf keinen Fall abgeben?",
+   "Wo entstehen die häufigsten Fehler oder Lücken in den Offerten?",
+   "Ist die Anfrageanalyse für das Angebot «Air as a Service» besonders wichtig?",
+   "Wer prüft die Ergebnisse, und wie werden Abweichungen rückgemeldet?"
+  ]
+ },
+ "problem": {
+  "was": "Die manuelle Analyse von Kundenanfragen und die Ableitung der Anforderungen ans HLK-System sind zeitaufwendig, fehleranfällig und uneinheitlich.",
+  "wer": "Vertriebsingenieure von ACME Heat Solutions, die Offerten manuell erstellen, sowie die Kunden, die auf eine Offerte warten.",
+  "warum": "Recherche und Aufwandschätzung hängen vom Wissen und Urteil Einzelner ab, und es gibt kein einheitliches Vorgehen; ob Anfragen strukturiert vorliegen, ist offen.",
+  "wann": "Das Problem tritt bei jeder eingehenden Anfrage für eine HLK-Anlage auf; Anzahl und Spitzen der Anfragen sind offen.",
+  "wo": "Im Prozess zwischen Anfrageeingang und fertiger Offerte, konkret bei Analyse, Recherche, Anforderungsdefinition, Aufwandschätzung und Erstellung.",
+  "wie_heute": "Vertriebsingenieure analysieren Anfragen, recherchieren Informationen, definieren Anforderungen und schätzen den Aufwand manuell; Vorlagen und eingesetzte Hilfsmittel sind offen.",
+  "point_of_view": "Vertriebsingenieure brauchen eine schnelle und einheitliche Erfassung und Analyse von Kundenanfragen, weil sonst Zeit verloren geht und Offerten fehleranfällig werden, was das neue Angebot Air as a Service bremst.",
+  "wie_koennen_wir": "Wie können wir Kundenanfragen für HLK-Anlagen so strukturiert erfassen und analysieren, dass Vertriebsingenieure schneller und einheitlicher zu prüfbaren Anforderungen kommen?"
+ },
+ "loesung": {
+  "ideen": [
+   {
+    "titel": "Anfrage-Formular mit Pflichtfeldern",
+    "beschreibung": "Ein standardisiertes Erfassungsformular, das Kundenanfragen für HLK-Anlagen in feste Felder wie Gebäudetyp, Leistung und Randbedingungen gliedert.",
+    "technische_machbarkeit": 5,
+    "wirtschaftliche_tragfaehigkeit": 4
+   },
+   {
+    "titel": "Checkliste für Anforderungen",
+    "beschreibung": "Eine Prüfliste, die Vertriebsingenieur:innen durch die Anforderungen ans HLK-System führt und fehlende Angaben sichtbar macht.",
+    "technische_machbarkeit": 5,
+    "wirtschaftliche_tragfaehigkeit": 4
+   },
+   {
+    "titel": "Automatische Extraktion aus Freitext",
+    "beschreibung": "Ein Verfahren, das Anfragetexte auswertet und daraus Vorschläge für strukturierte Anforderungen erzeugt, die die Person prüft.",
+    "technische_machbarkeit": 3,
+    "wirtschaftliche_tragfaehigkeit": 4
+   },
+   {
+    "titel": "Wissensdatenbank mit Suche",
+    "beschreibung": "Eine durchsuchbare Sammlung früherer Offerten und technischer Unterlagen, damit Informationen ohne lange Suche gefunden werden.",
+    "technische_machbarkeit": 4,
+    "wirtschaftliche_tragfaehigkeit": 3
+   },
+   {
+    "titel": "Aufwandsschätzung mit Vergleichswerten",
+    "beschreibung": "Ein Hilfsmittel, das den Aufwand anhand vergleichbarer früherer Projekte vorschlägt und die Annahmen offenlegt.",
+    "technische_machbarkeit": 3,
+    "wirtschaftliche_tragfaehigkeit": 4
+   },
+   {
+    "titel": "Offerten-Vorlagen mit Textbausteinen",
+    "beschreibung": "Vorlagen mit geprüften Textbausteinen, die beim Erstellen der Offerte einheitliche Formulierungen sicherstellen.",
+    "technische_machbarkeit": 5,
+    "wirtschaftliche_tragfaehigkeit": 3
+   },
+   {
+    "titel": "Assistent für Rückfragen an Kunden",
+    "beschreibung": "Ein Hilfsmittel, das bei unvollständigen Anfragen passende Rückfragen an den Kunden vorschlägt.",
+    "technische_machbarkeit": 3,
+    "wirtschaftliche_tragfaehigkeit": 3
+   },
+   {
+    "titel": "Hybride Analyse mit Prüfschritt",
+    "beschreibung": "Die Anfrage wird mit einem Formular erfasst, eine Analyse schlägt Anforderungen vor, und Vertriebsingenieur:innen bestätigen oder korrigieren sie.",
+    "technische_machbarkeit": 3,
+    "wirtschaftliche_tragfaehigkeit": 5
+   }
+  ],
+  "gewaehlte_idee": "Hybride Analyse mit Prüfschritt",
+  "auswahl_begruendung": "Die Idee verbindet strukturierte Erfassung mit einem Vorschlag der Analyse, den Vertriebsingenieur:innen prüfen, und lässt das fachliche Urteil bei der Person. Sie adressiert den Pain der zeitaufwendigen und uneinheitlichen Analyse direkt und hat die höchste wirtschaftliche Tragfähigkeit.",
+  "bestehende_loesungen": [
+   {
+    "art": "Standardisierte Erfassungsformulare im Vertrieb",
+    "staerken": "Einheitliche Felder und einfache Einführung.",
+    "luecken": "Erfassen die Anforderungen nicht selbst und lösen die Recherche nicht."
+   },
+   {
+    "art": "Allgemeine Dokumentenanalyse mit Sprachmodellen",
+    "staerken": "Kann Freitext schnell auswerten und zusammenfassen.",
+    "luecken": "Kennt die HLK-Fachlogik nicht und braucht Prüfung durch Fachpersonen."
+   },
+   {
+    "art": "Konfiguratoren für HLK-Anlagen bei Herstellern",
+    "staerken": "Führen durch technische Parameter und reduzieren Fehler.",
+    "luecken": "Sind meist auf ein Produktportfolio beschränkt und decken die Analyse der Kundenanfrage nicht ab."
+   }
+  ],
+  "prototyp_typ": "Prototyp",
+  "fidelity": "Low-Fidelity",
+  "soll_szenario": "Eine Vertriebsingenieurin erhält eine Anfrage für eine HLK-Anlage und erfasst sie im Formular. Die Analyse schlägt Anforderungen vor, markiert fehlende Angaben und eine Aufwandsschätzung mit Vergleichswerten. Sie prüft, korrigiert und bestätigt die Anforderungen, bevor sie die Offerte erstellt.",
+  "testplan": {
+   "szenario": "Eine reale, anonymisierte Kundenanfrage für eine HLK-Anlage wird im Low-Fidelity-Prototyp von der Erfassung bis zu bestätigten Anforderungen und Aufwandsschätzung bearbeitet.",
+   "kriterien": [
+    "Zeitbedarf von der Anfrage bis zu bestätigten Anforderungen",
+    "Vollständigkeit der erfassten Anforderungen",
+    "Nachvollziehbarkeit der Aufwandsschätzung",
+    "Verständlichkeit der Vorschläge und Prüfschritte",
+    "Wahrung des fachlichen Urteils und der Kontrolle bei der Person"
+   ],
+   "rollen": [
+    "Endnutzer:innen: Vertriebsingenieur:innen für HLK-Offerten",
+    "Entscheidungsträger:innen: Leitung Vertrieb von ACME Heat Solutions"
+   ],
+   "ablauf": [
+    "Kurze Einführung in Ziel und Prototyp",
+    "Die Testperson bearbeitet die Beispielanfrage laut Soll-Szenario mit lautem Denken",
+    "Beobachtung und Notizen zu Zeit, Fehlern und Rückfragen",
+    "Kurze Befragung zu Kriterien und Verbesserungsideen",
+    "Auswertung und Entscheid über die weitere Entwicklung im Workshop"
+   ]
+  }
+ },
+ "befunde": [
+  {
+   "regel": "Produkte und Fähigkeiten erfasst",
+   "schritt": "Unternehmensebene",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Wissensaufgaben belegt",
+   "schritt": "Prozessebene",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "3 bis 4 Anwendungsoptionen",
+   "schritt": "Priorisierung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Jede Option stützt eine belegte Wissensaufgabe",
+   "schritt": "Priorisierung",
+   "ok": true,
+   "stufe": "hinweis",
+   "detail": ""
+  },
+  {
+   "regel": "Jedes Ziel hat KPI und Zielwert",
+   "schritt": "Ziele",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Ursache-Wirkung zeigt auf bestehende Ziele",
+   "schritt": "Ziele",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Extern meist Kunden, intern meist Prozesse (S. 33)",
+   "schritt": "Ziele",
+   "ok": true,
+   "stufe": "hinweis",
+   "detail": ""
+  },
+  {
+   "regel": "Sechs W-Fragen beantwortet",
+   "schritt": "Problemstellung",
+   "ok": true,
+   "stufe": "hinweis",
+   "detail": ""
+  },
+  {
+   "regel": "Point of View formuliert",
+   "schritt": "Problemstellung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Crazy 8: genau 8 Ideen",
+   "schritt": "Lösung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Gewählte Idee stammt aus den Ideen",
+   "schritt": "Lösung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Keine Idee ist in beiden Achsen besser (2×2)",
+   "schritt": "Lösung",
+   "ok": true,
+   "stufe": "hinweis",
+   "detail": ""
+  },
+  {
+   "regel": "Testplan mit Szenario, Kriterien, Rollen, Ablauf",
+   "schritt": "Lösung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Keine Tool- oder Anbieternamen",
+   "schritt": "alle",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  }
+ ],
+ "tokens": 44585,
+ "dauer_s": 49.1
+}

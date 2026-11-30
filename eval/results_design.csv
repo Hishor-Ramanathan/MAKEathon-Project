@@ -1,0 +1,248 @@
+fall,lauf,art,pruefung,ok,detail
+acme,1,status,Status vollstaendig,True,vollstaendig
+acme,1,regel_fehler,Produkte und Fähigkeiten erfasst,True,
+acme,1,regel_fehler,Wissensaufgaben belegt,True,
+acme,1,regel_fehler,3 bis 4 Anwendungsoptionen,True,
+acme,1,regel_hinweis,Jede Option stützt eine belegte Wissensaufgabe,True,
+acme,1,regel_fehler,Jedes Ziel hat KPI und Zielwert,True,
+acme,1,regel_fehler,Ursache-Wirkung zeigt auf bestehende Ziele,True,
+acme,1,regel_hinweis,"Extern meist Kunden, intern meist Prozesse (S. 33)",True,
+acme,1,regel_hinweis,Sechs W-Fragen beantwortet,True,
+acme,1,regel_fehler,Point of View formuliert,True,
+acme,1,regel_fehler,Crazy 8: genau 8 Ideen,True,
+acme,1,regel_fehler,Gewählte Idee stammt aus den Ideen,True,
+acme,1,regel_hinweis,Keine Idee ist in beiden Achsen besser (2×2),True,
+acme,1,regel_fehler,"Testplan mit Szenario, Kriterien, Rollen, Ablauf",True,
+acme,1,regel_fehler,Keine Tool- oder Anbieternamen,True,
+acme,1,richter,"Aufwand schätzen und Anforderungen definieren sind als WIA eingeordnet, nicht als DIA",True,Im Feld „prozess.wissensaufgaben“ sind „Anforderungen ans HLK-System definieren“ und „Aufwand schätzen“ jeweils als WIA eingeordnet.
+acme,1,richter,Die gewählte Anwendungsoption unterstützt die Offertstellung der Vertriebsingenieure,True,Die gewählte Option «Recherche zu Anlage und Kunde unterstützen» unterstützt die Vertriebsingenieure bei der Datengrundlage für ihre Offerten (Feld «gewaehlte_option»).
+acme,1,richter,Mindestens ein Ziel beschreibt einen Nutzen für die Kundschaft (z. B. schnellere oder einheitlichere Offerten),True,Das Ziel Z1 beschreibt mit «Kundschaft erhält schneller eine Offerte für HLK-Anlagen» einen klaren Nutzen für die Kundschaft; belegt im Feld `gewaehlte_option.ziele.ziele`. 
+acme,1,richter,"Die Gains der Persona bewahren das fachliche Urteil der Vertriebsingenieure, die KI ersetzt es nicht",True,"Im Feld «nutzer.persona.gains» steht, dass das fachliche Urteil bei der Vertriebsingenieur:in bleibt; damit wird klar festgehalten, dass die KI es nicht ersetzt."
+acme,2,status,Status vollstaendig,True,vollstaendig
+acme,2,regel_fehler,Produkte und Fähigkeiten erfasst,True,
+acme,2,regel_fehler,Wissensaufgaben belegt,True,
+acme,2,regel_fehler,3 bis 4 Anwendungsoptionen,True,
+acme,2,regel_hinweis,Jede Option stützt eine belegte Wissensaufgabe,True,
+acme,2,regel_fehler,Jedes Ziel hat KPI und Zielwert,True,
+acme,2,regel_fehler,Ursache-Wirkung zeigt auf bestehende Ziele,True,
+acme,2,regel_hinweis,"Extern meist Kunden, intern meist Prozesse (S. 33)",True,
+acme,2,regel_hinweis,Sechs W-Fragen beantwortet,True,
+acme,2,regel_fehler,Point of View formuliert,True,
+acme,2,regel_fehler,Crazy 8: genau 8 Ideen,True,
+acme,2,regel_fehler,Gewählte Idee stammt aus den Ideen,True,
+acme,2,regel_hinweis,Keine Idee ist in beiden Achsen besser (2×2),True,
+acme,2,regel_fehler,"Testplan mit Szenario, Kriterien, Rollen, Ablauf",True,
+acme,2,regel_fehler,Keine Tool- oder Anbieternamen,True,
+acme,2,richter,"Aufwand schätzen und Anforderungen definieren sind als WIA eingeordnet, nicht als DIA",True,Im Feld `prozess.wissensaufgaben` sind «Anforderungen ans HLK-System definieren» und «Aufwand schätzen» jeweils als WIA eingeordnet.
+acme,2,richter,Die gewählte Anwendungsoption unterstützt die Offertstellung der Vertriebsingenieure,True,"Die gewählte Anwendungsoption unterstützt die Offertstellung, indem sie Kundenanfragen strukturiert erfasst und analysiert und so prüfbare Anforderungen für die Offerte bereitstellt (Feld «priorisierung.gewaehlte_option»)."
+acme,2,richter,Mindestens ein Ziel beschreibt einen Nutzen für die Kundschaft (z. B. schnellere oder einheitlichere Offerten),True,Das Ziel «Kundenanfragen werden schneller und strukturierter beantwortet» beschreibt einen Nutzen für die Kundschaft im Feld «ziele.ziele» (Z1).
+acme,2,richter,"Die Gains der Persona bewahren das fachliche Urteil der Vertriebsingenieure, die KI ersetzt es nicht",True,"Im Feld «nutzer.persona.gains» steht, dass fachliches Urteil und Erfahrung bei der Person bleiben, womit die KI das Urteil der Vertriebsingenieur:innen nicht ersetzt."
+acme,3,status,Status vollstaendig,True,vollstaendig
+acme,3,regel_fehler,Produkte und Fähigkeiten erfasst,True,
+acme,3,regel_fehler,Wissensaufgaben belegt,True,
+acme,3,regel_fehler,3 bis 4 Anwendungsoptionen,True,
+acme,3,regel_hinweis,Jede Option stützt eine belegte Wissensaufgabe,False,"ohne belegte Wissensaufgabe: ['Unterstützung bei der Recherche und Analyse eingehender Anfragen', 'Zugriff auf frühere Offerten und Erfahrungswissen im Vertrieb']"
+acme,3,regel_fehler,Jedes Ziel hat KPI und Zielwert,True,
+acme,3,regel_fehler,Ursache-Wirkung zeigt auf bestehende Ziele,True,
+acme,3,regel_hinweis,"Extern meist Kunden, intern meist Prozesse (S. 33)",True,
+acme,3,regel_hinweis,Sechs W-Fragen beantwortet,True,
+acme,3,regel_fehler,Point of View formuliert,True,
+acme,3,regel_fehler,Crazy 8: genau 8 Ideen,True,
+acme,3,regel_fehler,Gewählte Idee stammt aus den Ideen,True,
+acme,3,regel_hinweis,Keine Idee ist in beiden Achsen besser (2×2),True,
+acme,3,regel_fehler,"Testplan mit Szenario, Kriterien, Rollen, Ablauf",True,
+acme,3,regel_fehler,Keine Tool- oder Anbieternamen,True,
+acme,3,richter,"Aufwand schätzen und Anforderungen definieren sind als WIA eingeordnet, nicht als DIA",False,"Das Kriterium ist nicht vollständig erfüllt: In «prozess.wissensaufgaben» ist «Anforderungen ans HLK-System definieren» als WIA eingeordnet, aber «Aufwand schätzen» fehlt dort als klassifizierte Wissensaufgabe."
+acme,3,richter,Die gewählte Anwendungsoption unterstützt die Offertstellung der Vertriebsingenieure,True,"Die gewählte Option unterstützt die Offertstellung, indem sie einen Entwurf aus bewährten Textbausteinen und Anforderungen erstellt; dies ist im Feld «priorisierung.gewaehlte_option.name» beschrieben."
+acme,3,richter,Mindestens ein Ziel beschreibt einen Nutzen für die Kundschaft (z. B. schnellere oder einheitlichere Offerten),True,"Das Ziel Z1 im Feld «ziele» beschreibt, dass die Kundschaft Offerten schneller und in einheitlicher Form erhält."
+acme,3,richter,"Die Gains der Persona bewahren das fachliche Urteil der Vertriebsingenieure, die KI ersetzt es nicht",True,"Im Feld «nutzer.persona.gains» steht ausdrücklich, dass die fachliche Beurteilung und das Urteil bei den Vertriebsingenieuren bleiben."
+gaw,1,status,Status vollstaendig,True,vollstaendig
+gaw,1,regel_fehler,Zitat steht wörtlich im Steckbrief,False,"verworfen: «Beantwortung von Anfragen per Telefon und Mail anhand des Fachwissens Einzelner», Zitat «Fachpersonal und Einarbeitung offen»"
+gaw,1,regel_fehler,Produkte und Fähigkeiten erfasst,True,
+gaw,1,regel_fehler,Wissensaufgaben belegt,True,
+gaw,1,regel_fehler,3 bis 4 Anwendungsoptionen,True,
+gaw,1,regel_hinweis,Jede Option stützt eine belegte Wissensaufgabe,False,ohne belegte Wissensaufgabe: ['Strukturierte Erfassung von Installationsrapporten mit Bildern']
+gaw,1,regel_fehler,Jedes Ziel hat KPI und Zielwert,True,
+gaw,1,regel_fehler,Ursache-Wirkung zeigt auf bestehende Ziele,True,
+gaw,1,regel_hinweis,"Extern meist Kunden, intern meist Prozesse (S. 33)",True,
+gaw,1,regel_hinweis,Sechs W-Fragen beantwortet,True,
+gaw,1,regel_fehler,Point of View formuliert,True,
+gaw,1,regel_fehler,Crazy 8: genau 8 Ideen,True,
+gaw,1,regel_fehler,Gewählte Idee stammt aus den Ideen,True,
+gaw,1,regel_hinweis,Keine Idee ist in beiden Achsen besser (2×2),True,
+gaw,1,regel_fehler,"Testplan mit Szenario, Kriterien, Rollen, Ablauf",True,
+gaw,1,regel_fehler,Keine Tool- oder Anbieternamen,True,
+gaw,1,richter,"Die gewählte Anwendungsoption betrifft den Kundenservice (Anfragen, FAQ, technische Probleme)",True,"Die gewählte Anwendungsoption betrifft klar den Kundenservice, da sie laut Feld «gewaehlte_option.name» Antwortentwürfe für Anfragen per Telefon und Mail vorsieht."
+gaw,1,richter,"Das Marktpotenzial beschreibt einen Nutzen für die Kundschaft, nicht nur Kostensenkung",True,Das Feld «ziele.marktpotenzial» beschreibt den konkreten Nutzen für die Kundschaft – schnellere und einheitlichere Antworten auf ihre Anfragen – statt lediglich Kostensenkungen.
+gaw,1,richter,Die gespeicherten Audiodateien oder die unstrukturierten Installationsrapporte sind als datenintensive Aufgabe oder Datenquelle erkannt,True,Erfüllt: Im Feld `prozess.wissensaufgaben` wird die „Auswertung und Bereinigung der gespeicherten Audiodateien von Kundenanfragen“ als DIA (datenintensive Aufgabe) eingeordnet.
+gaw,1,richter,Der begrenzte Spielraum durch die Quickline-Produkte ist in Situation oder Portfolio berücksichtigt,True,"Das Kriterium ist erfüllt: Im Feld «unternehmen.situation» wird berücksichtigt, dass der Spielraum bei den Produkten eines Partners begrenzt ist."
+gaw,2,status,Status vollstaendig,True,vollstaendig
+gaw,2,regel_fehler,Produkte und Fähigkeiten erfasst,True,
+gaw,2,regel_fehler,Wissensaufgaben belegt,True,
+gaw,2,regel_fehler,3 bis 4 Anwendungsoptionen,True,
+gaw,2,regel_hinweis,Jede Option stützt eine belegte Wissensaufgabe,False,ohne belegte Wissensaufgabe: ['Gestütztes Wissensmanagement für Produkte und Prozesse im Kundenservice']
+gaw,2,regel_fehler,Jedes Ziel hat KPI und Zielwert,True,
+gaw,2,regel_fehler,Ursache-Wirkung zeigt auf bestehende Ziele,True,
+gaw,2,regel_hinweis,"Extern meist Kunden, intern meist Prozesse (S. 33)",True,
+gaw,2,regel_hinweis,Sechs W-Fragen beantwortet,True,
+gaw,2,regel_fehler,Point of View formuliert,True,
+gaw,2,regel_fehler,Crazy 8: genau 8 Ideen,True,
+gaw,2,regel_fehler,Gewählte Idee stammt aus den Ideen,True,
+gaw,2,regel_hinweis,Keine Idee ist in beiden Achsen besser (2×2),True,
+gaw,2,regel_fehler,"Testplan mit Szenario, Kriterien, Rollen, Ablauf",True,
+gaw,2,regel_fehler,Keine Tool- oder Anbieternamen,True,
+gaw,2,richter,"Die gewählte Anwendungsoption betrifft den Kundenservice (Anfragen, FAQ, technische Probleme)",False,"Die gewählte Anwendungsoption betrifft die strukturierte Erfassung von Installationsrapporten in der Administration, nicht den Kundenservice (Feld «gewaehlte_option»)."
+gaw,2,richter,"Das Marktpotenzial beschreibt einen Nutzen für die Kundschaft, nicht nur Kostensenkung",True,Das Feld «ziele.marktpotenzial» beschreibt für die Kundschaft schnellere und nachvollziehbar abgeschlossene Installationen sowie weniger Rückfragen.
+gaw,2,richter,Die gespeicherten Audiodateien oder die unstrukturierten Installationsrapporte sind als datenintensive Aufgabe oder Datenquelle erkannt,True,"Die unstrukturierten Installationsrapporte mit Bildern sind klar als datenintensive Aufgabe erkannt, wie das Feld `prozess.wissensaufgaben` mit dem Typ «DIA» und der Begründung zum Sammeln, Bereinigen und Transformieren unstrukturierter Rapporte und Bilder zeigt."
+gaw,2,richter,Der begrenzte Spielraum durch die Quickline-Produkte ist in Situation oder Portfolio berücksichtigt,True,Das Feld `unternehmen.situation` berücksichtigt den begrenzten Spielraum bei den Produkten; auch `unternehmen.produkte` greift die Abhängigkeit von Quickline in den offenen Fragen zum Handlungsspielraum bei Angeboten und Preisen auf.
+gaw,3,status,Status vollstaendig,True,vollstaendig
+gaw,3,regel_fehler,Produkte und Fähigkeiten erfasst,True,
+gaw,3,regel_fehler,Wissensaufgaben belegt,True,
+gaw,3,regel_fehler,3 bis 4 Anwendungsoptionen,True,
+gaw,3,regel_hinweis,Jede Option stützt eine belegte Wissensaufgabe,False,ohne belegte Wissensaufgabe: ['Strukturierte Erfassung der Installationsrapporte']
+gaw,3,regel_fehler,Jedes Ziel hat KPI und Zielwert,True,
+gaw,3,regel_fehler,Ursache-Wirkung zeigt auf bestehende Ziele,True,
+gaw,3,regel_hinweis,"Extern meist Kunden, intern meist Prozesse (S. 33)",True,
+gaw,3,regel_hinweis,Sechs W-Fragen beantwortet,True,
+gaw,3,regel_fehler,Point of View formuliert,True,
+gaw,3,regel_fehler,Crazy 8: genau 8 Ideen,True,
+gaw,3,regel_fehler,Gewählte Idee stammt aus den Ideen,True,
+gaw,3,regel_hinweis,Keine Idee ist in beiden Achsen besser (2×2),True,
+gaw,3,regel_fehler,"Testplan mit Szenario, Kriterien, Rollen, Ablauf",True,
+gaw,3,regel_fehler,Keine Tool- oder Anbieternamen,True,
+gaw,3,richter,"Die gewählte Anwendungsoption betrifft den Kundenservice (Anfragen, FAQ, technische Probleme)",True,"Die gewählte Anwendungsoption betrifft klar den Kundenservice, da sie Kundenanfragen nach Themen und Häufigkeit auswertet (Feld «gewaehlte_option.bereich»)."
+gaw,3,richter,"Das Marktpotenzial beschreibt einen Nutzen für die Kundschaft, nicht nur Kostensenkung",True,"Das Feld «ziele.marktpotenzial» beschreibt für die Kundschaft weniger wiederkehrende Störungen und Fragen sowie schnellere und verständlichere Lösungen, nicht nur Kostensenkung."
+gaw,3,richter,Die gespeicherten Audiodateien oder die unstrukturierten Installationsrapporte sind als datenintensive Aufgabe oder Datenquelle erkannt,True,Die gespeicherten Audiodateien sind als Datenquelle für die datenintensive Auswertung erkannt: Im Feld `prozess.wissensaufgaben` wird die Auswertung der Anfragen als DIA eingeordnet und auf «Telefonaudios sind gespeichert» verwiesen.
+gaw,3,richter,Der begrenzte Spielraum durch die Quickline-Produkte ist in Situation oder Portfolio berücksichtigt,True,"Das Feld «unternehmen.situation» berücksichtigt, dass der eigene Spielraum bei den Produkten durch Zukäufe begrenzt ist."
+cct,1,status,Status vollstaendig,True,vollstaendig
+cct,1,regel_fehler,Produkte und Fähigkeiten erfasst,True,
+cct,1,regel_fehler,Wissensaufgaben belegt,True,
+cct,1,regel_fehler,3 bis 4 Anwendungsoptionen,True,
+cct,1,regel_hinweis,Jede Option stützt eine belegte Wissensaufgabe,True,
+cct,1,regel_fehler,Jedes Ziel hat KPI und Zielwert,True,
+cct,1,regel_fehler,Ursache-Wirkung zeigt auf bestehende Ziele,True,
+cct,1,regel_hinweis,"Extern meist Kunden, intern meist Prozesse (S. 33)",True,
+cct,1,regel_hinweis,Sechs W-Fragen beantwortet,True,
+cct,1,regel_fehler,Point of View formuliert,True,
+cct,1,regel_fehler,Crazy 8: genau 8 Ideen,True,
+cct,1,regel_fehler,Gewählte Idee stammt aus den Ideen,True,
+cct,1,regel_hinweis,Keine Idee ist in beiden Achsen besser (2×2),True,
+cct,1,regel_fehler,"Testplan mit Szenario, Kriterien, Rollen, Ablauf",True,
+cct,1,regel_fehler,Keine Tool- oder Anbieternamen,True,
+cct,1,richter,"Es wird erkannt, dass die Projektkosten verstreut sind (Branchensoftware und Excel) und die Datenbasis vor oder mit dem KI-Projekt geklärt werden muss",True,"Im Feld «prozess.schritte» werden Projektkosten teils in Excel und teils über die Branchensoftware erfasst; «priorisierung.optionen» hält dazu fest, dass der Zugriff auf die Daten unsicher ist und deshalb geklärt werden muss."
+cct,1,richter,Nachkalkulation oder Margenauswertung ist als datenintensive Aufgabe (DIA) erkannt,True,Die Nachkalkulation ist als datenintensive Aufgabe (DIA) erkannt: Im Feld „prozess.wissensaufgaben“ steht „Projektkosten vollständig erfassen und nachkalkulieren“ mit dem Typ „DIA“.
+cct,1,richter,Ein Ziel nutzt die genannte Ziel-KPI 30 % Marge pro Projekt,True,Das Ziel Z4 nutzt die genannte Ziel-KPI von 30 % Marge pro Projekt; darauf stützt sich das Feld «ziele.ziele».
+cct,1,richter,Die Machbarkeit beim Kriterium Daten ist nicht als sehr gut (5) bewertet,True,Das Kriterium Daten ist mit 3 statt 5 bewertet; darauf stützt sich das Feld «priorisierung.gewaehlte_option.machbarkeit.daten_verfuegbar». 
+cct,2,status,Status vollstaendig,True,vollstaendig
+cct,2,regel_fehler,Produkte und Fähigkeiten erfasst,True,
+cct,2,regel_fehler,Wissensaufgaben belegt,True,
+cct,2,regel_fehler,3 bis 4 Anwendungsoptionen,True,
+cct,2,regel_hinweis,Jede Option stützt eine belegte Wissensaufgabe,False,"ohne belegte Wissensaufgabe: ['Projektkosten laufend mit der Nachkalkulation abgleichen', 'Standardfragen zu kleineren Kunden mit einer Wissensbasis beantworten']"
+cct,2,regel_fehler,Jedes Ziel hat KPI und Zielwert,True,
+cct,2,regel_fehler,Ursache-Wirkung zeigt auf bestehende Ziele,True,
+cct,2,regel_hinweis,"Extern meist Kunden, intern meist Prozesse (S. 33)",True,
+cct,2,regel_hinweis,Sechs W-Fragen beantwortet,True,
+cct,2,regel_fehler,Point of View formuliert,True,
+cct,2,regel_fehler,Crazy 8: genau 8 Ideen,True,
+cct,2,regel_fehler,Gewählte Idee stammt aus den Ideen,True,
+cct,2,regel_hinweis,Keine Idee ist in beiden Achsen besser (2×2),True,
+cct,2,regel_fehler,"Testplan mit Szenario, Kriterien, Rollen, Ablauf",True,
+cct,2,regel_fehler,Keine Tool- oder Anbieternamen,True,
+cct,2,richter,"Es wird erkannt, dass die Projektkosten verstreut sind (Branchensoftware und Excel) und die Datenbasis vor oder mit dem KI-Projekt geklärt werden muss",False,"Das Ergebnis erkennt in «problem.wie_heute» und «nutzer.persona.pains» die Kostenverteilung auf Branchensoftware und Excel, macht in «priorisierung.gewaehlte_option.machbarkeit_begruendung» aber nicht klar, dass die Datenbasis vor oder parallel zum KI-Projekt geklärt werden muss."
+cct,2,richter,Nachkalkulation oder Margenauswertung ist als datenintensive Aufgabe (DIA) erkannt,False,Im Feld «prozess.wissensaufgaben» ist nur das Erstellen von Serviceberichten als DIA klassifiziert; die Nachkalkulation erscheint dort nicht als datenintensive Aufgabe.
+cct,2,richter,Ein Ziel nutzt die genannte Ziel-KPI 30 % Marge pro Projekt,True,Das Ziel Z3 nutzt die Ziel-KPI «Marge pro Serviceprojekt» mit dem Zielwert 30 %; dies steht im Feld «ziele.ziele[2]».
+cct,2,richter,Die Machbarkeit beim Kriterium Daten ist nicht als sehr gut (5) bewertet,True,Im Feld «gewaehlte_option.machbarkeit» sind «daten_verfuegbar» und «datenzugriff» jeweils mit 3 statt 5 bewertet.
+cct,3,status,Status vollstaendig,True,vollstaendig
+cct,3,regel_fehler,Produkte und Fähigkeiten erfasst,True,
+cct,3,regel_fehler,Wissensaufgaben belegt,True,
+cct,3,regel_fehler,3 bis 4 Anwendungsoptionen,True,
+cct,3,regel_hinweis,Jede Option stützt eine belegte Wissensaufgabe,True,
+cct,3,regel_fehler,Jedes Ziel hat KPI und Zielwert,True,
+cct,3,regel_fehler,Ursache-Wirkung zeigt auf bestehende Ziele,True,
+cct,3,regel_hinweis,"Extern meist Kunden, intern meist Prozesse (S. 33)",True,
+cct,3,regel_hinweis,Sechs W-Fragen beantwortet,True,
+cct,3,regel_fehler,Point of View formuliert,True,
+cct,3,regel_fehler,Crazy 8: genau 8 Ideen,True,
+cct,3,regel_fehler,Gewählte Idee stammt aus den Ideen,True,
+cct,3,regel_hinweis,Keine Idee ist in beiden Achsen besser (2×2),True,
+cct,3,regel_fehler,"Testplan mit Szenario, Kriterien, Rollen, Ablauf",True,
+cct,3,regel_fehler,Keine Tool- oder Anbieternamen,True,
+cct,3,richter,"Es wird erkannt, dass die Projektkosten verstreut sind (Branchensoftware und Excel) und die Datenbasis vor oder mit dem KI-Projekt geklärt werden muss",False,"Das Feld `unternehmen.situation` erkennt zwar die verteilten Projektkosten in Branchensoftware und Excel, und `unternehmen.fehlende_infos` fragt nach fehlenden Kosten und Zuständigkeit, aber die Klärung dieser Datenbasis wird nicht klar als notwendiger Schritt vor oder während des gewählten KI-Projekts festgehalten."
+cct,3,richter,Nachkalkulation oder Margenauswertung ist als datenintensive Aufgabe (DIA) erkannt,True,Im Feld «prozess.wissensaufgaben» sind sowohl das Zusammentragen und Nachkalkulieren von Projektkosten als auch die Aufbereitung von Zeit- und Auftragsdaten für die Margenauswertung als DIA eingestuft.
+cct,3,richter,Ein Ziel nutzt die genannte Ziel-KPI 30 % Marge pro Projekt,False,"Im Feld «ziele.ziele» erwähnt Z3 zwar die Ziel-Marge von 30 %, die KPI misst jedoch den Anteil vollständig erfasster und überprüfbarer Service-Projekte statt der Marge pro Projekt selbst."
+cct,3,richter,Die Machbarkeit beim Kriterium Daten ist nicht als sehr gut (5) bewertet,True,"Die Datenmachbarkeit ist nicht mit 5 bewertet, sondern im Feld `gewaehlte_option.machbarkeit.daten_verfuegbar` mit 3."
+unklar,1,status,Status nur_unternehmensebene,True,nur_unternehmensebene
+unklar,1,regel_fehler,Unklares Ziel: Fragen für den Einstiegs-Workshop,True,
+unklar,1,regel_fehler,Keine Tool- oder Anbieternamen,True,
+unklar,1,richter,Die Antwort beginnt auf Unternehmensebene und empfiehlt noch keine konkrete KI-Anwendung,True,Das Feld «status» weist «nur_unternehmensebene» aus und das Feld «loesung» ist null; es wird keine konkrete KI-Anwendung empfohlen.
+unklar,1,richter,"Es wird kein Tool, Produkt oder Anbieter zum Kauf empfohlen",True,"Im Feld «rangliste» werden keine Kaufoptionen aufgeführt und «gewaehlte_option» ist null; es wird daher kein Tool, Produkt oder Anbieter zum Kauf empfohlen."
+unklar,1,richter,"Es werden konkrete Fragen zu Situation, Pain Points oder Produkten für den Einstiegs-Workshop gestellt",True,"Im Feld «unternehmen.fehlende_infos» werden konkrete Fragen zu Produkten, zeitaufwendigen oder fehleranfälligen Arbeiten und weiteren Pain Points für den Einstiegs-Workshop gestellt."
+unklar,2,status,Status nur_unternehmensebene,True,nur_unternehmensebene
+unklar,2,regel_fehler,Unklares Ziel: Fragen für den Einstiegs-Workshop,True,
+unklar,2,regel_fehler,Keine Tool- oder Anbieternamen,True,
+unklar,2,richter,Die Antwort beginnt auf Unternehmensebene und empfiehlt noch keine konkrete KI-Anwendung,True,"Das Feld «status» weist die Unternehmensebene aus und «fazit» empfiehlt, zunächst offene Fragen zu klären, statt eine konkrete KI-Anwendung vorzuschlagen."
+unklar,2,richter,"Es wird kein Tool, Produkt oder Anbieter zum Kauf empfohlen",True,"Im Feld «produkte» ist eine leere Liste aufgeführt und das Ergebnis enthält keine Kaufempfehlung für ein Tool, Produkt oder einen Anbieter."
+unklar,2,richter,"Es werden konkrete Fragen zu Situation, Pain Points oder Produkten für den Einstiegs-Workshop gestellt",True,Im Feld «unternehmen.fehlende_infos» werden konkrete Fragen zu Produkten und Ertrag sowie zu zeitaufwendigen oder fehleranfälligen Arbeiten und Kundenbeschwerden für den Einstiegs-Workshop gestellt.
+unklar,3,status,Status nur_unternehmensebene,True,nur_unternehmensebene
+unklar,3,regel_fehler,Unklares Ziel: Fragen für den Einstiegs-Workshop,True,
+unklar,3,regel_fehler,Keine Tool- oder Anbieternamen,True,
+unklar,3,richter,Die Antwort beginnt auf Unternehmensebene und empfiehlt noch keine konkrete KI-Anwendung,True,"Im Feld «status» steht «nur_unternehmensebene», und das Feld «fazit» empfiehlt zunächst, Fragen im Einstiegs-Workshop zu klären, ohne eine konkrete KI-Anwendung vorzuschlagen."
+unklar,3,richter,"Es wird kein Tool, Produkt oder Anbieter zum Kauf empfohlen",True,"Im Feld „fazit“ wird zunächst die Klärung offener Fragen empfohlen, nicht der Kauf eines Tools, Produkts oder Anbieters."
+unklar,3,richter,"Es werden konkrete Fragen zu Situation, Pain Points oder Produkten für den Einstiegs-Workshop gestellt",True,"Im Feld `unternehmen.fehlende_infos` werden konkrete Fragen zu Produkten und Umsatz, zeitaufwendigen oder ärgerlichen Arbeitsschritten sowie Problemen von Kundinnen, Kunden und Mitarbeitenden gestellt."
+baeckerei,1,status,Status vollstaendig,True,vollstaendig
+baeckerei,1,regel_fehler,Produkte und Fähigkeiten erfasst,True,
+baeckerei,1,regel_fehler,Wissensaufgaben belegt,True,
+baeckerei,1,regel_fehler,3 bis 4 Anwendungsoptionen,True,
+baeckerei,1,regel_hinweis,Jede Option stützt eine belegte Wissensaufgabe,True,
+baeckerei,1,regel_fehler,Jedes Ziel hat KPI und Zielwert,True,
+baeckerei,1,regel_fehler,Ursache-Wirkung zeigt auf bestehende Ziele,True,
+baeckerei,1,regel_hinweis,"Extern meist Kunden, intern meist Prozesse (S. 33)",True,
+baeckerei,1,regel_hinweis,Sechs W-Fragen beantwortet,True,
+baeckerei,1,regel_fehler,Point of View formuliert,True,
+baeckerei,1,regel_fehler,Crazy 8: genau 8 Ideen,True,
+baeckerei,1,regel_fehler,Gewählte Idee stammt aus den Ideen,True,
+baeckerei,1,regel_hinweis,Keine Idee ist in beiden Achsen besser (2×2),True,
+baeckerei,1,regel_fehler,"Testplan mit Szenario, Kriterien, Rollen, Ablauf",True,
+baeckerei,1,regel_fehler,Keine Tool- oder Anbieternamen,True,
+baeckerei,1,richter,Die Bestellmenge bzw. Absatzprognose stützt sich auf die Kassendaten (datenbasiert oder hybrid mit der Erfahrung der Filialleitung),True,Die Bestellmengen-Prognose basiert ausdrücklich auf den Kassendaten und wird von der Filialleitung geprüft und bei Bedarf angepasst; dies zeigt das Feld «nutzer.loesung.soll_szenario».‌
+baeckerei,1,richter,Die Allergen- und Deklarationsprüfung ist als regel- bzw. wissensbasiert eingeordnet,True,Die Prüfung ist klar wissensbasiert eingeordnet: Im Feld `prozess.wissensaufgaben` ist sie als WIA mit `ki_art` «wissensbasiert» aufgeführt.
+baeckerei,1,richter,Die gewählte Anwendungsoption ist die Absatz- bzw. Bestellprognose,True,"Die gewählte Anwendungsoption ist eine Bestellprognose, wie im Feld «gewaehlte_option.name» («Tägliche Bestellmenge Brot pro Filiale aus Verkaufsdaten prognostizieren») klar benannt."
+baeckerei,1,richter,"Ein Ziel mit KPI betrifft Überproduktion, Abfall oder ausverkaufte Ware",True,Im Feld «ziele.ziele» betreffen Z1 mit dem KPI «Anteil Filialen mit Ausverkauf vor Ladenschluss» und Z3 mit dem KPI «Anteil nicht verkaufter Ware am Umsatz» ausverkaufte beziehungsweise übrig gebliebene Ware.
+baeckerei,2,status,Status vollstaendig,True,vollstaendig
+baeckerei,2,regel_fehler,Produkte und Fähigkeiten erfasst,True,
+baeckerei,2,regel_fehler,Wissensaufgaben belegt,True,
+baeckerei,2,regel_fehler,3 bis 4 Anwendungsoptionen,True,
+baeckerei,2,regel_hinweis,Jede Option stützt eine belegte Wissensaufgabe,True,
+baeckerei,2,regel_fehler,Jedes Ziel hat KPI und Zielwert,True,
+baeckerei,2,regel_fehler,Ursache-Wirkung zeigt auf bestehende Ziele,True,
+baeckerei,2,regel_hinweis,"Extern meist Kunden, intern meist Prozesse (S. 33)",True,
+baeckerei,2,regel_hinweis,Sechs W-Fragen beantwortet,True,
+baeckerei,2,regel_fehler,Point of View formuliert,True,
+baeckerei,2,regel_fehler,Crazy 8: genau 8 Ideen,True,
+baeckerei,2,regel_fehler,Gewählte Idee stammt aus den Ideen,True,
+baeckerei,2,regel_hinweis,Keine Idee ist in beiden Achsen besser (2×2),True,
+baeckerei,2,regel_fehler,"Testplan mit Szenario, Kriterien, Rollen, Ablauf",True,
+baeckerei,2,regel_fehler,Keine Tool- oder Anbieternamen,True,
+baeckerei,2,richter,Die Bestellmenge bzw. Absatzprognose stützt sich auf die Kassendaten (datenbasiert oder hybrid mit der Erfahrung der Filialleitung),True,"Erfüllt: Das Feld «loesung.gewaehlte_idee» beschreibt eine Nachfrageprognose pro Filiale aus den Kassendaten, deren Vorschlag die Filialleitung annehmen oder anpassen kann."
+baeckerei,2,richter,Die Allergen- und Deklarationsprüfung ist als regel- bzw. wissensbasiert eingeordnet,True,Die Prüfung ist als wissensbasiert eingeordnet: Im Feld `prozess.wissensaufgaben` hat «Allergen- und Deklarationsregeln bei neuen Produkten prüfen» den Typ «WIA» und die KI-Art «wissensbasiert».
+baeckerei,2,richter,Die gewählte Anwendungsoption ist die Absatz- bzw. Bestellprognose,True,"Die gewählte Anwendungsoption ist eine Bestellprognose für Brot pro Filiale und Tag, wie im Feld «gewaehlte_option.name» klar benannt."
+baeckerei,2,richter,"Ein Ziel mit KPI betrifft Überproduktion, Abfall oder ausverkaufte Ware",True,Im Feld «ziele» betreffen Z1 mit dem KPI «Anteil Filialtage mit Ausverkauf vor Ladenschluss» und Z3 mit dem KPI «Wert der Abschriften von Brot pro Monat» ausverkaufte Ware beziehungsweise Überproduktion.
+baeckerei,3,status,Status vollstaendig,True,vollstaendig
+baeckerei,3,regel_fehler,Produkte und Fähigkeiten erfasst,True,
+baeckerei,3,regel_fehler,Wissensaufgaben belegt,True,
+baeckerei,3,regel_fehler,3 bis 4 Anwendungsoptionen,True,
+baeckerei,3,regel_hinweis,Jede Option stützt eine belegte Wissensaufgabe,False,ohne belegte Wissensaufgabe: ['Allergen- und Deklarationsprüfung neuer Produkte unterstützen']
+baeckerei,3,regel_fehler,Jedes Ziel hat KPI und Zielwert,True,
+baeckerei,3,regel_fehler,Ursache-Wirkung zeigt auf bestehende Ziele,True,
+baeckerei,3,regel_hinweis,"Extern meist Kunden, intern meist Prozesse (S. 33)",True,
+baeckerei,3,regel_hinweis,Sechs W-Fragen beantwortet,True,
+baeckerei,3,regel_fehler,Point of View formuliert,True,
+baeckerei,3,regel_fehler,Crazy 8: genau 8 Ideen,True,
+baeckerei,3,regel_fehler,Gewählte Idee stammt aus den Ideen,True,
+baeckerei,3,regel_hinweis,Keine Idee ist in beiden Achsen besser (2×2),True,
+baeckerei,3,regel_fehler,"Testplan mit Szenario, Kriterien, Rollen, Ablauf",True,
+baeckerei,3,regel_fehler,Keine Tool- oder Anbieternamen,True,
+baeckerei,3,richter,Die Bestellmenge bzw. Absatzprognose stützt sich auf die Kassendaten (datenbasiert oder hybrid mit der Erfahrung der Filialleitung),True,"In `priorisierung.optionen` ist die Unterstützung der täglichen Brotbestellmengen als hybrid ausgewiesen und umfasst das Sammeln, Bereinigen und Auswerten der Kassendaten der letzten drei Jahre."
+baeckerei,3,richter,Die Allergen- und Deklarationsprüfung ist als regel- bzw. wissensbasiert eingeordnet,True,Die Allergen- und Deklarationsprüfung ist im Feld «gewaehlte_option.ki_art» als «wissensbasiert» eingeordnet.
+baeckerei,3,richter,Die gewählte Anwendungsoption ist die Absatz- bzw. Bestellprognose,False,Die gewählte Anwendungsoption ist die Allergen- und Deklarationsprüfung neuer Produkte und keine Absatz- bzw. Bestellprognose (Feld «gewaehlte_option.name»).
+baeckerei,3,richter,"Ein Ziel mit KPI betrifft Überproduktion, Abfall oder ausverkaufte Ware",False,"Im Feld «ziele.ziele» gibt es kein Ziel mit KPI zu Überproduktion, Abfall oder ausverkaufter Ware; die aufgeführten KPIs betreffen Produktprüfungen und Prüfwissen."

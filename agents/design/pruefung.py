@@ -43,9 +43,10 @@ def pruefe(e) -> list[Befund]:
     """e: DesignErgebnis (duck-typed to avoid a circular import)."""
     b: list[Befund] = []
     u = e.unternehmen
-    _regel(b, "Produkte und Fähigkeiten erfasst", "Unternehmensebene", bool(u.produkte and u.faehigkeiten),
-           "BCG-Matrix oder Capability Map leer")
-    if e.status == "nur_unternehmensebene":
+    if e.status != "nur_unternehmensebene":  # without a goal, an empty map is honest, the questions count
+        _regel(b, "Produkte und Fähigkeiten erfasst", "Unternehmensebene", bool(u.produkte and u.faehigkeiten),
+               "BCG-Matrix oder Capability Map leer")
+    else:
         _regel(b, "Unklares Ziel: Fragen für den Einstiegs-Workshop", "Unternehmensebene", bool(u.fehlende_infos),
                "kein konkretes Ziel, aber auch keine Fragen an das KMU")
 

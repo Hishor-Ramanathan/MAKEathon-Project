@@ -1,0 +1,487 @@
+{
+ "steckbrief": "GA Weissenstein GmbH (GAW), Solothurn. Regionaler Kabelnetzbetreiber, ca. 45 Mitarbeitende, im Besitz der Gemeinden. Internet, digitales TV, Mobilfunk und Festnetz über Glasfaser für 32 Gemeinden in SO und BE. Verkauft Produkte von Quickline, eigener Spielraum begrenzt. Pain Points: anspruchsvolle Kundschaft im Kundenservice, preissensible junge Zielgruppe, Differenzierung als lokale Marke. Kundenservice über Telefon (Audiodateien gespeichert), Mail, Website-FAQ und lokale Shops. Installationsrapporte teils unstrukturiert mit Bildern, Ablage teils im ERP. Marketing: Briefings an Agentur, Social Media intern. KI bisher nur im WLAN-Produkt (Plume).",
+ "status": "vollstaendig",
+ "fazit": "Start mit «Auswertung der Kundenanfragen nach Themen und Häufigkeit» (Big Bet: Wirkung 4/5, Machbarkeit 2.83/5). Point of View: Die Kundenservice-Mitarbeitenden brauchen eine verlässliche Sicht auf wiederkehrende Anliegen, weil sie nur so Ursachen erkennen und den Service gezielt entlasten können. Nächster Schritt: Prototyp (Low-Fidelity) zu «Häufigkeitsübersicht aus Mails und Gesprächsdokumentationen» bauen und mit der Demo-Methode testen. Persona und Storyboard sind Hypothesen für die Fokusgruppe.",
+ "unternehmen": {
+  "situation": "Die GA Weissenstein GmbH ist ein regionaler Kabelnetzbetreiber in Solothurn und Bern mit rund 45 Mitarbeitenden und verkauft Internet, digitales TV, Mobilfunk und Festnetz über Glasfaser in 32 Gemeinden. Der Steckbrief nennt Pain Points im Kundenservice durch anspruchsvolle Kundschaft, eine preissensible junge Zielgruppe und den Wunsch, sich als lokale Marke zu differenzieren. Der eigene Spielraum bei den Produkten ist durch Zukäufe begrenzt, weshalb Verbesserungen vor allem bei Prozessen und Service liegen.",
+  "ki_verstaendnis": "offen; bisher wird KI nur im WLAN-Produkt eingesetzt, ein Verständnis des KMU für weitere KI-Anwendungen ist nicht beschrieben.",
+  "produkte": [
+   {
+    "name": "Internet",
+    "ist": "offen",
+    "soll": "offen",
+    "ki_frage": "Wie können wir Star halten und gleichzeitig die preissensible junge Zielgruppe besser erreichen?"
+   },
+   {
+    "name": "Digitales TV",
+    "ist": "offen",
+    "soll": "offen",
+    "ki_frage": "Wie bedroht sind die Cash Cows im TV-Geschäft und welche Rolle spielt KI bei Bindung und Service?"
+   },
+   {
+    "name": "Mobilfunk",
+    "ist": "offen",
+    "soll": "offen",
+    "ki_frage": "Kann KI aus dem Mobilfunk-Angebot einen Star machen oder bleibt es ein Question Mark?"
+   },
+   {
+    "name": "Festnetz",
+    "ist": "offen",
+    "soll": "offen",
+    "ki_frage": "Ist das Festnetz eher Cash Cow oder Poor Dog, und lohnt sich KI-Unterstützung im Verkauf?"
+   },
+   {
+    "name": "WLAN-Produkt",
+    "ist": "offen",
+    "soll": "offen",
+    "ki_frage": "Kann KI das bestehende WLAN-Produkt vom Question Mark zum Star machen, und was lernen wir daraus für andere Produkte?"
+   }
+  ],
+  "faehigkeiten": [
+   {
+    "name": "Kundenservice über Telefon, Mail, Website-FAQ und Shops",
+    "art": "operativ",
+    "bewertung": "verbesserungsfähig",
+    "engpass": "Anspruchsvolle Kundschaft belastet den Service; Ursachen und Kapazität sind offen."
+   },
+   {
+    "name": "Installationsrapporte erfassen und ablegen",
+    "art": "operativ",
+    "bewertung": "verbesserungsfähig",
+    "engpass": "Rapporte sind teils unstrukturiert mit Bildern und liegen teils ausserhalb des ERP."
+   },
+   {
+    "name": "Marketing-Briefings an Agentur",
+    "art": "unterstützend",
+    "bewertung": "offen",
+    "engpass": ""
+   },
+   {
+    "name": "Social-Media-Betreuung intern",
+    "art": "unterstützend",
+    "bewertung": "offen",
+    "engpass": ""
+   },
+   {
+    "name": "Wissensmanagement",
+    "art": "unterstützend",
+    "bewertung": "offen",
+    "engpass": ""
+   }
+  ],
+  "ziel_klar": true,
+  "fehlende_infos": [
+   "Welche Quadranten (Star, Cash Cow, Question Mark, Poor Dog) haben Internet, digitales TV, Mobilfunk und Festnetz heute, und welches Ziel gilt für sie?",
+   "Wie viele Anfragen gehen pro Monat über Telefon, Mail und Shops ein, und welche Themen dominieren die Belastung?",
+   "Wer kennt die Installationsrapporte und das Wissen über Kundenservice heute, und ist es auf wenige Personen verteilt?",
+   "Welche Erwartungen hat die Geschäftsleitung an KI und was hat sie bisher über KI im WLAN-Produkt gelernt?",
+   "Wie stark ist der Druck durch Mitbewerber bei der jungen Zielgruppe, und welche Preisspielräume gibt es?"
+  ]
+ },
+ "prozess": {
+  "prozess": "Kundenservice bei Störungen, Fragen und Vertragsanliegen über Telefon, Mail, Website-FAQ und lokale Shops, weil dort die anspruchsvolle Kundschaft die Fähigkeit belastet.",
+  "schritte": [
+   "Kundschaft: meldet Anliegen per Telefon, Mail, Website-FAQ oder im Shop → Anfrage liegt vor",
+   "Kundenservice-Mitarbeitende: nehmen Anfrage auf und prüfen Kundendaten und Vertrag → Anfrage ist eingeordnet",
+   "Kundenservice-Mitarbeitende: beurteilen Ursache und entscheiden über Lösung oder Eskalation → Lösungsvorschlag liegt vor",
+   "Kundenservice-Mitarbeitende: informieren Kundschaft und dokumentieren Gespräch → Anliegen ist abgeschlossen",
+   "Kundenservice-Mitarbeitende: melden Wiederholungsthemen an Verantwortliche → Ursachen sind sichtbar (offen, Steckbrief nennt Ursachen nicht)"
+  ],
+  "wissensaufgaben": [
+   {
+    "aufgabe": "Beurteilung der Ursache und Entscheidung über Lösung bei anspruchsvoller Kundschaft",
+    "typ": "WIA",
+    "begruendung": "Problem lösen oder entscheiden; beruht auf Erfahrung und Urteil der Mitarbeitenden (S. 32, S. 39)",
+    "ki_art": "hybrid",
+    "zitat": "anspruchsvolle Kundschaft im Kundenservice"
+   },
+   {
+    "aufgabe": "Auswertung der Anfragen über Telefon, Mail und Shops nach Themen und Häufigkeit",
+    "typ": "DIA",
+    "begruendung": "Sammeln und Analysieren grosser Datenmengen; Telefonaudios sind gespeichert (S. 39)",
+    "ki_art": "datenbasiert",
+    "zitat": "Kundenservice über Telefon (Audiodateien gespeichert)"
+   }
+  ]
+ },
+ "priorisierung": {
+  "optionen": [
+   {
+    "name": "Auswertung der Kundenanfragen nach Themen und Häufigkeit",
+    "bereich": "Kundenservice",
+    "ki_art": "datenbasiert",
+    "wissensaufgaben": [
+     "Auswertung der Anfragen über Telefon, Mail und Shops nach Themen und Häufigkeit"
+    ],
+    "wirkung": 4,
+    "wirkung_begruendung": "Die Auswertung macht sichtbar, welche Wiederholungsthemen den Service belasten, und stärkt damit die Fähigkeit, Ursachen zu erkennen. Ob sich die Investition lohnt, ist offen, da Anfragevolumen und Belastung fehlen.",
+    "machbarkeit": {
+     "daten_verfuegbar": 3,
+     "datenzugriff": 2,
+     "ressourcen": 3,
+     "kompetenzen": 2,
+     "risiko": 4,
+     "aufwand": 3
+    },
+    "machbarkeit_begruendung": "Telefonaudios sind gespeichert, aber Zugriff, Umfang und Qualität der Daten sind offen. Die Auswertung setzt Kompetenzen voraus, die im KMU noch nicht beschrieben sind."
+   },
+   {
+    "name": "Unterstützung bei der Ursachenbeurteilung im Kundenservice",
+    "bereich": "Kundenservice",
+    "ki_art": "hybrid",
+    "wissensaufgaben": [
+     "Beurteilung der Ursache und Entscheidung über Lösung bei anspruchsvoller Kundschaft"
+    ],
+    "wirkung": 4,
+    "wirkung_begruendung": "Eine Unterstützung bei der Ursachenbeurteilung entlastet den Service bei anspruchsvoller Kundschaft und stärkt eine verbesserungsfähige Fähigkeit. Die Wirtschaftlichkeit ist offen.",
+    "machbarkeit": {
+     "daten_verfuegbar": 2,
+     "datenzugriff": 3,
+     "ressourcen": 2,
+     "kompetenzen": 3,
+     "risiko": 3,
+     "aufwand": 3
+    },
+    "machbarkeit_begruendung": "Die Ursachen und die dafür nötigen Daten sind im Steckbrief offen. Die Entscheidung beruht auf Erfahrung und Urteil der Mitarbeitenden, was Abstimmung und Ressourcen erfordert."
+   },
+   {
+    "name": "Strukturierte Erfassung der Installationsrapporte",
+    "bereich": "Technik und Betrieb",
+    "ki_art": "datenbasiert",
+    "wissensaufgaben": [
+     "Erfassung und Ablage von Installationsrapporten"
+    ],
+    "wirkung": 3,
+    "wirkung_begruendung": "Strukturierte Rapporte würden Ablage und Wiederfinden verbessern, wovon Installationsteams profitieren. Der Nutzen für Kundschaft und Wirtschaftlichkeit ist noch offen.",
+    "machbarkeit": {
+     "daten_verfuegbar": 2,
+     "datenzugriff": 2,
+     "ressourcen": 3,
+     "kompetenzen": 3,
+     "risiko": 4,
+     "aufwand": 3
+    },
+    "machbarkeit_begruendung": "Rapporte sind teils unstrukturiert mit Bildern und liegen teils ausserhalb des ERP. Dadurch sind Datenzugriff und Datenqualität eingeschränkt."
+   }
+  ]
+ },
+ "rangliste": [
+  {
+   "name": "Auswertung der Kundenanfragen nach Themen und Häufigkeit",
+   "quadrant": "Big Bet",
+   "wirkung": 4,
+   "machbarkeit": 2.83
+  },
+  {
+   "name": "Unterstützung bei der Ursachenbeurteilung im Kundenservice",
+   "quadrant": "Big Bet",
+   "wirkung": 4,
+   "machbarkeit": 2.67
+  },
+  {
+   "name": "Strukturierte Erfassung der Installationsrapporte",
+   "quadrant": "Big Bet",
+   "wirkung": 3,
+   "machbarkeit": 2.83
+  }
+ ],
+ "gewaehlte_option": {
+  "name": "Auswertung der Kundenanfragen nach Themen und Häufigkeit",
+  "bereich": "Kundenservice",
+  "ki_art": "datenbasiert",
+  "wissensaufgaben": [
+   "Auswertung der Anfragen über Telefon, Mail und Shops nach Themen und Häufigkeit"
+  ],
+  "wirkung": 4,
+  "wirkung_begruendung": "Die Auswertung macht sichtbar, welche Wiederholungsthemen den Service belasten, und stärkt damit die Fähigkeit, Ursachen zu erkennen. Ob sich die Investition lohnt, ist offen, da Anfragevolumen und Belastung fehlen.",
+  "machbarkeit": {
+   "daten_verfuegbar": 3,
+   "datenzugriff": 2,
+   "ressourcen": 3,
+   "kompetenzen": 2,
+   "risiko": 4,
+   "aufwand": 3
+  },
+  "machbarkeit_begruendung": "Telefonaudios sind gespeichert, aber Zugriff, Umfang und Qualität der Daten sind offen. Die Auswertung setzt Kompetenzen voraus, die im KMU noch nicht beschrieben sind."
+ },
+ "ziele": {
+  "marktpotenzial": "Kundschaft profitiert nachhaltig, wenn wiederkehrende Störungen und Fragen seltener auftreten und Anliegen schneller und verständlicher gelöst werden. Ob und wie stark das ins Gewicht fällt, ist offen, da Anfragevolumen und Belastung im Steckbrief fehlen. Dazu passt die Aussage «Kundenservice über Telefon (Audiodateien gespeichert)», die den Zugang zu Gesprächsdaten zeigt.",
+  "optimierungspotenzial": "Das Unternehmen profitiert nachhaltig, wenn Wiederholungsthemen aus Telefon, Mail und Shops systematisch sichtbar werden und die Ursachen gezielt angegangen werden. Die Ablage der Installationsrapporte könnte ebenfalls strukturierter erfolgen, ist aber nicht Teil dieser Anwendungsoption. Offen bleibt, welche Ursachen die Wiederholungsthemen tatsächlich haben.",
+  "ziele": [
+   {
+    "id": "Z1",
+    "ziel": "Wiederholungsthemen aus Anfragen nach Häufigkeit auswerten und sichtbar machen",
+    "perspektive": "Prozesse",
+    "herkunft": "neu",
+    "kpi": "Anteil der Anfragen, die einem Thema eindeutig zugeordnet sind",
+    "zielwert": "85 % (Vorschlag)",
+    "wirkt_auf": [
+     "Z2"
+    ]
+   },
+   {
+    "id": "Z2",
+    "ziel": "Wiederkehrende Anfragen zu bekannten Ursachen reduzieren",
+    "perspektive": "Kunden",
+    "herkunft": "extern",
+    "kpi": "Anzahl wiederkehrender Anfragen pro Monat zum gleichen Thema",
+    "zielwert": "minus 10 % innerhalb von 12 Monaten (Vorschlag, Ausgangswert offen)",
+    "wirkt_auf": [
+     "Z3"
+    ]
+   },
+   {
+    "id": "Z3",
+    "ziel": "Belastung des Kundenservice senken und Kapazität freisetzen",
+    "perspektive": "Finanzen",
+    "herkunft": "intern",
+    "kpi": "Bearbeitungszeit je Anfrage und Anzahl Anfragen pro Monat",
+    "zielwert": "minus 10 % Bearbeitungszeit (Vorschlag, Ausgangswert offen)",
+    "wirkt_auf": []
+   }
+  ]
+ },
+ "nutzer": {
+  "persona": {
+   "rolle": "Sachbearbeiter:in Kundenservice",
+   "use_cases": [
+    "Anfragen per Telefon, Mail, Website-FAQ und im Shop entgegennehmen und einordnen",
+    "Wiederkehrende Themen erkennen und an Verantwortliche melden",
+    "Ursachen von Störungen und Vertragsanliegen beurteilen"
+   ],
+   "jobs_to_be_done": [
+    "Als Sachbearbeiter:in im Kundenservice möchte ich Anfragen schnell einordnen, um Kundschaft zügig eine passende Lösung zu bieten.",
+    "Als Sachbearbeiter:in möchte ich wiederkehrende Themen erkennen, um die Ursachen gezielt angehen zu können.",
+    "Als Sachbearbeiter:in möchte ich bei anspruchsvoller Kundschaft sicher entscheiden, um Eskalationen zu vermeiden."
+   ],
+   "gains": [
+    "Die Beurteilung der Ursache beruht auf Erfahrung und eigenem Urteil und soll erhalten bleiben.",
+    "Der direkte Kontakt mit der Kundschaft im Gespräch gibt Sicherheit und Anerkennung.",
+    "Eine lokale Nähe zur Kundschaft stärkt die Marke als lokale Anbieterin."
+   ],
+   "pains": [
+    "Die Kundschaft ist anspruchsvoll und Gespräche können belastend sein.",
+    "Wiederholungsthemen binden viel Zeit, die für komplexe Fälle fehlt.",
+    "Die Dokumentation der Gespräche ist aufwendig und ihre Ablage ist nicht einheitlich."
+   ]
+  },
+  "szene_vorher": "Die Kundschaft meldet ein Anliegen per Telefon, Mail, Website-FAQ oder im Shop. Die Sachbearbeiter:in nimmt es auf, prüft Kundendaten und Vertrag und bearbeitet es im üblichen Ablauf.",
+  "szene_problem": "Immer wieder kommen ähnliche Fragen zu denselben Themen an. Die Sachbearbeiter:in merkt, dass sich Wiederholungsthemen häufen, hat aber keinen Überblick, welche Themen wie oft und über welche Kanäle auftreten. Die Ursachen bleiben unsichtbar.",
+  "szene_geloest": "Eine Auswertung zeigt, welche Themen wie oft über Telefon, Mail und Shops auftreten. Die Sachbearbeiter:in meldet die sichtbaren Wiederholungsthemen an die Verantwortlichen und beurteilt die Ursachen weiterhin selbst.",
+  "im_workshop_pruefen": [
+   "Ob Anfragevolumen und Belastung im Kundenservice tatsächlich so hoch sind, dass sich eine Auswertung lohnt.",
+   "Ob der Zugriff auf die gespeicherten Telefonaudios technisch und rechtlich möglich ist.",
+   "Wie gut die Qualität und Vollständigkeit der Daten aus Telefon, Mail und Shops ist.",
+   "Welche Kompetenzen im KMU für die Auswertung vorhanden sind oder aufgebaut werden müssen.",
+   "Ob die Mitarbeitenden die Auswertung als Entlastung und nicht als Kontrolle erleben.",
+   "Welche Wiederholungsthemen aus Sicht der Sachbearbeitung die grösste Belastung verursachen."
+  ]
+ },
+ "problem": {
+  "was": "Wiederkehrende Kundenanfragen zu Störungen, Fragen und Vertragsanliegen belasten den Kundenservice, aber Themen und Häufigkeit sind nicht systematisch sichtbar. Anfragevolumen und Ursachen sind offen.",
+  "wer": "Kundenservice-Mitarbeitende der GA Weissenstein GmbH, die anspruchsvolle Kundschaft in 32 Gemeinden in SO und BE betreuen, sowie die Verantwortlichen, die Ursachen angehen.",
+  "warum": "Ohne Überblick über Wiederholungsthemen bleiben Ursachen verborgen und jede Anfrage wird einzeln bearbeitet. Das belastet die Fähigkeit des Teams, den Service zu leisten, und die Differenzierung als lokale Marke.",
+  "wann": "Ein Problem entsteht, wenn sich Anfragen zu denselben Themen häufen und der Service dadurch belastet wird. Wie oft das geschieht, ist offen.",
+  "wo": "Nach dem Eingang der Anfrage über Telefon, Mail, Website-FAQ oder im Shop und bei der Meldung von Wiederholungsthemen an Verantwortliche. Dort liegen die Telefonaudios, Mails und Gesprächsdokumentationen.",
+  "wie_heute": "Mitarbeitende nehmen Anfragen auf, beurteilen Ursachen, informieren Kundschaft und dokumentieren Gespräche. Wiederholungsthemen werden gemeldet, eine systematische Auswertung nach Themen und Häufigkeit gibt es heute nicht.",
+  "point_of_view": "Die Kundenservice-Mitarbeitenden brauchen eine verlässliche Sicht auf wiederkehrende Anliegen, weil sie nur so Ursachen erkennen und den Service gezielt entlasten können.",
+  "wie_koennen_wir": "Wie können wir die vorhandenen Kundenanfragen aus Telefon, Mail und Shops so auswerten, dass Wiederholungsthemen und ihre Häufigkeit für den Kundenservice sichtbar werden?"
+ },
+ "loesung": {
+  "ideen": [
+   {
+    "titel": "Themenkatalog für Anfragen",
+    "beschreibung": "Ein einheitlicher Katalog von Anfragethemen wird bei jeder Anfrage gewählt und so die Häufigkeit sichtbar gemacht.",
+    "technische_machbarkeit": 5,
+    "wirtschaftliche_tragfaehigkeit": 4
+   },
+   {
+    "titel": "Automatische Themenerkennung in Telefonaudios",
+    "beschreibung": "Gespeicherte Telefonaufnahmen werden in Text umgewandelt und nach Themen gruppiert.",
+    "technische_machbarkeit": 2,
+    "wirtschaftliche_tragfaehigkeit": 3
+   },
+   {
+    "titel": "Häufigkeitsübersicht aus Mails und Gesprächsdokumentationen",
+    "beschreibung": "Vorhandene Mails und Dokumentationen werden periodisch nach wiederkehrenden Stichwörtern ausgewertet.",
+    "technische_machbarkeit": 3,
+    "wirtschaftliche_tragfaehigkeit": 4
+   },
+   {
+    "titel": "Warnhinweis bei sich häufenden Anfragen",
+    "beschreibung": "Ein einfacher Zähler meldet Verantwortlichen, wenn ein Thema innerhalb einer Woche auffällig oft vorkommt.",
+    "technische_machbarkeit": 4,
+    "wirtschaftliche_tragfaehigkeit": 3
+   },
+   {
+    "titel": "FAQ-Nutzungsanalyse der Website",
+    "beschreibung": "Die Zugriffe auf die Website-FAQ zeigen, welche Fragen vor einer Anfrage besonders oft gesucht werden.",
+    "technische_machbarkeit": 4,
+    "wirtschaftliche_tragfaehigkeit": 3
+   },
+   {
+    "titel": "Chatbot für Erstanfragen",
+    "beschreibung": "Ein Dialogsystem beantwortet Standardfragen direkt und entlastet das Team bei einfachen Anliegen.",
+    "technische_machbarkeit": 3,
+    "wirtschaftliche_tragfaehigkeit": 2
+   },
+   {
+    "titel": "Vorschlag passender Antworttexte",
+    "beschreibung": "Beim Eingang einer Anfrage schlägt ein System Textbausteine vor, die Mitarbeitende anpassen.",
+    "technische_machbarkeit": 3,
+    "wirtschaftliche_tragfaehigkeit": 2
+   },
+   {
+    "titel": "Stimmungsanalyse der Kundschaft",
+    "beschreibung": "Die Tonalität von Anfragen wird bewertet, um belastende Gespräche früh zu erkennen.",
+    "technische_machbarkeit": 2,
+    "wirtschaftliche_tragfaehigkeit": 2
+   }
+  ],
+  "gewaehlte_idee": "Häufigkeitsübersicht aus Mails und Gesprächsdokumentationen",
+  "auswahl_begruendung": "Die Idee nutzt vorhandene Mails und Dokumentationen, braucht keinen Zugriff auf Audios und zeigt Wiederholungsthemen sichtbar. Die Mitarbeitenden behalten ihre Beurteilung der Ursachen.",
+  "bestehende_loesungen": [
+   {
+    "art": "Auswertung von Kundenkontakten im Ticketsystem mit Kategorien",
+    "staerken": "Themen werden strukturiert erfasst und Häufigkeiten lassen sich zählen.",
+    "luecken": "Die Kategorisierung hängt von der Disziplin der Erfassung ab und erfasst Telefonate oft nur lückenhaft."
+   },
+   {
+    "art": "Textanalyse-Werkzeuge für Freitexte in Kundenbriefen",
+    "staerken": "Wiederkehrende Begriffe in grossen Textmengen lassen sich schnell finden.",
+    "luecken": "Ohne Abstimmung auf Fachbegriffe der Störungen und Verträge entstehen unscharfe Ergebnisse."
+   },
+   {
+    "art": "Dashboards für Anfrageaufkommen auf Basis von Telefonie-Auswertungen",
+    "staerken": "Anrufvolumen und Spitzenzeiten werden laufend sichtbar.",
+    "luecken": "Die Inhalte der Anfragen bleiben oft unbekannt, nur Anzahl und Zeit werden erfasst."
+   }
+  ],
+  "prototyp_typ": "Prototyp",
+  "fidelity": "Low-Fidelity",
+  "soll_szenario": "Sachbearbeiter:in erfasst eine eingehende Anfrage per Mail oder Gesprächsdokumentation und ordnet sie einem Thema zu. Die Übersicht zeigt wöchentlich, welche Themen sich häufen, und die Verantwortlichen sehen diese Häufung ohne eigene Auswertung. Die Ursachenbeurteilung bleibt beim Team.",
+  "testplan": {
+   "szenario": "Sachbearbeiter:in ordnet fünf typische Anfragen aus den Mails einem Thema zu und sichtet danach die wöchentliche Häufigkeitsübersicht.",
+   "kriterien": [
+    "Themen sind eindeutig zuordenbar",
+    "Übersicht zeigt Wiederholungsthemen verständlich",
+    "Zeitaufwand für Erfassung ist tragbar",
+    "Ursachenbeurteilung bleibt beim Team",
+    "Nutzen für Verantwortliche ist erkennbar"
+   ],
+   "rollen": [
+    "Sachbearbeiter:in Kundenservice als Endnutzer:in",
+    "Verantwortliche für Ursachen als Entscheidungsträger:in"
+   ],
+   "ablauf": [
+    "Kurze Einführung in das Ziel der Übersicht",
+    "Testperson ordnet fünf Anfragen anhand des Mockups zu",
+    "Testperson liest die Häufigkeitsübersicht und beschreibt, was sie erkennt",
+    "Entscheidungsträger:in beurteilt den Nutzen für die Ursachenarbeit",
+    "Gemeinsame Auswertung und Notizen zu offenen Fragen"
+   ]
+  }
+ },
+ "befunde": [
+  {
+   "regel": "Produkte und Fähigkeiten erfasst",
+   "schritt": "Unternehmensebene",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Wissensaufgaben belegt",
+   "schritt": "Prozessebene",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "3 bis 4 Anwendungsoptionen",
+   "schritt": "Priorisierung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Jede Option stützt eine belegte Wissensaufgabe",
+   "schritt": "Priorisierung",
+   "ok": false,
+   "stufe": "hinweis",
+   "detail": "ohne belegte Wissensaufgabe: ['Strukturierte Erfassung der Installationsrapporte']"
+  },
+  {
+   "regel": "Jedes Ziel hat KPI und Zielwert",
+   "schritt": "Ziele",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Ursache-Wirkung zeigt auf bestehende Ziele",
+   "schritt": "Ziele",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Extern meist Kunden, intern meist Prozesse (S. 33)",
+   "schritt": "Ziele",
+   "ok": true,
+   "stufe": "hinweis",
+   "detail": ""
+  },
+  {
+   "regel": "Sechs W-Fragen beantwortet",
+   "schritt": "Problemstellung",
+   "ok": true,
+   "stufe": "hinweis",
+   "detail": ""
+  },
+  {
+   "regel": "Point of View formuliert",
+   "schritt": "Problemstellung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Crazy 8: genau 8 Ideen",
+   "schritt": "Lösung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Gewählte Idee stammt aus den Ideen",
+   "schritt": "Lösung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Keine Idee ist in beiden Achsen besser (2×2)",
+   "schritt": "Lösung",
+   "ok": true,
+   "stufe": "hinweis",
+   "detail": ""
+  },
+  {
+   "regel": "Testplan mit Szenario, Kriterien, Rollen, Ablauf",
+   "schritt": "Lösung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Keine Tool- oder Anbieternamen",
+   "schritt": "alle",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  }
+ ],
+ "tokens": 43922,
+ "dauer_s": 42.1
+}

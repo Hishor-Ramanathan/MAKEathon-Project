@@ -60,7 +60,7 @@ def test_ganzer_lauf_verwirft_erfundenes_zitat():
     assert "Preise verhandeln" not in [w.aufgabe for w in e.prozess.wissensaufgaben]
     assert any(not b.ok and "Preise verhandeln" in b.detail for b in e.befunde)
     assert e.gewaehlte_option.name == e.rangliste[0].name
-    assert len(llm.aufrufe) == 7
+    assert llm.aufrufe.count("Prozessebene") == 2  # one repair round for the failed quote
 
 
 def test_unklares_ziel_bleibt_auf_unternehmensebene():

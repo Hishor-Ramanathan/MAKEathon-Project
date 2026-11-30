@@ -1,0 +1,496 @@
+{
+ "steckbrief": "GA Weissenstein GmbH (GAW), Solothurn. Regionaler Kabelnetzbetreiber, ca. 45 Mitarbeitende, im Besitz der Gemeinden. Internet, digitales TV, Mobilfunk und Festnetz über Glasfaser für 32 Gemeinden in SO und BE. Verkauft Produkte von Quickline, eigener Spielraum begrenzt. Pain Points: anspruchsvolle Kundschaft im Kundenservice, preissensible junge Zielgruppe, Differenzierung als lokale Marke. Kundenservice über Telefon (Audiodateien gespeichert), Mail, Website-FAQ und lokale Shops. Installationsrapporte teils unstrukturiert mit Bildern, Ablage teils im ERP. Marketing: Briefings an Agentur, Social Media intern. KI bisher nur im WLAN-Produkt (Plume).",
+ "status": "vollstaendig",
+ "fazit": "Start mit «Strukturierte Erfassung von Installationsrapporten mit Bildern» (Quick Win: Wirkung 3/5, Machbarkeit 3.17/5). Point of View: Die Administration braucht vollständige, strukturierte Installationsrapporte, weil nur so die Ablage im ERP verlässlich und nachvollziehbar wird. Nächster Schritt: Proof of Concept (Low-Fidelity) zu «Vollständigkeitsprüfung vor Abgabe» bauen und mit der Demo-Methode testen. Persona und Storyboard sind Hypothesen für die Fokusgruppe.",
+ "unternehmen": {
+  "situation": "Die GA Weissenstein GmbH steht als regionaler Kabelnetzbetreiber mit begrenztem Spielraum bei den Produkten unter Druck, da junge, preissensible Kundschaft gewonnen werden soll und sich das Unternehmen als lokale Marke differenzieren will. Im Kundenservice fallen anspruchsvolle Kundschaft und Installationsrapporte ins Gewicht, die teils unstrukturiert mit Bildern abgelegt sind.",
+  "ki_verstaendnis": "offen; bisher ist KI nur im WLAN-Produkt umgesetzt, ein allgemeines Verständnis von KI fehlt im Steckbrief.",
+  "produkte": [
+   {
+    "name": "Internet über Glasfaser",
+    "ist": "offen",
+    "soll": "offen",
+    "ki_frage": "Kann KI aus dem Internet-Angebot für die preissensible junge Zielgruppe einen Star machen oder muss es als Cash Cow gehalten werden?"
+   },
+   {
+    "name": "Digitales TV",
+    "ist": "offen",
+    "soll": "offen",
+    "ki_frage": "Wie bedroht sind die Cash Cows im TV-Bereich durch veränderte Nutzungsgewohnheiten, und kann KI dort die Bindung halten?"
+   },
+   {
+    "name": "Mobilfunk",
+    "ist": "offen",
+    "soll": "offen",
+    "ki_frage": "Kann KI aus dem Mobilfunk-Angebot ein Produkt machen, das gegenüber dem Wettbewerb klarer auffällt?"
+   },
+   {
+    "name": "Festnetz",
+    "ist": "offen",
+    "soll": "offen",
+    "ki_frage": "Ist das Festnetz eher ein Poor Dog, den man abbauen sollte, oder lässt es sich mit KI-Unterstützung halten?"
+   },
+   {
+    "name": "WLAN-Produkt",
+    "ist": "offen",
+    "soll": "offen",
+    "ki_frage": "Wie lässt sich das bestehende KI-Produkt im WLAN-Bereich zum Star ausbauen, und was lernt das Unternehmen daraus für andere Produkte?"
+   }
+  ],
+  "faehigkeiten": [
+   {
+    "name": "Kundenanfragen über Telefon, Mail, Website-FAQ und Shops bearbeiten",
+    "art": "operativ",
+    "bewertung": "verbesserungsfähig",
+    "engpass": "Der Umgang mit anspruchsvoller Kundschaft bindet Ressourcen, und Wissen über Anfragen ist nicht klar verteilt."
+   },
+   {
+    "name": "Installationsrapporte erfassen und ablegen",
+    "art": "operativ",
+    "bewertung": "verbesserungsfähig",
+    "engpass": "Rapporte sind teils unstrukturiert mit Bildern und nur teilweise im ERP abgelegt."
+   },
+   {
+    "name": "Marketing-Briefings an die Agentur erstellen",
+    "art": "unterstützend",
+    "bewertung": "offen",
+    "engpass": ""
+   },
+   {
+    "name": "Social-Media-Inhalte intern erstellen",
+    "art": "unterstützend",
+    "bewertung": "offen",
+    "engpass": ""
+   },
+   {
+    "name": "Wissensmanagement für Produkte und Prozesse",
+    "art": "unterstützend",
+    "bewertung": "offen",
+    "engpass": ""
+   },
+   {
+    "name": "Differenzierung als lokale Marke pflegen",
+    "art": "strategisch",
+    "bewertung": "offen",
+    "engpass": ""
+   }
+  ],
+  "ziel_klar": true,
+  "fehlende_infos": [
+   "Welche Produkte bringen heute den grössten Umsatz und Deckungsbeitrag, und welche wachsen oder schrumpfen?",
+   "Wie viele Anfragen gehen pro Monat über Telefon, Mail und Shops ein, und wo entstehen die längsten Bearbeitungszeiten?",
+   "Wie werden Installationsrapporte heute erfasst, wer bearbeitet sie und wo fehlen Informationen?",
+   "Was versteht die Geschäftsleitung unter KI, und welche Erwartungen hat sie an die bestehende KI im WLAN-Produkt?",
+   "Welche Spielräume gibt es bei Angeboten und Preisen, da Produkte von einem Partner bezogen werden?"
+  ]
+ },
+ "prozess": {
+  "prozess": "Bearbeitung von Kundenanfragen im Kundenservice über Telefon, Mail, Website-FAQ und lokale Shops",
+  "schritte": [
+   "Kundschaft: stellt Anfrage über Telefon, Mail, Website-FAQ oder lokale Shops → Anfrage liegt vor",
+   "Kundenservice-Mitarbeitende: nehmen Anfrage entgegen und klären das Anliegen → Anliegen ist verstanden",
+   "Kundenservice-Mitarbeitende: suchen Wissen zu Produkten und Prozessen → Antwort wird vorbereitet",
+   "Kundenservice-Mitarbeitende: beantworten Anfrage, bei anspruchsvoller Kundschaft mit mehr Aufwand → Kundschaft ist beantwortet",
+   "Installationsteam: erfasst Installationsrapport mit Bildern → Rapport liegt vor",
+   "Administration: legt Rapport im ERP ab, teils unstrukturiert → Rapport ist abgelegt"
+  ],
+  "wissensaufgaben": [
+   {
+    "aufgabe": "Anspruchsvolle Kundenanfragen fachlich beurteilen und passend beantworten",
+    "typ": "WIA",
+    "begruendung": "Kriterium S. 32: braucht Erfahrung und Urteil, Umgang mit anspruchsvoller Kundschaft erfordert Entscheidung im Einzelfall",
+    "ki_art": "hybrid",
+    "zitat": "anspruchsvolle Kundschaft im Kundenservice"
+   },
+   {
+    "aufgabe": "Installationsrapporte mit Bildern erfassen, strukturieren und im ERP ablegen",
+    "typ": "DIA",
+    "begruendung": "Kriterium S. 39: Sammeln, Bereinigen und Transformieren vieler unstrukturierter Rapporte und Bilder",
+    "ki_art": "datenbasiert",
+    "zitat": "Installationsrapporte teils unstrukturiert mit Bildern"
+   }
+  ]
+ },
+ "priorisierung": {
+  "optionen": [
+   {
+    "name": "Unterstützung bei anspruchsvollen Kundenanfragen im Kundenservice",
+    "bereich": "Kundenservice",
+    "ki_art": "hybrid",
+    "wissensaufgaben": [
+     "Anspruchsvolle Kundenanfragen fachlich beurteilen und passend beantworten"
+    ],
+    "wirkung": 4,
+    "wirkung_begruendung": "Der Umgang mit anspruchsvoller Kundschaft bindet heute Ressourcen, und eine Stärkung dieser Fähigkeit entlastet den Kundenservice spürbar; ob sich die Investition lohnt, ist anhand der Anfragezahlen noch offen.",
+    "machbarkeit": {
+     "daten_verfuegbar": 3,
+     "datenzugriff": 3,
+     "ressourcen": 3,
+     "kompetenzen": 3,
+     "risiko": 3,
+     "aufwand": 2
+    },
+    "machbarkeit_begruendung": "Anfragezahlen und Bearbeitungszeiten fehlen, Wissen über Anfragen ist nicht klar verteilt, der Aufwand für eine Lösung ist noch unbekannt."
+   },
+   {
+    "name": "Strukturierte Erfassung von Installationsrapporten mit Bildern",
+    "bereich": "Administration",
+    "ki_art": "datenbasiert",
+    "wissensaufgaben": [
+     "Installationsrapporte mit Bildern erfassen, strukturieren und im ERP ablegen"
+    ],
+    "wirkung": 3,
+    "wirkung_begruendung": "Rapporte sind heute teils unstrukturiert und nur teilweise im ERP abgelegt, eine Verbesserung entlastet die Administration, der wirtschaftliche Nutzen ist aber noch offen.",
+    "machbarkeit": {
+     "daten_verfuegbar": 3,
+     "datenzugriff": 3,
+     "ressourcen": 3,
+     "kompetenzen": 2,
+     "risiko": 4,
+     "aufwand": 4
+    },
+    "machbarkeit_begruendung": "Rapporte mit Bildern liegen vor, ihre Struktur und Vollständigkeit sind aber unklar, und die Kompetenzen für Datenaufbereitung sind nicht bekannt."
+   },
+   {
+    "name": "Gestütztes Wissensmanagement für Produkte und Prozesse im Kundenservice",
+    "bereich": "Wissensmanagement",
+    "ki_art": "wissensbasiert",
+    "wissensaufgaben": [
+     "Wissensmanagement für Produkte und Prozesse"
+    ],
+    "wirkung": 3,
+    "wirkung_begruendung": "Wenn Mitarbeitende Wissen zu Produkten und Prozessen schneller finden, werden Anfragen sicherer beantwortet, der Effekt auf die Investition ist jedoch noch offen.",
+    "machbarkeit": {
+     "daten_verfuegbar": 2,
+     "datenzugriff": 2,
+     "ressourcen": 2,
+     "kompetenzen": 2,
+     "risiko": 3,
+     "aufwand": 3
+    },
+    "machbarkeit_begruendung": "Wissensquellen und deren Zugriff sind im Steckbrief nicht beschrieben, Ressourcen und Kompetenzen für den Aufbau sind unbekannt."
+   }
+  ]
+ },
+ "rangliste": [
+  {
+   "name": "Strukturierte Erfassung von Installationsrapporten mit Bildern",
+   "quadrant": "Quick Win",
+   "wirkung": 3,
+   "machbarkeit": 3.17
+  },
+  {
+   "name": "Unterstützung bei anspruchsvollen Kundenanfragen im Kundenservice",
+   "quadrant": "Big Bet",
+   "wirkung": 4,
+   "machbarkeit": 2.83
+  },
+  {
+   "name": "Gestütztes Wissensmanagement für Produkte und Prozesse im Kundenservice",
+   "quadrant": "Big Bet",
+   "wirkung": 3,
+   "machbarkeit": 2.33
+  }
+ ],
+ "gewaehlte_option": {
+  "name": "Strukturierte Erfassung von Installationsrapporten mit Bildern",
+  "bereich": "Administration",
+  "ki_art": "datenbasiert",
+  "wissensaufgaben": [
+   "Installationsrapporte mit Bildern erfassen, strukturieren und im ERP ablegen"
+  ],
+  "wirkung": 3,
+  "wirkung_begruendung": "Rapporte sind heute teils unstrukturiert und nur teilweise im ERP abgelegt, eine Verbesserung entlastet die Administration, der wirtschaftliche Nutzen ist aber noch offen.",
+  "machbarkeit": {
+   "daten_verfuegbar": 3,
+   "datenzugriff": 3,
+   "ressourcen": 3,
+   "kompetenzen": 2,
+   "risiko": 4,
+   "aufwand": 4
+  },
+  "machbarkeit_begruendung": "Rapporte mit Bildern liegen vor, ihre Struktur und Vollständigkeit sind aber unklar, und die Kompetenzen für Datenaufbereitung sind nicht bekannt."
+ },
+ "ziele": {
+  "marktpotenzial": "Kundschaft profitiert nachhaltig, wenn Installationen schneller und nachvollziehbar abgeschlossen werden und Rückfragen zu Installationen seltener nötig sind. Ob und in welchem Umfang das zutrifft, ist im Workshop zu prüfen, weil die Kundennutzen-Daten im Steckbrief fehlen.",
+  "optimierungspotenzial": "Das Unternehmen profitiert nachhaltig, wenn Installationsrapporte teils unstrukturiert mit Bildern einheitlich erfasst und vollständig im ERP abgelegt werden. Der Aufwand in der Administration und die Suche nach Rapporten würden dadurch sinken, der genaue Umfang ist offen.",
+  "ziele": [
+   {
+    "id": "Z1",
+    "ziel": "Installationsrapporte werden strukturiert und vollständig im ERP abgelegt",
+    "perspektive": "Prozesse",
+    "herkunft": "intern",
+    "kpi": "Anteil der Rapporte, die strukturiert im ERP abgelegt sind",
+    "zielwert": "85 % (Vorschlag)",
+    "wirkt_auf": [
+     "Z3"
+    ]
+   },
+   {
+    "id": "Z2",
+    "ziel": "Kundschaft erhält zu Installationen weniger Rückfragen und schnellere Klärung",
+    "perspektive": "Kunden",
+    "herkunft": "extern",
+    "kpi": "Anzahl Rückfragen zu Installationen pro Monat",
+    "zielwert": "-20 % gegenüber Ausgangswert (Vorschlag)",
+    "wirkt_auf": [
+     "Z3"
+    ]
+   },
+   {
+    "id": "Z3",
+    "ziel": "Administrationsaufwand für Installationsrapporte sinkt und Kosten werden entlastet",
+    "perspektive": "Finanzen",
+    "herkunft": "neu",
+    "kpi": "Stunden pro Monat für Erfassung und Ablage der Rapporte",
+    "zielwert": "-25 % gegenüber Ausgangswert (Vorschlag)",
+    "wirkt_auf": []
+   }
+  ]
+ },
+ "nutzer": {
+  "persona": {
+   "rolle": "Sachbearbeiter:in Administration, die Installationsrapporte im ERP ablegt",
+   "use_cases": [
+    "Installationsrapporte mit Bildern übernehmen und im ERP ablegen",
+    "Rapporte für Nachfragen aus dem Kundenservice wiederfinden",
+    "Vollständigkeit der Rapporte für die Abrechnung prüfen"
+   ],
+   "jobs_to_be_done": [
+    "Als Sachbearbeiter:in möchte ich vollständige Rapporte mit Bildern erhalten, um sie ohne Nachfragen im ERP abzulegen.",
+    "Als Sachbearbeiter:in möchte ich einen Rapport schnell finden, um Kundenanfragen zur Installation zügig zu beantworten."
+   ],
+   "gains": [
+    "Die Ablage im ERP ist für die Administration verlässlich und nachvollziehbar.",
+    "Die Person kennt die Abläufe des Installationsteams und behält den Überblick über offene Rapporte.",
+    "Die Fachkenntnis im Umgang mit Rapporten und Bildern bleibt bei der Person und wird nicht ersetzt."
+   ],
+   "pains": [
+    "Installationsrapporte teils unstrukturiert mit Bildern erschweren die Ablage.",
+    "Ablage teils im ERP führt zu Suchaufwand und Doppelarbeit.",
+    "Fehlende Angaben im Rapport verursachen Rückfragen beim Installationsteam."
+   ]
+  },
+  "szene_vorher": "Das Installationsteam erfasst den Rapport vor Ort mit Bildern. Die Administration erhält ihn und legt ihn im ERP ab, soweit die Struktur es zulässt.",
+  "szene_problem": "Der Rapport ist unstrukturiert, Bilder und Angaben sind verstreut. Die Sachbearbeiter:in muss nachfragen, sortieren und teils von Hand übertragen, bevor der Rapport im ERP liegt.",
+  "szene_geloest": "Der Rapport wird mit strukturierten Feldern erfasst und die Bilder sind zugeordnet. Die Sachbearbeiter:in prüft kurz und legt den Rapport vollständig im ERP ab, ohne neue Nachfragen.",
+  "im_workshop_pruefen": [
+   "Welche Angaben muss ein Installationsrapport mindestens enthalten?",
+   "Wie viele Rapporte fallen pro Woche an und wie viele davon sind heute unvollständig?",
+   "Welche Bilder sind für die Ablage wirklich nötig?",
+   "Welche Kompetenzen für Datenaufbereitung sind im Team vorhanden?",
+   "Wie viel Zeit kostet die Ablage heute pro Rapport?",
+   "Welcher wirtschaftliche Nutzen entsteht durch weniger Nacharbeit, und ist er messbar?",
+   "Wer im Team würde eine strukturierte Erfassung im Alltag tatsächlich nutzen?"
+  ]
+ },
+ "problem": {
+  "was": "Installationsrapporte mit Bildern liegen teils unstrukturiert vor und werden nur teilweise strukturiert im ERP abgelegt.",
+  "wer": "Das Installationsteam erfasst die Rapporte, die Administration legt sie im ERP ab.",
+  "warum": "Die Rapporte haben keine einheitliche Struktur, Vollständigkeit und Ursachen sind noch offen.",
+  "wann": "Das Problem zeigt sich nach jeder Installation, wenn der Rapport erfasst und abgelegt werden soll. Häufigkeit und Volumen sind offen.",
+  "wo": "Zwischen der Erfassung durch das Installationsteam und der Ablage in der Administration, dort wo Rapporte und Bilder nicht durchgängig im ERP landen.",
+  "wie_heute": "Rapporte werden erfasst, Bilder liegen bei, und die Ablage im ERP erfolgt teilweise, der Rest bleibt unstrukturiert. Genaue Abläufe sind im Workshop zu klären.",
+  "point_of_view": "Die Administration braucht vollständige, strukturierte Installationsrapporte, weil nur so die Ablage im ERP verlässlich und nachvollziehbar wird.",
+  "wie_koennen_wir": "Wie können wir Installationsrapporte mit Bildern so erfassen und strukturieren, dass sie vollständig im ERP abgelegt werden?"
+ },
+ "loesung": {
+  "ideen": [
+   {
+    "titel": "Strukturierte Rapportmaske auf dem Tablet",
+    "beschreibung": "Das Installationsteam erfasst den Rapport auf einer geführten Maske mit Pflichtfeldern, Bilder werden direkt den Feldern zugeordnet.",
+    "technische_machbarkeit": 4,
+    "wirtschaftliche_tragfaehigkeit": 3
+   },
+   {
+    "titel": "Automatische Bildbeschriftung",
+    "beschreibung": "Hochgeladene Bilder werden automatisch Kategorien wie Gerät oder Anschluss zugeordnet, damit fehlende Angaben sichtbar werden.",
+    "technische_machbarkeit": 3,
+    "wirtschaftliche_tragfaehigkeit": 3
+   },
+   {
+    "titel": "Sprachdiktat für Rapporttexte",
+    "beschreibung": "Das Installationsteam diktiert Bemerkungen unterwegs, die Angaben werden in die Rapportfelder übernommen.",
+    "technische_machbarkeit": 3,
+    "wirtschaftliche_tragfaehigkeit": 2
+   },
+   {
+    "titel": "Vollständigkeitsprüfung vor Abgabe",
+    "beschreibung": "Vor dem Abschluss prüft eine Regel-Logik, ob alle Pflichtangaben und Bilder vorhanden sind, und weist auf Lücken hin.",
+    "technische_machbarkeit": 4,
+    "wirtschaftliche_tragfaehigkeit": 4
+   },
+   {
+    "titel": "Automatische Ablage im ERP",
+    "beschreibung": "Abgeschlossene Rapporte mit Bildern werden über eine Schnittstelle direkt dem richtigen Auftrag im ERP zugeordnet.",
+    "technische_machbarkeit": 2,
+    "wirtschaftliche_tragfaehigkeit": 4
+   },
+   {
+    "titel": "Suche nach Kundenanfragen",
+    "beschreibung": "Eine Suchfunktion findet Rapporte anhand von Kunde, Datum oder Gerät, damit Nachfragen zügig beantwortet werden können.",
+    "technische_machbarkeit": 4,
+    "wirtschaftliche_tragfaehigkeit": 3
+   },
+   {
+    "titel": "Rapport-Zusammenfassung für die Abrechnung",
+    "beschreibung": "Aus den Rapportdaten entsteht eine kurze Übersicht der erbrachten Leistungen, die die Abrechnung unterstützt.",
+    "technische_machbarkeit": 3,
+    "wirtschaftliche_tragfaehigkeit": 3
+   },
+   {
+    "titel": "Checkliste für Bildaufnahmen im Feld",
+    "beschreibung": "Das Installationsteam erhält eine Liste mit den nötigen Fotos je Installationsart, damit keine Bilder fehlen.",
+    "technische_machbarkeit": 5,
+    "wirtschaftliche_tragfaehigkeit": 2
+   }
+  ],
+  "gewaehlte_idee": "Vollständigkeitsprüfung vor Abgabe",
+  "auswahl_begruendung": "Die Prüfung setzt direkt bei den fehlenden Angaben an, die laut Persona Rückfragen verursachen, und ist technisch gut machbar. Der wirtschaftliche Nutzen ist noch offen und im Workshop zu klären.",
+  "bestehende_loesungen": [
+   {
+    "art": "Digitale Rapportformulare mit Pflichtfeldern, die in Field-Service-Software eingebaut sind",
+    "staerken": "Pflichtfelder verhindern unvollständige Angaben direkt bei der Erfassung.",
+    "luecken": "Oft kein Abgleich mit dem ERP und wenig Unterstützung bei Bildern."
+   },
+   {
+    "art": "Dokumentenmanagement-Systeme mit Ablageregeln und Metadaten",
+    "staerken": "Strukturierte Ablage und gute Auffindbarkeit von Dokumenten und Bildern.",
+    "luecken": "Die Erfassung vor Ort bleibt manuell und Vollständigkeit wird nicht geprüft."
+   },
+   {
+    "art": "Standardisierte Checklisten-Apps für Installationsprüfungen",
+    "staerken": "Einfache Bedienung im Feld und klare Prüfschritte.",
+    "luecken": "Geringe Anbindung an bestehende ERP-Prozesse und Abrechnung."
+   }
+  ],
+  "prototyp_typ": "Proof of Concept",
+  "fidelity": "Low-Fidelity",
+  "soll_szenario": "Die Sachbearbeiter:in erhält einen abgeschlossenen Rapport mit Bildern vom Installationsteam. Die Prüfung zeigt fehlende Pflichtangaben und Bilder an. Die Person fordert die fehlenden Angaben gezielt nach oder legt den vollständigen Rapport im ERP ab und findet ihn später über die Auftragsnummer wieder.",
+  "testplan": {
+   "szenario": "Ein Installationsrapport mit Bildern wird vom Installationsteam abgeschlossen und von der Administration auf Vollständigkeit geprüft und im ERP abgelegt.",
+   "kriterien": [
+    "Fehlende Pflichtangaben werden vor der Ablage sichtbar",
+    "Die Prüfung ist verständlich und braucht wenig Zeit",
+    "Der Rapport lässt sich nach der Ablage schnell wiederfinden",
+    "Die Fachkenntnis der Person bleibt im Ablauf sichtbar und wird nicht ersetzt"
+   ],
+   "rollen": [
+    "Endnutzer:innen: Sachbearbeiter:in Administration",
+    "Endnutzer:innen: Mitglied des Installationsteams",
+    "Entscheidungsträger:innen: Leitung Administration",
+    "Entscheidungsträger:innen: Geschäftsleitung des KMU"
+   ],
+   "ablauf": [
+    "Kurze Einführung in das Szenario und die Prüfkriterien",
+    "Die Sachbearbeiter:in prüft einen Beispielrapport am Low-Fidelity-Mockup",
+    "Die Person beschreibt laut, was sie erwartet und wo sie zögert",
+    "Das Installationsteam gibt Rückmeldung zur Erfassung der Angaben",
+    "Die Entscheidungsträger:innen beurteilen Nutzen und Aufwand",
+    "Auswertung der Erkenntnisse und Festlegung der nächsten Schritte"
+   ]
+  }
+ },
+ "befunde": [
+  {
+   "regel": "Produkte und Fähigkeiten erfasst",
+   "schritt": "Unternehmensebene",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Wissensaufgaben belegt",
+   "schritt": "Prozessebene",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "3 bis 4 Anwendungsoptionen",
+   "schritt": "Priorisierung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Jede Option stützt eine belegte Wissensaufgabe",
+   "schritt": "Priorisierung",
+   "ok": false,
+   "stufe": "hinweis",
+   "detail": "ohne belegte Wissensaufgabe: ['Gestütztes Wissensmanagement für Produkte und Prozesse im Kundenservice']"
+  },
+  {
+   "regel": "Jedes Ziel hat KPI und Zielwert",
+   "schritt": "Ziele",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Ursache-Wirkung zeigt auf bestehende Ziele",
+   "schritt": "Ziele",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Extern meist Kunden, intern meist Prozesse (S. 33)",
+   "schritt": "Ziele",
+   "ok": true,
+   "stufe": "hinweis",
+   "detail": ""
+  },
+  {
+   "regel": "Sechs W-Fragen beantwortet",
+   "schritt": "Problemstellung",
+   "ok": true,
+   "stufe": "hinweis",
+   "detail": ""
+  },
+  {
+   "regel": "Point of View formuliert",
+   "schritt": "Problemstellung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Crazy 8: genau 8 Ideen",
+   "schritt": "Lösung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Gewählte Idee stammt aus den Ideen",
+   "schritt": "Lösung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Keine Idee ist in beiden Achsen besser (2×2)",
+   "schritt": "Lösung",
+   "ok": true,
+   "stufe": "hinweis",
+   "detail": ""
+  },
+  {
+   "regel": "Testplan mit Szenario, Kriterien, Rollen, Ablauf",
+   "schritt": "Lösung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Keine Tool- oder Anbieternamen",
+   "schritt": "alle",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  }
+ ],
+ "tokens": 44173,
+ "dauer_s": 47.8
+}

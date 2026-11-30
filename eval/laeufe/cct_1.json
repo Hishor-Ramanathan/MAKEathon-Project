@@ -1,0 +1,491 @@
+{
+ "steckbrief": "CCT Elektro AG, Glattbrugg. Elektroinstallationen, Service und Unterhalt, E-Mobility, gegründet 1997, 37 Mitarbeitende. Branchensoftware Schoch (Module Auftrag, Workflow für Zeiterfassung, Projekt für Nachkalkulation, Service für Serviceberichte), dazu Excel-Listen, weil nicht alle Projektkosten abgebildet sind. Ziel-KPI 30 % Marge pro Projekt. Geschäftsfeld Service soll wachsen. Schwächen: kleinere Kunden kommen zu kurz, schnelle Reaktionszeiten belasten das Team. KI bisher: Copilot und ChatGPT für Texte (Inserate, Zeugnisse).",
+ "status": "vollstaendig",
+ "fazit": "Start mit «Serviceanfragen priorisieren» (Quick Win: Wirkung 4/5, Machbarkeit 3.0/5). Point of View: Die Disposition braucht nachvollziehbare Kriterien für die Priorisierung von Serviceanfragen, weil schnelle Reaktionszeiten das Team belasten und kleinere Kunden zu kurz kommen. Nächster Schritt: Proof of Concept (Low-Fidelity) zu «Vorschlag für Einsatzreihenfolge» bauen und mit der Demo-Methode testen. Persona und Storyboard sind Hypothesen für die Fokusgruppe.",
+ "unternehmen": {
+  "situation": "Der Steckbrief nennt keine Marktveränderung; diese ist mit der Geschäftsleitung zu klären. Genannt werden Pain Points: kleinere Kunden kommen zu kurz, schnelle Reaktionszeiten belasten das Team, und nicht alle Projektkosten sind erfasst. Das Ziel ist eine Marge von 30 % pro Projekt, und das Geschäftsfeld Service soll wachsen.",
+  "ki_verstaendnis": "Bisher wird KI für Texte genutzt, etwa für Inserate und Zeugnisse, mit allgemeinen Textassistenten. Das weitere Verständnis von KI im Unternehmen ist offen.",
+  "produkte": [
+   {
+    "name": "Elektroinstallationen",
+    "ist": "offen",
+    "soll": "offen",
+    "ki_frage": "Wo verliert dieses Geschäft heute Marge, und kann KI bei der Kalkulation helfen?"
+   },
+   {
+    "name": "Service und Unterhalt",
+    "ist": "offen",
+    "soll": "Star",
+    "ki_frage": "Kann KI aus dem Service einen Star machen, indem sie schnellere Reaktionszeiten ermöglicht?"
+   },
+   {
+    "name": "E-Mobility",
+    "ist": "offen",
+    "soll": "offen",
+    "ki_frage": "Ist E-Mobility ein Question Mark, und kann KI dieses Geschäft zu einem Star machen?"
+   }
+  ],
+  "faehigkeiten": [
+   {
+    "name": "Kundenanfragen im Service zeitnah bearbeiten",
+    "art": "operativ",
+    "bewertung": "verbesserungsfähig",
+    "engpass": "Schnelle Reaktionszeiten belasten das Team."
+   },
+   {
+    "name": "Projektkosten erfassen und nachkalkulieren",
+    "art": "unterstützend",
+    "bewertung": "verbesserungsfähig",
+    "engpass": "Nicht alle Projektkosten sind abgebildet."
+   },
+   {
+    "name": "Kleinere Kunden betreuen",
+    "art": "operativ",
+    "bewertung": "verbesserungsfähig",
+    "engpass": "Kleinere Kunden kommen zu kurz."
+   },
+   {
+    "name": "Wissensmanagement",
+    "art": "unterstützend",
+    "bewertung": "offen",
+    "engpass": ""
+   }
+  ],
+  "ziel_klar": true,
+  "fehlende_infos": [
+   "Welche Projekte liegen heute unter der Ziel-Marge von 30 %, und warum?",
+   "Wie gross ist der Umsatz- und Margenanteil von Elektroinstallationen, Service und E-Mobility?",
+   "Welche kleineren Kunden sind betroffen, und wie viele sind es?",
+   "Welche Marktveränderungen spürt die Geschäftsleitung, und welche Erwartungen hat sie an KI?",
+   "Wie viele Serviceeinsätze werden pro Woche bearbeitet, und wie lange dauert die Reaktion heute?"
+  ]
+ },
+ "prozess": {
+  "prozess": "Kundenanfragen im Service zeitnah bearbeiten, von der Anfrage bis zur Terminierung und zum Servicebericht.",
+  "schritte": [
+   "Kunde: meldet Störung oder Serviceanfrage an das KMU → Anfrage liegt vor",
+   "Disposition: prüft Anfrage und plant Einsatz → Termin steht",
+   "Servicetechniker: führt Serviceeinsatz vor Ort aus → Arbeit ist erledigt",
+   "Servicetechniker: erfasst Zeiten und Material in Branchensoftware (Modul Service) → Serviceberichte liegen vor",
+   "Büro: erstellt Serviceberichte und Rechnung → Kunde erhält Bericht",
+   "Büro: erfasst Projektkosten (teils in Excel-Listen) → Nachkalkulation ist möglich"
+  ],
+  "wissensaufgaben": [
+   {
+    "aufgabe": "Anfragen im Service prüfen und Einsätze mit Erfahrung priorisieren",
+    "typ": "WIA",
+    "begruendung": "S. 32: Probleme lösen oder entscheiden; beruht auf Erfahrung und Urteil der Disposition",
+    "ki_art": "hybrid",
+    "zitat": "Schnelle Reaktionszeiten belasten das Team"
+   },
+   {
+    "aufgabe": "Serviceberichte aus Einsatzdaten erstellen",
+    "typ": "DIA",
+    "begruendung": "S. 39: Sammeln und Transformieren von Einsatzdaten zu Berichten, Modul Service der Branchensoftware",
+    "ki_art": "datenbasiert",
+    "zitat": "Service für Serviceberichte"
+   },
+   {
+    "aufgabe": "Projektkosten vollständig erfassen und nachkalkulieren",
+    "typ": "DIA",
+    "begruendung": "S. 39: Sammeln, Bereinigen und Analysieren von Kostendaten aus Software und Excel-Listen",
+    "ki_art": "datenbasiert",
+    "zitat": "nicht alle Projektkosten abgebildet sind"
+   }
+  ]
+ },
+ "priorisierung": {
+  "optionen": [
+   {
+    "name": "Serviceanfragen priorisieren",
+    "bereich": "Service und Unterhalt",
+    "ki_art": "hybrid",
+    "wissensaufgaben": [
+     "Anfragen im Service prüfen und Einsätze mit Erfahrung priorisieren"
+    ],
+    "wirkung": 4,
+    "wirkung_begruendung": "Schnellere Reaktionszeiten stärken die verbesserungsfähige Fähigkeit «Kundenanfragen im Service zeitnah bearbeiten». Das Ziel, dass Service zum Star wird, spricht für eine hohe Wirkung. Ob sich die Investition laut BCG-Matrix lohnt, ist offen.",
+    "machbarkeit": {
+     "daten_verfuegbar": 3,
+     "datenzugriff": 3,
+     "ressourcen": 3,
+     "kompetenzen": 2,
+     "risiko": 3,
+     "aufwand": 4
+    },
+    "machbarkeit_begruendung": "Die Erfahrung der Disposition muss zuerst als Kriterien beschrieben werden. Die Kompetenzen dafür sind offen, und ein Pilot mit geringem Aufwand ist möglich."
+   },
+   {
+    "name": "Serviceberichte aus Einsatzdaten erstellen",
+    "bereich": "Service und Unterhalt",
+    "ki_art": "datenbasiert",
+    "wissensaufgaben": [
+     "Serviceberichte aus Einsatzdaten erstellen"
+    ],
+    "wirkung": 3,
+    "wirkung_begruendung": "Das Büro wird entlastet, und die Antwortzeit gegenüber dem Kunden verkürzt sich. Die Wirkung auf die Fähigkeit im Service ist indirekt. Die Anzahl der Berichte pro Woche ist offen.",
+    "machbarkeit": {
+     "daten_verfuegbar": 4,
+     "datenzugriff": 3,
+     "ressourcen": 3,
+     "kompetenzen": 2,
+     "risiko": 4,
+     "aufwand": 4
+    },
+    "machbarkeit_begruendung": "Zeiten und Material werden bereits im Modul Service erfasst. Der Zugriff auf diese Daten und die Kompetenzen dafür sind noch zu klären."
+   },
+   {
+    "name": "Projektkosten vollständig erfassen und nachkalkulieren",
+    "bereich": "Finanzen und Controlling",
+    "ki_art": "datenbasiert",
+    "wissensaufgaben": [
+     "Projektkosten vollständig erfassen und nachkalkulieren"
+    ],
+    "wirkung": 4,
+    "wirkung_begruendung": "Die verbesserungsfähige Fähigkeit «Projektkosten erfassen und nachkalkulieren» wird direkt gestärkt. Das Ziel einer Marge von 30 % pro Projekt wird damit unterstützt. Welche Projekte heute unter der Marge liegen, ist offen.",
+    "machbarkeit": {
+     "daten_verfuegbar": 2,
+     "datenzugriff": 2,
+     "ressourcen": 3,
+     "kompetenzen": 2,
+     "risiko": 3,
+     "aufwand": 3
+    },
+    "machbarkeit_begruendung": "Ein Teil der Kosten liegt in Excel-Listen und ist nicht vollständig abgebildet. Der Zugriff auf diese Daten ist deshalb unsicher, und die Kompetenzen sind offen."
+   }
+  ]
+ },
+ "rangliste": [
+  {
+   "name": "Serviceanfragen priorisieren",
+   "quadrant": "Quick Win",
+   "wirkung": 4,
+   "machbarkeit": 3.0
+  },
+  {
+   "name": "Serviceberichte aus Einsatzdaten erstellen",
+   "quadrant": "Quick Win",
+   "wirkung": 3,
+   "machbarkeit": 3.33
+  },
+  {
+   "name": "Projektkosten vollständig erfassen und nachkalkulieren",
+   "quadrant": "Big Bet",
+   "wirkung": 4,
+   "machbarkeit": 2.5
+  }
+ ],
+ "gewaehlte_option": {
+  "name": "Serviceanfragen priorisieren",
+  "bereich": "Service und Unterhalt",
+  "ki_art": "hybrid",
+  "wissensaufgaben": [
+   "Anfragen im Service prüfen und Einsätze mit Erfahrung priorisieren"
+  ],
+  "wirkung": 4,
+  "wirkung_begruendung": "Schnellere Reaktionszeiten stärken die verbesserungsfähige Fähigkeit «Kundenanfragen im Service zeitnah bearbeiten». Das Ziel, dass Service zum Star wird, spricht für eine hohe Wirkung. Ob sich die Investition laut BCG-Matrix lohnt, ist offen.",
+  "machbarkeit": {
+   "daten_verfuegbar": 3,
+   "datenzugriff": 3,
+   "ressourcen": 3,
+   "kompetenzen": 2,
+   "risiko": 3,
+   "aufwand": 4
+  },
+  "machbarkeit_begruendung": "Die Erfahrung der Disposition muss zuerst als Kriterien beschrieben werden. Die Kompetenzen dafür sind offen, und ein Pilot mit geringem Aufwand ist möglich."
+ },
+ "ziele": {
+  "marktpotenzial": "Kundschaft erhält schneller einen Termin für Störungen und Serviceanfragen, und kleinere Kunden werden wieder zeitnah betreut. Das stützt das Ziel «Geschäftsfeld Service soll wachsen». Ob der Markt das Wachstum trägt, ist offen.",
+  "optimierungspotenzial": "Die Disposition priorisiert Einsätze nach beschriebenen Kriterien statt allein aus dem Gedächtnis, damit das Team weniger unter schnellen Reaktionszeiten leidet. Serviceberichte lassen sich aus Einsatzdaten der Branchensoftware erstellen, und Projektkosten aus den Excel-Listen werden vollständig erfasst. Offen ist, welche Erfahrung der Disposition in Kriterien übersetzbar ist.",
+  "ziele": [
+   {
+    "id": "Z1",
+    "ziel": "Kundschaft erhält bei Serviceanfragen schneller einen Terminvorschlag",
+    "perspektive": "Kunden",
+    "herkunft": "extern",
+    "kpi": "Zeit von Anfrageeingang bis Terminvorschlag",
+    "zielwert": "< 1 Arbeitstag (Vorschlag)",
+    "wirkt_auf": [
+     "Z4"
+    ]
+   },
+   {
+    "id": "Z2",
+    "ziel": "Kleinere Kunden werden wieder zeitnah betreut",
+    "perspektive": "Kunden",
+    "herkunft": "extern",
+    "kpi": "Anteil Anfragen kleinerer Kunden mit Reaktion innert Zielzeit",
+    "zielwert": "85 % (Vorschlag)",
+    "wirkt_auf": [
+     "Z4"
+    ]
+   },
+   {
+    "id": "Z3",
+    "ziel": "Disposition priorisiert Einsätze nach dokumentierten Kriterien",
+    "perspektive": "Prozesse",
+    "herkunft": "neu",
+    "kpi": "Anteil Einsätze, die nach dokumentierten Kriterien priorisiert werden",
+    "zielwert": "90 % (Vorschlag)",
+    "wirkt_auf": [
+     "Z1",
+     "Z2"
+    ]
+   },
+   {
+    "id": "Z4",
+    "ziel": "Marge pro Serviceprojekt erreicht den Ziel-KPI",
+    "perspektive": "Finanzen",
+    "herkunft": "intern",
+    "kpi": "Marge pro Projekt",
+    "zielwert": "30 % (Ziel-KPI aus Steckbrief)",
+    "wirkt_auf": []
+   }
+  ]
+ },
+ "nutzer": {
+  "persona": {
+   "rolle": "Disposition im Service",
+   "use_cases": [
+    "Eingehende Serviceanfragen prüfen und nach Dringlichkeit ordnen",
+    "Einsätze der Servicetechniker terminieren",
+    "Kleinere Kunden zeitnah in die Planung einbeziehen"
+   ],
+   "jobs_to_be_done": [
+    "Als Disposition möchte ich dringende Störungen von Routineaufträgen unterscheiden, um die Reaktionszeit für Kunden einzuhalten.",
+    "Als Disposition möchte ich Einsätze so planen, dass die Servicetechniker effizient eingesetzt werden, um die Marge pro Projekt zu sichern.",
+    "Als Disposition möchte ich auch kleinere Kundenanfragen nicht verlieren, um die Kundenbindung zu stärken."
+   ],
+   "gains": [
+    "Die Erfahrung im Urteil über Dringlichkeit und Aufwand bleibt bei den Menschen",
+    "Kundenkontakt und persönliche Absprachen bleiben erhalten",
+    "Die Disposition behält die letzte Entscheidung über den Einsatz"
+   ],
+   "pains": [
+    "Schnelle Reaktionszeiten belasten das Team",
+    "kleinere Kunden kommen zu kurz",
+    "Die Erfahrung der Disposition ist nicht als Kriterien beschrieben",
+    "Anfragen müssen manuell geprüft und priorisiert werden, was Zeit kostet"
+   ]
+  },
+  "szene_vorher": "Eine Serviceanfrage des Kunden trifft ein, und die Disposition prüft sie neben vielen anderen Aufgaben manuell. Die Einschätzung von Dringlichkeit und Aufwand stützt sich auf Erfahrung im Kopf der Person.",
+  "szene_problem": "Mehrere Anfragen gleichzeitig führen zu Engpässen: Dringende Störungen werden spät erkannt, kleinere Kunden warten zu lange, und das Team steht unter Druck, schnell zu reagieren.",
+  "szene_geloest": "Die Disposition erhält eine Vorsortierung der Anfragen nach Kriterien, die sie im Workshop festgelegt hat. Sie entscheidet weiterhin selbst über die Einsätze, spart aber Zeit beim Prüfen und reagiert zeitnaher auf dringende Fälle.",
+  "im_workshop_pruefen": [
+   "Welche Kriterien für Dringlichkeit und Aufwand nutzt die Disposition heute tatsächlich?",
+   "Wie viele Serviceanfragen gehen pro Woche ein und wie viele davon sind dringend?",
+   "Welche Daten aus der Branchensoftware (Modul Service) sind für die Priorisierung verfügbar?",
+   "Wer im Team hat Zeit und Kompetenz, die Kriterien zu beschreiben und einen Pilot zu begleiten?",
+   "Ist eine Vorsortierung mit Entscheidung durch die Disposition für alle Beteiligten akzeptabel?",
+   "Wie wirkt sich schnellere Reaktion auf die Marge pro Projekt aus, und lohnt sich der Aufwand?"
+  ]
+ },
+ "problem": {
+  "was": "Kundenanfragen im Service werden nicht zeitnah bearbeitet, weil die Priorisierung der Einsätze viel Erfahrung und Zeit der Disposition bindet.",
+  "wer": "Die Disposition, die Servicetechniker im Einsatz und kleinere Kunden, die im Service zu kurz kommen.",
+  "warum": "Schnelle Reaktionszeiten belasten das Team, und kleinere Kunden kommen zu kurz. Die Priorisierung beruht bisher auf Erfahrung und ist nicht als Kriterien beschrieben.",
+  "wann": "Wenn Störungs- oder Serviceanfragen eingehen und die Disposition den Einsatz plant. Genaue Spitzenzeiten und Häufigkeit sind offen.",
+  "wo": "Im Prozessschritt Disposition zwischen Anfrage und Terminierung, also vor dem Serviceeinsatz vor Ort.",
+  "wie_heute": "Die Disposition prüft Anfragen und plant Einsätze nach eigener Erfahrung. Serviceberichte entstehen im Modul Service der Branchensoftware, Projektkosten teils in Excel-Listen.",
+  "point_of_view": "Die Disposition braucht nachvollziehbare Kriterien für die Priorisierung von Serviceanfragen, weil schnelle Reaktionszeiten das Team belasten und kleinere Kunden zu kurz kommen.",
+  "wie_koennen_wir": "Wie können wir Serviceanfragen so priorisieren, dass die Disposition Einsätze schneller und nachvollziehbar plant?"
+ },
+ "loesung": {
+  "ideen": [
+   {
+    "titel": "Dringlichkeitsampel für Anfragen",
+    "beschreibung": "Eingehende Serviceanfragen erhalten eine Farbmarkierung nach Dringlichkeit, basierend auf beschriebenen Kriterien wie Anlagenstatus und Kundenzusage.",
+    "technische_machbarkeit": 4,
+    "wirtschaftliche_tragfaehigkeit": 4
+   },
+   {
+    "titel": "Vorschlag für Einsatzreihenfolge",
+    "beschreibung": "Ein System schlägt eine Reihenfolge der offenen Anfragen vor, die die Disposition vor der Terminierung prüft und anpassen kann.",
+    "technische_machbarkeit": 4,
+    "wirtschaftliche_tragfaehigkeit": 5
+   },
+   {
+    "titel": "Kriterienkatalog als Checkliste",
+    "beschreibung": "Die Erfahrung der Disposition wird in einer Checkliste für Dringlichkeit und Aufwand festgehalten, ohne automatische Bewertung.",
+    "technische_machbarkeit": 5,
+    "wirtschaftliche_tragfaehigkeit": 3
+   },
+   {
+    "titel": "Automatische Terminvorschläge",
+    "beschreibung": "Ein System erstellt Terminvorschläge für Servicetechniker anhand von Standort und Verfügbarkeit.",
+    "technische_machbarkeit": 3,
+    "wirtschaftliche_tragfaehigkeit": 4
+   },
+   {
+    "titel": "Kleinkunden-Erinnerung",
+    "beschreibung": "Anfragen kleinerer Kunden werden automatisch in einer eigenen Liste geführt, damit sie nicht verloren gehen.",
+    "technische_machbarkeit": 5,
+    "wirtschaftliche_tragfaehigkeit": 2
+   },
+   {
+    "titel": "Automatische Zusammenfassung der Anfrage",
+    "beschreibung": "Eingehende Anfragen werden kurz zusammengefasst, damit die Disposition den Inhalt schneller erfasst.",
+    "technische_machbarkeit": 4,
+    "wirtschaftliche_tragfaehigkeit": 3
+   },
+   {
+    "titel": "Projektkosten-Auswertung",
+    "beschreibung": "Die Projektkosten aus Excel-Listen werden ausgewertet, um Margen pro Projekt sichtbar zu machen.",
+    "technische_machbarkeit": 3,
+    "wirtschaftliche_tragfaehigkeit": 3
+   },
+   {
+    "titel": "Selbstbedienungsportal für Kunden",
+    "beschreibung": "Kunden erfassen ihre Serviceanfragen selbst mit Angaben zur Dringlichkeit, die danach geprüft werden.",
+    "technische_machbarkeit": 2,
+    "wirtschaftliche_tragfaehigkeit": 3
+   }
+  ],
+  "gewaehlte_idee": "Vorschlag für Einsatzreihenfolge",
+  "auswahl_begruendung": "Die Idee lässt die Erfahrung und letzte Entscheidung bei der Disposition und verkürzt die manuelle Priorisierung. Sie hat hohe Machbarkeit und Tragfähigkeit und lässt sich als Pilot mit geringem Aufwand prüfen. Die beschriebenen Kriterien müssen vorher erarbeitet werden.",
+  "bestehende_loesungen": [
+   {
+    "art": "Dispositionssoftware mit Einsatzplanung und Terminoptimierung für Serviceteams",
+    "staerken": "Plant Einsätze nach Standort und Verfügbarkeit und spart Planungszeit.",
+    "luecken": "Bewertet Dringlichkeit oft nur über feste Regeln und berücksichtigt Erfahrungswissen wenig."
+   },
+   {
+    "art": "Ticketsysteme mit Prioritätsstufen für Serviceanfragen",
+    "staerken": "Ordnen Anfragen nach festen Stufen und dokumentieren den Verlauf.",
+    "luecken": "Die Stufen müssen manuell gesetzt werden und passen nicht immer zum Aufwand vor Ort."
+   },
+   {
+    "art": "KI-gestützte Auswertung von Serviceberichten und Einsatzdaten",
+    "staerken": "Erkennt Muster in vergangenen Einsätzen und kann Aufwand schätzen.",
+    "luecken": "Braucht eine saubere Datenbasis, die im KMU erst aufgebaut werden müsste."
+   }
+  ],
+  "prototyp_typ": "Proof of Concept",
+  "fidelity": "Low-Fidelity",
+  "soll_szenario": "Die Disposition öffnet am Morgen die Liste eingegangener Serviceanfragen. Jede Anfrage zeigt eine vorgeschlagene Reihenfolge mit kurzer Begründung nach den beschriebenen Kriterien. Die Disposition prüft die Vorschläge, verschiebt einzelne Anfragen und bestätigt den Einsatzplan. Kleinere Kunden erscheinen in der Liste an einer festen Stelle, damit sie nicht untergehen.",
+  "testplan": {
+   "szenario": "Die Disposition plant an einem typischen Tag eingegangene Serviceanfragen mit dem Mockup und vergleicht den Vorschlag mit ihrer eigenen Planung.",
+   "kriterien": [
+    "Die Reihenfolge ist für die Disposition nachvollziehbar begründet.",
+    "Die Disposition kann Vorschläge ohne Mehraufwand übersteuern.",
+    "Kleinere Kunden erscheinen zuverlässig in der Planung.",
+    "Die Planungszeit pro Anfrage sinkt gegenüber dem heutigen Vorgehen.",
+    "Die Reaktionszeit für dringende Störungen wird eingehalten."
+   ],
+   "rollen": [
+    "Endnutzer:innen: Disposition im Service",
+    "Endnutzer:innen: Servicetechniker im Einsatz",
+    "Entscheidungsträger:innen: Geschäftsleitung des KMU"
+   ],
+   "ablauf": [
+    "Kurze Einführung in das Szenario und die Kriterien",
+    "Die Disposition plant anhand des Mockups eine Auswahl echter Anfragen",
+    "Laute Rückmeldung der Disposition zu jedem Vorschlag",
+    "Vergleich mit der bisherigen Planung und Zeitmessung",
+    "Auswertung der Kriterien und Entscheid über den Pilot durch die Geschäftsleitung"
+   ]
+  }
+ },
+ "befunde": [
+  {
+   "regel": "Produkte und Fähigkeiten erfasst",
+   "schritt": "Unternehmensebene",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Wissensaufgaben belegt",
+   "schritt": "Prozessebene",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "3 bis 4 Anwendungsoptionen",
+   "schritt": "Priorisierung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Jede Option stützt eine belegte Wissensaufgabe",
+   "schritt": "Priorisierung",
+   "ok": true,
+   "stufe": "hinweis",
+   "detail": ""
+  },
+  {
+   "regel": "Jedes Ziel hat KPI und Zielwert",
+   "schritt": "Ziele",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Ursache-Wirkung zeigt auf bestehende Ziele",
+   "schritt": "Ziele",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Extern meist Kunden, intern meist Prozesse (S. 33)",
+   "schritt": "Ziele",
+   "ok": true,
+   "stufe": "hinweis",
+   "detail": ""
+  },
+  {
+   "regel": "Sechs W-Fragen beantwortet",
+   "schritt": "Problemstellung",
+   "ok": true,
+   "stufe": "hinweis",
+   "detail": ""
+  },
+  {
+   "regel": "Point of View formuliert",
+   "schritt": "Problemstellung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Crazy 8: genau 8 Ideen",
+   "schritt": "Lösung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Gewählte Idee stammt aus den Ideen",
+   "schritt": "Lösung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Keine Idee ist in beiden Achsen besser (2×2)",
+   "schritt": "Lösung",
+   "ok": true,
+   "stufe": "hinweis",
+   "detail": ""
+  },
+  {
+   "regel": "Testplan mit Szenario, Kriterien, Rollen, Ablauf",
+   "schritt": "Lösung",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  },
+  {
+   "regel": "Keine Tool- oder Anbieternamen",
+   "schritt": "alle",
+   "ok": true,
+   "stufe": "fehler",
+   "detail": ""
+  }
+ ],
+ "tokens": 36662,
+ "dauer_s": 38.7
+}
