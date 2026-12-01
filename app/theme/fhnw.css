@@ -71,20 +71,22 @@
    underlined in yellow (the disabled button). */
 .st-key-nav {
     position: fixed; top: 0; left: calc(var(--fhnw-gutter) + 19rem); right: calc(var(--fhnw-gutter) + 15rem);
-    z-index: 999991; height: var(--fhnw-header-height); width: auto !important; align-items: center; gap: 0.25rem !important;
+    z-index: 999991; height: var(--fhnw-header-height); width: auto !important; align-items: center; gap: 0 !important;
+    flex-wrap: nowrap !important;
 }
 .st-key-nav button {
     background: transparent !important; border: 0 !important; border-bottom: 3px solid transparent !important;
-    border-radius: 0 !important; padding: 0.5rem 0.75rem !important; min-height: 0 !important; color: var(--fhnw-text) !important;
+    border-radius: 0 !important; padding: 0.5rem 0.625rem !important; min-height: 0 !important; color: var(--fhnw-text) !important;
 }
-.st-key-nav button p { font-size: 0.9375rem; font-weight: 600; white-space: nowrap; }
+.st-key-nav button p { font-size: 0.875rem; font-weight: 600; white-space: nowrap; }
 .st-key-nav button:hover:not(:disabled) { border-bottom-color: var(--fhnw-gray-900) !important; }
 .st-key-nav button:disabled { border-bottom-color: var(--fhnw-accent) !important; opacity: 1 !important; }
 .st-key-nav button:disabled p { color: var(--fhnw-text); }
 .st-key-nav .st-key-nav_conversation button:disabled { border-bottom-color: transparent !important; }
 .st-key-nav .st-key-nav_conversation button:disabled p { color: var(--fhnw-text-secondary); }
-/* Too narrow for logo, navbar and switch in one bar: the navbar moves into the page, scrollable. */
-@media (max-width: 1300px) {
+/* Too narrow for logo, six links and switch in one bar (they need about 1450 px): the navbar moves into the
+   page, one line, scrollable. */
+@media (max-width: 1480px) {
     .st-key-nav { position: static; height: auto; overflow-x: auto; flex-wrap: nowrap !important; margin-top: 0.75rem; }
 }
 
