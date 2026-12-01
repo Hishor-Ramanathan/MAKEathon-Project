@@ -84,9 +84,9 @@
 .st-key-nav button:disabled p { color: var(--fhnw-text); }
 .st-key-nav .st-key-nav_conversation button:disabled { border-bottom-color: transparent !important; }
 .st-key-nav .st-key-nav_conversation button:disabled p { color: var(--fhnw-text-secondary); }
-/* Too narrow for logo, six links and switch in one bar (they need about 1450 px): the navbar moves into the
+/* Too narrow for logo, six links and switch in one bar (about 1500 px, plus air): the navbar moves into the
    page, one line, scrollable. */
-@media (max-width: 1480px) {
+@media (max-width: 1600px) {
     .st-key-nav { position: static; height: auto; overflow-x: auto; flex-wrap: nowrap !important; margin-top: 0.75rem; }
 }
 
