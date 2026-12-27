@@ -103,7 +103,7 @@ def test_demo_case_fills_chat_and_results(app):
     assert [tab.label for tab in app.tabs] == ["Reifegrad", "Roadmap", "Business Case", "Entscheid",
                                              "Fahrplan & Rollen", "Bericht"]
     assert app.header[0].value == "GA Weissenstein GmbH, Solothurn"
-    assert sum(expander.label == "Warum diese Empfehlung?" for expander in app.expander) == 3
+    assert sum(expander.label == "Warum diese Empfehlung?" for expander in app.expander) == 4
 
 
 def test_chat_message_is_answered(app):

@@ -52,9 +52,9 @@ def test_mock_output_has_the_demo_figures():
     answer = mock_answer()
     assert {d: v["score"] for d, v in answer["reifegrad"].items()} == {
         "Strategie": 2, "Daten": 3, "Prozesse": 2, "Technologie": 3, "Skills": 2, "Governance": 1}
-    assert answer["business_case"]["ersparnis_jahr"] == 29440
-    assert answer["business_case"]["entscheid"] == "Go"
-    assert [e["quadrant"] for e in answer["roadmap"]] == ["Quick Win", "Quick Win", "Big Bet"]
+    assert answer["business_case"]["ersparnis_jahr"] == 7176
+    assert answer["business_case"]["entscheid"] == "Iterate"
+    assert [e["quadrant"] for e in answer["roadmap"]] == ["Quick Win", "Big Bet", "Big Bet", "Quick Win"]
 
 
 def test_use_mock_skips_aws(monkeypatch):
@@ -62,7 +62,7 @@ def test_use_mock_skips_aws(monkeypatch):
     result = backend.call_pythia({"prompt": "x", "session_id": backend.new_session_id()}, use_mock=True)
     assert result.is_demo
     assert not result.error
-    assert result.antwort["business_case"]["ersparnis_jahr"] == 29440
+    assert result.antwort["business_case"]["ersparnis_jahr"] == 7176
 
 
 def test_runtime_answer_is_returned_with_payload_and_session(runtime):
