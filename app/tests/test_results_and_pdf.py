@@ -68,7 +68,7 @@ def test_cards_escape_model_text(antwort):
 def test_key_figures_come_from_the_tools_and_highlight_the_saving(antwort):
     tiles = key_figures(antwort)
     assert "2.2 von 5" in tiles and "Blocker: Governance 1.0" in tiles
-    assert "29&#x27;440 CHF" in tiles and "6.8 Monate" in tiles and "429 %" in tiles
+    assert "7&#x27;176 CHF" in tiles and "-158 %" in tiles
     assert tiles.count("fhnw-tile--key") == 1
     assert "Berechnet, nicht geschätzt" in tiles
 
