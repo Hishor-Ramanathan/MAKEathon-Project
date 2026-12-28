@@ -6,7 +6,6 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 import fahrplan
-from backend import MOCK_PATH
 from fahrplan import (
     COVERED,
     IN_DEPTH,
@@ -23,7 +22,6 @@ from fahrplan import (
     step_markup,
     step_status,
     team_contribution,
-    workshop_roles,
 )
 from tests.demo_flow import load_gaw_demo
 
@@ -31,9 +29,10 @@ FIXTURES = Path(__file__).resolve().parent / "fixtures"
 STEPS_FIXTURE = FIXTURES / "pythia_roles.json"
 ROLES_FIXTURE = FIXTURES / "rollen.json"
 ONTOLOGY_STEPS = fahrplan.STEPS_PATH  # the real file with the data flow of #57
-INPUTS_OF_1_1_5 = {"Ausgangslage": "1.1.1", "Portfolio": "1.1.2", "BMM4AI": "1.1.3", "CapabilityMap": "1.1.4",
-                   "Wissensaufgaben": "1.2.1", "Problemstellung": "1.3.2.2", "ITLandschaft": "1.3.1.1",
-                   "Reifegrad": "1.1.1"}
+INPUTS_OF_1_1_5 = {"Ausgangslage": "1.1.1", "Portfolio": "1.1.2", "CapabilityMap": "1.1.4"}  # plus the Steckbrief
+UNTERNEHMENSEBENE = {"1.1.1": "Situation und Erwartung", "1.1.2": "Portfolio-Matrix",
+                     "1.1.3": "Business Motivation Model for AI (BMM4AI)", "1.1.4": "Capability Map",
+                     "1.1.5": "Priorisierung strategischer KI-Ziele", "1.1.6": "Bewertung strategischer KI-Ziele"}
 APP = "../app.py"
 TIMEOUT_S = 30
 
@@ -45,7 +44,8 @@ def steps() -> dict[str, Step]:
 
 @pytest.fixture
 def antwort() -> dict:
-    return json.loads(MOCK_PATH.read_text(encoding="utf-8"))
+    """An answer whose sources name step IDs (the old full run); the demo of the Unternehmensebene has none."""
+    return json.loads((FIXTURES / "antwort_mit_business_case.json").read_text(encoding="utf-8"))
 
 
 def chain_step(step_id: str, before: str, after: str) -> Step:
@@ -81,11 +81,6 @@ def test_roles_depend_on_the_variant(steps):
     assert not steps["1.3.1.4"].in_variant(SIMPLIFIED)
 
 
-def test_workshop_roles_join_the_steps_of_a_phase_in_catalogue_order(steps):
-    assert workshop_roles(list(steps.values())) == {
-        "Empathize": ["Moderator:in", "KI-Expert:in", "HCD-Expert:in", "Fachexpert:in", "IT-Leiter:in"]}
-
-
 def test_a_role_agent_contributes_only_with_the_team_field():
     assert team_contribution({}, "IT-Leiter:in") == ""
     antwort = {"team": [{"rolle": "IT-Leiter:in", "ergebnis": "ERP mit Schnittstelle zum Ticketing"}]}
@@ -113,38 +108,38 @@ def result_app(monkeypatch) -> AppTest:
     return load_gaw_demo(app)
 
 
+@pytest.fixture
+def ontology_app(monkeypatch) -> AppTest:
+    """The demo result with the real ontology (all 32 steps), not the small role fixture."""
+    monkeypatch.setenv("PYTHIA_USE_MOCK", "1")
+    return load_gaw_demo(AppTest.from_file(APP, default_timeout=TIMEOUT_S).run())
+
+
 def page_text(app: AppTest) -> str:
     return "\n".join(markdown.value for markdown in app.markdown)
 
 
-def test_tab_is_there_and_starts_simplified(result_app):
+def test_tab_is_short_no_variant_switch_no_role_cards(result_app):
     assert not result_app.exception
     assert "Fahrplan & Rollen" in [tab.label for tab in result_app.tabs]
-    assert result_app.radio(key="fahrplan_variant").value == SIMPLIFIED
-    text = page_text(result_app)
-    assert "schnell, pragmatisch und hypothesengetrieben" in text
-    assert "Rollen laut KI-4-KMU-Methodenkatalog (Entwurf 08.05.2026)" in text
-    assert "Wen braucht Ihr KMU in den Workshops?" not in text
+    assert not result_app.radio
+    assert "Rollen in der vereinfachten Variante" not in page_text(result_app)
 
 
-def test_switch_changes_the_roles_of_1_3_1_1(result_app):
-    result_app.selectbox(key="fahrplan_step").set_value("1.3.1.1").run()
-    text = page_text(result_app)
-    assert "Rollen in der vereinfachten Variante (3)" in text
-    assert "zuständig im Pythia-Team: <strong>IT-Leiter:in</strong>" in text
-
-    result_app.radio(key="fahrplan_variant").set_value(IN_DEPTH).run()
-    text = page_text(result_app)
-    assert "Rollen in der vertieften Variante (4)" in text
-    assert all(f'<p class="fhnw-role__name">{name}</p>' in text
-               for name in ("Moderator:in", "KI-Expert:in", "Fachexpert:in", "IT-Leiter:in"))
-    assert "Wen braucht Ihr KMU in den Workshops?" in text
+def test_selectbox_offers_the_unternehmensebene_and_names_the_owner(ontology_app):
+    assert list(ontology_app.selectbox(key="fahrplan_step").options) == [
+        f"{sid} · {title}" for sid, title in UNTERNEHMENSEBENE.items()]
+    ontology_app.selectbox(key="fahrplan_step").set_value("1.1.6").run()
+    assert "zuständig im Pythia-Team: <strong>Manager:in</strong>" in page_text(ontology_app)
 
 
-def test_1_3_1_4_is_marked_in_depth_only_in_the_simplified_variant(result_app):
-    text = page_text(result_app)
-    card = text.split('<span class="fhnw-fahrplan__id">1.3.1.4</span>')[1].split("</li>")[0]
-    assert "nur vertieft" in card and "Empfehlung" in card
+def test_only_the_unternehmensebene_is_listed_the_rest_as_one_line_per_level(ontology_app):
+    text = page_text(ontology_app)
+    assert '<span class="fhnw-fahrplan__id">1.1.6</span>' in text
+    assert '<span class="fhnw-fahrplan__id">1.3.1.4</span>' not in text
+    assert "Danach im Workshop mit Ihrem Team" in text
+    for level, n in (("Design · Prozessebene", 4), ("Design · Aufgabenebene", 18), ("Build", 3), ("Run", 1)):
+        assert f'{level}</span><span class="fhnw-fahrplan__id">{n} Schritte</span>' in text
 
 
 def test_tab_explains_missing_role_data(monkeypatch, tmp_path):
@@ -186,9 +181,9 @@ def test_selecting_1_1_5_shows_its_task_inputs_and_output(monkeypatch):
     app.selectbox(key="fahrplan_step").set_value("1.1.5").run()
     assert not app.exception
     text = page_text(app)
-    assert "<strong>ki_expertin_optionen</strong> · Stufe 3 von 7" in text
+    assert "<strong>ki_expertin_optionen</strong> · Stufe 2 von 4" in text
     received, delivered = text.split('<p class="fhnw-fahrplan__flow-label">bekommt</p>')[1].split(
         '<p class="fhnw-fahrplan__flow-label">liefert</p>')
-    assert received.count("<li>") == len(INPUTS_OF_1_1_5)
+    assert received.count("<li>") == len(INPUTS_OF_1_1_5) + 1 and "<strong>Steckbrief</strong>" in received
     assert all(f"<strong>{name}</strong> aus Schritt {source}" in received for name, source in INPUTS_OF_1_1_5.items())
-    assert delivered.split("</ul>")[0].count("<li>") == 1 and "<strong>Anwendungsoptionen</strong>" in delivered
+    assert delivered.split("</ul>")[0].count("<li>") == 2 and "<strong>Anwendungsoptionen</strong>" in delivered

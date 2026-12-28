@@ -32,9 +32,12 @@ def test_unusable_recordings_are_refused_with_a_readable_message(wav, message):
         voice.pcm_from_wav(wav)
 
 
-def test_dictation_only_with_the_live_runtime(monkeypatch):
+def test_dictation_with_the_live_runtime_or_an_own_whisper(monkeypatch):
     monkeypatch.delenv("PYTHIA_DICTATION", raising=False)
+    monkeypatch.setattr(voice, "STT_URL", "")
     assert voice.dictation_enabled(True) and not voice.dictation_enabled(False)
+    monkeypatch.setattr(voice, "STT_URL", "http://127.0.0.1:2022")
+    assert voice.dictation_enabled(False)  # own server, no AWS call: also in demo mode
     monkeypatch.setenv("PYTHIA_DICTATION", "0")
     assert not voice.dictation_enabled(True)
 
@@ -60,3 +63,17 @@ def test_silence_and_service_errors_become_voice_errors(monkeypatch):
     monkeypatch.setattr(voice, "_transcribe_stream", denied)
     with pytest.raises(voice.VoiceError, match="tippen"):
         voice.transcribe(_wav())
+
+
+def test_whisper_server_gets_the_wav_as_multipart_with_a_two_letter_language(monkeypatch):
+    gesendet = {}
+
+    def urlopen(anfrage, timeout):
+        gesendet.update(url=anfrage.full_url, body=anfrage.data, typ=anfrage.headers["Content-type"])
+        return io.BytesIO(b'{"text": " Wir sind ein Kabelnetzbetreiber. "}')
+    monkeypatch.setattr(voice, "STT_URL", "http://127.0.0.1:2022")
+    monkeypatch.setattr(voice.urllib.request, "urlopen", urlopen)
+    assert voice.transcribe(_wav(0.5), "de-CH") == "Wir sind ein Kabelnetzbetreiber."
+    assert gesendet["url"] == "http://127.0.0.1:2022/v1/audio/transcriptions"
+    assert gesendet["typ"].startswith("multipart/form-data; boundary=")
+    assert b'name="language"\r\n\r\nde\r\n' in gesendet["body"] and b"RIFF" in gesendet["body"]

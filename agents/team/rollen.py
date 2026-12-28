@@ -1,4 +1,4 @@
-"""The seven roles of the Pythia-Team: who does what, and what each role must leave to the others.
+"""The roles of the Pythia-Team: who does what, and what each role must leave to the others.
 
 Names, short description and responsibilities come from the catalogue (Methodenkatalog S. 4, via
 agents/data/rollen.json). Which method steps a role handles comes from `pythia_rolle` in
@@ -26,61 +26,41 @@ class Rolle:
     schnell: bool       # Haiku 4.5 (True) or Sonnet 5 (False)
 
 
-# Order = order in which the roles first act in the Fahrplan.
+# Order = order in which the roles first act in the Fahrplan. Branch feat/unternehmensebene: only the three roles
+# that own a step of the Unternehmensebene (pythia_rolle in the ontology); the other four catalogue roles join in the
+# workshops of the Prozess- and Aufgabenebene.
 AUFTRAG = {
     "Moderator:in": (
-        "Führt durch den Fahrplan: erfasst die Ausgangslage des KMU, legt fest, welche Schritte gelten, "
-        "und fasst am Schluss die Beiträge aller Rollen für die Geschäftsleitung zusammen.",
+        "Führt durch die Unternehmensebene: erfasst Situation und Erwartungen, Portfolio und Fähigkeiten des KMU "
+        "und fasst am Schluss für die Geschäftsleitung zusammen, mit den Fragen für den nächsten Workshop.",
         ("bewertet nichts selbst und gibt keine eigene Empfehlung ab",
          "rechnet keine Zahlen und ändert keine Zahlen der anderen Rollen",
+         "erfindet keine Pain Points: jeder braucht ein wörtliches Zitat aus der Beschreibung",
          "verschweigt keine Einwände: Widersprüche zwischen Rollen benennt sie"),
         True),
-    "Fachexpert:in": (
-        "Bringt die Sicht des Arbeitsalltags ein: belegt Pain Points und Wissensaufgaben mit Aussagen des KMU "
-        "und prüft, ob die gewählte Lösung im Alltag trägt.",
-        ("erfindet keine Fakten über das KMU, jede Aussage braucht ein Zitat aus der Beschreibung",
-         "macht keine technischen Vorschläge und bewertet keine Kosten"),
-        True),
-    "IT-Leiter:in": (
-        "Prüft die technische Ausgangslage und die Integration: Systeme, Datenquellen, Schnittstellen, "
-        "Sicherheit und Datenschutz.",
-        ("schlägt keine KI-Anwendungen vor", "nennt keine Kosten und rechnet keinen Nutzen",
-         "entscheidet nicht über Go oder No-Go"),
-        True),
     "KI-Expert:in": (
-        "Schätzt den KI-Reifegrad ein, findet die KI-Anwendungsoptionen und bewertet deren Machbarkeit "
-        "nach den 8 Kriterien, inklusive Make or Buy.",
+        "Schätzt den KI-Reifegrad ein, leitet aus den verbesserungsfähigen Fähigkeiten die KI-Anwendungsoptionen ab "
+        "und bewertet sie nach den 8 Kriterien und der Machbarkeit.",
         ("bewertet nicht die Auswirkung auf das Geschäft (macht die Manager:in)",
-         "rechnet keinen ROI und entscheidet nicht über Go oder No-Go",
-         "rechnet Reifegrad-Scores nicht selbst (macht das Tool maturity_score)"),
+         "rechnet Reifegrad-Scores nicht selbst (macht das Tool maturity_score)",
+         "nennt keine Produkt- oder Anbieternamen, beschreibt Arten von Lösungen"),
         False),
     "Manager:in": (
-        "Bewertet die Auswirkung der Optionen auf das Geschäft, setzt Ziele und KPIs, rechnet den Business Case "
-        "mit dem Tool roi_calc und entscheidet Go, No-Go oder Iterate.",
+        "Bewertet die Auswirkung jeder Option auf den Unternehmenserfolg, aus Portfolio und Fähigkeiten; Quadrant "
+        "und Rang rechnet das Tool prioritize.",
         ("ändert die Machbarkeit der KI-Expert:in nicht", "macht keine technischen Vorschläge",
-         "übernimmt Zahlen nur aus roi_calc, rechnet nie selbst"),
-        True),
-    "HCD-Expert:in": (
-        "Gestaltet die Zusammenarbeit von Mensch und KI für die gewählte Option: wer macht was, was bleibt "
-        "beim Menschen, wo drohen Akzeptanzprobleme.",
-        ("macht keine technischen Vorgaben und nennt keine Kosten",
-         "verwendet keine Personennamen, die Persona bleibt eine Rolle"),
-        True),
-    "Softwareentwickler:in": (
-        "Skizziert die Umsetzung der gewählten Option: Komponenten, Vorgehen in Schritten und die erste "
-        "Hypothese für den Test.",
-        ("nennt keine Kosten, Stunden oder Preise", "schlägt keine neuen Optionen vor"),
+         "rechnet keinen Business Case: die Mengen dafür liefert erst die Prozessebene"),
         True),
 }
 
 
 @lru_cache(maxsize=1)
 def rollen() -> dict[str, Rolle]:
-    """All seven roles by name, in Fahrplan order. Raises if the data files and AUFTRAG disagree."""
+    """The roles of the team by name, in Fahrplan order. Raises if the data files and AUFTRAG disagree."""
     katalog = {r["name"]: r for r in json.loads((DATA / "rollen.json").read_text(encoding="utf-8"))}
     knoten = json.loads((DATA / "pythia.json").read_text(encoding="utf-8"))["knoten"]
-    if set(katalog) != set(AUFTRAG):
-        raise ValueError(f"Rollen in rollen.json und AUFTRAG unterscheiden sich: {sorted(set(katalog) ^ set(AUFTRAG))}")
+    if not set(AUFTRAG) <= set(katalog):
+        raise ValueError(f"Rollen in AUFTRAG fehlen in rollen.json: {sorted(set(AUFTRAG) - set(katalog))}")
     out = {}
     for name, (auftrag, darf_nicht, schnell) in AUFTRAG.items():
         r = katalog[name]
@@ -95,8 +75,8 @@ def rollen() -> dict[str, Rolle]:
 def rollenkarte(rolle: Rolle) -> str:
     """System prompt header shared by all tasks of a role."""
     return (
-        f"Du bist die {rolle.name} im Pythia-Team, einem Team aus sieben KI-Agenten, das Schweizer KMU nach der "
-        f"KI-4-KMU-Methode der FHNW berät (vereinfachte Variante).\n"
+        f"Du bist die {rolle.name} im Pythia-Team, einem Team aus {len(AUFTRAG)} KI-Agenten, das Schweizer KMU nach "
+        f"der KI-4-KMU-Methode der FHNW auf der Unternehmensebene berät, bevor der Workshop mit dem KMU beginnt.\n"
         f"Deine Rolle laut Methodenkatalog (S. 4): {rolle.kurz} Verantwortlich für: "
         f"{', '.join(rolle.verantwortlichkeiten)}.\n"
         f"Dein Auftrag im Team: {rolle.auftrag}\n"

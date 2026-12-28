@@ -34,7 +34,9 @@ def click(app: AppTest, label: str) -> AppTest:
 def test_start_page_offers_check_and_demo(app):
     assert not app.exception
     assert app.title[0].value == "Ihr KI-Berater für KMU"
-    assert [button.label for button in app.button] == ["Startseite", "Quick-Check", "Ergebnis", "Quick-Check starten",
+    assert [button.label for button in app.button] == ["Startseite", "Unternehmensebene", "So funktioniert Pythia",
+                                                       "Quick-Check", "Vertiefte Variante", "Ergebnis",
+                                                       "Quick-Check starten",
                                                        "Vertiefte Variante starten", "Demo-Ergebnis ansehen"]
     assert next(button for button in app.button if button.label == "Ergebnis").disabled  # nothing to show yet
     start_button = next(button for button in app.button if button.label == "Quick-Check starten")
@@ -100,10 +102,10 @@ def test_demo_case_fills_chat_and_results(app):
     assert app.session_state.result.is_demo
     assert any("Beispielmodus" in caption.value for caption in app.caption)
     assert any(subheader.value == "Nächste Schritte" for subheader in app.subheader)
-    assert [tab.label for tab in app.tabs] == ["Reifegrad", "Roadmap", "Business Case", "Entscheid",
-                                             "Fahrplan & Rollen", "Bericht"]
+    assert [tab.label for tab in app.tabs] == ["Reifegrad", "Roadmap", "Zusammenfassung", "Fahrplan & Rollen",
+                                             "Bericht"]
     assert app.header[0].value == "GA Weissenstein GmbH, Solothurn"
-    assert sum(expander.label == "Warum diese Empfehlung?" for expander in app.expander) == 4
+    assert sum(expander.label == "Warum diese Empfehlung?" for expander in app.expander) == 3
 
 
 def test_chat_message_is_answered(app):
