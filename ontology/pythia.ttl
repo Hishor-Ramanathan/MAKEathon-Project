@@ -10,77 +10,16 @@ p: a owl:Ontology ;
 p:AIVision a owl:Class ;
     rdfs:comment "BMM4AI: KI-Vision (1.1.3)"@de .
 
-p:Aufgabe_fachexpertin_praxis a p:Aufgabe ;
-    rdfs:label "fachexpertin_praxis" ;
-    p:braucht p:Artefakt_GewaehlteOption,
-        p:Artefakt_Problemstellung,
-        p:Artefakt_Steckbrief,
-        p:Artefakt_Wissensaufgaben ;
-    p:liefert p:Artefakt_Praxischeck ;
-    p:stufe 5 ;
-    p:vonRolle p:Rolle_Fachexpertin .
-
-p:Aufgabe_fachexpertin_problem a p:Aufgabe ;
-    rdfs:label "fachexpertin_problem" ;
-    p:bearbeitet schritt:s1_2_1,
-        schritt:s1_3_2_2 ;
-    p:braucht p:Artefakt_Ausgangslage,
-        p:Artefakt_Steckbrief ;
-    p:liefert p:Artefakt_Problemstellung,
-        p:Artefakt_Wissensaufgaben ;
-    p:stufe 2 ;
-    p:vonRolle p:Rolle_Fachexpertin .
-
-p:Aufgabe_hcd_expertin_mensch_ki a p:Aufgabe ;
-    rdfs:label "hcd_expertin_mensch_ki" ;
-    p:bearbeitet schritt:s1_3_1_3,
-        schritt:s1_3_3_3 ;
-    p:braucht p:Artefakt_Ausgangslage,
-        p:Artefakt_GewaehlteOption,
-        p:Artefakt_Problemstellung,
-        p:Artefakt_Wissensaufgaben ;
-    p:liefert p:Artefakt_MenschKIRollen,
-        p:Artefakt_Persona ;
-    p:stufe 5 ;
-    p:vonRolle p:Rolle_HCDExpertin .
-
-p:Aufgabe_it_leiterin_landschaft a p:Aufgabe ;
-    rdfs:label "it_leiterin_landschaft" ;
-    p:bearbeitet schritt:s1_3_1_1 ;
-    p:braucht p:Artefakt_Ausgangslage,
-        p:Artefakt_Steckbrief ;
-    p:liefert p:Artefakt_ITLandschaft ;
-    p:stufe 2 ;
-    p:vonRolle p:Rolle_ITLeiterin .
-
-p:Aufgabe_it_leiterin_systemkontext a p:Aufgabe ;
-    rdfs:label "it_leiterin_systemkontext" ;
-    p:bearbeitet schritt:s1_3_4_2,
-        schritt:s3_1 ;
-    p:braucht p:Artefakt_GewaehlteOption,
-        p:Artefakt_ITLandschaft ;
-    p:liefert p:Artefakt_Betrieb,
-        p:Artefakt_Systemkontext ;
-    p:stufe 5 ;
-    p:vonRolle p:Rolle_ITLeiterin .
-
 p:Aufgabe_ki_expertin_optionen a p:Aufgabe ;
     rdfs:label "ki_expertin_optionen" ;
-    p:bearbeitet schritt:s1_1_5,
-        schritt:s1_1_6,
-        schritt:s1_3_2_3 ;
+    p:bearbeitet schritt:s1_1_5 ;
     p:braucht p:Artefakt_Ausgangslage,
-        p:Artefakt_BMM4AI,
         p:Artefakt_CapabilityMap,
-        p:Artefakt_ITLandschaft,
         p:Artefakt_Portfolio,
-        p:Artefakt_Problemstellung,
-        p:Artefakt_Reifegrad,
-        p:Artefakt_Wissensaufgaben ;
+        p:Artefakt_Steckbrief ;
     p:liefert p:Artefakt_Anwendungsoptionen,
-        p:Artefakt_Bewertung,
-        p:Artefakt_MakeOrBuy ;
-    p:stufe 3 ;
+        p:Artefakt_Bewertung ;
+    p:stufe 2 ;
     p:vonRolle p:Rolle_KIExpertin .
 
 p:Aufgabe_ki_expertin_reifegrad a p:Aufgabe ;
@@ -92,48 +31,27 @@ p:Aufgabe_ki_expertin_reifegrad a p:Aufgabe ;
     p:stufe 2 ;
     p:vonRolle p:Rolle_KIExpertin .
 
-p:Aufgabe_managerin_entscheid a p:Aufgabe ;
-    rdfs:label "managerin_entscheid" ;
-    p:bearbeitet schritt:s1_3_5_1 ;
-    p:braucht p:Artefakt_Ausgangslage,
-        p:Artefakt_Betrieb,
-        p:Artefakt_GewaehlteOption,
-        p:Artefakt_MenschKIRollen,
-        p:Artefakt_Praxischeck,
-        p:Artefakt_Systemkontext,
-        p:Artefakt_Teamprotokoll,
-        p:Artefakt_Vorgehensmodell,
-        p:Artefakt_ZieleKPIs ;
-    p:liefert p:Artefakt_BusinessCase ;
-    p:stufe 6 ;
-    p:vonRolle p:Rolle_Managerin .
-
 p:Aufgabe_managerin_prioritaet a p:Aufgabe ;
     rdfs:label "managerin_prioritaet" ;
-    p:bearbeitet schritt:s1_2_2,
-        schritt:s1_2_3,
-        schritt:s1_3_3_4 ;
+    p:bearbeitet schritt:s1_1_6 ;
     p:braucht p:Artefakt_Anwendungsoptionen,
         p:Artefakt_Ausgangslage,
-        p:Artefakt_BMM4AI,
         p:Artefakt_Bewertung,
-        p:Artefakt_Wissensaufgaben ;
-    p:liefert p:Artefakt_GewaehlteOption,
-        p:Artefakt_Potenziale,
-        p:Artefakt_Roadmap,
-        p:Artefakt_ZieleKPIs ;
-    p:stufe 4 ;
+        p:Artefakt_CapabilityMap,
+        p:Artefakt_Portfolio ;
+    p:liefert p:Artefakt_Auswirkung,
+        p:Artefakt_GewaehlteOption,
+        p:Artefakt_Roadmap ;
+    p:stufe 3 ;
     p:vonRolle p:Rolle_Managerin .
 
 p:Aufgabe_moderator_ausgangslage a p:Aufgabe ;
     rdfs:label "moderator_ausgangslage" ;
     p:bearbeitet schritt:s1_1_1,
         schritt:s1_1_2,
-        schritt:s1_1_3,
         schritt:s1_1_4 ;
     p:braucht p:Artefakt_Steckbrief ;
     p:liefert p:Artefakt_Ausgangslage,
-        p:Artefakt_BMM4AI,
         p:Artefakt_CapabilityMap,
         p:Artefakt_Portfolio ;
     p:stufe 1 ;
@@ -141,31 +59,14 @@ p:Aufgabe_moderator_ausgangslage a p:Aufgabe ;
 
 p:Aufgabe_moderator_synthese a p:Aufgabe ;
     rdfs:label "moderator_synthese" ;
-    p:bearbeitet schritt:s1_2_4,
-        schritt:s1_3_3_6 ;
     p:braucht p:Artefakt_Ausgangslage,
-        p:Artefakt_BusinessCase,
+        p:Artefakt_GewaehlteOption,
         p:Artefakt_Reifegrad,
         p:Artefakt_Roadmap,
         p:Artefakt_Teamprotokoll ;
-    p:liefert p:Artefakt_KommunikationsblattIdee,
-        p:Artefakt_KommunikationsblattStrategie ;
-    p:stufe 7 ;
+    p:liefert p:Artefakt_Zusammenfassung ;
+    p:stufe 4 ;
     p:vonRolle p:Rolle_Moderatorin .
-
-p:Aufgabe_softwareentwicklerin_umsetzung a p:Aufgabe ;
-    rdfs:label "softwareentwicklerin_umsetzung" ;
-    p:bearbeitet schritt:s2_1,
-        schritt:s2_2,
-        schritt:s2_3 ;
-    p:braucht p:Artefakt_GewaehlteOption,
-        p:Artefakt_ITLandschaft,
-        p:Artefakt_Reifegrad ;
-    p:liefert p:Artefakt_Softwarekomponenten,
-        p:Artefakt_Vorgehensmodell,
-        p:Artefakt_Zielprozess ;
-    p:stufe 5 ;
-    p:vonRolle p:Rolle_Softwareentwicklerin .
 
 p:BigBet a p:Quadrant ;
     rdfs:label "BigBet" .
@@ -439,34 +340,10 @@ p:vorgaenger a owl:ObjectProperty ;
     rdfs:domain p:Schritt ;
     rdfs:range p:Schritt .
 
-p:Artefakt_KommunikationsblattIdee a p:Artefakt ;
-    rdfs:label "KommunikationsblattIdee" ;
-    rdfs:comment "Nächste Schritte mit Schritt-ID und Widersprüche zwischen den Rollen"@de ;
-    p:ausSchritt schritt:s1_3_3_6 ;
-    p:feld "Synthese (naechste_schritte, widersprueche)" .
-
-p:Artefakt_KommunikationsblattStrategie a p:Artefakt ;
-    rdfs:label "KommunikationsblattStrategie" ;
-    rdfs:comment "Ergebnis und Begründung für die Geschäftsleitung auf einer Seite"@de ;
-    p:ausSchritt schritt:s1_2_4 ;
-    p:feld "Synthese (ergebnis, begruendung)" .
-
-p:Artefakt_MakeOrBuy a p:Artefakt ;
-    rdfs:label "MakeOrBuy" ;
-    rdfs:comment "Bestehende Lösungen: Make, Buy oder offen pro Option"@de ;
-    p:ausSchritt schritt:s1_3_2_3 ;
-    p:feld "Optionen.optionen.make_or_buy" .
-
-p:Artefakt_Persona a p:Artefakt ;
-    rdfs:label "Persona" ;
-    rdfs:comment "Hauptnutzer:in der gewählten Option als Rolle, ohne Namen"@de ;
-    p:ausSchritt schritt:s1_3_1_3 ;
-    p:feld "MenschKI.persona" .
-
-p:Artefakt_Potenziale a p:Artefakt ;
-    rdfs:label "Potenziale" ;
-    rdfs:comment "Auswirkung jeder Option auf das Geschäft, 1 bis 5"@de ;
-    p:ausSchritt schritt:s1_2_2 ;
+p:Artefakt_Auswirkung a p:Artefakt ;
+    rdfs:label "Auswirkung" ;
+    rdfs:comment "Auswirkung jeder Option auf den Unternehmenserfolg, 1 bis 5, aus Portfolio und Fähigkeiten"@de ;
+    p:ausSchritt schritt:s1_1_6 ;
     p:feld "Priorisierung.auswirkungen" .
 
 p:Artefakt_QuickCheck a p:Artefakt ;
@@ -474,17 +351,16 @@ p:Artefakt_QuickCheck a p:Artefakt ;
     rdfs:comment "Eingabe, optional: Antworten 1, 3 oder 5 pro Reifegraddimension"@de ;
     p:feld "payload.quickcheck" .
 
-p:Artefakt_Softwarekomponenten a p:Artefakt ;
-    rdfs:label "Softwarekomponenten" ;
-    rdfs:comment "Komponenten der Lösung und ihre Rolle"@de ;
-    p:ausSchritt schritt:s2_2 ;
-    p:feld "Umsetzung.komponenten" .
+p:Artefakt_Teamprotokoll a p:Artefakt ;
+    rdfs:label "Teamprotokoll" ;
+    rdfs:comment "Vom Code geführt: Ergebnis und Einwände jeder Rolle bis zu diesem Punkt, damit Entscheid und Synthese Widersprüche sehen"@de ;
+    p:feld "PythiaTeam.protokoll (ergebnisse, einwaende)" .
 
-p:Artefakt_Zielprozess a p:Artefakt ;
-    rdfs:label "Zielprozess" ;
-    rdfs:comment "Der künftige Prozess in 3 bis 5 Schritten, Mensch und KI"@de ;
-    p:ausSchritt schritt:s2_1 ;
-    p:feld "Umsetzung.zielprozess" .
+p:Artefakt_Zusammenfassung a p:Artefakt ;
+    rdfs:label "Zusammenfassung" ;
+    rdfs:comment "Pythia-Erweiterung am Ende der Unternehmensebene: Ergebnis für die Geschäftsleitung und Fragen für den Workshop der Prozessebene"@de ;
+    p:ausSchritt schritt:s1_1_6 ;
+    p:feld "Synthese (ergebnis, begruendung, naechste_schritte)" .
 
 p:Influencer a owl:Class ;
     rdfs:comment "BMM4AI: interner oder externer Einflussfaktor (1.1.3)"@de .
@@ -513,76 +389,66 @@ p:Strategy a owl:Class ;
 p:Unternehmen a owl:Class ;
     rdfs:comment "Das beratene KMU"@de .
 
+schritt:s3_1 a p:Schritt ;
+    p:inPhase p:Run ;
+    p:kurz "KI sicher, kontrolliert und nachhaltig im Unternehmen verankern."@de ;
+    p:leitfrage "Welche Daten dürfen verarbeitet werden?"@de,
+        "Wer ist für die KI-Lösung verantwortlich?"@de,
+        "Wie werden Kosten, Risiken und Änderungen kontrolliert?"@de ;
+    p:quelle "Methodenkatalog S. 44" ;
+    p:rolleVereinfacht p:Rolle_HCDExpertin,
+        p:Rolle_ITLeiterin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin,
+        p:Rolle_Softwareentwicklerin ;
+    p:rolleVertieft p:Rolle_HCDExpertin,
+        p:Rolle_ITLeiterin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin,
+        p:Rolle_Softwareentwicklerin ;
+    p:schrittId "3.1" ;
+    p:titel "Rahmenwerk für operative Steuerung"@de ;
+    p:titelFahrplan "Rahmenwerk für operative Steuerung"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "KI-Lösung ist bereit für den produktiven Einsatz"@de ;
+    p:vorgaenger schritt:s2_3 .
+
 p:Artefakt_Anwendungsoptionen a p:Artefakt ;
     rdfs:label "Anwendungsoptionen" ;
     rdfs:comment "3 bis 4 klar abgegrenzte KI-Anwendungsoptionen mit Umsetzungstyp"@de ;
     p:ausSchritt schritt:s1_1_5 ;
-    p:feld "Optionen.optionen (name, beschreibung, umsetzungstyp, schritt_id)" .
-
-p:Artefakt_Betrieb a p:Artefakt ;
-    rdfs:label "Betrieb" ;
-    rdfs:comment "Datenschutz- und Sicherheitsmassnahmen, Verantwortung, Monitoring, Kostenkontrolle"@de ;
-    p:ausSchritt schritt:s3_1 ;
-    p:feld "Systemkontext (datenschutz_massnahmen, betrieb)" .
+    p:feld "Optionen.optionen (name, beschreibung, umsetzungstyp, schritt_id, begruendung)" .
 
 p:Artefakt_Bewertung a p:Artefakt ;
     rdfs:label "Bewertung" ;
-    rdfs:comment "Erfüllte Kriterien 1 bis 8 und Machbarkeit pro Option"@de ;
-    p:ausSchritt schritt:s1_1_6 ;
+    rdfs:comment "Erfüllte Kriterien 1 bis 8 und Machbarkeit (Daten, Ressourcen, Aufwand, Risiko) pro Option"@de ;
+    p:ausSchritt schritt:s1_1_5 ;
     p:feld "Optionen.optionen (kriterien, machbarkeit)" .
 
-p:Artefakt_BusinessCase a p:Artefakt ;
-    rdfs:label "BusinessCase" ;
-    rdfs:comment "Testblatt-Entscheid Go, No-Go oder Iterate mit Ersparnis, Amortisation, ROI, Risiken; Zahlen nur aus dem Tool roi_calc"@de ;
-    p:ausSchritt schritt:s1_3_5_1 ;
-    p:feld "PythiaOutput.business_case" .
+p:Artefakt_GewaehlteOption a p:Artefakt ;
+    rdfs:label "GewaehlteOption" ;
+    rdfs:comment "Die KI-Option auf Rang 1 der Roadmap, mit Quadrant, Auswirkung und Machbarkeit"@de ;
+    p:ausSchritt schritt:s1_1_6 ;
+    p:feld "PythiaOutput.roadmap[0]" .
 
-p:Artefakt_MenschKIRollen a p:Artefakt ;
-    rdfs:label "MenschKIRollen" ;
-    rdfs:comment "Aufgaben Mensch und KI, Interaktionsmuster, Akzeptanzrisiken"@de ;
-    p:ausSchritt schritt:s1_3_3_3 ;
-    p:feld "MenschKI (aufgaben_mensch, aufgaben_ki, muster, akzeptanzrisiken)" .
-
-p:Artefakt_Portfolio a p:Artefakt ;
-    rdfs:label "Portfolio" ;
-    rdfs:comment "Produkte und Dienstleistungen mit BCG-Quadrant"@de ;
-    p:ausSchritt schritt:s1_1_2 ;
-    p:feld "Ausgangslage.firmenprofil.produkte" .
-
-p:Artefakt_Praxischeck a p:Artefakt ;
-    rdfs:label "Praxischeck" ;
-    rdfs:comment "Input zum Testblatt: passt die Option zum Arbeitsalltag, Belege, Praxisrisiken, Fragen an Mitarbeitende"@de ;
-    p:ausSchritt schritt:s1_3_5_1 ;
-    p:feld "Praxischeck" .
+p:Artefakt_Reifegrad a p:Artefakt ;
+    rdfs:label "Reifegrad" ;
+    rdfs:comment "Pythia-Erweiterung am Output von 1.1.1: Score pro Dimension, Gesamtstufe, Blocker; Zahlen nur aus dem Tool maturity_score"@de ;
+    p:ausSchritt schritt:s1_1_1 ;
+    p:feld "PythiaOutput.reifegrad" .
 
 p:Artefakt_Roadmap a p:Artefakt ;
     rdfs:label "Roadmap" ;
-    rdfs:comment "Optionen mit Quadrant und Rang der Wert-Aufwand-Matrix; Quadrant und Rang nur aus dem Tool prioritize"@de ;
-    p:ausSchritt schritt:s1_3_3_4 ;
+    rdfs:comment "Optionen mit Quadrant und Rang (Auswirkung × Machbarkeit); Quadrant und Rang nur aus dem Tool prioritize"@de ;
+    p:ausSchritt schritt:s1_1_6 ;
     p:feld "PythiaOutput.roadmap" .
 
-p:Artefakt_Systemkontext a p:Artefakt ;
-    rdfs:label "Systemkontext" ;
-    rdfs:comment "Anbindung der gewählten Option an die Systeme, integrierbar ja, mit Aufwand, nein"@de ;
-    p:ausSchritt schritt:s1_3_4_2 ;
-    p:feld "Systemkontext (anbindung, integrierbar)" .
-
-p:Artefakt_Teamprotokoll a p:Artefakt ;
-    rdfs:label "Teamprotokoll" ;
-    rdfs:comment "Vom Code geführt: Ergebnis und Einwände jeder Rolle bis zu diesem Punkt, damit Entscheid und Synthese Widersprüche sehen"@de ;
-    p:feld "PythiaTeam.protokoll (ergebnisse, einwaende)" .
-
-p:Artefakt_Vorgehensmodell a p:Artefakt ;
-    rdfs:label "Vorgehensmodell" ;
-    rdfs:comment "Bauen, evaluieren, einführen in 3 bis 5 Schritten, plus erste Testhypothese"@de ;
-    p:ausSchritt schritt:s2_3 ;
-    p:feld "Umsetzung (vorgehen, testhypothese)" .
-
-p:Artefakt_ZieleKPIs a p:Artefakt ;
-    rdfs:label "ZieleKPIs" ;
-    rdfs:comment "2 bis 3 Ziele nach Balanced Scorecard, je mit KPI und Zielwert"@de ;
-    p:ausSchritt schritt:s1_2_3 ;
-    p:feld "Priorisierung.ziele_kpis" .
+p:Artefakt_Steckbrief a p:Artefakt ;
+    rdfs:label "Steckbrief" ;
+    rdfs:comment "Eingabe: Beschreibung des KMU aus dem Chat oder dem Formular"@de ;
+    p:feld "payload.prompt" .
 
 p:Assessment a owl:Class ;
     rdfs:comment "BMM4AI: Bewertung eines Influencers, z. B. SWOT (1.1.3)"@de .
@@ -595,6 +461,159 @@ p:Risiko a owl:Class ;
 
 p:Wissensaufgabe a owl:Class ;
     rdfs:comment "Wissens- oder datenintensive Aufgabe (1.2.1)"@de .
+
+schritt:s1_1_3 a p:Schritt ;
+    p:aufEbene p:Unternehmensebene ;
+    p:inPhase p:Design ;
+    p:kurz "Strategische KI-Ziele und Handlungsoptionen herleiten."@de ;
+    p:leitfrage "Mit welchen unterschiedlichen Strategien könnten diese Ziele erreicht werden?"@de,
+        "Welche AI Vision und strategischen KI-Ziele ergeben sich daraus?"@de,
+        "Welche Influencer stellen Chancen, Bedrohungen, Stärken oder Schwächen dar?"@de ;
+    p:nachfolger schritt:s1_1_4 ;
+    p:quelle "Methodenkatalog S. 9" ;
+    p:rolleVereinfacht p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:rolleVertieft p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:schrittId "1.1.3" ;
+    p:titel "Business Motivation Model for AI (BMM4AI)"@de ;
+    p:titelFahrplan "Business Motivation Model for AI (BMM4AI)"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "Strategisch relevantes Produkt oder Service wurde ausgewählt"@de ;
+    p:vorgaenger schritt:s1_1_2 .
+
+schritt:s1_2_1 a p:Schritt ;
+    p:aufEbene p:Prozessebene ;
+    p:inPhase p:Design ;
+    p:kurz "Die Aufgaben identifizieren, bei denen KI echten Mehrwert schaffen kann."@de ;
+    p:leitfrage "Welche Aufgaben benötigen viel Erfahrung oder Fachwissen?"@de,
+        "Welche Prozessschritte könnten durch KI unterstützt werden?"@de,
+        "Wo entstehen repetitive oder zeitaufwändige Tätigkeiten?"@de,
+        "Wo werden grosse Mengen an Informationen verarbeitet?"@de ;
+    p:nachfolger schritt:s1_2_2 ;
+    p:quelle "Methodenkatalog S. 14" ;
+    p:rolleVereinfacht p:Rolle_Fachexpertin,
+        p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:rolleVertieft p:Rolle_Fachexpertin,
+        p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:schrittId "1.2.1" ;
+    p:titel "Identifizierung von Wissensaufgaben"@de ;
+    p:titelFahrplan "Identifizierung von Wissensaufgaben"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "KI-Use-Case wurde ausgewählt"@de ;
+    p:vorgaenger schritt:s1_1_6 .
+
+schritt:s1_2_2 a p:Schritt ;
+    p:aufEbene p:Prozessebene ;
+    p:inPhase p:Design ;
+    p:kurz "KI-Potenziale sichtbar machen, strategisch einordnen und Ziele festlegen."@de ;
+    p:leitfrage "Welche Optimierungen sollten durch KI erreicht werden?"@de,
+        "Welche Verbesserung bei Qualität, Kosten und Effizienz können durch KI erreicht werden?"@de,
+        "Wo könnten Kunden langfristig von KI profitieren?"@de ;
+    p:nachfolger schritt:s1_2_3 ;
+    p:quelle "Methodenkatalog S. 15" ;
+    p:rolleVereinfacht p:Rolle_Fachexpertin,
+        p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:rolleVertieft p:Rolle_Fachexpertin,
+        p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:schrittId "1.2.2" ;
+    p:titel "Balanced Scorecard – KI Potenziale"@de ;
+    p:titelFahrplan "Balanced Scorecard – KI Potenziale"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "Wissensaufgaben und Prozesse wurden identifiziert"@de ;
+    p:vorgaenger schritt:s1_2_1 .
+
+schritt:s1_2_3 a p:Schritt ;
+    p:aufEbene p:Prozessebene ;
+    p:inPhase p:Design ;
+    p:kurz "KI-Erfolg messbar und steuerbar machen."@de ;
+    p:leitfrage "Welche Kennzahlen sollen verbessert werden?"@de,
+        "Welche Ziele beeinflussen sich gegenseitig?"@de,
+        "Woran erkennen wir den Erfolg der KI-Lösung?"@de ;
+    p:nachfolger schritt:s1_2_4 ;
+    p:quelle "Methodenkatalog S. 16" ;
+    p:rolleVereinfacht p:Rolle_Fachexpertin,
+        p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:rolleVertieft p:Rolle_Fachexpertin,
+        p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:schrittId "1.2.3" ;
+    p:titel "Balanced Scorecard – Ziele & KPIs"@de ;
+    p:titelFahrplan "Balanced Scorecard – Ziele & KPIs"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "KI-Potenziale wurden identifiziert"@de ;
+    p:vorgaenger schritt:s1_2_2 .
+
+schritt:s1_2_4 a p:Schritt ;
+    p:aufEbene p:Prozessebene ;
+    p:inPhase p:Design ;
+    p:kurz "Alle Erkenntnisse auf einer Seite verständlich zusammenführen."@de ;
+    p:leitfrage "Welche Kennzahlen definieren den Erfolg?"@de,
+        "Welche Massnahmen ergeben sich daraus?"@de,
+        "Welche Ziele verfolgen wir mit KI?"@de ;
+    p:nachfolger schritt:s1_3_1_1 ;
+    p:quelle "Methodenkatalog S. 17" ;
+    p:rolleVereinfacht p:Rolle_Fachexpertin,
+        p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:rolleVertieft p:Rolle_Fachexpertin,
+        p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:schrittId "1.2.4" ;
+    p:titel "Kommunikationsblatt für KI-Strategie"@de ;
+    p:titelFahrplan "Kommunikationsblatt für KI-Strategie"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "KI-Ziele und KPIs wurden definiert"@de ;
+    p:vorgaenger schritt:s1_2_3 .
+
+schritt:s1_3_1_1 a p:Schritt ;
+    p:aufEbene p:Aufgabenebene ;
+    p:designThinking "Empathize"@de ;
+    p:inPhase p:Design ;
+    p:kurz "Die technische Ausgangslage sichtbar machen."@de ;
+    p:leitfrage "Gibt es fehlende Schnittstellen oder Datensilos?"@de,
+        "Welche Systeme werden heute genutzt?"@de,
+        "Wo liegen die relevanten Daten?"@de ;
+    p:nachfolger schritt:s1_3_1_2 ;
+    p:quelle "Methodenkatalog S. 21" ;
+    p:rolleVereinfacht p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:rolleVertieft p:Rolle_Fachexpertin,
+        p:Rolle_ITLeiterin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Moderatorin ;
+    p:schrittId "1.3.1.1" ;
+    p:titel "IT-Landschaft"@de ;
+    p:titelFahrplan "IT-Landschaft"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "Grundverständnis über Prozess und KI-Einsatz"@de ;
+    p:vorgaenger schritt:s1_2_4 .
 
 schritt:s1_3_1_2 a p:Schritt ;
     p:aufEbene p:Aufgabenebene ;
@@ -618,6 +637,29 @@ schritt:s1_3_1_2 a p:Schritt ;
     p:vereinfacht true ;
     p:vorbedingung "Projektumfang und Zielprozess wurden definiert"@de ;
     p:vorgaenger schritt:s1_3_1_1 .
+
+schritt:s1_3_1_3 a p:Schritt ;
+    p:aufEbene p:Aufgabenebene ;
+    p:designThinking "Empathize"@de ;
+    p:inPhase p:Design ;
+    p:kurz "Den Menschen hinter dem Prozess verstehen."@de ;
+    p:leitfrage "Was würde die Arbeit der Person spürbar verbessern?"@de,
+        "Welche Aufgaben kosten besonders viel Zeit?"@de,
+        "Welche Probleme hat die Person im Arbeitsalltag?"@de ;
+    p:nachfolger schritt:s1_3_1_4 ;
+    p:quelle "Methodenkatalog S. 23" ;
+    p:rolleVereinfacht p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:rolleVertieft p:Rolle_Fachexpertin,
+        p:Rolle_HCDExpertin,
+        p:Rolle_Moderatorin ;
+    p:schrittId "1.3.1.3" ;
+    p:titel "Persona"@de ;
+    p:titelFahrplan "Persona"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "Erste Erkenntnisse über Prozesse und Aufgaben liegen vor"@de ;
+    p:vorgaenger schritt:s1_3_1_2 .
 
 schritt:s1_3_1_4 a p:Schritt ;
     p:aufEbene p:Aufgabenebene ;
@@ -659,6 +701,52 @@ schritt:s1_3_2_1 a p:Schritt ;
     p:vereinfacht true ;
     p:vorbedingung "Prozess und Nutzerperspektive grob verstanden"@de ;
     p:vorgaenger schritt:s1_3_1_4 .
+
+schritt:s1_3_2_2 a p:Schritt ;
+    p:aufEbene p:Aufgabenebene ;
+    p:designThinking "Define"@de ;
+    p:inPhase p:Design ;
+    p:kurz "Das eigentliche Problem klar auf den Punkt bringen."@de ;
+    p:leitfrage "Warum ist das heute schwierig oder problematisch?"@de,
+        "Was benötigt die Person?"@de,
+        "Wer hat das Problem?"@de ;
+    p:nachfolger schritt:s1_3_2_3 ;
+    p:quelle "Methodenkatalog S. 26" ;
+    p:rolleVereinfacht p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:rolleVertieft p:Rolle_Fachexpertin,
+        p:Rolle_Moderatorin ;
+    p:schrittId "1.3.2.2" ;
+    p:titel "Problemstellung"@de ;
+    p:titelFahrplan "Problemstellung"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "Persona und aktueller Prozess sind bekannt"@de ;
+    p:vorgaenger schritt:s1_3_2_1 .
+
+schritt:s1_3_2_3 a p:Schritt ;
+    p:aufEbene p:Aufgabenebene ;
+    p:designThinking "Define"@de ;
+    p:inPhase p:Design ;
+    p:kurz "Bestehende Lösungen verstehen, bevor neu entwickelt wird."@de ;
+    p:leitfrage "Unterstützt die Lösung den Menschen sinnvoll im Arbeitsalltag?"@de,
+        "Welche bestehenden Lösungen gibt es bereits?"@de,
+        "Wie gut lösen sie das Problem?"@de ;
+    p:nachfolger schritt:s1_3_3_1 ;
+    p:quelle "Methodenkatalog S. 27" ;
+    p:rolleVereinfacht p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:rolleVertieft p:Rolle_Fachexpertin,
+        p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Moderatorin ;
+    p:schrittId "1.3.2.3" ;
+    p:titel "Bestehende Lösungen"@de ;
+    p:titelFahrplan "Bestehende Lösungen"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "Problemstellung und Mensch-KI-Interaktion sind definiert"@de ;
+    p:vorgaenger schritt:s1_3_2_2 .
 
 schritt:s1_3_3_1 a p:Schritt ;
     p:aufEbene p:Aufgabenebene ;
@@ -705,6 +793,56 @@ schritt:s1_3_3_2 a p:Schritt ;
     p:vorbedingung "Die HMW-Frage ist für alle verständlich"@de ;
     p:vorgaenger schritt:s1_3_3_1 .
 
+schritt:s1_3_3_3 a p:Schritt ;
+    p:aufEbene p:Aufgabenebene ;
+    p:designThinking "Ideate"@de ;
+    p:inPhase p:Design ;
+    p:kurz "Erste Rollenverteilung entwickeln und die Rolle des Menschen psychologisch bewerten."@de ;
+    p:leitfrage "Welche Entscheidungen werden vom Menschen getroffen?"@de,
+        "Welchen Beitrag leistet der Mensch in dieser Idee?"@de,
+        "Welchen Beitrag leistet die KI in dieser Idee, um den Menschen zu unterstützen?"@de ;
+    p:nachfolger schritt:s1_3_3_4 ;
+    p:quelle "Methodenkatalog S. 30" ;
+    p:rolleVereinfacht p:Rolle_Fachexpertin,
+        p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:rolleVertieft p:Rolle_Fachexpertin,
+        p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:schrittId "1.3.3.3" ;
+    p:titel "Mensch-KI-Rollenwerkstatt"@de ;
+    p:titelFahrplan "Mensch-KI-Rollenwerkstatt"@de ;
+    p:vereinfacht true ;
+    p:vorgaenger schritt:s1_3_3_2 .
+
+schritt:s1_3_3_4 a p:Schritt ;
+    p:aufEbene p:Aufgabenebene ;
+    p:designThinking "Ideate"@de ;
+    p:inPhase p:Design ;
+    p:kurz "Die besten Ideen gezielt priorisieren."@de ;
+    p:leitfrage "Welche Idee bringt schnell hohen Nutzen?"@de,
+        "Welche Idee hätte wenig Mehrwert für das Unternehmen?"@de,
+        "Welche Lösung wäre technisch sehr aufwendig?"@de ;
+    p:nachfolger schritt:s1_3_3_5 ;
+    p:quelle "Methodenkatalog S. 31" ;
+    p:rolleVereinfacht p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:rolleVertieft p:Rolle_Fachexpertin,
+        p:Rolle_ITLeiterin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Moderatorin ;
+    p:schrittId "1.3.3.4" ;
+    p:titel "Wert–Aufwand-Matrix"@de ;
+    p:titelFahrplan "Wert–Aufwand-Matrix"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "Die KI-Ideen wurden arbeitspsychologisch geprüft und gefiltert (1.3.3.3)"@de ;
+    p:vorgaenger schritt:s1_3_3_3 .
+
 schritt:s1_3_3_5 a p:Schritt ;
     p:aufEbene p:Aufgabenebene ;
     p:designThinking "Ideate"@de ;
@@ -730,6 +868,31 @@ schritt:s1_3_3_5 a p:Schritt ;
     p:vorbedingung "Die 2x2 Matrix wurde fertiggestellt und abgestimmt"@de ;
     p:vorgaenger schritt:s1_3_3_4 .
 
+schritt:s1_3_3_6 a p:Schritt ;
+    p:aufEbene p:Aufgabenebene ;
+    p:designThinking "Ideate"@de ;
+    p:inPhase p:Design ;
+    p:kurz "Die Idee verständlich und greifbar kommunizieren."@de ;
+    p:leitfrage "Welche Daten und welches Wissen benötigt die Lösung?"@de,
+        "Welche Risiken bestehen und wie werden sie mitigiert?"@de,
+        "Welches Problem löst die KI-Idee?"@de ;
+    p:nachfolger schritt:s1_3_4_1 ;
+    p:quelle "Methodenkatalog S. 33" ;
+    p:rolleVereinfacht p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:rolleVertieft p:Rolle_Fachexpertin,
+        p:Rolle_HCDExpertin,
+        p:Rolle_ITLeiterin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Moderatorin ;
+    p:schrittId "1.3.3.6" ;
+    p:titel "Kommunikationsblatt für KI-Ideen"@de ;
+    p:titelFahrplan "Kommunikationsblatt für KI-Ideen"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "1–2 KI-Zielideen wurden ausgewählt"@de ;
+    p:vorgaenger schritt:s1_3_3_5 .
+
 schritt:s1_3_4_1 a p:Schritt ;
     p:aufEbene p:Aufgabenebene ;
     p:designThinking "Prototype"@de ;
@@ -753,6 +916,29 @@ schritt:s1_3_4_1 a p:Schritt ;
     p:vereinfacht true ;
     p:vorbedingung "Das Idea Communication Sheet wurde abgestimmt"@de ;
     p:vorgaenger schritt:s1_3_3_6 .
+
+schritt:s1_3_4_2 a p:Schritt ;
+    p:aufEbene p:Aufgabenebene ;
+    p:designThinking "Prototype"@de ;
+    p:inPhase p:Design ;
+    p:kurz "Die Lösung im Unternehmenskontext sichtbar machen."@de ;
+    p:leitfrage "Mit welchen Systemen muss die Lösung verbunden werden?"@de,
+        "Welche Datenquellen werden benötigt?"@de,
+        "Welche Nutzer oder Systeme interagieren mit der Lösung?"@de ;
+    p:nachfolger schritt:s1_3_4_3 ;
+    p:quelle "Methodenkatalog S. 35" ;
+    p:rolleVereinfacht p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:rolleVertieft p:Rolle_ITLeiterin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Moderatorin ;
+    p:schrittId "1.3.4.2" ;
+    p:titel "Systemkontext"@de ;
+    p:titelFahrplan "Systemkontext"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "Prototyp oder Mock-up liegt vor"@de ;
+    p:vorgaenger schritt:s1_3_4_1 .
 
 schritt:s1_3_4_3 a p:Schritt ;
     p:aufEbene p:Aufgabenebene ;
@@ -791,17 +977,111 @@ schritt:s1_3_4_4 a p:Schritt ;
     p:vereinfacht false ;
     p:vorgaenger schritt:s1_3_4_3 .
 
-p:Artefakt_BMM4AI a p:Artefakt ;
-    rdfs:label "BMM4AI" ;
-    rdfs:comment "KI-Vision und Influencer mit ihrer Wirkung"@de ;
-    p:ausSchritt schritt:s1_1_3 ;
-    p:feld "Ausgangslage.firmenprofil (ai_vision, influencer)" .
+schritt:s1_3_5_1 a p:Schritt ;
+    p:aufEbene p:Aufgabenebene ;
+    p:designThinking "Test"@de ;
+    p:inPhase p:Design ;
+    p:kurz "Früh testen, bevor teuer entwickelt wird."@de ;
+    p:leitfrage "Unterstützt die Lösung den Arbeitsalltag sinnvoll?"@de,
+        "Versteht die Person die Lösung ohne Erklärung?"@de,
+        "Wo entstehen Unsicherheiten oder Probleme?"@de ;
+    p:nachfolger schritt:s2_1 ;
+    p:quelle "Methodenkatalog S. 38" ;
+    p:rolleVereinfacht p:Rolle_KIExpertin,
+        p:Rolle_Managerin,
+        p:Rolle_Moderatorin ;
+    p:rolleVertieft p:Rolle_Fachexpertin,
+        p:Rolle_HCDExpertin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Moderatorin ;
+    p:schrittId "1.3.5.1" ;
+    p:titel "Testblatt"@de ;
+    p:titelFahrplan "Testblatt"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "Prototyp und Testfälle wurden vorbereitet"@de ;
+    p:vorgaenger schritt:s1_3_4_4 .
 
-p:Artefakt_CapabilityMap a p:Artefakt ;
-    rdfs:label "CapabilityMap" ;
-    rdfs:comment "Fähigkeiten mit Einschätzung sehr gut, gut, verbesserungsfähig"@de ;
-    p:ausSchritt schritt:s1_1_4 ;
-    p:feld "Ausgangslage.firmenprofil.faehigkeiten" .
+schritt:s2_1 a p:Schritt ;
+    p:inPhase p:Build ;
+    p:kurz "Die zukünftige Zusammenarbeit zwischen Mensch und KI sichtbar machen."@de ;
+    p:leitfrage "Welche Aufgaben übernimmt künftig die KI?"@de,
+        "Welche Entscheidungen bleiben beim Menschen?"@de,
+        "Wie verändert sich der zukünftige Arbeitsablauf?"@de ;
+    p:nachfolger schritt:s2_2 ;
+    p:quelle "Methodenkatalog S. 40" ;
+    p:rolleVereinfacht p:Rolle_Fachexpertin,
+        p:Rolle_HCDExpertin,
+        p:Rolle_ITLeiterin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Moderatorin,
+        p:Rolle_Softwareentwicklerin ;
+    p:rolleVertieft p:Rolle_Fachexpertin,
+        p:Rolle_HCDExpertin,
+        p:Rolle_ITLeiterin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Moderatorin,
+        p:Rolle_Softwareentwicklerin ;
+    p:schrittId "2.1" ;
+    p:titel "Zielprozessmodellierung"@de ;
+    p:titelFahrplan "Zielprozessmodellierung"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "Prototype wurde erfolgreich getestet"@de ;
+    p:vorgaenger schritt:s1_3_5_1 .
+
+schritt:s2_2 a p:Schritt ;
+    p:inPhase p:Build ;
+    p:kurz "Die technische Architektur der KI-Lösung verständlich darstellen."@de ;
+    p:leitfrage "Welche KI-Komponenten werden benötigt?"@de,
+        "Welche Systeme müssen miteinander verbunden werden?"@de,
+        "Wo werden Daten gespeichert und verarbeitet?"@de ;
+    p:nachfolger schritt:s2_3 ;
+    p:quelle "Methodenkatalog S. 41" ;
+    p:rolleVereinfacht p:Rolle_Fachexpertin,
+        p:Rolle_ITLeiterin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Moderatorin,
+        p:Rolle_Softwareentwicklerin ;
+    p:rolleVertieft p:Rolle_Fachexpertin,
+        p:Rolle_ITLeiterin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Moderatorin,
+        p:Rolle_Softwareentwicklerin ;
+    p:schrittId "2.2" ;
+    p:titel "Softwarekomponenten"@de ;
+    p:titelFahrplan "Softwarekomponenten"@de ;
+    p:vereinfacht true ;
+    p:vorbedingung "Zielprozess wurde definiert"@de ;
+    p:vorgaenger schritt:s2_1 .
+
+schritt:s2_3 a p:Schritt ;
+    p:inPhase p:Build ;
+    p:kurz "Die KI-Lösung strukturiert entwickeln, evaluieren und einführen."@de ;
+    p:leitfrage "Welche Daten oder welches Wissen werden benötigt?"@de,
+        "Welcher Lösungsweg eignet sich für die Aufgabe?"@de,
+        "Wie können die Daten bzw. das Wissen aufbereitet werden?"@de ;
+    p:nachfolger schritt:s3_1 ;
+    p:quelle "Methodenkatalog S. 42" ;
+    p:rolleVereinfacht p:Rolle_Fachexpertin,
+        p:Rolle_ITLeiterin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Moderatorin,
+        p:Rolle_Softwareentwicklerin ;
+    p:rolleVertieft p:Rolle_Fachexpertin,
+        p:Rolle_ITLeiterin,
+        p:Rolle_KIExpertin,
+        p:Rolle_Moderatorin,
+        p:Rolle_Softwareentwicklerin ;
+    p:schrittId "2.3" ;
+    p:titel "Vorgehensmodell"@de ;
+    p:titelFahrplan "Vorgehensmodell"@de ;
+    p:vereinfacht true ;
+    p:vorgaenger schritt:s2_2 .
+
+p:Artefakt_Portfolio a p:Artefakt ;
+    rdfs:label "Portfolio" ;
+    rdfs:comment "Produkte und Dienstleistungen mit BCG-Quadrant Ist und Soll und der Leitfrage für KI"@de ;
+    p:ausSchritt schritt:s1_1_2 ;
+    p:feld "Ausgangslage.firmenprofil.produkte" .
 
 p:Build a p:Phase ;
     rdfs:label "Build" .
@@ -812,55 +1092,11 @@ p:Goal a owl:Class ;
 p:Produkt a owl:Class ;
     rdfs:comment "Produkt oder Dienstleistung, eingeordnet in der Portfolio-Matrix (1.1.2)"@de .
 
-schritt:s3_1 a p:Schritt ;
-    p:bearbeitetVon p:Rolle_ITLeiterin ;
-    p:inPhase p:Run ;
-    p:kurz "KI sicher, kontrolliert und nachhaltig im Unternehmen verankern."@de ;
-    p:leitfrage "Welche Daten dürfen verarbeitet werden?"@de,
-        "Wer ist für die KI-Lösung verantwortlich?"@de,
-        "Wie werden Kosten, Risiken und Änderungen kontrolliert?"@de ;
-    p:quelle "Methodenkatalog S. 44" ;
-    p:rolleVereinfacht p:Rolle_HCDExpertin,
-        p:Rolle_ITLeiterin,
-        p:Rolle_KIExpertin,
-        p:Rolle_Managerin,
-        p:Rolle_Moderatorin,
-        p:Rolle_Softwareentwicklerin ;
-    p:rolleVertieft p:Rolle_HCDExpertin,
-        p:Rolle_ITLeiterin,
-        p:Rolle_KIExpertin,
-        p:Rolle_Managerin,
-        p:Rolle_Moderatorin,
-        p:Rolle_Softwareentwicklerin ;
-    p:schrittId "3.1" ;
-    p:titel "Rahmenwerk für operative Steuerung"@de ;
-    p:titelFahrplan "Rahmenwerk für operative Steuerung"@de ;
-    p:vereinfacht true ;
-    p:vorbedingung "KI-Lösung ist bereit für den produktiven Einsatz"@de ;
-    p:vorgaenger schritt:s2_3 .
-
-p:Artefakt_ITLandschaft a p:Artefakt ;
-    rdfs:label "ITLandschaft" ;
-    rdfs:comment "Systeme, Datenquellen, Schnittstellen, Datenschutz, technische Risiken"@de ;
-    p:ausSchritt schritt:s1_3_1_1 ;
-    p:feld "ITLandschaft" .
-
-p:Artefakt_Problemstellung a p:Artefakt ;
-    rdfs:label "Problemstellung" ;
-    rdfs:comment "Das Kernproblem in einem Satz"@de ;
-    p:ausSchritt schritt:s1_3_2_2 ;
-    p:feld "Problemverstaendnis.problemstellung" .
-
-p:Artefakt_Reifegrad a p:Artefakt ;
-    rdfs:label "Reifegrad" ;
-    rdfs:comment "Pythia-Erweiterung am Output von 1.1.1: Score pro Dimension, Gesamtstufe, Blocker; Zahlen nur aus dem Tool maturity_score"@de ;
-    p:ausSchritt schritt:s1_1_1 ;
-    p:feld "PythiaOutput.reifegrad" .
-
-p:Artefakt_Steckbrief a p:Artefakt ;
-    rdfs:label "Steckbrief" ;
-    rdfs:comment "Eingabe: Beschreibung des KMU aus dem Chat oder dem Formular"@de ;
-    p:feld "payload.prompt" .
+p:Artefakt_CapabilityMap a p:Artefakt ;
+    rdfs:label "CapabilityMap" ;
+    rdfs:comment "Fähigkeiten mit Einschätzung sehr gut, gut, verbesserungsfähig und dem Engpass"@de ;
+    p:ausSchritt schritt:s1_1_4 ;
+    p:feld "Ausgangslage.firmenprofil.faehigkeiten" .
 
 p:Ebene a owl:Class ;
     rdfs:comment "Unternehmens-, Prozess- oder Aufgabenebene der Design-Phase"@de .
@@ -918,31 +1154,6 @@ schritt:s1_1_2 a p:Schritt ;
     p:vereinfacht true ;
     p:vorgaenger schritt:s1_1_1 .
 
-schritt:s1_1_3 a p:Schritt ;
-    p:aufEbene p:Unternehmensebene ;
-    p:bearbeitetVon p:Rolle_Moderatorin ;
-    p:inPhase p:Design ;
-    p:kurz "Strategische KI-Ziele und Handlungsoptionen herleiten."@de ;
-    p:leitfrage "Mit welchen unterschiedlichen Strategien könnten diese Ziele erreicht werden?"@de,
-        "Welche AI Vision und strategischen KI-Ziele ergeben sich daraus?"@de,
-        "Welche Influencer stellen Chancen, Bedrohungen, Stärken oder Schwächen dar?"@de ;
-    p:nachfolger schritt:s1_1_4 ;
-    p:quelle "Methodenkatalog S. 9" ;
-    p:rolleVereinfacht p:Rolle_HCDExpertin,
-        p:Rolle_KIExpertin,
-        p:Rolle_Managerin,
-        p:Rolle_Moderatorin ;
-    p:rolleVertieft p:Rolle_HCDExpertin,
-        p:Rolle_KIExpertin,
-        p:Rolle_Managerin,
-        p:Rolle_Moderatorin ;
-    p:schrittId "1.1.3" ;
-    p:titel "Business Motivation Model for AI (BMM4AI)"@de ;
-    p:titelFahrplan "Business Motivation Model for AI (BMM4AI)"@de ;
-    p:vereinfacht true ;
-    p:vorbedingung "Strategisch relevantes Produkt oder Service wurde ausgewählt"@de ;
-    p:vorgaenger schritt:s1_1_2 .
-
 schritt:s1_1_4 a p:Schritt ;
     p:aufEbene p:Unternehmensebene ;
     p:bearbeitetVon p:Rolle_Moderatorin ;
@@ -968,6 +1179,27 @@ schritt:s1_1_4 a p:Schritt ;
     p:vorbedingung "Interne Influencer aus dem BMM4AI und strategisch relevantes Produkt sind bekannt"@de ;
     p:vorgaenger schritt:s1_1_3 .
 
+p:Artefakt_Ausgangslage a p:Artefakt ;
+    rdfs:label "Ausgangslage" ;
+    rdfs:comment "Branche, Grösse, Pain Points mit Zitat, Ziele und Erwartungen, bisherige KI-Erfahrung"@de ;
+    p:ausSchritt schritt:s1_1_1 ;
+    p:feld "Ausgangslage.firmenprofil (branche, groesse, pain_points, ziele_und_erwartungen, ki_erfahrung)" .
+
+p:BCGQuadrant a owl:Class ;
+    rdfs:comment "Star, Question Mark, Cash Cow oder Poor Dog"@de .
+
+p:BSCPerspektive a owl:Class ;
+    rdfs:comment "Finanzen, Kunden, Prozesse, Lernen und Entwicklung"@de .
+
+p:Quadrant a owl:Class ;
+    rdfs:comment "Wert-Aufwand-Matrix: Quick Win, Big Bet, Maybe, Time Sink (1.3.3.4)"@de .
+
+p:Umsetzungstyp a owl:Class ;
+    rdfs:comment "PoC, Prototyp, Pilot, MVP"@de .
+
+p:Ziel a owl:Class ;
+    rdfs:comment "Ziel nach Balanced Scorecard (1.2.3)"@de .
+
 schritt:s1_1_5 a p:Schritt ;
     p:aufEbene p:Unternehmensebene ;
     p:bearbeitetVon p:Rolle_KIExpertin ;
@@ -992,9 +1224,18 @@ schritt:s1_1_5 a p:Schritt ;
     p:vorbedingung "Relevante Capabilities wurden definiert"@de ;
     p:vorgaenger schritt:s1_1_4 .
 
+p:Reifegraddimension a owl:Class ;
+    rdfs:comment "Pythia-Erweiterung: Strategie, Daten, Prozesse, Technologie, Skills, Governance"@de .
+
+p:Unternehmensebene a p:Ebene ;
+    rdfs:label "Unternehmensebene" .
+
+p:Anwendungsoption a owl:Class ;
+    rdfs:comment "KI-Anwendungsoption bzw. Use Case (1.1.5, 1.1.6)"@de .
+
 schritt:s1_1_6 a p:Schritt ;
     p:aufEbene p:Unternehmensebene ;
-    p:bearbeitetVon p:Rolle_KIExpertin ;
+    p:bearbeitetVon p:Rolle_Managerin ;
     p:inPhase p:Design ;
     p:kurz "Die sinnvollsten KI- Anwendungsfälle gezielt bewerten."@de ;
     p:leitfrage "Welche KI-Anwendungsfälle schaffen den grössten Mehrwert?"@de,
@@ -1017,466 +1258,6 @@ schritt:s1_1_6 a p:Schritt ;
     p:vorbedingung "KI-Anwendungsoptionen wurden identifiziert"@de ;
     p:vorgaenger schritt:s1_1_5 .
 
-schritt:s1_2_1 a p:Schritt ;
-    p:aufEbene p:Prozessebene ;
-    p:bearbeitetVon p:Rolle_Fachexpertin ;
-    p:inPhase p:Design ;
-    p:kurz "Die Aufgaben identifizieren, bei denen KI echten Mehrwert schaffen kann."@de ;
-    p:leitfrage "Welche Aufgaben benötigen viel Erfahrung oder Fachwissen?"@de,
-        "Welche Prozessschritte könnten durch KI unterstützt werden?"@de,
-        "Wo entstehen repetitive oder zeitaufwändige Tätigkeiten?"@de,
-        "Wo werden grosse Mengen an Informationen verarbeitet?"@de ;
-    p:nachfolger schritt:s1_2_2 ;
-    p:quelle "Methodenkatalog S. 14" ;
-    p:rolleVereinfacht p:Rolle_Fachexpertin,
-        p:Rolle_HCDExpertin,
-        p:Rolle_KIExpertin,
-        p:Rolle_Managerin,
-        p:Rolle_Moderatorin ;
-    p:rolleVertieft p:Rolle_Fachexpertin,
-        p:Rolle_HCDExpertin,
-        p:Rolle_KIExpertin,
-        p:Rolle_Managerin,
-        p:Rolle_Moderatorin ;
-    p:schrittId "1.2.1" ;
-    p:titel "Identifizierung von Wissensaufgaben"@de ;
-    p:titelFahrplan "Identifizierung von Wissensaufgaben"@de ;
-    p:vereinfacht true ;
-    p:vorbedingung "KI-Use-Case wurde ausgewählt"@de ;
-    p:vorgaenger schritt:s1_1_6 .
-
-schritt:s1_2_2 a p:Schritt ;
-    p:aufEbene p:Prozessebene ;
-    p:bearbeitetVon p:Rolle_Managerin ;
-    p:inPhase p:Design ;
-    p:kurz "KI-Potenziale sichtbar machen, strategisch einordnen und Ziele festlegen."@de ;
-    p:leitfrage "Welche Optimierungen sollten durch KI erreicht werden?"@de,
-        "Welche Verbesserung bei Qualität, Kosten und Effizienz können durch KI erreicht werden?"@de,
-        "Wo könnten Kunden langfristig von KI profitieren?"@de ;
-    p:nachfolger schritt:s1_2_3 ;
-    p:quelle "Methodenkatalog S. 15" ;
-    p:rolleVereinfacht p:Rolle_Fachexpertin,
-        p:Rolle_HCDExpertin,
-        p:Rolle_KIExpertin,
-        p:Rolle_Managerin,
-        p:Rolle_Moderatorin ;
-    p:rolleVertieft p:Rolle_Fachexpertin,
-        p:Rolle_HCDExpertin,
-        p:Rolle_KIExpertin,
-        p:Rolle_Managerin,
-        p:Rolle_Moderatorin ;
-    p:schrittId "1.2.2" ;
-    p:titel "Balanced Scorecard – KI Potenziale"@de ;
-    p:titelFahrplan "Balanced Scorecard – KI Potenziale"@de ;
-    p:vereinfacht true ;
-    p:vorbedingung "Wissensaufgaben und Prozesse wurden identifiziert"@de ;
-    p:vorgaenger schritt:s1_2_1 .
-
-schritt:s1_2_3 a p:Schritt ;
-    p:aufEbene p:Prozessebene ;
-    p:bearbeitetVon p:Rolle_Managerin ;
-    p:inPhase p:Design ;
-    p:kurz "KI-Erfolg messbar und steuerbar machen."@de ;
-    p:leitfrage "Welche Kennzahlen sollen verbessert werden?"@de,
-        "Welche Ziele beeinflussen sich gegenseitig?"@de,
-        "Woran erkennen wir den Erfolg der KI-Lösung?"@de ;
-    p:nachfolger schritt:s1_2_4 ;
-    p:quelle "Methodenkatalog S. 16" ;
-    p:rolleVereinfacht p:Rolle_Fachexpertin,
-        p:Rolle_HCDExpertin,
-        p:Rolle_KIExpertin,
-        p:Rolle_Managerin,
-        p:Rolle_Moderatorin ;
-    p:rolleVertieft p:Rolle_Fachexpertin,
-        p:Rolle_HCDExpertin,
-        p:Rolle_KIExpertin,
-        p:Rolle_Managerin,
-        p:Rolle_Moderatorin ;
-    p:schrittId "1.2.3" ;
-    p:titel "Balanced Scorecard – Ziele & KPIs"@de ;
-    p:titelFahrplan "Balanced Scorecard – Ziele & KPIs"@de ;
-    p:vereinfacht true ;
-    p:vorbedingung "KI-Potenziale wurden identifiziert"@de ;
-    p:vorgaenger schritt:s1_2_2 .
-
-schritt:s1_2_4 a p:Schritt ;
-    p:aufEbene p:Prozessebene ;
-    p:bearbeitetVon p:Rolle_Moderatorin ;
-    p:inPhase p:Design ;
-    p:kurz "Alle Erkenntnisse auf einer Seite verständlich zusammenführen."@de ;
-    p:leitfrage "Welche Kennzahlen definieren den Erfolg?"@de,
-        "Welche Massnahmen ergeben sich daraus?"@de,
-        "Welche Ziele verfolgen wir mit KI?"@de ;
-    p:nachfolger schritt:s1_3_1_1 ;
-    p:quelle "Methodenkatalog S. 17" ;
-    p:rolleVereinfacht p:Rolle_Fachexpertin,
-        p:Rolle_HCDExpertin,
-        p:Rolle_KIExpertin,
-        p:Rolle_Managerin,
-        p:Rolle_Moderatorin ;
-    p:rolleVertieft p:Rolle_Fachexpertin,
-        p:Rolle_HCDExpertin,
-        p:Rolle_KIExpertin,
-        p:Rolle_Managerin,
-        p:Rolle_Moderatorin ;
-    p:schrittId "1.2.4" ;
-    p:titel "Kommunikationsblatt für KI-Strategie"@de ;
-    p:titelFahrplan "Kommunikationsblatt für KI-Strategie"@de ;
-    p:vereinfacht true ;
-    p:vorbedingung "KI-Ziele und KPIs wurden definiert"@de ;
-    p:vorgaenger schritt:s1_2_3 .
-
-schritt:s1_3_1_1 a p:Schritt ;
-    p:aufEbene p:Aufgabenebene ;
-    p:bearbeitetVon p:Rolle_ITLeiterin ;
-    p:designThinking "Empathize"@de ;
-    p:inPhase p:Design ;
-    p:kurz "Die technische Ausgangslage sichtbar machen."@de ;
-    p:leitfrage "Gibt es fehlende Schnittstellen oder Datensilos?"@de,
-        "Welche Systeme werden heute genutzt?"@de,
-        "Wo liegen die relevanten Daten?"@de ;
-    p:nachfolger schritt:s1_3_1_2 ;
-    p:quelle "Methodenkatalog S. 21" ;
-    p:rolleVereinfacht p:Rolle_KIExpertin,
-        p:Rolle_Managerin,
-        p:Rolle_Moderatorin ;
-    p:rolleVertieft p:Rolle_Fachexpertin,
-        p:Rolle_ITLeiterin,
-        p:Rolle_KIExpertin,
-        p:Rolle_Moderatorin ;
-    p:schrittId "1.3.1.1" ;
-    p:titel "IT-Landschaft"@de ;
-    p:titelFahrplan "IT-Landschaft"@de ;
-    p:vereinfacht true ;
-    p:vorbedingung "Grundverständnis über Prozess und KI-Einsatz"@de ;
-    p:vorgaenger schritt:s1_2_4 .
-
-schritt:s1_3_1_3 a p:Schritt ;
-    p:aufEbene p:Aufgabenebene ;
-    p:bearbeitetVon p:Rolle_HCDExpertin ;
-    p:designThinking "Empathize"@de ;
-    p:inPhase p:Design ;
-    p:kurz "Den Menschen hinter dem Prozess verstehen."@de ;
-    p:leitfrage "Was würde die Arbeit der Person spürbar verbessern?"@de,
-        "Welche Aufgaben kosten besonders viel Zeit?"@de,
-        "Welche Probleme hat die Person im Arbeitsalltag?"@de ;
-    p:nachfolger schritt:s1_3_1_4 ;
-    p:quelle "Methodenkatalog S. 23" ;
-    p:rolleVereinfacht p:Rolle_KIExpertin,
-        p:Rolle_Managerin,
-        p:Rolle_Moderatorin ;
-    p:rolleVertieft p:Rolle_Fachexpertin,
-        p:Rolle_HCDExpertin,
-        p:Rolle_Moderatorin ;
-    p:schrittId "1.3.1.3" ;
-    p:titel "Persona"@de ;
-    p:titelFahrplan "Persona"@de ;
-    p:vereinfacht true ;
-    p:vorbedingung "Erste Erkenntnisse über Prozesse und Aufgaben liegen vor"@de ;
-    p:vorgaenger schritt:s1_3_1_2 .
-
-schritt:s1_3_2_2 a p:Schritt ;
-    p:aufEbene p:Aufgabenebene ;
-    p:bearbeitetVon p:Rolle_Fachexpertin ;
-    p:designThinking "Define"@de ;
-    p:inPhase p:Design ;
-    p:kurz "Das eigentliche Problem klar auf den Punkt bringen."@de ;
-    p:leitfrage "Warum ist das heute schwierig oder problematisch?"@de,
-        "Was benötigt die Person?"@de,
-        "Wer hat das Problem?"@de ;
-    p:nachfolger schritt:s1_3_2_3 ;
-    p:quelle "Methodenkatalog S. 26" ;
-    p:rolleVereinfacht p:Rolle_KIExpertin,
-        p:Rolle_Managerin,
-        p:Rolle_Moderatorin ;
-    p:rolleVertieft p:Rolle_Fachexpertin,
-        p:Rolle_Moderatorin ;
-    p:schrittId "1.3.2.2" ;
-    p:titel "Problemstellung"@de ;
-    p:titelFahrplan "Problemstellung"@de ;
-    p:vereinfacht true ;
-    p:vorbedingung "Persona und aktueller Prozess sind bekannt"@de ;
-    p:vorgaenger schritt:s1_3_2_1 .
-
-schritt:s1_3_2_3 a p:Schritt ;
-    p:aufEbene p:Aufgabenebene ;
-    p:bearbeitetVon p:Rolle_KIExpertin ;
-    p:designThinking "Define"@de ;
-    p:inPhase p:Design ;
-    p:kurz "Bestehende Lösungen verstehen, bevor neu entwickelt wird."@de ;
-    p:leitfrage "Unterstützt die Lösung den Menschen sinnvoll im Arbeitsalltag?"@de,
-        "Welche bestehenden Lösungen gibt es bereits?"@de,
-        "Wie gut lösen sie das Problem?"@de ;
-    p:nachfolger schritt:s1_3_3_1 ;
-    p:quelle "Methodenkatalog S. 27" ;
-    p:rolleVereinfacht p:Rolle_KIExpertin,
-        p:Rolle_Managerin,
-        p:Rolle_Moderatorin ;
-    p:rolleVertieft p:Rolle_Fachexpertin,
-        p:Rolle_HCDExpertin,
-        p:Rolle_KIExpertin,
-        p:Rolle_Moderatorin ;
-    p:schrittId "1.3.2.3" ;
-    p:titel "Bestehende Lösungen"@de ;
-    p:titelFahrplan "Bestehende Lösungen"@de ;
-    p:vereinfacht true ;
-    p:vorbedingung "Problemstellung und Mensch-KI-Interaktion sind definiert"@de ;
-    p:vorgaenger schritt:s1_3_2_2 .
-
-schritt:s1_3_3_3 a p:Schritt ;
-    p:aufEbene p:Aufgabenebene ;
-    p:bearbeitetVon p:Rolle_HCDExpertin ;
-    p:designThinking "Ideate"@de ;
-    p:inPhase p:Design ;
-    p:kurz "Erste Rollenverteilung entwickeln und die Rolle des Menschen psychologisch bewerten."@de ;
-    p:leitfrage "Welche Entscheidungen werden vom Menschen getroffen?"@de,
-        "Welchen Beitrag leistet der Mensch in dieser Idee?"@de,
-        "Welchen Beitrag leistet die KI in dieser Idee, um den Menschen zu unterstützen?"@de ;
-    p:nachfolger schritt:s1_3_3_4 ;
-    p:quelle "Methodenkatalog S. 30" ;
-    p:rolleVereinfacht p:Rolle_Fachexpertin,
-        p:Rolle_HCDExpertin,
-        p:Rolle_KIExpertin,
-        p:Rolle_Managerin,
-        p:Rolle_Moderatorin ;
-    p:rolleVertieft p:Rolle_Fachexpertin,
-        p:Rolle_HCDExpertin,
-        p:Rolle_KIExpertin,
-        p:Rolle_Managerin,
-        p:Rolle_Moderatorin ;
-    p:schrittId "1.3.3.3" ;
-    p:titel "Mensch-KI-Rollenwerkstatt"@de ;
-    p:titelFahrplan "Mensch-KI-Rollenwerkstatt"@de ;
-    p:vereinfacht true ;
-    p:vorgaenger schritt:s1_3_3_2 .
-
-schritt:s1_3_3_6 a p:Schritt ;
-    p:aufEbene p:Aufgabenebene ;
-    p:bearbeitetVon p:Rolle_Moderatorin ;
-    p:designThinking "Ideate"@de ;
-    p:inPhase p:Design ;
-    p:kurz "Die Idee verständlich und greifbar kommunizieren."@de ;
-    p:leitfrage "Welche Daten und welches Wissen benötigt die Lösung?"@de,
-        "Welche Risiken bestehen und wie werden sie mitigiert?"@de,
-        "Welches Problem löst die KI-Idee?"@de ;
-    p:nachfolger schritt:s1_3_4_1 ;
-    p:quelle "Methodenkatalog S. 33" ;
-    p:rolleVereinfacht p:Rolle_KIExpertin,
-        p:Rolle_Managerin,
-        p:Rolle_Moderatorin ;
-    p:rolleVertieft p:Rolle_Fachexpertin,
-        p:Rolle_HCDExpertin,
-        p:Rolle_ITLeiterin,
-        p:Rolle_KIExpertin,
-        p:Rolle_Moderatorin ;
-    p:schrittId "1.3.3.6" ;
-    p:titel "Kommunikationsblatt für KI-Ideen"@de ;
-    p:titelFahrplan "Kommunikationsblatt für KI-Ideen"@de ;
-    p:vereinfacht true ;
-    p:vorbedingung "1–2 KI-Zielideen wurden ausgewählt"@de ;
-    p:vorgaenger schritt:s1_3_3_5 .
-
-schritt:s1_3_4_2 a p:Schritt ;
-    p:aufEbene p:Aufgabenebene ;
-    p:bearbeitetVon p:Rolle_ITLeiterin ;
-    p:designThinking "Prototype"@de ;
-    p:inPhase p:Design ;
-    p:kurz "Die Lösung im Unternehmenskontext sichtbar machen."@de ;
-    p:leitfrage "Mit welchen Systemen muss die Lösung verbunden werden?"@de,
-        "Welche Datenquellen werden benötigt?"@de,
-        "Welche Nutzer oder Systeme interagieren mit der Lösung?"@de ;
-    p:nachfolger schritt:s1_3_4_3 ;
-    p:quelle "Methodenkatalog S. 35" ;
-    p:rolleVereinfacht p:Rolle_KIExpertin,
-        p:Rolle_Managerin,
-        p:Rolle_Moderatorin ;
-    p:rolleVertieft p:Rolle_ITLeiterin,
-        p:Rolle_KIExpertin,
-        p:Rolle_Moderatorin ;
-    p:schrittId "1.3.4.2" ;
-    p:titel "Systemkontext"@de ;
-    p:titelFahrplan "Systemkontext"@de ;
-    p:vereinfacht true ;
-    p:vorbedingung "Prototyp oder Mock-up liegt vor"@de ;
-    p:vorgaenger schritt:s1_3_4_1 .
-
-schritt:s2_1 a p:Schritt ;
-    p:bearbeitetVon p:Rolle_Softwareentwicklerin ;
-    p:inPhase p:Build ;
-    p:kurz "Die zukünftige Zusammenarbeit zwischen Mensch und KI sichtbar machen."@de ;
-    p:leitfrage "Welche Aufgaben übernimmt künftig die KI?"@de,
-        "Welche Entscheidungen bleiben beim Menschen?"@de,
-        "Wie verändert sich der zukünftige Arbeitsablauf?"@de ;
-    p:nachfolger schritt:s2_2 ;
-    p:quelle "Methodenkatalog S. 40" ;
-    p:rolleVereinfacht p:Rolle_Fachexpertin,
-        p:Rolle_HCDExpertin,
-        p:Rolle_ITLeiterin,
-        p:Rolle_KIExpertin,
-        p:Rolle_Moderatorin,
-        p:Rolle_Softwareentwicklerin ;
-    p:rolleVertieft p:Rolle_Fachexpertin,
-        p:Rolle_HCDExpertin,
-        p:Rolle_ITLeiterin,
-        p:Rolle_KIExpertin,
-        p:Rolle_Moderatorin,
-        p:Rolle_Softwareentwicklerin ;
-    p:schrittId "2.1" ;
-    p:titel "Zielprozessmodellierung"@de ;
-    p:titelFahrplan "Zielprozessmodellierung"@de ;
-    p:vereinfacht true ;
-    p:vorbedingung "Prototype wurde erfolgreich getestet"@de ;
-    p:vorgaenger schritt:s1_3_5_1 .
-
-schritt:s2_2 a p:Schritt ;
-    p:bearbeitetVon p:Rolle_Softwareentwicklerin ;
-    p:inPhase p:Build ;
-    p:kurz "Die technische Architektur der KI-Lösung verständlich darstellen."@de ;
-    p:leitfrage "Welche KI-Komponenten werden benötigt?"@de,
-        "Welche Systeme müssen miteinander verbunden werden?"@de,
-        "Wo werden Daten gespeichert und verarbeitet?"@de ;
-    p:nachfolger schritt:s2_3 ;
-    p:quelle "Methodenkatalog S. 41" ;
-    p:rolleVereinfacht p:Rolle_Fachexpertin,
-        p:Rolle_ITLeiterin,
-        p:Rolle_KIExpertin,
-        p:Rolle_Moderatorin,
-        p:Rolle_Softwareentwicklerin ;
-    p:rolleVertieft p:Rolle_Fachexpertin,
-        p:Rolle_ITLeiterin,
-        p:Rolle_KIExpertin,
-        p:Rolle_Moderatorin,
-        p:Rolle_Softwareentwicklerin ;
-    p:schrittId "2.2" ;
-    p:titel "Softwarekomponenten"@de ;
-    p:titelFahrplan "Softwarekomponenten"@de ;
-    p:vereinfacht true ;
-    p:vorbedingung "Zielprozess wurde definiert"@de ;
-    p:vorgaenger schritt:s2_1 .
-
-schritt:s2_3 a p:Schritt ;
-    p:bearbeitetVon p:Rolle_Softwareentwicklerin ;
-    p:inPhase p:Build ;
-    p:kurz "Die KI-Lösung strukturiert entwickeln, evaluieren und einführen."@de ;
-    p:leitfrage "Welche Daten oder welches Wissen werden benötigt?"@de,
-        "Welcher Lösungsweg eignet sich für die Aufgabe?"@de,
-        "Wie können die Daten bzw. das Wissen aufbereitet werden?"@de ;
-    p:nachfolger schritt:s3_1 ;
-    p:quelle "Methodenkatalog S. 42" ;
-    p:rolleVereinfacht p:Rolle_Fachexpertin,
-        p:Rolle_ITLeiterin,
-        p:Rolle_KIExpertin,
-        p:Rolle_Moderatorin,
-        p:Rolle_Softwareentwicklerin ;
-    p:rolleVertieft p:Rolle_Fachexpertin,
-        p:Rolle_ITLeiterin,
-        p:Rolle_KIExpertin,
-        p:Rolle_Moderatorin,
-        p:Rolle_Softwareentwicklerin ;
-    p:schrittId "2.3" ;
-    p:titel "Vorgehensmodell"@de ;
-    p:titelFahrplan "Vorgehensmodell"@de ;
-    p:vereinfacht true ;
-    p:vorgaenger schritt:s2_2 .
-
-p:Artefakt_Wissensaufgaben a p:Artefakt ;
-    rdfs:label "Wissensaufgaben" ;
-    rdfs:comment "Wissens- oder datenintensive Aufgaben und belegte Pain Points, je mit Zitat des KMU"@de ;
-    p:ausSchritt schritt:s1_2_1 ;
-    p:feld "Problemverstaendnis (wissensaufgaben, pain_points_belegt)" .
-
-p:BCGQuadrant a owl:Class ;
-    rdfs:comment "Star, Question Mark, Cash Cow oder Poor Dog"@de .
-
-p:BSCPerspektive a owl:Class ;
-    rdfs:comment "Finanzen, Kunden, Prozesse, Lernen und Entwicklung"@de .
-
-p:Quadrant a owl:Class ;
-    rdfs:comment "Wert-Aufwand-Matrix: Quick Win, Big Bet, Maybe, Time Sink (1.3.3.4)"@de .
-
-p:Umsetzungstyp a owl:Class ;
-    rdfs:comment "PoC, Prototyp, Pilot, MVP"@de .
-
-p:Ziel a owl:Class ;
-    rdfs:comment "Ziel nach Balanced Scorecard (1.2.3)"@de .
-
-schritt:s1_3_3_4 a p:Schritt ;
-    p:aufEbene p:Aufgabenebene ;
-    p:bearbeitetVon p:Rolle_Managerin ;
-    p:designThinking "Ideate"@de ;
-    p:inPhase p:Design ;
-    p:kurz "Die besten Ideen gezielt priorisieren."@de ;
-    p:leitfrage "Welche Idee bringt schnell hohen Nutzen?"@de,
-        "Welche Idee hätte wenig Mehrwert für das Unternehmen?"@de,
-        "Welche Lösung wäre technisch sehr aufwendig?"@de ;
-    p:nachfolger schritt:s1_3_3_5 ;
-    p:quelle "Methodenkatalog S. 31" ;
-    p:rolleVereinfacht p:Rolle_KIExpertin,
-        p:Rolle_Managerin,
-        p:Rolle_Moderatorin ;
-    p:rolleVertieft p:Rolle_Fachexpertin,
-        p:Rolle_ITLeiterin,
-        p:Rolle_KIExpertin,
-        p:Rolle_Moderatorin ;
-    p:schrittId "1.3.3.4" ;
-    p:titel "Wert–Aufwand-Matrix"@de ;
-    p:titelFahrplan "Wert–Aufwand-Matrix"@de ;
-    p:vereinfacht true ;
-    p:vorbedingung "Die KI-Ideen wurden arbeitspsychologisch geprüft und gefiltert (1.3.3.3)"@de ;
-    p:vorgaenger schritt:s1_3_3_3 .
-
-schritt:s1_3_5_1 a p:Schritt ;
-    p:aufEbene p:Aufgabenebene ;
-    p:bearbeitetVon p:Rolle_Managerin ;
-    p:designThinking "Test"@de ;
-    p:inPhase p:Design ;
-    p:kurz "Früh testen, bevor teuer entwickelt wird."@de ;
-    p:leitfrage "Unterstützt die Lösung den Arbeitsalltag sinnvoll?"@de,
-        "Versteht die Person die Lösung ohne Erklärung?"@de,
-        "Wo entstehen Unsicherheiten oder Probleme?"@de ;
-    p:nachfolger schritt:s2_1 ;
-    p:quelle "Methodenkatalog S. 38" ;
-    p:rolleVereinfacht p:Rolle_KIExpertin,
-        p:Rolle_Managerin,
-        p:Rolle_Moderatorin ;
-    p:rolleVertieft p:Rolle_Fachexpertin,
-        p:Rolle_HCDExpertin,
-        p:Rolle_KIExpertin,
-        p:Rolle_Moderatorin ;
-    p:schrittId "1.3.5.1" ;
-    p:titel "Testblatt"@de ;
-    p:titelFahrplan "Testblatt"@de ;
-    p:vereinfacht true ;
-    p:vorbedingung "Prototyp und Testfälle wurden vorbereitet"@de ;
-    p:vorgaenger schritt:s1_3_4_4 .
-
-p:Artefakt_GewaehlteOption a p:Artefakt ;
-    rdfs:label "GewaehlteOption" ;
-    rdfs:comment "Die KI-Option auf Rang 1 der Roadmap, mit Quadrant, Auswirkung und Machbarkeit"@de ;
-    p:ausSchritt schritt:s1_3_3_4 ;
-    p:feld "PythiaOutput.roadmap[0]" .
-
-p:Reifegraddimension a owl:Class ;
-    rdfs:comment "Pythia-Erweiterung: Strategie, Daten, Prozesse, Technologie, Skills, Governance"@de .
-
-p:Unternehmensebene a p:Ebene ;
-    rdfs:label "Unternehmensebene" .
-
-p:Anwendungsoption a owl:Class ;
-    rdfs:comment "KI-Anwendungsoption bzw. Use Case (1.1.5, 1.1.6)"@de .
-
-p:Artefakt_Ausgangslage a p:Artefakt ;
-    rdfs:label "Ausgangslage" ;
-    rdfs:comment "Branche, Grösse, Pain Points, Ziele und Erwartungen, bisherige KI-Erfahrung"@de ;
-    p:ausSchritt schritt:s1_1_1 ;
-    p:feld "Ausgangslage.firmenprofil (branche, groesse, pain_points, ziele_und_erwartungen, ki_erfahrung)" .
-
-p:Kriterium a owl:Class ;
-    rdfs:comment "Bewertungskriterium für Anwendungsoptionen (1.1.6)"@de .
-
-p:Rolle a owl:Class ;
-    rdfs:comment "Rolle im Workshop, z. B. Moderator:in, KI-Expert:in (Katalog S. 4)"@de .
-
 p:Rolle_Softwareentwicklerin a p:Rolle ;
     rdfs:label "Softwareentwickler:in"@de ;
     rdfs:comment "Entwickelt die Lösung technisch und produktiv."@de .
@@ -1484,18 +1265,24 @@ p:Rolle_Softwareentwicklerin a p:Rolle ;
 p:Aufgabe a owl:Class ;
     rdfs:comment "Pythia-Team: ein Agent-Aufruf einer Rolle, braucht und liefert Artefakte (datenfluss.json)"@de .
 
-p:Aufgabenebene a p:Ebene ;
-    rdfs:label "Aufgabenebene" .
+p:Kriterium a owl:Class ;
+    rdfs:comment "Bewertungskriterium für Anwendungsoptionen (1.1.6)"@de .
+
+p:Rolle a owl:Class ;
+    rdfs:comment "Rolle im Workshop, z. B. Moderator:in, KI-Expert:in (Katalog S. 4)"@de .
 
 p:Rolle_ITLeiterin a p:Rolle ;
     rdfs:label "IT-Leiter:in"@de ;
     rdfs:comment "Prüft Sicherheit, Architektur und technische Machbarkeit."@de .
 
-p:Design a p:Phase ;
-    rdfs:label "Design" .
-
 p:Artefakt a owl:Class ;
     rdfs:comment "Ergebnis eines Methodenschritts, das eine Aufgabe liefert und andere Aufgaben brauchen"@de .
+
+p:Aufgabenebene a p:Ebene ;
+    rdfs:label "Aufgabenebene" .
+
+p:Design a p:Phase ;
+    rdfs:label "Design" .
 
 p:Rolle_Fachexpertin a p:Rolle ;
     rdfs:label "Fachexpert:in"@de ;

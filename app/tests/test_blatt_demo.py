@@ -43,8 +43,10 @@ def test_every_demo_sheet_fits_its_vorlage_unchanged(antwort, vorlagen):
 
 
 def test_every_generated_vorlage_has_a_demo_sheet(antwort, vorlagen):
-    generated = {schritt_id for schritt_id, vorlage in vorlagen.items() if vorlage["typ"] not in NOT_GENERATED}
-    assert set(antwort["methodenblaetter"]) == generated
+    """The demo is a run of the Unternehmensebene: its sheets, BMM4AI (1.1.3) left out as in the canvas."""
+    generated = {schritt_id for schritt_id, vorlage in vorlagen.items()
+                 if vorlage["typ"] not in NOT_GENERATED and vorlage.get("gruppe") == "unternehmen"}
+    assert set(antwort["methodenblaetter"]) == generated - {"1.1.3"}
 
 
 def test_demo_answer_still_validates(antwort):

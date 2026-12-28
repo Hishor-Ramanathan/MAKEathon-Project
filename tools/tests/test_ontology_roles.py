@@ -34,7 +34,9 @@ def test_steps_outside_the_simplified_variant_have_no_simplified_roles(knoten):
 
 def test_pythia_role_is_a_catalogue_role_of_that_step(knoten):
     belegt = [k for k in knoten if k["pythia_rolle"]]
-    assert {k["pythia_rolle"] for k in belegt} == set(ROLLEN)  # every agent of the team owns at least one step
+    # feat/unternehmensebene: only the three roles of the Unternehmensebene act before the workshop
+    assert {k["pythia_rolle"] for k in belegt} == {"Moderator:in", "KI-Expert:in", "Manager:in"}
+    assert {k["schritt_id"] for k in belegt} == {"1.1.1", "1.1.2", "1.1.4", "1.1.5", "1.1.6"}
     for k in belegt:
         assert k["pythia_rolle"] in k["rollen_vereinfacht"] + k["rollen_vertieft"], k["schritt_id"]
 

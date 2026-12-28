@@ -1,4 +1,4 @@
-"""Methoden-Fragebogen (vertiefte Variante): the Fahrplan as a metro map with the 13 Kernfragen below it
+"""Methoden-Fragebogen (vertiefte Variante): the Unternehmensebene as a metro map, the Kernfragen below it
 (content/fragebogen_kern.json); a click on a station opens the inputs of that Methodenschritt, one question per
 page (data in content/methodenkatalog_inputs.json, decisions in .claude/mrs/63-methoden-fragebogen/spec.md)."""
 import json
@@ -13,6 +13,7 @@ from answer_store import load_progress, new_fall_id, save_progress
 from auth import cognito_auth, render_login_page
 from metro_map import map_nodes, render_metro_map
 from session import CONVERSATION, FRAGEBOGEN, IN_DEPTH_RUN, go_to, start_run
+from voice import VoiceError, dictation_enabled, transcribe
 
 CONTENT_DIR = Path(__file__).resolve().parent.parent / "content"
 INPUTS_PATH = CONTENT_DIR / "methodenkatalog_inputs.json"
@@ -21,18 +22,21 @@ REQUIRED_PATH = CONTENT_DIR / "fragebogen_pflicht.json"
 SENTENCES_PATH = CONTENT_DIR / "fragebogen_fragen.json"
 CORE_PATH = CONTENT_DIR / "fragebogen_kern.json"
 CORE, QUESTION, SUMMARY = "kern", "frage", "uebersicht"  # CORE: Fahrplan map with the Kernfragen below
-CORE_INTRO = ("Diese 13 Fragen reichen Pythia für eine gute Beratung. Stichworte genügen; Pflicht sind nur die "
+PYTHIA_LEVEL = "Unternehmensebene"  # Pythia prepares only this level; the later ones are workshops
+CORE_INTRO = ("Diese Fragen reichen Pythia für eine gute Beratung. Stichworte genügen; Pflicht sind nur die "
               "Angaben, die jedes Unternehmen hat.")
 DEMO_LABEL = "Demo: GA Weissenstein ausfüllen"
 RESET_LABEL = "Von vorne beginnen"
 ANSWER_HELP = "Stichworte genügen. Wissen Sie es nicht, lassen Sie das Feld leer und klicken Sie auf «Weiter»."
 REQUIRED_HELP = "Pflichtfrage: Diese Angabe hat jedes Unternehmen. Stichworte genügen."
+DICTATION_LABEL = "Antwort diktieren"
 REQUIRED_ERROR = "Diese Frage ist Pflicht. Bitte füllen Sie sie aus, Stichworte genügen."
 FALL_PARAM = "fall"  # ?fall=<id> reopens a saved Fall
 SAVED_NOTE = "Ihre Angaben werden laufend gespeichert. Mit dem Link in der Adresszeile machen Sie später weiter."
 UNSAVED_NOTE = "Speichern ist gerade nicht möglich. Ihre Angaben bleiben erhalten, solange dieses Fenster offen ist."
-INTRO = ("Der Fahrplan der KI-4-KMU-Methode: Jede Station ist ein Methodenschritt. Klicken Sie auf eine Station, "
-         "um alle ihre Fragen zu beantworten, oder füllen Sie unten nur die 13 Kernfragen aus.")
+INTRO = ("Die Unternehmensebene der KI-4-KMU-Methode: Jede Station ist ein Methodenschritt. Klicken Sie auf eine "
+         "Station, um alle ihre Fragen zu beantworten, oder füllen Sie unten nur die Kernfragen aus. Prozess- und "
+         "Aufgabenebene folgen im Workshop.")
 LEGEND = "Leere Station: noch offen · gefüllte Station: beantwortet · gelbe Station: zuletzt bearbeitet"
 
 
@@ -81,6 +85,13 @@ def load_method_steps(path: Path = INPUTS_PATH) -> list[MethodStep]:
     return [_method_step(path, position, item) for position, item in enumerate(raw, 1)]
 
 
+def method_questions() -> tuple[list[MethodStep], list[InputQuestion], frozenset[str]]:
+    """Steps, questions and Kernfragen of the Unternehmensebene; the content files are checked against all steps."""
+    steps = load_method_steps()
+    own = [step for step in steps if step.ebene == PYTHIA_LEVEL]
+    return own, questions_for(own, required_keys(steps), question_sentences(steps)), core_keys(steps)
+
+
 def questions_for(steps: list[MethodStep], required: frozenset[str] = frozenset(),
                   sentences: dict[str, str] | None = None) -> list[InputQuestion]:
     """One question per distinct input, at the first step that lists it; keys in `required` are Pflicht,
@@ -112,7 +123,7 @@ def required_keys(steps: list[MethodStep], path: Path = REQUIRED_PATH) -> frozen
 
 
 def core_keys(steps: list[MethodStep], path: Path = CORE_PATH) -> frozenset[str]:
-    """Keys of the 13 Kernfragen shown first; raises ValueError for a name the catalogue does not list."""
+    """Keys of the Kernfragen shown first; raises ValueError for a name the catalogue does not list."""
     return _catalogue_keys(steps, path, "kern")
 
 
@@ -137,13 +148,11 @@ def groups_in_order(questions: list[InputQuestion]) -> list[str]:
 
 
 def demo_answers(questions: list[InputQuestion], path: Path = DEMO_PATH) -> dict[str, str]:
-    """The GA Weissenstein answers of the demo file, keyed like the questions; unknown inputs raise ValueError."""
+    """The GA Weissenstein answers of the demo file that the shown questions ask for, keyed like them; the file
+    also answers the later levels, which the Unternehmensebene leaves to the workshop."""
     raw = json.loads(path.read_text(encoding="utf-8"))["antworten"]
-    answers = {input_key(text): answer for text, answer in raw.items()}
-    unknown = set(answers) - {question.key for question in questions}
-    if unknown:
-        raise ValueError(f"{path}: no question for {sorted(unknown)}")
-    return answers
+    keys = {question.key for question in questions}
+    return {input_key(text): answer for text, answer in raw.items() if input_key(text) in keys}
 
 
 def steckbrief(questions: list[InputQuestion], answers: dict[str, str]) -> str:
@@ -195,9 +204,7 @@ def render_fragebogen_page() -> None:
         render_login_page(auth)
         return
     try:
-        steps = load_method_steps()
-        questions = questions_for(steps, required_keys(steps), question_sentences(steps))
-        core = core_keys(steps)
+        steps, questions, core = method_questions()
     except (OSError, ValueError, KeyError) as error:
         st.error(f"Die Fragen des Methodenkatalogs konnten nicht geladen werden: {error}")
         return
@@ -237,8 +244,7 @@ def save_shown_answer() -> None:
     state = st.session_state
     if state.page != FRAGEBOGEN or state.fragebogen_view != QUESTION or state.account is None:
         return
-    steps = load_method_steps()
-    questions = questions_for(steps, required_keys(steps), question_sentences(steps))
+    _, questions, _ = method_questions()
     shown = questions[min(state.fragebogen_index, len(questions) - 1)]
     _save(shown, state.get(_widget_key(shown), ""))
     _persist()
@@ -252,7 +258,7 @@ def progress_label(index: int, questions: list[InputQuestion], answers: dict[str
 
 def _render_overview(steps: list[MethodStep], questions: list[InputQuestion], core: frozenset[str],
                      index: int) -> None:
-    """One page: the Fahrplan map to click through every Methodenschritt, below it the 13 Kernfragen that are
+    """One page: the Fahrplan map to click through every Methodenschritt, below it the Kernfragen that are
     enough for Pythia. Every Kernfrage answer is saved as soon as the field loses focus."""
     answers = st.session_state.fragebogen_answers
     st.markdown(style.eyebrow("Fahrplan") + f'<p class="fhnw-lead">{escape(INTRO)}</p>', unsafe_allow_html=True)
@@ -269,9 +275,9 @@ def _render_overview(steps: list[MethodStep], questions: list[InputQuestion], co
         _show(QUESTION)
         st.rerun()
 
-    st.subheader("Die 13 Kernfragen", anchor=False)
-    st.markdown(f'<p class="fhnw-lead">{escape(CORE_INTRO)}</p>', unsafe_allow_html=True)
     core_questions = [question for question in questions if question.key in core]
+    st.subheader(f"Die {len(core_questions)} Kernfragen", anchor=False)
+    st.markdown(f'<p class="fhnw-lead">{escape(CORE_INTRO)}</p>', unsafe_allow_html=True)
     for question in core_questions:
         key = _widget_key(question)
         st.session_state.setdefault(key, answers.get(question.key, ""))
@@ -279,6 +285,7 @@ def _render_overview(steps: list[MethodStep], questions: list[InputQuestion], co
                      on_change=_save_typed, args=(question,),
                      help=REQUIRED_HELP if question.pflicht else ANSWER_HELP,
                      placeholder="Ihre Angaben" if question.pflicht else "Ihre Angaben (optional)")
+        _render_dictation(question)
     answered = sum(1 for question in core_questions if answers.get(question.key))
     missing = missing_required(questions, answers)
     note = f" · noch {len(missing)} Pflichtfragen offen" if missing else ""
@@ -286,6 +293,33 @@ def _render_overview(steps: list[MethodStep], questions: list[InputQuestion], co
                 unsafe_allow_html=True)
     st.button("An Pythia übergeben", type="primary", disabled=bool(missing), on_click=_hand_over,
               args=(questions,), width="stretch", key="core_send")
+
+
+def _render_dictation(question: InputQuestion) -> None:
+    """Microphone under an answer: the transcript is added to what is typed there, so it can be checked and
+    corrected before it is handed over (as in the chat, issue #50)."""
+    if not dictation_enabled(st.session_state.live_runtime):
+        return
+    st.audio_input(DICTATION_LABEL, key=f"diktat_{question.key}", on_change=_dictate_into, args=(question,),
+                   label_visibility="collapsed")
+    if error := st.session_state.pop(f"diktat_fehler_{question.key}", None):
+        st.warning(error)
+
+
+def _dictate_into(question: InputQuestion) -> None:
+    recording = st.session_state.get(f"diktat_{question.key}")
+    if recording is None:  # recording deleted
+        return
+    try:
+        dictated = transcribe(recording.getvalue())
+    except VoiceError as error:
+        st.session_state[f"diktat_fehler_{question.key}"] = str(error)
+        return
+    key = _widget_key(question)
+    text = f"{(st.session_state.get(key) or '').strip()} {dictated}".strip()
+    st.session_state[key] = text
+    _save(question, text)
+    _persist()
 
 
 def _save_typed(question: InputQuestion) -> None:
@@ -305,9 +339,11 @@ def _render_question(questions: list[InputQuestion], index: int) -> None:
     if step.vorbedingung:
         st.caption(f"Vorbedingung laut Methodenkatalog: {step.vorbedingung}")
     label = f"{question.label} (Pflicht)" if question.pflicht else question.label
-    st.text_area(label, value=answers.get(question.key, ""), key=_widget_key(question),
+    st.session_state.setdefault(_widget_key(question), answers.get(question.key, ""))
+    st.text_area(label, key=_widget_key(question),
                  help=f"{REQUIRED_HELP if question.pflicht else ANSWER_HELP} Im Methodenkatalog: «{question.text}».",
                  placeholder="Ihre Angaben" if question.pflicht else "Ihre Angaben (optional)")
+    _render_dictation(question)
     if st.session_state.fragebogen_missing == question.key:
         st.error(REQUIRED_ERROR)
 

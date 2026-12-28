@@ -23,6 +23,7 @@ class Tile:
     icon: str
     note: str = ""
     is_key: bool = False
+    is_text: bool = False  # a name, not a number: wraps in a smaller size instead of running out of the tile
 
 
 def inject_css() -> None:
@@ -36,8 +37,7 @@ def header() -> None:
         '<header class="fhnw-tools-header">'
         '<a class="fhnw-tools-header__brand" href="https://www.fhnw.ch" target="_blank" rel="noopener">'
         f'<img src="{LOGO_URL}" alt="FHNW – Fachhochschule Nordwestschweiz" width="173" height="40"></a>'
-        '<span class="fhnw-tools-header__title">Pythia</span>'
-        '<span class="fhnw-tools-header__subtitle">KI-Berater für KMU</span></header>',
+        '<span class="fhnw-tools-header__title">Pythia</span></header>',
         unsafe_allow_html=True,
     )
 
@@ -136,7 +136,8 @@ def kpi_tiles(tiles: list[Tile]) -> str:
     cells = []
     for tile in tiles:
         note = f'<div class="fhnw-tile__note">{escape(tile.note)}</div>' if tile.note else ""
-        cells.append(f'<div class="fhnw-tile{" fhnw-tile--key" if tile.is_key else ""}">'
+        modifiers = (" fhnw-tile--key" if tile.is_key else "") + (" fhnw-tile--text" if tile.is_text else "")
+        cells.append(f'<div class="fhnw-tile{modifiers}">'
                      f'<div class="fhnw-tile__label">{icon(tile.icon)}{escape(tile.label)}</div>'
                      f'<div class="fhnw-tile__value"><span>{escape(tile.value)}</span></div>{note}</div>')
     return f'<div class="fhnw-tiles">{"".join(cells)}</div>'

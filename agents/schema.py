@@ -83,7 +83,8 @@ class PythiaAntwort(BaseModel):
     confidence: float = Field(ge=0, le=1, description="Lower it when information is missing")
     reifegrad: Reifegrad
     roadmap: list[RoadmapEintrag]
-    business_case: BusinessCase
+    business_case: BusinessCase | None = Field(
+        default=None, description="Pythia extension of the Aufgabenebene; None when the run stops at the Unternehmensebene")
     naechste_schritte: list[str]
     offene_fragen: list[str] = Field(default_factory=list, description="What Pythia still needs from the SME")
     team: list[TeamBeitrag] = Field(default_factory=list, description="Pythia-Team: one entry per role")

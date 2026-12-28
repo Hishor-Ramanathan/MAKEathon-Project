@@ -1,12 +1,12 @@
 """Durchgänge of a signed-in company in the left column (AppTest in demo mode, Cognito faked, store in tmp_path)."""
 import json
+from pathlib import Path
 
 import pytest
 from streamlit.testing.v1 import AppTest
 
 import answer_store
 from auth import Account
-from backend import MOCK_PATH
 from durchgaenge import index_key, list_runs, run_entry
 from tests.demo_flow import load_gaw_demo
 
@@ -50,11 +50,12 @@ def sidebar_labels(app: AppTest) -> list[str]:
 
 
 def test_entry_shows_the_average_reifegrad_and_the_decision():
-    antwort = json.loads(MOCK_PATH.read_text(encoding="utf-8"))
+    antwort = json.loads((Path(__file__).resolve().parent / "fixtures" / "antwort_mit_business_case.json")
+                         .read_text(encoding="utf-8"))  # a run with a decision
     entry = run_entry("c" * 32, "Quick-Check", antwort, demo=True, zeitpunkt="2026-10-25T13:05:00+00:00")
-    assert (entry.reifegrad, entry.entscheid) == ("2,2 von 5", "Iterate")
+    assert (entry.reifegrad, entry.entscheid) == ("2,2 von 5", "Go")
     assert entry.when == "25.10.2026, 14:05"  # Swiss winter time
-    assert entry.summary == "Reifegrad 2,2 von 5 · Iterate · Demo"
+    assert entry.summary == "Reifegrad 2,2 von 5 · Go · Demo"
 
 
 def test_every_check_of_a_signed_in_company_becomes_a_durchgang(login_on):

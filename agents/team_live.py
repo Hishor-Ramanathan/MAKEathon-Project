@@ -42,9 +42,11 @@ def main() -> int:
     print(f"\nReifegrad: {reife}")
     print("Roadmap: " + " | ".join(f"{e.name} ({e.quadrant}, {e.umsetzungstyp})" for e in out.roadmap))
     bc = out.business_case
-    amortisation = f"{bc.amortisation_monate} Monate" if bc.amortisation_monate else "keine (Netto-Nutzen negativ)"
-    print(f"Business Case: {bc.ersparnis_jahr:,.0f} CHF/Jahr".replace(",", "'")
-          + f" · Amortisation {amortisation} · ROI 3 Jahre {bc.roi_3j} · Entscheid {bc.entscheid}")
+    if bc:
+        amortisation = f"{bc.amortisation_monate} Monate" if bc.amortisation_monate else "keine (Netto-Nutzen negativ)"
+        print(f"Business Case: {bc.ersparnis_jahr:,.0f} CHF/Jahr".replace(",", "'")
+              + f" · Amortisation {amortisation} · ROI 3 Jahre {bc.roi_3j} · Entscheid {bc.entscheid}")
+    print("Nächster Workshop: " + " | ".join(out.naechste_schritte))
     bearbeitet = sum(s.status == "bearbeitet" for s in out.fahrplan.schritte)
     print(f"Fahrplan: {bearbeitet} von {len(out.fahrplan.schritte)} Schritten bearbeitet")
     print(f"\nErgebnis: {out.ergebnis}")

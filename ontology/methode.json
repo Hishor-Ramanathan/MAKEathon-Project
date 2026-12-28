@@ -93,7 +93,7 @@
    "HCD-Expert:in",
    "Manager:in"
   ],
-  "pythia_rolle": "Moderator:in"
+  "pythia_rolle": ""
  },
  {
   "schritt_id": "1.1.4",
@@ -188,7 +188,7 @@
    "HCD-Expert:in",
    "Manager:in"
   ],
-  "pythia_rolle": "KI-Expert:in"
+  "pythia_rolle": "Manager:in"
  },
  {
   "schritt_id": "1.2.1",
@@ -223,7 +223,7 @@
    "Manager:in",
    "Fachexpert:in"
   ],
-  "pythia_rolle": "Fachexpert:in"
+  "pythia_rolle": ""
  },
  {
   "schritt_id": "1.2.2",
@@ -257,7 +257,7 @@
    "Manager:in",
    "Fachexpert:in"
   ],
-  "pythia_rolle": "Manager:in"
+  "pythia_rolle": ""
  },
  {
   "schritt_id": "1.2.3",
@@ -291,7 +291,7 @@
    "Manager:in",
    "Fachexpert:in"
   ],
-  "pythia_rolle": "Manager:in"
+  "pythia_rolle": ""
  },
  {
   "schritt_id": "1.2.4",
@@ -325,7 +325,7 @@
    "Manager:in",
    "Fachexpert:in"
   ],
-  "pythia_rolle": "Moderator:in"
+  "pythia_rolle": ""
  },
  {
   "schritt_id": "1.3.1.1",
@@ -356,7 +356,7 @@
    "Fachexpert:in",
    "IT-Leiter:in"
   ],
-  "pythia_rolle": "IT-Leiter:in"
+  "pythia_rolle": ""
  },
  {
   "schritt_id": "1.3.1.2",
@@ -416,7 +416,7 @@
    "Fachexpert:in",
    "HCD-Expert:in"
   ],
-  "pythia_rolle": "HCD-Expert:in"
+  "pythia_rolle": ""
  },
  {
   "schritt_id": "1.3.1.4",
@@ -500,7 +500,7 @@
    "Moderator:in",
    "Fachexpert:in"
   ],
-  "pythia_rolle": "Fachexpert:in"
+  "pythia_rolle": ""
  },
  {
   "schritt_id": "1.3.2.3",
@@ -531,7 +531,7 @@
    "Fachexpert:in",
    "HCD-Expert:in"
   ],
-  "pythia_rolle": "KI-Expert:in"
+  "pythia_rolle": ""
  },
  {
   "schritt_id": "1.3.3.1",
@@ -624,7 +624,7 @@
    "HCD-Expert:in",
    "Manager:in"
   ],
-  "pythia_rolle": "HCD-Expert:in"
+  "pythia_rolle": ""
  },
  {
   "schritt_id": "1.3.3.4",
@@ -655,7 +655,7 @@
    "Fachexpert:in",
    "IT-Leiter:in"
   ],
-  "pythia_rolle": "Manager:in"
+  "pythia_rolle": ""
  },
  {
   "schritt_id": "1.3.3.5",
@@ -719,7 +719,7 @@
    "IT-Leiter:in",
    "HCD-Expert:in"
   ],
-  "pythia_rolle": "Moderator:in"
+  "pythia_rolle": ""
  },
  {
   "schritt_id": "1.3.4.1",
@@ -780,7 +780,7 @@
    "KI-Expert:in",
    "IT-Leiter:in"
   ],
-  "pythia_rolle": "IT-Leiter:in"
+  "pythia_rolle": ""
  },
  {
   "schritt_id": "1.3.4.3",
@@ -862,7 +862,7 @@
    "Fachexpert:in",
    "HCD-Expert:in"
   ],
-  "pythia_rolle": "Manager:in"
+  "pythia_rolle": ""
  },
  {
   "schritt_id": "2.1",
@@ -898,7 +898,7 @@
    "IT-Leiter:in",
    "Softwareentwickler:in"
   ],
-  "pythia_rolle": "Softwareentwickler:in"
+  "pythia_rolle": ""
  },
  {
   "schritt_id": "2.2",
@@ -932,7 +932,7 @@
    "IT-Leiter:in",
    "Softwareentwickler:in"
   ],
-  "pythia_rolle": "Softwareentwickler:in"
+  "pythia_rolle": ""
  },
  {
   "schritt_id": "2.3",
@@ -966,7 +966,7 @@
    "IT-Leiter:in",
    "Softwareentwickler:in"
   ],
-  "pythia_rolle": "Softwareentwickler:in"
+  "pythia_rolle": ""
  },
  {
   "schritt_id": "3.1",
@@ -1002,6 +1002,6 @@
    "Manager:in",
    "Softwareentwickler:in"
   ],
-  "pythia_rolle": "IT-Leiter:in"
+  "pythia_rolle": ""
  }
 ]

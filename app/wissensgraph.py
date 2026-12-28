@@ -15,10 +15,10 @@ import fahrplan
 import style
 from fahrplan import SIMPLIFIED, AgentTask, DataFlow, Role, Step
 
-INTRO = ("Pythia kennt die Methode KI-4-KMU der FHNW nicht aus dem Gedächtnis eines Sprachmodells, sondern aus einem "
-         "Wissensgraphen: die Methodenschritte mit Reihenfolge, Rollen und Quelle, dazu der Datenfluss des "
-         "Pythia-Teams. Die Zahlen auf dieser Seite liest die App aus derselben Ontologie, mit der die Agenten "
-         "arbeiten.")
+INTRO = ("Drei KI-Agenten bearbeiten die Unternehmensebene der Methode KI-4-KMU in vier Stufen. Was sie tun dürfen, "
+         "in welcher Reihenfolge und mit welchen Eingaben, steht nicht im Gedächtnis eines Sprachmodells, sondern in "
+         "einem Wissensgraphen: alle 32 Methodenschritte mit Reihenfolge, Rollen und Quelle, dazu der Datenfluss des "
+         "Teams. Die Zahlen auf dieser Seite liest die App aus derselben Datei, mit der die Agenten arbeiten.")
 SCHEMA_NOTE = ("Sechs Kernklassen: vier aus dem Methodenkatalog, zwei beschreiben, wie das Pythia-Team die Schritte "
                "abarbeitet. Jeder Pfeil ist eine Relation in pythia.ttl, die Zahl zählt ihre Verbindungen.")
 READING_EXAMPLE_STEP = "1.1.6"
@@ -38,7 +38,10 @@ GRAPH_VS_BASE = (
     ("Inhalt", "Die Methode als Struktur: Schritte, Reihenfolge, Phase, Ebene, Rollen pro Schritt, zuständiger "
                "Agent, Datenfluss",
      "Die FHNW-Dokumente (Methodenkatalog, Praxisleitfaden, Canvas, Fachartikel), zerlegt in Textstücke"),
-    ("Technik", "Dateien im Repo: pythia.ttl (OWL, mit SPARQL geprüft) und pythia.json (zur Laufzeit gelesen)",
+    ("Technik", "ontology/build.py erzeugt aus methode.json und datenfluss.json zwei Dateien: pythia.ttl "
+                "(OWL/RDF in Turtle, das Modell mit Klassen und Relationen; 8 SPARQL-Kompetenzfragen prüfen es bei "
+                "jedem Build) und pythia.json (derselbe Inhalt als Knotenliste). Zur Laufzeit liest Pythia nur "
+                "pythia.json, ohne SPARQL",
      "Amazon Bedrock Knowledge Base mit Vektorsuche"),
     ("Beantwortet", "Welcher Schritt, welche Leitfragen, was kommt danach, wer ist zuständig, wer braucht was?",
      "Wo steht das in den FHNW-Unterlagen, auf welcher Seite?"),
@@ -401,9 +404,11 @@ def limits_list(steps: list[Step]) -> str:
                               "eine Graph-Datenbank lohnt sich erst für Fragen über viele Beratungen."),
         ("Keine Firmendaten im Graphen", "Begriffe wie Produkt, Anwendungsoption oder KPI sind als Schema definiert. "
                                          "Die Werte eines KMU stehen im Ergebnis der Agenten, nicht im Graphen."),
-        ("Reihenfolge im Team weicht bewusst ab", "Pythia klärt das Problem (1.2.1, 1.3.2.2) vor den KI-Optionen "
-                                                  "(1.1.5), weil der Katalog für 1.2.1 einen gewählten Use Case "
-                                                  "voraussetzt."),
+        ("Nur die Unternehmensebene", "Prozess- und Aufgabenebene brauchen die Menschen aus dem Prozess; Pythia "
+                                      "gibt dafür Fragen mit, rechnet aber keinen Business Case."),
+        ("Kein SPARQL zur Laufzeit", "Die Agenten fragen den Graphen über das Tool kg_query ab, das pythia.json "
+                                     "liest. SPARQL prüft nur beim Build, dass die Ontologie ihre Kompetenzfragen "
+                                     "beantwortet."),
         (f"{workshop} Schritte ohne Agent", "Sie brauchen Menschen aus dem KMU im Workshop, zum Beispiel "
                                             "Storyboarding oder Crazy 8."),
         ("Widersprüche im Katalog-Entwurf", "Die Titel von 1.1.5 und 1.1.6 weichen zwischen Onepager und Fahrplan "

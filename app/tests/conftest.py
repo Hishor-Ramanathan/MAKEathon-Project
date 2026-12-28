@@ -2,10 +2,11 @@ import pytest
 
 
 @pytest.fixture(autouse=True)
-def no_google_key(monkeypatch):
-    """app.py loads app/.env; an empty GOOGLE_API_KEY stays empty (load_dotenv does not override),
-    so no test starts a paid Gemini run. Tests that need the key set it themselves."""
-    monkeypatch.setenv("GOOGLE_API_KEY", "")
+def no_model_keys(monkeypatch):
+    """app.py loads app/.env; empty keys stay empty (load_dotenv does not override), so no test starts a paid
+    Gemini or LiteLLM run. Tests that need a key set it themselves."""
+    for name in ("GOOGLE_API_KEY", "LITELLM_BASE_URL", "LITELLM_API_KEY"):
+        monkeypatch.setenv(name, "")
 
 
 def _tiny_png() -> bytes:
